@@ -2,7 +2,8 @@
 //   node ignition/report.mjs            report on the latest incident in the database (the test setup must be running)
 //   node ignition/report.mjs --hours 24 look further back (default 8)
 //   node ignition/report.mjs --check    no database: run every fault in the stand-in PLC and check the report names its cause
-// Read only: it never writes to the controller or the database.
+//   node report.mjs --watch             the compose service: keeps the table behind the Report screen up to date
+// It never writes to the controller. Only --watch writes to the database, and only its own two tables (rca_*).
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -12,7 +13,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
 const html=read('../sim/index.html');
 const sim=new Function('tokHex','getToken','toast','refresh',html.slice(html.indexOf('const TOPOLOGY=(()=>{'),html.indexOf('3. 3D SCENE BUILDER')).replace(/\/\* =+\s*$/,'')+
- ';return{NODE,EDGE,CAUSES,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
+ ';return{NODE,EDGE,CAUSES,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
 const K=globalThis.KNOWLEDGE;
 
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
@@ -46,6 +47,26 @@ function records(events){   // events: [{ms, name, on}] in stored order
  // a cause raised within EARLY s of its effects is put first: the journal cannot order them closer than that
  return out.map((r,i)=>[r.t-(r.cause&&r.on?EARLY:0),i,r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([,,r])=>{delete r.cause;return r})}
 
+/* ---------- one stored row per incident, for the Report screen ---------- */
+const utc=ms=>new Date(ms).toISOString().slice(0,19).replace('T',' ');
+const lines=list=>list.map(e=>`${e.t}  ${e.text}`).join('\n');
+function rows(events){
+ return sim.incidents(records(events)).filter(i=>i.some(r=>r.on)).slice(-30).map(i=>{
+  const r=sim.report(i),open=new Set();for(const x of i)open[x.on?'add':'delete'](x.id+'|'+x.kind);
+  const at=x=>ORIGIN+Math.round(x.t*1000),lost=i.some(x=>x.on&&x.kind==='comm_lost');
+  // words, never a percentage: nothing has been measured against past incidents (docs/DESIGN.md 8.4)
+  const confidence=!r.groups.length?'NOT IDENTIFIED: no cause alarm explains these events'
+   :r.unknown.length?`MEDIUM: ${r.unknown.length} event(s) not explained`
+   :lost?'MEDIUM: a data link was lost, so events may be missing':'HIGH: every event is explained';
+  const causes=r.groups.flatMap(g=>g.causes).filter((c,n,all)=>all.findIndex(x=>x.cause===c.cause)===n);
+  return{id:at(i[0]),started:utc(at(i[0])),state:open.size?'Active':'Ended',
+   headline:r.groups.map(g=>g.title).join(' | ')||'Cause not identified',confidence,
+   data_window:`Alarms from ${utc(at(i[0]))} to ${utc(at(i.at(-1)))} UTC`,
+   summary:r.plain.join('\n'),
+   advice:causes.map(c=>`${c.text}\nCause: ${c.cause}\nInspect: ${c.check}\nFix: ${c.fix.join(' ')}\nPrevent: ${c.prevent.join(' ')}`).join('\n\n')||'No advice: the cause is not identified.',
+   followed:[lines(r.groups.flatMap(g=>g.effects))||'Nothing followed.',...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
+   timeline:lines(r.timeline.slice(0,100))}})}
+
 /* ---------- check: every fault in the stand-in PLC gets a report naming its cause ---------- */
 if(process.argv.includes('--check')){
  const {DEMO,ALARMS:PLC,SIMS}=await import('../plc/src/demo.mjs'),{load}=await import('../plc/src/interp.mjs');
@@ -62,6 +83,9 @@ if(process.argv.includes('--check')){
 // a failed data hall unit is named as the reason the hall overheats
  for(const id of['CDU','CAHU','FWU']){const d=run(s=>{s['Sim_'+id+'_Fail']=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id===id));
   assert.ok(g?.effects.some(r=>r.kind==='hall_critical'),id+': hall temperature not traced to it');assert.deepEqual(d.unknown,[],id)}
+ // two faults far apart are stored as two incidents
+ const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
+ assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
  // the utility test run on the emulator: both supplies lost, then returned
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
@@ -69,13 +93,30 @@ if(process.argv.includes('--check')){
  console.log(`ok: ${Object.keys(MAP).length} PLC alarms mapped (${UNUSED.size} not used), ${SIMS.length} faults get a report naming their cause`);
  process.exit(0)}
 
-/* ---------- report from the database ---------- */
+/* ---------- the database ---------- */
+// inside the compose service PGHOST is set; on this computer psql runs inside the db container
+function psql(input){
+ const args=['-q','-At','-F','\t','-v','ON_ERROR_STOP=1'];
+ return process.env.PGHOST?execFileSync('psql',args,{input,encoding:'utf8',maxBuffer:1<<26})
+  :execFileSync('docker',['compose','exec','-T','db','psql','-U','ignition','-d','ignition',...args],{input,cwd:new URL('.',import.meta.url),encoding:'utf8',maxBuffer:1<<26})}
+const journal=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)
+ .trim().split('\n').filter(Boolean).map(l=>{const[ms,type,source]=l.split('\t');return{ms:+ms,on:type==='0',name:source.split('/alm:')[1]?.split(':')[0]}}).filter(e=>e.name);
+
+if(process.argv.includes('--watch')){
+ const save=list=>{const json=JSON.stringify(list);assert.ok(!json.includes('$rca$'));
+  psql(`begin;delete from rca_reports;insert into rca_reports select * from json_populate_recordset(null::rca_reports,$rca$${json}$rca$::json);delete from rca_status;insert into rca_status values(now());commit;`)};
+ let last='';
+ for(;;){
+  try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);`);
+   save(rows(journal(168)));last=''}   // ponytail: rewrites the last 7 days each time; keep rows once feedback needs a lasting id
+  catch(e){const why=String(e.stderr||e.message).trim();if(why!==last)console.error(last=why)}
+  await new Promise(r=>setTimeout(r,5000))}}
+
+/* ---------- report in the terminal ---------- */
 const hours=+(process.argv[process.argv.indexOf('--hours')+1]||8)||8;
-const sql=`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${hours} hours' order by eventtime, id`;
-let rows;
-try{rows=execFileSync('docker',['compose','exec','-T','db','psql','-U','ignition','-d','ignition','-At','-F','\t','-c',sql],{cwd:new URL('.',import.meta.url),encoding:'utf8'})}
+let events;
+try{events=journal(hours)}
 catch(e){console.error('Cannot read the alarm journal. Is the test setup running? (docker compose up -d in ignition/)\n'+(e.stderr||e.message));process.exit(1)}
-const events=rows.trim().split('\n').filter(Boolean).map(l=>{const[ms,type,source]=l.split('\t');return{ms:+ms,on:type==='0',name:source.split('/alm:')[1]?.split(':')[0]}}).filter(e=>e.name);
 const skipped=[...new Set(events.filter(e=>!MAP[e.name]).map(e=>e.name))];
 const r=sim.report(records(events));
 if(!r){console.log(`No PLC alarms stored in the last ${hours} hours.`);process.exit(0)}

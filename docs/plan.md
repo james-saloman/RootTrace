@@ -26,8 +26,8 @@ It also explains the event in simple words for non-technical people.
 | Small PLC test program | Verified in the engineering tool with 0 errors |
 | Full PLC program | Earlier version verified and running on the emulator. **Room cooling units and humidity not yet verified there.** Some faults tested by hand; **no full record of all 46 yet** |
 | Emulator connection | Working: program downloaded and running |
-| Incident report | Works for the simulator, and from the emulator's stored alarms with `node ignition/report.mjs`. Cause text awaits engineer review |
-| SCADA connection | Connected to the emulator: tags, history and screens work. Proven from controller to database: leak, both utilities, three data links. **Generator, breaker and cooling faults not yet proven** |
+| Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
+| SCADA connection | Connected to the emulator: tags, history and screens work. Proven from controller to database: leak, both utilities, three data links. Coolant unit failure also proven. **Generator, breaker and pump faults not yet proven** |
 | Real site data | Not received |
 | AI agent | Not started, no AI access yet |
 
@@ -67,6 +67,8 @@ It also explains the event in simple words for non-technical people.
 - [ ] Give the six unused alarms (changeover failed, breakers closed together) a meaning in the rules.
 - [ ] Fix the stored trend that keeps an old value after a single change (seen on data hall temperature).
 - [x] Send alarm records to the diagnosis rules (`node ignition/report.mjs`).
+- [x] Show the reports on a SCADA screen with no manual steps (`report` service and Report screen).
+- [ ] Report screen: links from each event to its equipment, and engineers' feedback (`ignition/docs/DESIGN.md` 8).
 
 **Done when:** a fault on the emulator produces a correct report with no manual steps.
 

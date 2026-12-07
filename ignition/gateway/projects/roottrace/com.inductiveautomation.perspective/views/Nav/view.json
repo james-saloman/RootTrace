@@ -25,7 +25,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c356"
+     "name": "c380"
     },
     "props": {
      "text": "RootTrace",
@@ -40,7 +40,7 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c357"
+     "name": "c381"
     },
     "props": {
      "text": "Overview",
@@ -76,7 +76,7 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c358"
+     "name": "c382"
     },
     "props": {
      "text": "Power",
@@ -112,7 +112,7 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c359"
+     "name": "c383"
     },
     "props": {
      "text": "Cooling",
@@ -148,7 +148,7 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c360"
+     "name": "c384"
     },
     "props": {
      "text": "Alarms",
@@ -184,7 +184,43 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c361"
+     "name": "c385"
+    },
+    "props": {
+     "text": "Report",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/report\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/report"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c386"
     },
     "props": {
      "text": "History",
@@ -220,7 +256,7 @@
    {
     "type": "ia.input.button",
     "meta": {
-     "name": "c362"
+     "name": "c387"
     },
     "props": {
      "text": "Trends",

@@ -28,5 +28,9 @@ for(const p of POINTS){
  let node=TREE;for(const name of path)node=(node[name]??={});
  (node._tags??=[]).push(atomic(p));
 }
+// not from the controller: the incident reports that the report service stores (report.mjs --watch).
+// One row even when there is no incident, so the screen can tell whether the service is running.
+((TREE.PLC.Report??={})._tags??=[]).push({name:'List',tagType:'AtomicTag',valueSource:'db',dataType:'DataSet',tagGroup:'Default',datasource:'db',executionMode:'FixedRate',executionRate:5000,
+ query:`select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true order by r.id desc`});
 // path used by screens, for example PLC/UA/UA_VoltPct
-export const TAG_PATHS=new Set(POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')));
+export const TAG_PATHS=new Set([...POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')),'PLC/Report/List']);

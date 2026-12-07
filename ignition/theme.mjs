@@ -45,6 +45,11 @@ export const CLASSES={
  'banner':{backgroundColor:v('bg-panel'),...line('border'),borderRadius:'8px',padding:'8px 12px',color:v('text-primary')},
  // equipment name that opens its popup: underlined, so it reads as a link without colour
  'link':{backgroundColor:'transparent',color:v('text-primary'),fontSize:'14px',fontWeight:'400',borderStyle:'none',padding:'0',minHeight:'24px',height:'24px',justifyContent:'flex-start',textAlign:'left',textDecoration:'underline',textDecorationColor:v('accent'),textUnderlineOffset:'4px',cursor:'pointer',marginLeft:'-4px'},
+ // stored advice, not live data (docs/DESIGN.md 8.2): dashed frame in the AI colour, no mono live values
+ 'rca-frame':{backgroundColor:v('bg-app'),color:v('text-primary'),...line('ai','dashed'),borderRadius:'8px',padding:'12px'},
+ 'rca-tag':{color:v('ai'),...line('ai'),borderRadius:'4px',padding:'2px 8px',fontSize:'13px',fontWeight:'600'},
+ 'rca-headline':{color:v('text-primary'),fontSize:'18px',fontWeight:'600',whiteSpace:'normal'},
+ 'rca-text':{color:v('text-primary'),fontSize:'14px',whiteSpace:'pre-wrap',lineHeight:'1.5'},
  'text-body':{color:v('text-primary'),fontSize:'14px'},
  'text-strong':{color:v('text-primary'),fontSize:'14px',fontWeight:'600'},
  'text-heading':{color:v('text-primary'),fontSize:'16px',fontWeight:'600'},

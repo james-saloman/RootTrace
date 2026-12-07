@@ -158,7 +158,32 @@ const detail=(comp,{status})=>{
   column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
   {classes:'page',overflow:'auto'})};
 
-export const PAGES=[['/','Overview',overview],['/power','Power',power],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/history','History',journal],['/trends','Trends',trends]];
+/* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data, no controls ---------- */
+const reportPage=()=>{
+ const list=ref('PLC/Report/List'),good=`isGood(${list})`;
+ // the report picked in the table, else the newest
+ const field=name=>`if(${good}, coalesce(lookup(${list}, {view.custom.id}, ${list}[0,"${name}"], "id", "${name}"), ""), "")`;
+ const text=(expression,classes='rca-text')=>label('',{classes},{shrink:0},{'props.text':expr(expression)});
+ const part=(title,name)=>flex('column',[label(title,{classes:'card-title'}),text(field(name))],{classes:'card'},{position:{shrink:0}});
+ const table=node('ia.display.table',{columns:[['started','Started (UTC)',170],['headline','Likely cause',0],['state','State',80]]
+   .map(([field,title,width])=>({field,visible:true,sortable:false,header:{title},...(width?{width,strictWidth:true}:{})}))
+   .concat({field:'id',visible:false})},   // hidden, but the selection script needs it
+  {name:'list',position:{basis:'560px',shrink:0},propConfig:{'props.data':{binding:{type:'tag',config:{mode:'direct',tagPath:'[default]PLC/Report/List'}}}},
+   events:{component:{onSelectionChange:{type:'script',scope:'G',config:{script:'\trows = self.props.selection.data\n\tif rows:\n\t\tself.view.custom.id = rows[0]["id"]'}}}}});
+ const frame=flex('column',[
+  flex('row',[label('RULES',{classes:'rca-tag'}),label('Advice from fixed rules. Not live data.',{classes:'text-strong'}),
+   text(`${field('data_window')} + if(${field('state')} = "Active", "  ·  Still active", "")`,'text-body')],{alignItems:'center'},{position:{shrink:0}}),
+  text(field('headline'),'rca-headline'),
+  text(`if(${field('confidence')} = "", "", "Confidence " + ${field('confidence')})`,'text-strong'),
+  part('In plain words','summary'),
+  flex('row',[flex('column',[part('Cause, what to inspect and how to fix','advice')],{},{position:{basis:'0px',grow:1}}),
+   flex('column',[part('What followed','followed'),part('Timeline (UTC)','timeline')],{},{position:{basis:'0px',grow:1}})],{},{position:{shrink:0}})],
+  {classes:'rca-frame',overflow:'auto'},{position:{basis:'600px',grow:1,shrink:1}});
+ const stale=label('▲ The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
+  {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
+ return page([stale,node('ia.container.flex',{direction:'row',style:{gap:'8px'}},{name:'body',children:[table,frame],position:{basis:'0px',grow:1}})])};
+
+export const PAGES=[['/','Overview',overview],['/power','Power',power],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
 const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
  ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0},
   propConfig:{'props.style.classes':expr(`if({page.props.path} = "${url}", "nav-item nav-item-active", "nav-item")`)},

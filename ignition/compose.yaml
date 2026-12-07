@@ -51,6 +51,31 @@ services:
       setup:
         condition: service_completed_successfully
 
+  # writes the incident reports shown on the Report screen: the rules of report.mjs, run on the alarm journal
+  report:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM node:22-alpine
+        RUN apk add --no-cache postgresql-client
+    command: ["node", "/app/ignition/report.mjs", "--watch"]
+    restart: unless-stopped
+    init: true
+    environment:
+      PGHOST: db
+      PGUSER: ignition
+      PGDATABASE: ignition
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-UTC}
+    # only what the rules need, read only
+    volumes:
+      - ./report.mjs:/app/ignition/report.mjs:ro
+      - ../sim:/app/sim:ro
+      - ../plc/out:/app/plc/out:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
 secrets:
   db_password:
     environment: DB_PASSWORD

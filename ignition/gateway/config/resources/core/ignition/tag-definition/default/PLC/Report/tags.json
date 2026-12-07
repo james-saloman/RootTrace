@@ -1,0 +1,13 @@
+[
+ {
+  "name": "List",
+  "tagType": "AtomicTag",
+  "valueSource": "db",
+  "dataType": "DataSet",
+  "tagGroup": "Default",
+  "datasource": "db",
+  "executionMode": "FixedRate",
+  "executionRate": 5000,
+  "query": "select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true order by r.id desc"
+ }
+]

@@ -59,7 +59,8 @@ const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:{},params:{},props:{defaultSize:{width,height}},root});
+ // custom.id: which incident the Report screen shows (0 = the newest)
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0}:{},params:{},props:{defaultSize:{width,height}},root});
  out(`${PERSPECTIVE}views/${name}/resource.json`,meta('G',['view.json']));
 }
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);

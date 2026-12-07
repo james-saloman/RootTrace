@@ -558,12 +558,14 @@ function explain(r,on,causes,why){
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    return roots([...(now.length?now:water),...broke(['CDU','CAHU','FWU'])])}   // data hall units that have failed
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
+// records split into incidents
+function incidents(rec){const open=new Set(),out=[];
+ rec.forEach((r,i)=>{if(!out.length||(r.on&&!open.size&&r.t-rec[i-1].t>QUIET))out.push([]);open[r.on?'add':'delete'](r.id+'|'+r.kind);out.at(-1).push(r)});return out}
 // -> {records (latest incident), groups: [{causes, effects}] by first cause, unknown: effects with no cause found}
 // causes that explain the same effect form one group (a joint cause); otherwise they are separate problems
 function diagnose(rec){
- const key=r=>r.id+'|'+r.kind,open=new Set();let from=0;
- rec.forEach((r,i)=>{if(r.on&&i&&!open.size&&r.t-rec[i-1].t>QUIET)from=i;open[r.on?'add':'delete'](key(r))});
- const records=rec.slice(from),on=new Map(),causes=new Map(),why=new Map(),effects=[],unknown=[];
+ const key=r=>r.id+'|'+r.kind;
+ const records=incidents(rec).at(-1)||[],on=new Map(),causes=new Map(),why=new Map(),effects=[],unknown=[];
  for(const r of records){const k=key(r);if(!r.on){on.delete(k);continue}
   on.set(k,r);
   if(CAUSES.has(r.kind)){if(!causes.has(k))causes.set(k,r);

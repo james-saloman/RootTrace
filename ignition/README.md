@@ -10,6 +10,7 @@ Logix Echo (our PLC program)  -->  Ignition  -->  Postgres (alarm journal and hi
 |---|---|---|
 | `ignition` | Ignition 8.3 gateway, trial mode (2 hours, can be reset) | http://localhost:8080 |
 | `db` | Postgres | `localhost:5433` |
+| `report` | Writes the incident reports for the Report screen from the stored alarms, every 5 s | none |
 | `setup` | Runs before the gateway, copies the ready-made setup into it, then stops | none |
 
 Echo runs outside Docker, on Windows. Both ports open on this computer only. Change them with `IGNITION_PORT` and `DB_PORT` in `.env`.
@@ -55,7 +56,9 @@ Nothing needs to be created by hand.
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
-The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, History and Trends.
+The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, Report, History and Trends.
+
+The **Report** screen lists each incident from the last 7 days. It shows the likely cause, what to inspect and fix, what followed and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
 Click an underlined equipment name for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 
@@ -76,7 +79,7 @@ docker compose exec db psql -U ignition -d ignition -c 'select * from alarm_even
 
 Alarms closer together than the 250 ms tag group can be stored in the wrong order. `PLC/Site/FO_Code` holds the first cause as the PLC saw it.
 
-7. Get the incident report: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database.
+7. Open the Report screen. Or get the report in a terminal: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database.
 
 More faults to try are in `plc/out/faults.csv`.
 
