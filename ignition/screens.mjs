@@ -158,26 +158,42 @@ const detail=(comp,{status})=>{
   column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
   {classes:'page',overflow:'auto'})};
 
-/* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data, no controls ---------- */
+/* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. Its only write is the engineer's verdict, to the database ---------- */
 const reportPage=()=>{
  const list=ref('PLC/Report/List'),good=`isGood(${list})`;
  // the report picked in the table, else the newest
  const field=name=>`if(${good}, coalesce(lookup(${list}, {view.custom.id}, ${list}[0,"${name}"], "id", "${name}"), ""), "")`;
  const text=(expression,classes='rca-text')=>label('',{classes},{shrink:0},{'props.text':expr(expression)});
  const part=(title,name)=>flex('column',[label(title,{classes:'card-title'}),text(field(name))],{classes:'card'},{position:{shrink:0}});
+ // each event opens its equipment popup, where there is one
+ const titles=JSON.stringify(Object.fromEntries([...DETAILS].map(([comp,d])=>[comp,d.title])));
+ const column=([field,title,width])=>({field,visible:true,sortable:false,header:{title},...(width?{width,strictWidth:true}:{})});
+ const script=body=>({component:body});
+ const events=node('ia.display.table',{columns:[['t','Time (UTC)',100],['text','Event',0],['open','Equipment',110]].map(column).concat({field:'comp',visible:false}),pager:{bottom:false,top:false}},
+  {name:'events',position:{basis:'320px',shrink:0},propConfig:{'props.data':{binding:{type:'expr',config:{expression:field('timeline')},
+    transforms:[{type:'script',code:`\tif not value:\n\t\treturn []\n\tnames = ${titles}\n\trows = system.util.jsonDecode(value)\n\tfor r in rows:\n\t\tr["open"] = "Open >" if r["comp"] in names else ""\n\treturn rows`}]}}},
+   events:script({onRowClick:{type:'script',scope:'G',config:{script:`\tnames = ${titles}\n\tcomp = event.value["comp"]\n\tif comp in names:\n\t\tsystem.perspective.openPopup("detail", "Detail/" + comp, title=names[comp], modal=True, overlayDismiss=True, showCloseIcon=True, draggable=True, resizable=True, viewportBound=True)`}}})});
+ const verdict=word=>node('ia.input.button',{text:word},{position:{shrink:0},
+  propConfig:{'custom.report':expr(field('id')),'custom.headline':expr(field('headline'))},
+  events:script({onActionPerformed:{type:'script',scope:'G',config:{script:`\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n\ttry:\n\t\tsystem.db.runPrepUpdate("insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)", [self.custom.report, user, "${word}", self.view.custom.note, self.custom.headline], "db")\n\t\tself.view.custom.note = ""\n\t\tself.view.custom.saved = "Saved. Thank you."\n\texcept:\n\t\tself.view.custom.saved = "Failed to save. Try again."`}}})});
+ const feedback=flex('column',[label('Was this right?',{classes:'card-title'}),
+  flex('row',[verdict('Right'),verdict('Partly right'),verdict('Wrong'),
+   node('ia.input.text-field',{placeholder:'Optional note',text:''},{position:{basis:'200px',grow:1},propConfig:{'props.text':{binding:{type:'property',config:{path:'view.custom.note',bidirectional:true}}}}})],{},{position:{shrink:0}}),
+  text('{view.custom.saved}','text-strong'),text(`if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')})`,'text-body')],{classes:'card'},{position:{shrink:0}});
  const table=node('ia.display.table',{columns:[['started','Started (UTC)',170],['headline','Likely cause',0],['state','State',80]]
    .map(([field,title,width])=>({field,visible:true,sortable:false,header:{title},...(width?{width,strictWidth:true}:{})}))
    .concat({field:'id',visible:false})},   // hidden, but the selection script needs it
   {name:'list',position:{basis:'560px',shrink:0},propConfig:{'props.data':{binding:{type:'tag',config:{mode:'direct',tagPath:'[default]PLC/Report/List'}}}},
-   events:{component:{onSelectionChange:{type:'script',scope:'G',config:{script:'\trows = self.props.selection.data\n\tif rows:\n\t\tself.view.custom.id = rows[0]["id"]'}}}}});
+   events:{component:{onSelectionChange:{type:'script',scope:'G',config:{script:'\trows = self.props.selection.data\n\tif rows:\n\t\tself.view.custom.id = rows[0]["id"]\n\t\tself.view.custom.note = ""\n\t\tself.view.custom.saved = ""'}}}}});
  const frame=flex('column',[
   flex('row',[label('RULES',{classes:'rca-tag'}),label('Advice from fixed rules. Not live data.',{classes:'text-strong'}),
    text(`${field('data_window')} + if(${field('state')} = "Active", "  ·  Still active", "")`,'text-body')],{alignItems:'center'},{position:{shrink:0}}),
   text(field('headline'),'rca-headline'),
   text(`if(${field('confidence')} = "", "", "Confidence " + ${field('confidence')})`,'text-strong'),
-  part('In plain words','summary'),
+  // the verdict sits beside the summary, so it is in view without scrolling
+  flex('row',[flex('column',[part('In plain words','summary')],{},{position:{basis:'0px',grow:1}}),flex('column',[feedback],{},{position:{basis:'0px',grow:1}})],{},{position:{shrink:0}}),
   flex('row',[flex('column',[part('Cause, what to inspect and how to fix','advice')],{},{position:{basis:'0px',grow:1}}),
-   flex('column',[part('What followed','followed'),part('Timeline (UTC)','timeline')],{},{position:{basis:'0px',grow:1}})],{},{position:{shrink:0}})],
+   flex('column',[part('What followed','followed'),flex('column',[label('Timeline (UTC): select an event to see its equipment',{classes:'card-title'}),events],{classes:'card'},{position:{shrink:0}})],{},{position:{basis:'0px',grow:1}})],{},{position:{shrink:0}})],
   {classes:'rca-frame',overflow:'auto'},{position:{basis:'600px',grow:1,shrink:1}});
  const stale=label('▲ The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});

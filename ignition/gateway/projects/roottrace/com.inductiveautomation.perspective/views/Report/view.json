@@ -1,6 +1,8 @@
 {
  "custom": {
-  "id": 0
+  "id": 0,
+  "note": "",
+  "saved": ""
  },
  "params": {},
  "props": {
@@ -26,7 +28,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c337"
+     "name": "c348"
     },
     "props": {
      "text": "▲ The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -126,7 +128,7 @@
          "type": "script",
          "scope": "G",
          "config": {
-          "script": "\trows = self.props.selection.data\n\tif rows:\n\t\tself.view.custom.id = rows[0][\"id\"]"
+          "script": "\trows = self.props.selection.data\n\tif rows:\n\t\tself.view.custom.id = rows[0][\"id\"]\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"\""
          }
         }
        }
@@ -135,7 +137,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c336"
+       "name": "c347"
       },
       "props": {
        "direction": "column",
@@ -154,7 +156,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c318"
+         "name": "c327"
         },
         "props": {
          "direction": "row",
@@ -170,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c315"
+           "name": "c324"
           },
           "props": {
            "text": "RULES",
@@ -185,7 +187,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c316"
+           "name": "c325"
           },
           "props": {
            "text": "Advice from fixed rules. Not live data.",
@@ -200,7 +202,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c317"
+           "name": "c326"
           },
           "props": {
            "text": "",
@@ -227,7 +229,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c319"
+         "name": "c328"
         },
         "props": {
          "text": "",
@@ -252,7 +254,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c320"
+         "name": "c329"
         },
         "props": {
          "text": "",
@@ -277,64 +279,6 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c323"
-        },
-        "props": {
-         "direction": "column",
-         "style": {
-          "gap": "8px",
-          "classes": "card"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c321"
-          },
-          "props": {
-           "text": "In plain words",
-           "style": {
-            "classes": "card-title"
-           }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c322"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "rca-text"
-           }
-          },
-          "position": {
-           "shrink": 0
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
          "name": "c335"
         },
         "props": {
@@ -350,7 +294,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c327"
+           "name": "c333"
           },
           "props": {
            "direction": "column",
@@ -366,7 +310,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c326"
+             "name": "c332"
             },
             "props": {
              "direction": "column",
@@ -382,10 +326,10 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c324"
+               "name": "c330"
               },
               "props": {
-               "text": "Cause, what to inspect and how to fix",
+               "text": "In plain words",
                "style": {
                 "classes": "card-title"
                }
@@ -397,7 +341,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c325"
+               "name": "c331"
               },
               "props": {
                "text": "",
@@ -413,7 +357,7 @@
                 "binding": {
                  "type": "expr",
                  "config": {
-                  "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")"
+                  "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")"
                  }
                 }
                }
@@ -442,7 +386,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c330"
+             "name": "c323"
             },
             "props": {
              "direction": "column",
@@ -458,7 +402,366 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c328"
+               "name": "c315"
+              },
+              "props": {
+               "text": "Was this right?",
+               "style": {
+                "classes": "card-title"
+               }
+              },
+              "position": {
+               "shrink": 0
+              }
+             },
+             {
+              "type": "ia.container.flex",
+              "meta": {
+               "name": "c320"
+              },
+              "props": {
+               "direction": "row",
+               "style": {
+                "gap": "8px"
+               }
+              },
+              "position": {
+               "shrink": 0
+              },
+              "children": [
+               {
+                "type": "ia.input.button",
+                "meta": {
+                 "name": "c316"
+                },
+                "props": {
+                 "text": "Right"
+                },
+                "position": {
+                 "shrink": 0
+                },
+                "propConfig": {
+                 "custom.report": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+                   }
+                  }
+                 },
+                 "custom.headline": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+                   }
+                  }
+                 }
+                },
+                "events": {
+                 "component": {
+                  "onActionPerformed": {
+                   "type": "script",
+                   "scope": "G",
+                   "config": {
+                    "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "type": "ia.input.button",
+                "meta": {
+                 "name": "c317"
+                },
+                "props": {
+                 "text": "Partly right"
+                },
+                "position": {
+                 "shrink": 0
+                },
+                "propConfig": {
+                 "custom.report": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+                   }
+                  }
+                 },
+                 "custom.headline": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+                   }
+                  }
+                 }
+                },
+                "events": {
+                 "component": {
+                  "onActionPerformed": {
+                   "type": "script",
+                   "scope": "G",
+                   "config": {
+                    "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Partly right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "type": "ia.input.button",
+                "meta": {
+                 "name": "c318"
+                },
+                "props": {
+                 "text": "Wrong"
+                },
+                "position": {
+                 "shrink": 0
+                },
+                "propConfig": {
+                 "custom.report": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+                   }
+                  }
+                 },
+                 "custom.headline": {
+                  "binding": {
+                   "type": "expr",
+                   "config": {
+                    "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+                   }
+                  }
+                 }
+                },
+                "events": {
+                 "component": {
+                  "onActionPerformed": {
+                   "type": "script",
+                   "scope": "G",
+                   "config": {
+                    "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Wrong\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
+                   }
+                  }
+                 }
+                }
+               },
+               {
+                "type": "ia.input.text-field",
+                "meta": {
+                 "name": "c319"
+                },
+                "props": {
+                 "placeholder": "Optional note",
+                 "text": ""
+                },
+                "position": {
+                 "basis": "200px",
+                 "grow": 1
+                },
+                "propConfig": {
+                 "props.text": {
+                  "binding": {
+                   "type": "property",
+                   "config": {
+                    "path": "view.custom.note",
+                    "bidirectional": true
+                   }
+                  }
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c321"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "{view.custom.saved}"
+                 }
+                }
+               }
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c322"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "text-body"
+               }
+              },
+              "position": {
+               "shrink": 0
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\"))"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c346"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.container.flex",
+          "meta": {
+           "name": "c339"
+          },
+          "props": {
+           "direction": "column",
+           "style": {
+            "gap": "8px"
+           }
+          },
+          "position": {
+           "basis": "0px",
+           "grow": 1
+          },
+          "children": [
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c338"
+            },
+            "props": {
+             "direction": "column",
+             "style": {
+              "gap": "8px",
+              "classes": "card"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c336"
+              },
+              "props": {
+               "text": "Cause, what to inspect and how to fix",
+               "style": {
+                "classes": "card-title"
+               }
+              },
+              "position": {
+               "shrink": 0
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c337"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "shrink": 0
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "ia.container.flex",
+          "meta": {
+           "name": "c345"
+          },
+          "props": {
+           "direction": "column",
+           "style": {
+            "gap": "8px"
+           }
+          },
+          "position": {
+           "basis": "0px",
+           "grow": 1
+          },
+          "children": [
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c342"
+            },
+            "props": {
+             "direction": "column",
+             "style": {
+              "gap": "8px",
+              "classes": "card"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c340"
               },
               "props": {
                "text": "What followed",
@@ -473,7 +776,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c329"
+               "name": "c341"
               },
               "props": {
                "text": "",
@@ -500,7 +803,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c333"
+             "name": "c344"
             },
             "props": {
              "direction": "column",
@@ -516,10 +819,10 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c331"
+               "name": "c343"
               },
               "props": {
-               "text": "Timeline (UTC)",
+               "text": "Timeline (UTC): select an event to see its equipment",
                "style": {
                 "classes": "card-title"
                }
@@ -529,25 +832,77 @@
               }
              },
              {
-              "type": "ia.display.label",
+              "type": "ia.display.table",
               "meta": {
-               "name": "c332"
+               "name": "events"
               },
               "props": {
-               "text": "",
-               "style": {
-                "classes": "rca-text"
+               "columns": [
+                {
+                 "field": "t",
+                 "visible": true,
+                 "sortable": false,
+                 "header": {
+                  "title": "Time (UTC)"
+                 },
+                 "width": 100,
+                 "strictWidth": true
+                },
+                {
+                 "field": "text",
+                 "visible": true,
+                 "sortable": false,
+                 "header": {
+                  "title": "Event"
+                 }
+                },
+                {
+                 "field": "open",
+                 "visible": true,
+                 "sortable": false,
+                 "header": {
+                  "title": "Equipment"
+                 },
+                 "width": 110,
+                 "strictWidth": true
+                },
+                {
+                 "field": "comp",
+                 "visible": false
+                }
+               ],
+               "pager": {
+                "bottom": false,
+                "top": false
                }
               },
               "position": {
+               "basis": "320px",
                "shrink": 0
               },
               "propConfig": {
-               "props.text": {
+               "props.data": {
                 "binding": {
                  "type": "expr",
                  "config": {
                   "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"timeline\"], \"id\", \"timeline\"), \"\"), \"\")"
+                 },
+                 "transforms": [
+                  {
+                   "type": "script",
+                   "code": "\tif not value:\n\t\treturn []\n\tnames = {\"UA\":\"Utility A\",\"UB\":\"Utility B\",\"BATT\":\"Main battery\",\"SWBI\":\"Data hall switchboard\",\"SWBM\":\"Cooling plant switchboard\",\"SWBB\":\"Building services switchboard\",\"GENI\":\"Data hall generator\",\"GENM\":\"Cooling plant generator\",\"GENB\":\"Building services generator\",\"CHWP\":\"Primary pumps\",\"CH\":\"Chillers\",\"SECP\":\"Secondary pumps\",\"TES\":\"Thermal storage\",\"CDU\":\"Coolant distribution unit\",\"CAHU\":\"Room air handler\",\"FWU\":\"Fan wall\",\"AHU\":\"Electrical room air handler\",\"HALL\":\"Data hall\",\"LDS\":\"Leak sensor\",\"UPSTXU_UPSOUT\":\"Battery UPS output breaker\",\"UPSIN_UPSOUT\":\"Battery UPS bypass breaker\",\"UPSM\":\"Cooling UPS\",\"UPSS\":\"Services UPS\",\"RMUI_TXI\":\"Data hall transformer feeder breaker\",\"RMUM_TXM\":\"Cooling plant transformer feeder breaker\",\"RMUB_TXB\":\"Building services transformer feeder breaker\",\"TXI\":\"Data hall transformer\",\"TXM\":\"Cooling plant transformer\",\"TXB\":\"Building services transformer\",\"TXI_SWBI\":\"Data hall incomer breaker\",\"TXM_SWBM\":\"Cooling plant incomer breaker\",\"TXB_SWBB\":\"Building services incomer breaker\",\"GENI_SWBI\":\"Data hall generator breaker breaker\",\"GENM_SWBM\":\"Cooling plant generator breaker breaker\",\"GENB_SWBB\":\"Building services generator breaker breaker\",\"SWBM_CH\":\"Chiller feeder breaker\"}\n\trows = system.util.jsonDecode(value)\n\tfor r in rows:\n\t\tr[\"open\"] = \"Open >\" if r[\"comp\"] in names else \"\"\n\treturn rows"
+                  }
+                 ]
+                }
+               }
+              },
+              "events": {
+               "component": {
+                "onRowClick": {
+                 "type": "script",
+                 "scope": "G",
+                 "config": {
+                  "script": "\tnames = {\"UA\":\"Utility A\",\"UB\":\"Utility B\",\"BATT\":\"Main battery\",\"SWBI\":\"Data hall switchboard\",\"SWBM\":\"Cooling plant switchboard\",\"SWBB\":\"Building services switchboard\",\"GENI\":\"Data hall generator\",\"GENM\":\"Cooling plant generator\",\"GENB\":\"Building services generator\",\"CHWP\":\"Primary pumps\",\"CH\":\"Chillers\",\"SECP\":\"Secondary pumps\",\"TES\":\"Thermal storage\",\"CDU\":\"Coolant distribution unit\",\"CAHU\":\"Room air handler\",\"FWU\":\"Fan wall\",\"AHU\":\"Electrical room air handler\",\"HALL\":\"Data hall\",\"LDS\":\"Leak sensor\",\"UPSTXU_UPSOUT\":\"Battery UPS output breaker\",\"UPSIN_UPSOUT\":\"Battery UPS bypass breaker\",\"UPSM\":\"Cooling UPS\",\"UPSS\":\"Services UPS\",\"RMUI_TXI\":\"Data hall transformer feeder breaker\",\"RMUM_TXM\":\"Cooling plant transformer feeder breaker\",\"RMUB_TXB\":\"Building services transformer feeder breaker\",\"TXI\":\"Data hall transformer\",\"TXM\":\"Cooling plant transformer\",\"TXB\":\"Building services transformer\",\"TXI_SWBI\":\"Data hall incomer breaker\",\"TXM_SWBM\":\"Cooling plant incomer breaker\",\"TXB_SWBB\":\"Building services incomer breaker\",\"GENI_SWBI\":\"Data hall generator breaker breaker\",\"GENM_SWBM\":\"Cooling plant generator breaker breaker\",\"GENB_SWBB\":\"Building services generator breaker breaker\",\"SWBM_CH\":\"Chiller feeder breaker\"}\n\tcomp = event.value[\"comp\"]\n\tif comp in names:\n\t\tsystem.perspective.openPopup(\"detail\", \"Detail/\" + comp, title=names[comp], modal=True, overlayDismiss=True, showCloseIcon=True, draggable=True, resizable=True, viewportBound=True)"
                  }
                 }
                }

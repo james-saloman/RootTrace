@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1031"
+     "name": "c1042"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1005"
+       "name": "c1016"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1004"
+         "name": "c1015"
         },
         "props": {
          "text": "Status",
@@ -72,7 +72,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1003"
+         "name": "c1014"
         },
         "props": {
          "direction": "row",
@@ -88,7 +88,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1002"
+           "name": "c1013"
           },
           "props": {
            "text": "State",
@@ -143,7 +143,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1016"
+       "name": "c1027"
       },
       "props": {
        "direction": "column",
@@ -159,226 +159,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1015"
+         "name": "c1026"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1008"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1007"
-          },
-          "props": {
-           "text": "Electrical room air handler running feedback",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1006"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/AHU/I_AHU_Running}), if({[default]PLC/AHU/I_AHU_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1011"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1010"
-          },
-          "props": {
-           "text": "Electrical room air handler fault contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1009"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/AHU/I_AHU_Fault}), if({[default]PLC/AHU/I_AHU_Fault}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1014"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1013"
-          },
-          "props": {
-           "text": "Electrical room air handler run output",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1012"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/AHU/O_AHU_Run}), if({[default]PLC/AHU/O_AHU_Run}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1030"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "gap": "8px",
-        "classes": "card"
-       }
-      },
-      "position": {
-       "shrink": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1029"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -409,7 +193,7 @@
            "name": "c1018"
           },
           "props": {
-           "text": "Electrical room air handler fault contact",
+           "text": "Electrical room air handler running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -424,6 +208,222 @@
           "type": "ia.display.label",
           "meta": {
            "name": "c1017"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/I_AHU_Running}), if({[default]PLC/AHU/I_AHU_Running}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1022"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1021"
+          },
+          "props": {
+           "text": "Electrical room air handler fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1020"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/I_AHU_Fault}), if({[default]PLC/AHU/I_AHU_Fault}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1025"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1024"
+          },
+          "props": {
+           "text": "Electrical room air handler run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1023"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/O_AHU_Run}), if({[default]PLC/AHU/O_AHU_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1041"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1040"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1030"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1029"
+          },
+          "props": {
+           "text": "Electrical room air handler fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1028"
           },
           "props": {
            "text": "",
@@ -459,7 +459,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1022"
+         "name": "c1033"
         },
         "props": {
          "direction": "row",
@@ -475,7 +475,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1021"
+           "name": "c1032"
           },
           "props": {
            "text": "Electrical room air handler failed to start",
@@ -492,7 +492,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1020"
+           "name": "c1031"
           },
           "props": {
            "text": "",
@@ -528,7 +528,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1025"
+         "name": "c1036"
         },
         "props": {
          "direction": "row",
@@ -544,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1024"
+           "name": "c1035"
           },
           "props": {
            "text": "Electrical room air handler stopped unexpectedly",
@@ -561,7 +561,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1023"
+           "name": "c1034"
           },
           "props": {
            "text": "",
@@ -597,7 +597,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1028"
+         "name": "c1039"
         },
         "props": {
          "direction": "row",
@@ -613,7 +613,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1027"
+           "name": "c1038"
           },
           "props": {
            "text": "Electrical room air handler not running",
@@ -630,7 +630,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1026"
+           "name": "c1037"
           },
           "props": {
            "text": "",
@@ -670,7 +670,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1039"
+     "name": "c1050"
     },
     "props": {
      "direction": "column",
@@ -687,7 +687,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1038"
+       "name": "c1049"
       },
       "props": {
        "direction": "column",
@@ -704,7 +704,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1036"
+         "name": "c1047"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -719,7 +719,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1035"
+         "name": "c1046"
         },
         "props": {
          "direction": "row",
@@ -735,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1032"
+           "name": "c1043"
           },
           "props": {
            "text": "Electrical room air handler running feedback",
@@ -750,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1033"
+           "name": "c1044"
           },
           "props": {
            "text": "Electrical room air handler fault contact",
@@ -765,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1034"
+           "name": "c1045"
           },
           "props": {
            "text": "Electrical room air handler run output",
@@ -782,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1037"
+         "name": "c1048"
         },
         "props": {
          "series": [

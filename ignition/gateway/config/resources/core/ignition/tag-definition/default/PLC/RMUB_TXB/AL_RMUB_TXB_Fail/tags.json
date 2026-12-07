@@ -10,6 +10,7 @@
   "documentation": "Building services transformer feeder breaker failed to operate: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "RMUB_TXB_Fail",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_RMUB_TXB_Fail.Unacked",
   "documentation": "Building services transformer feeder breaker failed to operate: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_RMUB_TXB_Fail.NewAlm",
   "documentation": "Building services transformer feeder breaker failed to operate: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

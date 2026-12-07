@@ -10,6 +10,7 @@
   "documentation": "Data hall switchboard has no voltage: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "SWBI_Dead",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_SWBI_Dead.Unacked",
   "documentation": "Data hall switchboard has no voltage: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_SWBI_Dead.NewAlm",
   "documentation": "Data hall switchboard has no voltage: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

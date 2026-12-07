@@ -10,6 +10,7 @@
   "documentation": "Cooling UPS charge low: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "UPSM_Low",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_UPSM_Low.Unacked",
   "documentation": "Cooling UPS charge low: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_UPSM_Low.NewAlm",
   "documentation": "Cooling UPS charge low: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

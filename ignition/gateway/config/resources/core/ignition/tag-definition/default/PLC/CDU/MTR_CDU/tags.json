@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.RunOut",
   "documentation": "Coolant distribution unit: Run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Running",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.Running",
   "documentation": "Coolant distribution unit: Proven running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailStart",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.FailStart",
   "documentation": "Coolant distribution unit: Did not start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailRun",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.FailRun",
   "documentation": "Coolant distribution unit: Stopped while commanded",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Faulted",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.Faulted",
   "documentation": "Coolant distribution unit: Locked out until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Waiting",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CDU.Waiting",
   "documentation": "Coolant distribution unit: Restart delay active",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

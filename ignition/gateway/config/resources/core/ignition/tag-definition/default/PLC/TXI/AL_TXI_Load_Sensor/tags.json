@@ -10,6 +10,7 @@
   "documentation": "Data hall transformer load, percent: sensor failed: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "TXI_Load_Sensor",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_Load_Sensor.Unacked",
   "documentation": "Data hall transformer load, percent: sensor failed: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_Load_Sensor.NewAlm",
   "documentation": "Data hall transformer load, percent: sensor failed: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

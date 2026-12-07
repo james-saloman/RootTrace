@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_Ack",
   "documentation": "Acknowledge all alarms. Clears itself",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_Reset",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_Reset",
   "documentation": "Reset faults, trips and first-out. Clears itself",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_Gen_Auto",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_Gen_Auto",
   "documentation": "Automatic transfer to generators",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SYS_Starting",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]SYS_Starting",
   "documentation": "Start-up: alarms are suppressed",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_COMM_Power_Beat",
@@ -87,6 +91,7 @@
   "opcItemPath": "ns=1;s=[plc]FO_Code",
   "documentation": "First-out: code of the first cause since reset, 0 = none",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

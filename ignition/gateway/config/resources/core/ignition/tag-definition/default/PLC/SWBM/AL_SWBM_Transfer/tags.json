@@ -10,6 +10,7 @@
   "documentation": "Cooling plant changeover failed: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "SWBM_Transfer",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_SWBM_Transfer.Unacked",
   "documentation": "Cooling plant changeover failed: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_SWBM_Transfer.NewAlm",
   "documentation": "Cooling plant changeover failed: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

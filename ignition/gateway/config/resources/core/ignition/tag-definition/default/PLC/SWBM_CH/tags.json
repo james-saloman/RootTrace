@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_SWBM_CH_Closed",
   "documentation": "Chiller feeder closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_SWBM_CH_Open",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_SWBM_CH_Open",
   "documentation": "Chiller feeder open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_SWBM_CH_Trip",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_SWBM_CH_Trip",
   "documentation": "Chiller feeder trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_SWBM_CH_Close",
@@ -45,6 +48,7 @@
   "opcItemPath": "ns=1;s=[plc]O_SWBM_CH_Close",
   "documentation": "Chiller feeder close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

@@ -15,6 +15,7 @@ A Rockwell Logix project that behaves like a small data-center control system, t
 | `out/alarms.csv` | Alarm codes with component, class (cause or symptom) and priority |
 | `out/faults.csv` | Faults you can inject, and the alarm each one must raise |
 | `out/test_sheet.csv` | Checklist for testing every fault by hand, with columns for your results |
+| `test_results.csv` | Results of the last full fault test on the emulator |
 | `src/blocks.mjs`, `src/demo.mjs` | Source: reusable blocks, and the program |
 | `src/build.mjs`, `src/check.mjs` | Builder and check |
 | `src/interp.mjs` | Stand-in interpreter used by the check and the walkthrough |
@@ -90,7 +91,7 @@ Work through `out/test_sheet.csv` from top to bottom. The check writes it after 
 | `Sim_CHWP_Fail` | Pumps fail, chillers stop, storage discharges |
 | `Sim_Overload` | Transformer heats, trips its feeder, generator takes over |
 
-**Reset:** set the `Sim_` tags back to `0`, then set `Op_Reset` to `1` (it clears itself). A tripped transformer resets only once its winding has cooled. Wait for recovery, then reset once more to clear the first-out.
+**Reset:** set the `Sim_` tags back to `0`, then set `Op_Reset` to `1` (it clears itself). A tripped transformer resets only once its winding has cooled. Wait for recovery, then reset once more to clear the first-out. **Before the next fault, wait until the generators have stopped** (about a minute after the supply returns). No alarm shows this, and a "does not start" or "stuck breaker" fault cannot appear while a generator is already running.
 
 **Operator commands:** `Op_Ack`, `Op_Reset`, `Op_Gen_Auto`, `Op_Bypass_Close`, `Op_GEN*_ManualStart`, `Op_GEN*_Inhibit`.
 

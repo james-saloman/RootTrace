@@ -198,6 +198,14 @@ sim.scenFault('CHM');run(5);d=sim.diagnose(S.rec);expect('data link back',d,['CH
 // every scenario's cause has a likely-cause hint or its own text
 normal();sim.scenFault('GENI');sim.scenBoth();run(30);cause('GENI',/failed to start/);assert.equal(cause('GENI',/failed to start/),K.types.gen.failureModes[0]);
 // honest: an effect with no cause on record is reported as not identified
+d=sim.diagnose([{t:1,id:'CHWP',kind:'machine_fail',on:true},{t:2,id:'CH',kind:'stopped',on:true}]);assert.deepEqual(d.unknown,[],'failed pumps explain stopped chillers');
+// changeovers leave a short gap: effects just after the planned return are traced to the outage, later ones are not
+const ret=gap=>sim.diagnose([[1,'UA','supply_lost'],[1,'UB','supply_lost'],[10,'SWBM','changeover'],[20,'UA','supply_lost',false],[20,'UB','supply_lost',false],[50,'SWBM','changeover',false],[50+gap,'SWBM','no_voltage'],[50+gap,'CHWP','stopped']].map(([t,id,kind,on=true])=>({t,id,kind,on})));
+assert.deepEqual(ret(2).unknown,[]);assert.equal(ret(40).unknown.length,2);
+d=sim.diagnose([[1,'CHWP','machine_fail'],[5,'TES','tes_discharge'],[9,'CHWP','machine_fail',false],[12,'TES','tes_empty']].map(([t,id,kind,on=true])=>({t,id,kind,on})));assert.deepEqual(d.unknown,[],'tank empty after the repair');
+d=sim.diagnose([[1,'TXM-SWBM','breaker_fail'],[2,'SWBM','transfer_failed'],[2,'SWBM','interlock']].map(([t,id,kind])=>({t,id,kind,on:true})));assert.deepEqual(d.unknown,[],'a stuck incomer explains the failed changeover');
+assert.equal(sim.diagnose([{t:1,id:'SWBM',kind:'interlock',on:true}]).unknown.length,1);
+d=sim.diagnose([{t:1,id:'SECP',kind:'machine_fail',on:true},{t:2,id:'HALL',kind:'hall_hot',on:true}]);assert.deepEqual(d.unknown,[],'failed secondary pumps explain a hot hall');
 d=sim.diagnose([{t:1,id:'HALL',kind:'power_lost',on:true}]);assert.deepEqual([d.groups.length,d.unknown.length],[0,1]);
 assert.ok(sim.report([{t:1,id:'HALL',kind:'power_lost',on:true}]).plain.some(t=>/not identified/.test(t)));
 normal();sim.scenLeak();run(5);sim.scenLeak();run(5);assert.equal(sim.report(S.rec).plain.at(-1),'Every recorded event has ended.');

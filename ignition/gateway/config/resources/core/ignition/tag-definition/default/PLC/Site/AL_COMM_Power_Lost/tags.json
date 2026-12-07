@@ -10,6 +10,7 @@
   "documentation": "Power relay gateway communication lost: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "COMM_Power_Lost",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_COMM_Power_Lost.Unacked",
   "documentation": "Power relay gateway communication lost: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_COMM_Power_Lost.NewAlm",
   "documentation": "Power relay gateway communication lost: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

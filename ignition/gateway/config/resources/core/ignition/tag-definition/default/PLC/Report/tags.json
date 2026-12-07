@@ -8,6 +8,6 @@
   "datasource": "db",
   "executionMode": "FixedRate",
   "executionRate": 5000,
-  "query": "select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true order by r.id desc"
+  "query": "select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, f.verdict, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true left join lateral (select concat(verdict, ' (', username, ', ', to_char(at at time zone 'UTC','YYYY-MM-DD HH24:MI'), ' UTC)', ' ' || nullif(note,'')) as verdict from rca_feedback where report_id=r.id order by at desc limit 1) f on true order by r.id desc"
  }
 ]

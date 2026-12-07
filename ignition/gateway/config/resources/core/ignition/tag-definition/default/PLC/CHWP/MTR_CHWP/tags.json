@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.RunOut",
   "documentation": "Primary pumps: Run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Running",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Running",
   "documentation": "Primary pumps: Proven running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailStart",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.FailStart",
   "documentation": "Primary pumps: Did not start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailRun",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.FailRun",
   "documentation": "Primary pumps: Stopped while commanded",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Faulted",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Faulted",
   "documentation": "Primary pumps: Locked out until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Waiting",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Waiting",
   "documentation": "Primary pumps: Restart delay active",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

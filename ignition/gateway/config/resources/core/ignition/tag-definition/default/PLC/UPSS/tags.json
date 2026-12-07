@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSS_Soc_Raw",
   "documentation": "Services UPS charge, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "UPSS_SocPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]UPSS_SocPct",
   "documentation": "Services UPS charge, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSS_OnBattery",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSS_OnBattery",
   "documentation": "Services UPS discharging",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

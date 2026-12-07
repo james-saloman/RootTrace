@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CHWP_Running",
   "documentation": "Primary pumps running feedback",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_CHWP_Fault",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CHWP_Fault",
   "documentation": "Primary pumps fault contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_CHWP_Run",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]O_CHWP_Run",
   "documentation": "Primary pumps run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

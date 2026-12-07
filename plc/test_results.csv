@@ -1,0 +1,47 @@
+fault_tag,what_to_do,then_wait_seconds,alarm_that_must_be_on,FO_Code_expected,FO_Code_seen,pass_or_fail,notes
+Sim_UA_Loss,set Sim_UA_Loss,10,AL_UA_Lost.Active,4,4,pass,
+Sim_UB_Loss,set Sim_UB_Loss,10,AL_UB_Lost.Active,5,5,pass,
+Sim_TXI_WindSensor,set Sim_TXI_WindSensor,10,AL_TXI_Wind_Sensor.Active,73,73,pass,
+Sim_HALL_SensorA,set Sim_HALL_SensorA,10,AL_HALL_TempA_Sensor.Active,85,85,pass,
+Sim_HALL_DriftB,set Sim_HALL_DriftB,10,AL_HALL_TempDiff.Active,89,89,pass,
+Sim_COMM_Power,set Sim_COMM_Power,10,AL_COMM_Power_Lost.Active,1,1,pass,
+Sim_COMM_Cooling,set Sim_COMM_Cooling,10,AL_COMM_Cooling_Lost.Active,2,2,pass,
+Sim_COMM_UPS,set Sim_COMM_UPS,10,AL_COMM_UPS_Lost.Active,3,3,pass,
+Sim_Leak,set Sim_Leak,10,AL_LDS_Leak.Active,33,33,pass,
+Sim_GENI_EStop,set Sim_GENI_EStop,10,AL_GENI_EStop.Active,34,34,pass,
+Sim_GENI_LowFuel,set Sim_GENI_LowFuel,10,AL_GENI_LowFuel.Active,38,38,pass,
+Sim_GENM_EStop,set Sim_GENM_EStop,10,AL_GENM_EStop.Active,39,39,pass,
+Sim_GENM_LowFuel,set Sim_GENM_LowFuel,10,AL_GENM_LowFuel.Active,43,43,pass,
+Sim_GENB_EStop,set Sim_GENB_EStop,10,AL_GENB_EStop.Active,44,44,pass,
+Sim_GENB_LowFuel,set Sim_GENB_LowFuel,10,AL_GENB_LowFuel.Active,48,48,pass,
+Sim_TXI_SWBI_Stuck,set Sim_TXI_SWBI_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_TXI_SWBI_Fail.Active,4,4,pass,
+Sim_GENI_SWBI_Stuck,set Sim_GENI_SWBI_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENI_SWBI_Fail.Active,4,4,pass,
+Sim_TXM_SWBM_Stuck,set Sim_TXM_SWBM_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_TXM_SWBM_Fail.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENM_SWBM_Stuck,set Sim_GENM_SWBM_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENM_SWBM_Fail.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_TXB_SWBB_Stuck,set Sim_TXB_SWBB_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_TXB_SWBB_Fail.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENB_SWBB_Stuck,set Sim_GENB_SWBB_Stuck; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENB_SWBB_Fail.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENI_FailStart,set Sim_GENI_FailStart; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENI_FailStart.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENI_FailRun,set Sim_UA_Loss then Sim_UB_Loss; wait 30 s; set Sim_GENI_FailRun,10,AL_GENI_FailRun.Active,4,4,pass,
+Sim_GENM_FailStart,set Sim_GENM_FailStart; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENM_FailStart.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENM_FailRun,set Sim_UA_Loss then Sim_UB_Loss; wait 30 s; set Sim_GENM_FailRun,10,AL_GENM_FailRun.Active,4,4,pass,
+Sim_GENB_FailStart,set Sim_GENB_FailStart; set Sim_UA_Loss then Sim_UB_Loss,40,AL_GENB_FailStart.Active,4,4,pass,passed on rerun; first try started before generators had stopped (test script error)
+Sim_GENB_FailRun,set Sim_UA_Loss then Sim_UB_Loss; wait 30 s; set Sim_GENB_FailRun,10,AL_GENB_FailRun.Active,4,4,pass,
+Sim_UPSTXU_UPSOUT_Trip,set Sim_UPSTXU_UPSOUT_Trip,10,AL_UPSTXU_UPSOUT_Trip.Active,6,6,pass,
+Sim_TXM_SWBM_Trip,set Sim_TXM_SWBM_Trip,10,AL_TXM_SWBM_Trip.Active,18,18,pass,
+Sim_SWBM_CH_Trip,set Sim_SWBM_CH_Trip,10,AL_SWBM_CH_Trip.Active,28,28,pass,
+Sim_Overload,set Sim_Overload,10,AL_TXI_Overload.Active,30,30,pass,
+Sim_CHWP_Fail,set Sim_CHWP_Fail,10,AL_CHWP_FailRun.Active,51,51,pass,
+Sim_CHWP_Overload,set Sim_CHWP_Overload,10,AL_CHWP_Fault.Active,49,49,pass,
+Sim_CH_Fail,set Sim_CH_Fail,10,AL_CH_FailRun.Active,54,54,pass,
+Sim_CH_Overload,set Sim_CH_Overload,10,AL_CH_Fault.Active,52,52,pass,
+Sim_SECP_Fail,set Sim_SECP_Fail,10,AL_SECP_FailRun.Active,57,57,pass,
+Sim_SECP_Overload,set Sim_SECP_Overload,10,AL_SECP_Fault.Active,55,55,pass,
+Sim_CDU_Fail,set Sim_CDU_Fail,10,AL_CDU_FailRun.Active,60,60,pass,
+Sim_CDU_Overload,set Sim_CDU_Overload,10,AL_CDU_Fault.Active,58,58,pass,
+Sim_CAHU_Fail,set Sim_CAHU_Fail,10,AL_CAHU_FailRun.Active,63,63,pass,
+Sim_CAHU_Overload,set Sim_CAHU_Overload,10,AL_CAHU_Fault.Active,61,61,pass,
+Sim_FWU_Fail,set Sim_FWU_Fail,10,AL_FWU_FailRun.Active,66,66,pass,
+Sim_FWU_Overload,set Sim_FWU_Overload,10,AL_FWU_Fault.Active,64,64,pass,
+Sim_AHU_Fail,set Sim_AHU_Fail,10,AL_AHU_FailRun.Active,69,69,pass,
+Sim_AHU_Overload,set Sim_AHU_Overload,10,AL_AHU_Fault.Active,67,67,pass,
+Sim_HALL_Humid,set Sim_HALL_Humid,10,AL_HALL_RhHigh.Active,90,90,pass,

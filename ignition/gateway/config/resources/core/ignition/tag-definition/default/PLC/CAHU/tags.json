@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CAHU_Running",
   "documentation": "Room air handler running feedback",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_CAHU_Fault",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CAHU_Fault",
   "documentation": "Room air handler fault contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_CAHU_Run",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]O_CAHU_Run",
   "documentation": "Room air handler run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

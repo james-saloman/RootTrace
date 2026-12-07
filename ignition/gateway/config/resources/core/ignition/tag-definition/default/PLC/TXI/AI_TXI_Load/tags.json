@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.PV",
   "documentation": "Data hall transformer load, percent: Scaled value",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SensorBad",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.SensorBad",
   "documentation": "Data hall transformer load, percent: Signal outside the valid range",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmHH",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.AlmHH",
   "documentation": "Data hall transformer load, percent: Above high-high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmH",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.AlmH",
   "documentation": "Data hall transformer load, percent: Above high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmL",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.AlmL",
   "documentation": "Data hall transformer load, percent: Below low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmLL",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXI_Load.AlmLL",
   "documentation": "Data hall transformer load, percent: Below low-low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

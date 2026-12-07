@@ -405,7 +405,7 @@ Retry and Analyse again only request a new report. They never touch the process.
 - **States:** unanswered, answered (can change), failed to save.
 - **Use:** on every ready report. **Don't use:** to change the report. It only records a verdict.
 - **Do:** store user, time and report id. **Don't:** write to any process tag.
-- **Build:** buttons write one row to a feedback table (proposed) by a named query. It is the only write the panel makes, and it is not a process write.
+- **Build:** buttons write one row to the `rca_feedback` table by a prepared database update. It is the only write the panel makes, and it is not a process write.
 
 ## 9. Ignition implementation
 

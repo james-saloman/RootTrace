@@ -10,6 +10,7 @@
   "documentation": "Leak detected in the data hall: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "LDS_Leak",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_LDS_Leak.Unacked",
   "documentation": "Leak detected in the data hall: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_LDS_Leak.NewAlm",
   "documentation": "Leak detected in the data hall: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

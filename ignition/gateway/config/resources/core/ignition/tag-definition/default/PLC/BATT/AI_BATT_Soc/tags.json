@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.PV",
   "documentation": "Main battery charge, percent: Scaled value",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SensorBad",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.SensorBad",
   "documentation": "Main battery charge, percent: Signal outside the valid range",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmHH",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.AlmHH",
   "documentation": "Main battery charge, percent: Above high-high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmH",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.AlmH",
   "documentation": "Main battery charge, percent: Above high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmL",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.AlmL",
   "documentation": "Main battery charge, percent: Below low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmLL",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]AI_BATT_Soc.AlmLL",
   "documentation": "Main battery charge, percent: Below low-low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.PV",
   "documentation": "Building services transformer winding temperature, degrees C: Scaled value",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SensorBad",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.SensorBad",
   "documentation": "Building services transformer winding temperature, degrees C: Signal outside the valid range",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmHH",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.AlmHH",
   "documentation": "Building services transformer winding temperature, degrees C: Above high-high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmH",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.AlmH",
   "documentation": "Building services transformer winding temperature, degrees C: Above high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmL",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.AlmL",
   "documentation": "Building services transformer winding temperature, degrees C: Below low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmLL",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]AI_TXB_Wind.AlmLL",
   "documentation": "Building services transformer winding temperature, degrees C: Below low-low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

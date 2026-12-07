@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.PV",
   "documentation": "Utility voltage, percent: Scaled value",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SensorBad",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.SensorBad",
   "documentation": "Utility voltage, percent: Signal outside the valid range",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmHH",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.AlmHH",
   "documentation": "Utility voltage, percent: Above high-high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmH",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.AlmH",
   "documentation": "Utility voltage, percent: Above high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmL",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.AlmL",
   "documentation": "Utility voltage, percent: Below low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmLL",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]AI_UA_Volt.AlmLL",
   "documentation": "Utility voltage, percent: Below low-low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

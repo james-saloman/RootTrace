@@ -10,6 +10,7 @@
   "documentation": "Utility B lost: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "UB_Lost",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_UB_Lost.Unacked",
   "documentation": "Utility B lost: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_UB_Lost.NewAlm",
   "documentation": "Utility B lost: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

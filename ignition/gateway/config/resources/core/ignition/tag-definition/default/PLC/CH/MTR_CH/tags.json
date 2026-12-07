@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.RunOut",
   "documentation": "Chillers: Run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Running",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.Running",
   "documentation": "Chillers: Proven running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailStart",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.FailStart",
   "documentation": "Chillers: Did not start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailRun",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.FailRun",
   "documentation": "Chillers: Stopped while commanded",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Faulted",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.Faulted",
   "documentation": "Chillers: Locked out until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Waiting",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CH.Waiting",
   "documentation": "Chillers: Restart delay active",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

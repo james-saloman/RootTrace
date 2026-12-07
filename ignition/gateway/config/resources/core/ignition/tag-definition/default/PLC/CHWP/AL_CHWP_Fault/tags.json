@@ -10,6 +10,7 @@
   "documentation": "Primary pumps fault contact: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "CHWP_Fault",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_CHWP_Fault.Unacked",
   "documentation": "Primary pumps fault contact: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_CHWP_Fault.NewAlm",
   "documentation": "Primary pumps fault contact: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

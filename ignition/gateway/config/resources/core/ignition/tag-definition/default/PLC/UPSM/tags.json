@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSM_Soc_Raw",
   "documentation": "Cooling UPS charge, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "UPSM_SocPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]UPSM_SocPct",
   "documentation": "Cooling UPS charge, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSM_OnBattery",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSM_OnBattery",
   "documentation": "Cooling UPS discharging",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSM_OutputOk",
@@ -45,6 +48,7 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSM_OutputOk",
   "documentation": "Cooling UPS output healthy",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

@@ -10,6 +10,7 @@
   "documentation": "Fan wall stopped unexpectedly: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "FWU_FailRun",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_FWU_FailRun.Unacked",
   "documentation": "Fan wall stopped unexpectedly: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_FWU_FailRun.NewAlm",
   "documentation": "Fan wall stopped unexpectedly: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

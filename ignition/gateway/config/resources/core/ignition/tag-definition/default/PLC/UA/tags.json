@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UA_Volt_Raw",
   "documentation": "Utility voltage, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "UA_VoltPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]UA_VoltPct",
   "documentation": "Utility voltage, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "UA_Ok",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]UA_Ok",
   "documentation": "Utility voltage healthy",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

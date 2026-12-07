@@ -10,6 +10,7 @@
   "documentation": "Data hall generator emergency stop: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "GENI_EStop",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_GENI_EStop.Unacked",
   "documentation": "Data hall generator emergency stop: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_GENI_EStop.NewAlm",
   "documentation": "Data hall generator emergency stop: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

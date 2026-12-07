@@ -10,6 +10,7 @@
   "documentation": "Data hall humidity above 60 percent: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "HALL_RhHigh",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_HALL_RhHigh.Unacked",
   "documentation": "Data hall humidity above 60 percent: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_HALL_RhHigh.NewAlm",
   "documentation": "Data hall humidity above 60 percent: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

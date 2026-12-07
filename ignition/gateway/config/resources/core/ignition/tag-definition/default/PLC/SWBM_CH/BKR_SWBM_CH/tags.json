@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.CloseOut",
   "documentation": "Chiller feeder breaker: Close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsClosed",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.IsClosed",
   "documentation": "Chiller feeder breaker: Proven closed",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsOpen",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.IsOpen",
   "documentation": "Chiller feeder breaker: Proven open",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Tripped",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.Tripped",
   "documentation": "Chiller feeder breaker: Tripped, until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailClose",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.FailClose",
   "documentation": "Chiller feeder breaker: Did not close in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailOpen",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.FailOpen",
   "documentation": "Chiller feeder breaker: Did not open in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Discrepancy",
@@ -81,7 +87,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.Discrepancy",
   "documentation": "Chiller feeder breaker: Both contacts agree: impossible",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Healthy",
@@ -93,6 +100,7 @@
   "opcItemPath": "ns=1;s=[plc]BKR_SWBM_CH.Healthy",
   "documentation": "Chiller feeder breaker: No fault",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

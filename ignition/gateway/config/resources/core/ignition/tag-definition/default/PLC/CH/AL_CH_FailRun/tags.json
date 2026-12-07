@@ -10,6 +10,7 @@
   "documentation": "Chillers stopped unexpectedly: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "CH_FailRun",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_CH_FailRun.Unacked",
   "documentation": "Chillers stopped unexpectedly: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_CH_FailRun.NewAlm",
   "documentation": "Chillers stopped unexpectedly: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENI_Fuel_Raw",
   "documentation": "Data hall generator fuel, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "GENI_FuelPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]GENI_FuelPct",
   "documentation": "Data hall generator fuel, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENI_Running",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENI_Running",
   "documentation": "Data hall generator running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENI_EStop",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENI_EStop",
   "documentation": "Data hall generator emergency stop",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_GENI_Start",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]O_GENI_Start",
   "documentation": "Data hall generator start output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_GENI_ManualStart",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_GENI_ManualStart",
   "documentation": "Data hall generator manual start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_GENI_Inhibit",
@@ -81,6 +87,7 @@
   "opcItemPath": "ns=1;s=[plc]Op_GENI_Inhibit",
   "documentation": "Data hall generator taken out of service",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

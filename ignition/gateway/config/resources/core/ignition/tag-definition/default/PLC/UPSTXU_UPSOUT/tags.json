@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Closed",
   "documentation": "Battery UPS output closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSTXU_UPSOUT_Open",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Open",
   "documentation": "Battery UPS output open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSTXU_UPSOUT_Trip",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Trip",
   "documentation": "Battery UPS output trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_UPSTXU_UPSOUT_Close",
@@ -45,6 +48,7 @@
   "opcItemPath": "ns=1;s=[plc]O_UPSTXU_UPSOUT_Close",
   "documentation": "Battery UPS output close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

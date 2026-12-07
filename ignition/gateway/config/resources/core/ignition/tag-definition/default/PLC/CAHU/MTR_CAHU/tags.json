@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.RunOut",
   "documentation": "Room air handler: Run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Running",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.Running",
   "documentation": "Room air handler: Proven running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailStart",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.FailStart",
   "documentation": "Room air handler: Did not start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailRun",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.FailRun",
   "documentation": "Room air handler: Stopped while commanded",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Faulted",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.Faulted",
   "documentation": "Room air handler: Locked out until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Waiting",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]MTR_CAHU.Waiting",
   "documentation": "Room air handler: Restart delay active",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

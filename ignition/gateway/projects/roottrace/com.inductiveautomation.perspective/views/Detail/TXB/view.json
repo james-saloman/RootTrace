@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1482"
+     "name": "c1493"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1456"
+       "name": "c1467"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1455"
+         "name": "c1466"
         },
         "props": {
          "text": "Status",
@@ -72,7 +72,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1452"
+         "name": "c1463"
         },
         "props": {
          "direction": "row",
@@ -88,7 +88,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1451"
+           "name": "c1462"
           },
           "props": {
            "text": "Load",
@@ -133,7 +133,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1454"
+         "name": "c1465"
         },
         "props": {
          "direction": "row",
@@ -149,7 +149,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1453"
+           "name": "c1464"
           },
           "props": {
            "text": "Winding temperature",
@@ -196,7 +196,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1467"
+       "name": "c1478"
       },
       "props": {
        "direction": "column",
@@ -212,226 +212,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1466"
+         "name": "c1477"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1459"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1458"
-          },
-          "props": {
-           "text": "Building services transformer load, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1457"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1462"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1461"
-          },
-          "props": {
-           "text": "Building services transformer winding temperature, degrees C",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1460"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1465"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1464"
-          },
-          "props": {
-           "text": "Building services utility supply available",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1463"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_GridOk}), if({[default]PLC/TXB/TXB_GridOk}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1481"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "gap": "8px",
-        "classes": "card"
-       }
-      },
-      "position": {
-       "shrink": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1480"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -462,7 +246,7 @@
            "name": "c1469"
           },
           "props": {
-           "text": "Building services transformer overload",
+           "text": "Building services transformer load, percent",
            "style": {
             "classes": "text-body"
            }
@@ -477,6 +261,222 @@
           "type": "ia.display.label",
           "meta": {
            "name": "c1468"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1473"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1472"
+          },
+          "props": {
+           "text": "Building services transformer winding temperature, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1471"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1476"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1475"
+          },
+          "props": {
+           "text": "Building services utility supply available",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1474"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_GridOk}), if({[default]PLC/TXB/TXB_GridOk}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1492"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1491"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1481"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1480"
+          },
+          "props": {
+           "text": "Building services transformer overload",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1479"
           },
           "props": {
            "text": "",
@@ -512,7 +512,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1473"
+         "name": "c1484"
         },
         "props": {
          "direction": "row",
@@ -528,7 +528,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1472"
+           "name": "c1483"
           },
           "props": {
            "text": "Building services transformer load, percent: sensor failed",
@@ -545,7 +545,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1471"
+           "name": "c1482"
           },
           "props": {
            "text": "",
@@ -581,7 +581,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1476"
+         "name": "c1487"
         },
         "props": {
          "direction": "row",
@@ -597,7 +597,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1475"
+           "name": "c1486"
           },
           "props": {
            "text": "Building services transformer winding temperature, degrees C: sensor failed",
@@ -614,7 +614,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1474"
+           "name": "c1485"
           },
           "props": {
            "text": "",
@@ -650,7 +650,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1479"
+         "name": "c1490"
         },
         "props": {
          "direction": "row",
@@ -666,7 +666,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1478"
+           "name": "c1489"
           },
           "props": {
            "text": "Building services transformer winding hot",
@@ -683,7 +683,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1477"
+           "name": "c1488"
           },
           "props": {
            "text": "",
@@ -723,7 +723,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1489"
+     "name": "c1500"
     },
     "props": {
      "direction": "column",
@@ -740,7 +740,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1488"
+       "name": "c1499"
       },
       "props": {
        "direction": "column",
@@ -757,7 +757,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1486"
+         "name": "c1497"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -772,7 +772,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1485"
+         "name": "c1496"
         },
         "props": {
          "direction": "row",
@@ -788,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1483"
+           "name": "c1494"
           },
           "props": {
            "text": "Building services transformer load  percent",
@@ -803,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1484"
+           "name": "c1495"
           },
           "props": {
            "text": "Building services transformer winding temperature  degrees C",
@@ -820,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1487"
+         "name": "c1498"
         },
         "props": {
          "series": [

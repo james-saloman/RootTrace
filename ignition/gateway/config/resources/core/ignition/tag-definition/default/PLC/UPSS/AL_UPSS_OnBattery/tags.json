@@ -10,6 +10,7 @@
   "documentation": "Services UPS on battery: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "UPSS_OnBattery",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_UPSS_OnBattery.Unacked",
   "documentation": "Services UPS on battery: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_UPSS_OnBattery.NewAlm",
   "documentation": "Services UPS on battery: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

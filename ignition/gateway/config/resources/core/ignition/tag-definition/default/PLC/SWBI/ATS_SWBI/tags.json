@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.CmdMain",
   "documentation": "Data hall changeover sequence: Close incomer request",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "CmdGen",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.CmdGen",
   "documentation": "Data hall changeover sequence: Close generator breaker request",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "GenDemand",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.GenDemand",
   "documentation": "Data hall changeover sequence: Generator demand",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SeqStep",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.SeqStep",
   "documentation": "Data hall changeover sequence: Sequence step",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "BlockReason",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.BlockReason",
   "documentation": "Data hall changeover sequence: Why not transferred: 0 none, 1 auto off, 2 waiting, 3 incomer trip, 4 breaker failed, 5 generator unavailable",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "StepFail",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.StepFail",
   "documentation": "Data hall changeover sequence: A breaker step failed",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "WaitFail",
@@ -81,6 +87,7 @@
   "opcItemPath": "ns=1;s=[plc]ATS_SWBI.WaitFail",
   "documentation": "Data hall changeover sequence: Generator took too long",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

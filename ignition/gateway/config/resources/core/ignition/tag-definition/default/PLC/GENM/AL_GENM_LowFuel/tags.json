@@ -10,6 +10,7 @@
   "documentation": "Cooling plant generator fuel low: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "GENM_LowFuel",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_GENM_LowFuel.Unacked",
   "documentation": "Cooling plant generator fuel low: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_GENM_LowFuel.NewAlm",
   "documentation": "Cooling plant generator fuel low: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

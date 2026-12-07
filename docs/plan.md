@@ -24,10 +24,10 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Earlier version verified and running on the emulator. **Room cooling units and humidity not yet verified there.** Some faults tested by hand; **no full record of all 46 yet** |
+| Full PLC program | Running on the emulator. All 46 faults raise their expected alarm (`plc/test_results.csv`) |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
-| SCADA connection | Connected to the emulator: tags, history and screens work. Proven from controller to database: leak, both utilities, three data links. Coolant unit failure also proven. **Generator, breaker and pump faults not yet proven** |
+| SCADA connection | Connected to the emulator: tags, history and screens work. All 46 faults tested one at a time: each alarm stored and each report naming its cause |
 | Real site data | Not received |
 | AI agent | Not started, no AI access yet |
 
@@ -45,7 +45,7 @@ It also explains the event in simple words for non-technical people.
 ### Phase 1: prove the PLC program
 - [x] Verify the full program in the engineering tool and fix all errors.
 - [x] Fix the emulator connection, download and run.
-- [ ] Test every fault in `plc/out/test_sheet.csv` and fill in its result columns.
+- [x] Test every fault in `plc/out/test_sheet.csv` and record the results in `plc/test_results.csv`.
 
 **Done when:** every fault raises its expected alarm on the emulator.
 
@@ -61,19 +61,20 @@ It also explains the event in simple words for non-technical people.
 ### Phase 3: SCADA connection
 - [x] Start the local test setup and complete one full cycle: emulator, SCADA, database.
 - [x] Connect the SCADA platform to the emulator.
-- [ ] Prove the alarms and history that `ignition/build.mjs` generates. Next: a generator fault during a utility loss, and a pump fault.
-- [ ] Keep all clocks synchronised. Cause order depends on correct time.
-- [ ] Record changeovers as events, so effects of the planned return to utility power are explained, not "cause not identified".
-- [ ] Give the six unused alarms (changeover failed, breakers closed together) a meaning in the rules.
-- [ ] Fix the stored trend that keeps an old value after a single change (seen on data hall temperature).
+- [x] Prove the alarms and history that `ignition/build.mjs` generates. History records; see the stored trend item below.
+- [x] Order events by one clock: the gateway stamps alarms and history (`ignition/README.md`, "Clocks").
+- [x] Record changeovers as events (read from tag history), so effects of changing to and from the generator are explained.
+- [x] Give the six unused alarms (changeover failed, breakers closed together) a meaning in the rules.
+- [x] Fix the stored trend that keeps an old value after a single change: history now stores every change.
 - [x] Send alarm records to the diagnosis rules (`node ignition/report.mjs`).
 - [x] Show the reports on a SCADA screen with no manual steps (`report` service and Report screen).
-- [ ] Report screen: links from each event to its equipment, and engineers' feedback (`ignition/docs/DESIGN.md` 8).
+- [x] Report screen: links from each event to its equipment, and engineers' feedback (`ignition/docs/DESIGN.md` 8).
 
 **Done when:** a fault on the emulator produces a correct report with no manual steps.
 
 ### Phase 4: real site data
 - [ ] Get written approval to use the data.
+- [ ] Synchronise every device clock to one time source, and check it before trusting event order.
 - [ ] Collect: PLC program export, alarm and history export, tag and input/output lists, data from protection relays and monitoring devices through the OPC server.
 - [ ] Map real tags to components and connections: what feeds what.
 - [ ] Replay past incidents and compare our result with what engineers found.

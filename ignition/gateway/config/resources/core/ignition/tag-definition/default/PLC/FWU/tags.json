@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_FWU_Running",
   "documentation": "Fan wall running feedback",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_FWU_Fault",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_FWU_Fault",
   "documentation": "Fan wall fault contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_FWU_Run",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]O_FWU_Run",
   "documentation": "Fan wall run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

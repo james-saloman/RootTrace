@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_RMUM_TXM_Closed",
   "documentation": "Cooling plant transformer feeder closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_RMUM_TXM_Open",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_RMUM_TXM_Open",
   "documentation": "Cooling plant transformer feeder open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_RMUM_TXM_Trip",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_RMUM_TXM_Trip",
   "documentation": "Cooling plant transformer feeder trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_RMUM_TXM_Close",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]O_RMUM_TXM_Close",
   "documentation": "Cooling plant transformer feeder close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_RMUM_TXM_Trip",
@@ -57,6 +61,7 @@
   "opcItemPath": "ns=1;s=[plc]O_RMUM_TXM_Trip",
   "documentation": "Cooling plant transformer protection trip output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

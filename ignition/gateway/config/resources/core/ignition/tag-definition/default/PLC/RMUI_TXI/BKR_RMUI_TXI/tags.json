@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.CloseOut",
   "documentation": "Data hall transformer feeder breaker: Close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsClosed",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.IsClosed",
   "documentation": "Data hall transformer feeder breaker: Proven closed",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsOpen",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.IsOpen",
   "documentation": "Data hall transformer feeder breaker: Proven open",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Tripped",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.Tripped",
   "documentation": "Data hall transformer feeder breaker: Tripped, until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailClose",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.FailClose",
   "documentation": "Data hall transformer feeder breaker: Did not close in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailOpen",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.FailOpen",
   "documentation": "Data hall transformer feeder breaker: Did not open in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Discrepancy",
@@ -81,7 +87,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.Discrepancy",
   "documentation": "Data hall transformer feeder breaker: Both contacts agree: impossible",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Healthy",
@@ -93,6 +100,7 @@
   "opcItemPath": "ns=1;s=[plc]BKR_RMUI_TXI.Healthy",
   "documentation": "Data hall transformer feeder breaker: No fault",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

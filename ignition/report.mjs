@@ -1,9 +1,10 @@
-// Incident report from the alarm journal: reads the stored PLC alarms and runs the simulator's diagnosis rules on them.
+// Incident report from the alarm journal: reads the stored PLC alarms (and changeovers from tag history) and runs the simulator's diagnosis rules on them.
 //   node ignition/report.mjs            report on the latest incident in the database (the test setup must be running)
 //   node ignition/report.mjs --hours 24 look further back (default 8)
 //   node ignition/report.mjs --check    no database: run every fault in the stand-in PLC and check the report names its cause
 //   node report.mjs --watch             the compose service: keeps the table behind the Report screen up to date
-// It never writes to the controller. Only --watch writes to the database, and only its own two tables (rca_*).
+// It never writes to the controller. Only --watch writes to the database, and only its own rca_* tables.
+// It creates rca_feedback for the screen's verdict buttons but never changes what is stored there.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -19,6 +20,7 @@ const K=globalThis.KNOWLEDGE;
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
 const ALARMS=read('../plc/out/alarms.csv').trim().split('\n').slice(1).map(l=>{const[code,tag,component,cls]=l.split(',');return{code:+code,id:tag.slice(3,-7),component,cls,desc:l.split(',').slice(5).join(',')}});
 const RULES=[
+ [/^SWB._Transfer$/,'transfer_failed'],[/^SWB._Interlock$/,'interlock'],
  [/^COMM_Cooling_Lost$/,'comm_lost',()=>'CHM'],[/^COMM_Power_Lost$/,'comm_lost',()=>'CTRL'],[/^COMM_UPS_Lost$/,'comm_lost',()=>'BATT'],
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
@@ -26,14 +28,17 @@ const RULES=[
  [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
  [/_Stopped$/,'stopped'],[/^TES_Discharging$/,'tes_discharge'],[/^TES_Empty$/,'tes_empty'],[/^HALL_TempHigh$/,'hall_hot'],[/^HALL_TempCrit$/,'hall_critical']];
-// alarms the rules have no meaning for yet: they are listed, never silently dropped
-const UNUSED=new Set(['SWBI_Transfer','SWBM_Transfer','SWBB_Transfer','SWBI_Interlock','SWBM_Interlock','SWBB_Interlock']);
-const MAP=Object.fromEntries(ALARMS.filter(a=>!UNUSED.has(a.id)).map(a=>{const r=RULES.find(([re,k,f])=>re.test(a.id)&&(f?f(a):true));
+const MAP=Object.fromEntries(ALARMS.map(a=>{const r=RULES.find(([re,k,f])=>re.test(a.id)&&(f?f(a):true));
  assert.ok(r,'no rule for PLC alarm '+a.id);return[a.id,{id:(r[2]?r[2](a):null)??a.component,kind:r[1]}]}));
+// not alarms: states read from the tag history, so changeovers do not clutter the operator's alarm list
+const STATES=['I','M','B'].flatMap(k=>[
+ {name:'SWB'+k+'_OnGen',id:'SWB'+k,kind:'changeover',tag:`BKR_GEN${k}_SWB${k}.IsClosed`,path:`plc/gen${k}_swb${k}/bkr_gen${k}_swb${k}/isclosed`.toLowerCase()},
+ {name:'GEN'+k+'_Start',id:'GEN'+k,kind:'gen_start',tag:`GEN_GEN${k}.StartOut`,path:`plc/gen${k}/gen_gen${k}/startout`.toLowerCase()}]);
+for(const s of STATES)MAP[s.name]={id:s.id,kind:s.kind};
 // causes are keyed by component and kind, so two causes sharing both would show as one (same component is fine)
 for(const k of ['comm_lost'])assert.equal(new Set(Object.values(MAP).filter(m=>m.kind===k).map(m=>m.id)).size,Object.values(MAP).filter(m=>m.kind===k).length,k+': two alarms share a component');
 for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id],`${name}: ${m.id} is not in the simulator`);assert.ok(K.events[m.kind],`${name}: no text for ${m.kind}`);
- assert.equal(sim.CAUSES.has(m.kind),ALARMS.find(a=>a.id===name).cls==='cause',`${name}: PLC class and rule kind disagree`)}
+ assert.equal(sim.CAUSES.has(m.kind),ALARMS.find(a=>a.id===name)?.cls==='cause',`${name}: PLC class and rule kind disagree`)}
 
 // alarms -> records. Times: t is seconds since the simulator's clock origin, so its clock shows the real UTC time of day.
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
@@ -43,7 +48,7 @@ const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.5;   // s: alarms stored this close tog
 function records(events){   // events: [{ms, name, on}] in stored order
  const out=[];
  for(const e of events){const m=MAP[e.name];if(!m)continue;
-  const a=ALARMS.find(a=>a.id===e.name);out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on:e.on,note:VAGUE.has(m.kind)?a.desc:undefined,cause:sim.CAUSES.has(m.kind)})}
+  out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on:e.on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===e.name).desc:undefined,cause:sim.CAUSES.has(m.kind)})}
  // a cause raised within EARLY s of its effects is put first: the journal cannot order them closer than that
  return out.map((r,i)=>[r.t-(r.cause&&r.on?EARLY:0),i,r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([,,r])=>{delete r.cause;return r})}
 
@@ -65,19 +70,21 @@ function rows(events){
    summary:r.plain.join('\n'),
    advice:causes.map(c=>`${c.text}\nCause: ${c.cause}\nInspect: ${c.check}\nFix: ${c.fix.join(' ')}\nPrevent: ${c.prevent.join(' ')}`).join('\n\n')||'No advice: the cause is not identified.',
    followed:[lines(r.groups.flatMap(g=>g.effects))||'Nothing followed.',...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
-   timeline:lines(r.timeline.slice(0,100))}})}
+   // JSON for the screen's event table; comp is the equipment's tag folder, which names its popup
+   timeline:JSON.stringify(r.timeline.slice(0,100).map(e=>({t:e.t,text:e.text,comp:e.id.replace('-','_')})))}})}
 
 /* ---------- check: every fault in the stand-in PLC gets a report naming its cause ---------- */
 if(process.argv.includes('--check')){
  const {DEMO,ALARMS:PLC,SIMS}=await import('../plc/src/demo.mjs'),{load}=await import('../plc/src/interp.mjs');
  const base=load(DEMO);for(let i=0;i<1200;i++)base.scan();
  const run=(setup,seconds)=>{const m=load(DEMO,{saved:base.s}),prev={},ev=[];let ms=ORIGIN;
-  const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const a of PLC){const v=!!m.s[a.tag].Active;if(v!==!!prev[a.id]){prev[a.id]=v;ev.push({ms,name:a.id,on:v})}}}};
+  const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const[name,v]of[...PLC.map(a=>[a.id,!!m.s[a.tag].Active]),...STATES.map(x=>[x.name,!!x.tag.split('.').reduce((o,k)=>o[k],m.s)])])if(v!==!!prev[name]){prev[name]=v;ev.push({ms,name,on:v})}}};
   setup(m.s,sec);sec(seconds);return sim.diagnose(records(ev))};
  const loss=(s,sec)=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1};
  for(const f of SIMS){const want=MAP[f.expect];
   const d=run((s,sec)=>{if(f.late){loss(s,sec);sec(30);s[f.name]=1}else{s[f.name]=1;if(f.outage){sec(3);loss(s,sec)}}},f.outage?60:30);
   const causes=d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind);
+  assert.deepEqual(d.unknown.filter(r=>r.kind==='transfer_failed'||r.kind==='interlock'),[],f.name+': changeover alarm not explained');
   assert.ok(causes.includes(want.id+'|'+want.kind),`${f.name}: report causes are ${causes}`);
   if(!f.outage)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
 // a failed data hall unit is named as the reason the hall overheats
@@ -89,8 +96,8 @@ if(process.argv.includes('--check')){
  // the utility test run on the emulator: both supplies lost, then returned
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
- console.log('utility test, effects with no cause found:',d.unknown.map(r=>r.id+' '+r.kind).join(', ')||'none');
- console.log(`ok: ${Object.keys(MAP).length} PLC alarms mapped (${UNUSED.size} not used), ${SIMS.length} faults get a report naming their cause`);
+ assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'utility test: effects with no cause found');
+ console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.length} faults get a report naming their cause`);
  process.exit(0)}
 
 /* ---------- the database ---------- */
@@ -99,7 +106,16 @@ function psql(input){
  const args=['-q','-At','-F','\t','-v','ON_ERROR_STOP=1'];
  return process.env.PGHOST?execFileSync('psql',args,{input,encoding:'utf8',maxBuffer:1<<26})
   :execFileSync('docker',['compose','exec','-T','db','psql','-U','ignition','-d','ignition',...args],{input,cwd:new URL('.',import.meta.url),encoding:'utf8',maxBuffer:1<<26})}
-const journal=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)
+// changeovers and generator starts, from the history tables (one per month); only real changes are kept
+function states(hours){
+ const since=Date.now()-Number(hours)*3600e3,tables=psql(`select pname from sqlth_partitions where end_time>${Math.round(since)};`).trim().split('\n').filter(t=>/^\w+$/.test(t));
+ if(!tables.length)return[];
+ const last={};
+ return psql(tables.map(t=>`select d.t_stamp,t.tagpath,d.intvalue from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and d.t_stamp>${Math.round(since)} and t.tagpath in (${STATES.map(s=>`'${s.path}'`)})`).join(' union all ')+' order by 1;')
+  .trim().split('\n').filter(Boolean).flatMap(l=>{const[ms,path,v]=l.split('\t'),name=STATES.find(s=>s.path===path).name,on=v==='1';
+   if(on===!!last[name])return[];last[name]=on;return[{ms:+ms,name,on}]})}
+const journal=hours=>[...states(hours),...alarms(hours)].sort((a,b)=>a.ms-b.ms);
+const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)
  .trim().split('\n').filter(Boolean).map(l=>{const[ms,type,source]=l.split('\t');return{ms:+ms,on:type==='0',name:source.split('/alm:')[1]?.split(':')[0]}}).filter(e=>e.name);
 
 if(process.argv.includes('--watch')){
@@ -107,8 +123,8 @@ if(process.argv.includes('--watch')){
   psql(`begin;delete from rca_reports;insert into rca_reports select * from json_populate_recordset(null::rca_reports,$rca$${json}$rca$::json);delete from rca_status;insert into rca_status values(now());commit;`)};
  let last='';
  for(;;){
-  try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);`);
-   save(rows(journal(168)));last=''}   // ponytail: rewrites the last 7 days each time; keep rows once feedback needs a lasting id
+  try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);create table if not exists rca_feedback(report_id bigint,at timestamptz default now(),username text,verdict text,note text,headline text);`);
+   save(rows(journal(168)));last=''}   // ponytail: rewrites the last 7 days each time; an id is the start time, so feedback stays attached
   catch(e){const why=String(e.stderr||e.message).trim();if(why!==last)console.error(last=why)}
   await new Promise(r=>setTimeout(r,5000))}}
 
@@ -117,7 +133,6 @@ const hours=+(process.argv[process.argv.indexOf('--hours')+1]||8)||8;
 let events;
 try{events=journal(hours)}
 catch(e){console.error('Cannot read the alarm journal. Is the test setup running? (docker compose up -d in ignition/)\n'+(e.stderr||e.message));process.exit(1)}
-const skipped=[...new Set(events.filter(e=>!MAP[e.name]).map(e=>e.name))];
 const r=sim.report(records(events));
 if(!r){console.log(`No PLC alarms stored in the last ${hours} hours.`);process.exit(0)}
 const out=[`INCIDENT REPORT (times UTC, from the alarm journal)`,'',...r.plain.map(p=>'  '+p),''];
@@ -125,6 +140,5 @@ for(const g of r.groups){out.push(`${g.t}  ${g.title}${g.active?'  [still active
  for(const c of g.causes.filter((c,i)=>g.causes.findIndex(x=>x.cause===c.cause)===i))out.push(`    Cause: ${c.cause}`,`    Check: ${c.check}`,`    Fix:   ${c.fix.join(' ')}`,`    Prevent: ${c.prevent.join(' ')}`);
  if(g.effects.length)out.push('    What followed:',...g.effects.map(e=>`      ${e.t}  ${e.text}`));out.push('')}
 if(r.unknown.length)out.push('Cause not identified for:',...r.unknown.map(e=>`  ${e.t}  ${e.text}`),'');
-if(skipped.length)out.push('Alarms the rules do not use yet: '+skipped.join(', '),'');
 out.push('Timeline:',...r.timeline.map(e=>`  ${e.t}  ${e.text}`));
 console.log(out.join('\n'));

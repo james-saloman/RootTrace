@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_TES_Level_Raw",
   "documentation": "Thermal storage charge, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TES_LevelPct",
@@ -21,6 +22,7 @@
   "opcItemPath": "ns=1;s=[plc]TES_LevelPct",
   "documentation": "Thermal storage charge, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

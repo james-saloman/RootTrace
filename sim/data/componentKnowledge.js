@@ -592,6 +592,8 @@ const events={
  winding_high:ev('winding temperature high','A transformer became too hot.'),
  gen_start:ev('generator start','A backup generator was told to start.'),
  changeover:ev('changed over to its generator','Some equipment switched to backup generator power.'),
+ transfer_failed:ev('changeover failed','A switchboard could not change over to its backup generator.'),
+ interlock:ev('utility and generator breakers closed together','Two power sources were joined on one switchboard, which is not allowed.'),
  on_battery:ev('on battery','Batteries supplied the power in the meantime.'),
  battery_low:ev('battery low','A battery ran low.'),
  battery_empty:ev('battery empty','A battery ran out.'),

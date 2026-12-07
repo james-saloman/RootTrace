@@ -10,6 +10,7 @@
   "documentation": "Data hall incomer breaker failed to operate: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "TXI_SWBI_Fail",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_SWBI_Fail.Unacked",
   "documentation": "Data hall incomer breaker failed to operate: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_SWBI_Fail.NewAlm",
   "documentation": "Data hall incomer breaker failed to operate: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

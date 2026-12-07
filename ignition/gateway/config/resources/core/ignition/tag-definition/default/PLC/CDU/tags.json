@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CDU_Running",
   "documentation": "Coolant distribution unit running feedback",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_CDU_Fault",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_CDU_Fault",
   "documentation": "Coolant distribution unit fault contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_CDU_Run",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]O_CDU_Run",
   "documentation": "Coolant distribution unit run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

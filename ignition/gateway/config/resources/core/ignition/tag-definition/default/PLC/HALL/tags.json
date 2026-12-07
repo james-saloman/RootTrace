@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_HALL_TempA_Raw",
   "documentation": "Data hall temperature sensor A, degrees C, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "HALL_TempA_C",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]HALL_TempA_C",
   "documentation": "Data hall temperature sensor A, degrees C",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_HALL_TempB_Raw",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_HALL_TempB_Raw",
   "documentation": "Data hall temperature sensor B, degrees C, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "HALL_TempB_C",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]HALL_TempB_C",
   "documentation": "Data hall temperature sensor B, degrees C",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_HALL_Load_Raw",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]I_HALL_Load_Raw",
   "documentation": "Data hall cooling demand, percent of design, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "HALL_LoadPct",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]HALL_LoadPct",
   "documentation": "Data hall cooling demand, percent of design",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_HALL_Rh_Raw",
@@ -81,7 +87,8 @@
   "opcItemPath": "ns=1;s=[plc]I_HALL_Rh_Raw",
   "documentation": "Data hall relative humidity, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "HALL_RhPct",
@@ -93,7 +100,8 @@
   "opcItemPath": "ns=1;s=[plc]HALL_RhPct",
   "documentation": "Data hall relative humidity, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "HALL_TempC",
@@ -105,6 +113,7 @@
   "opcItemPath": "ns=1;s=[plc]HALL_TempC",
   "documentation": "Data hall temperature used for alarms",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

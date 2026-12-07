@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.PV",
   "documentation": "Cooling plant generator fuel, percent: Scaled value",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "SensorBad",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.SensorBad",
   "documentation": "Cooling plant generator fuel, percent: Signal outside the valid range",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmHH",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.AlmHH",
   "documentation": "Cooling plant generator fuel, percent: Above high-high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmH",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.AlmH",
   "documentation": "Cooling plant generator fuel, percent: Above high",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmL",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.AlmL",
   "documentation": "Cooling plant generator fuel, percent: Below low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "AlmLL",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]AI_GENM_Fuel.AlmLL",
   "documentation": "Cooling plant generator fuel, percent: Below low-low",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

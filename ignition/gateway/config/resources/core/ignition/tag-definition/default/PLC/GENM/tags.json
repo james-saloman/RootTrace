@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_Fuel_Raw",
   "documentation": "Cooling plant generator fuel, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "GENM_FuelPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]GENM_FuelPct",
   "documentation": "Cooling plant generator fuel, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENM_Running",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_Running",
   "documentation": "Cooling plant generator running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENM_EStop",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_EStop",
   "documentation": "Cooling plant generator emergency stop",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_GENM_Start",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]O_GENM_Start",
   "documentation": "Cooling plant generator start output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_GENM_ManualStart",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_GENM_ManualStart",
   "documentation": "Cooling plant generator manual start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Op_GENM_Inhibit",
@@ -81,6 +87,7 @@
   "opcItemPath": "ns=1;s=[plc]Op_GENM_Inhibit",
   "documentation": "Cooling plant generator taken out of service",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

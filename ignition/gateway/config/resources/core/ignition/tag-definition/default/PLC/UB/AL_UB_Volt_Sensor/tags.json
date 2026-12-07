@@ -10,6 +10,7 @@
   "documentation": "Utility voltage, percent: sensor failed: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "UB_Volt_Sensor",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_UB_Volt_Sensor.Unacked",
   "documentation": "Utility voltage, percent: sensor failed: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_UB_Volt_Sensor.NewAlm",
   "documentation": "Utility voltage, percent: sensor failed: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

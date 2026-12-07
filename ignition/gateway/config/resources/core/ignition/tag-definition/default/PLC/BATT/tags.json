@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_BATT_Soc_Raw",
   "documentation": "Main battery charge, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "BATT_SocPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]BATT_SocPct",
   "documentation": "Main battery charge, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_BATT_OnBattery",
@@ -33,6 +35,7 @@
   "opcItemPath": "ns=1;s=[plc]I_BATT_OnBattery",
   "documentation": "Main battery discharging",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

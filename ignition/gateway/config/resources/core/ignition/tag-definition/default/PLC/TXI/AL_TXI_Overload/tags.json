@@ -10,6 +10,7 @@
   "documentation": "Data hall transformer overload: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "TXI_Overload",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_Overload.Unacked",
   "documentation": "Data hall transformer overload: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXI_Overload.NewAlm",
   "documentation": "Data hall transformer overload: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

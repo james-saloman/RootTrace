@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_TXI_Load_Raw",
   "documentation": "Data hall transformer load, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXI_LoadPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]TXI_LoadPct",
   "documentation": "Data hall transformer load, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_TXI_Wind_Raw",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_TXI_Wind_Raw",
   "documentation": "Data hall transformer winding temperature, degrees C, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXI_WindingC",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]TXI_WindingC",
   "documentation": "Data hall transformer winding temperature, degrees C",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXI_GridOk",
@@ -57,6 +61,7 @@
   "opcItemPath": "ns=1;s=[plc]TXI_GridOk",
   "documentation": "Data hall utility supply available",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

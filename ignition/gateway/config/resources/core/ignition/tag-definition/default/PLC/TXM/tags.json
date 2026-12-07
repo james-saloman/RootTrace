@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_TXM_Load_Raw",
   "documentation": "Cooling plant transformer load, percent, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXM_LoadPct",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]TXM_LoadPct",
   "documentation": "Cooling plant transformer load, percent",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_TXM_Wind_Raw",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_TXM_Wind_Raw",
   "documentation": "Cooling plant transformer winding temperature, degrees C, 4-20 mA",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXM_WindingC",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]TXM_WindingC",
   "documentation": "Cooling plant transformer winding temperature, degrees C",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "TXM_GridOk",
@@ -57,6 +61,7 @@
   "opcItemPath": "ns=1;s=[plc]TXM_GridOk",
   "documentation": "Cooling plant utility supply available",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

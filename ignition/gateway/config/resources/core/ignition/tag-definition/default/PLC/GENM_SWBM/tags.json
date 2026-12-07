@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Closed",
   "documentation": "Cooling plant generator breaker closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENM_SWBM_Open",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Open",
   "documentation": "Cooling plant generator breaker open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENM_SWBM_Trip",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Trip",
   "documentation": "Cooling plant generator breaker trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_GENM_SWBM_Close",
@@ -45,6 +48,7 @@
   "opcItemPath": "ns=1;s=[plc]O_GENM_SWBM_Close",
   "documentation": "Cooling plant generator breaker close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

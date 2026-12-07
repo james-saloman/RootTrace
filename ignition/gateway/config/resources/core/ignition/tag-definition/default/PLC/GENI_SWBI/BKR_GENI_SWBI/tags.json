@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.CloseOut",
   "documentation": "Data hall generator breaker breaker: Close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsClosed",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.IsClosed",
   "documentation": "Data hall generator breaker breaker: Proven closed",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "IsOpen",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.IsOpen",
   "documentation": "Data hall generator breaker breaker: Proven open",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Tripped",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Tripped",
   "documentation": "Data hall generator breaker breaker: Tripped, until reset",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailClose",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.FailClose",
   "documentation": "Data hall generator breaker breaker: Did not close in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailOpen",
@@ -69,7 +74,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.FailOpen",
   "documentation": "Data hall generator breaker breaker: Did not open in time",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Discrepancy",
@@ -81,7 +87,8 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Discrepancy",
   "documentation": "Data hall generator breaker breaker: Both contacts agree: impossible",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Healthy",
@@ -93,6 +100,7 @@
   "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Healthy",
   "documentation": "Data hall generator breaker breaker: No fault",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

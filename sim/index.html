@@ -531,12 +531,14 @@ const CUTS=['breaker_trip','breaker_open','overtemp_trip'];
 // the events cutting every normal supply path to a component; null if one path is intact (so power cannot explain it)
 function blocked(id,on,seen=new Set()){
  if(on.has(id+'|supply_lost'))return[id+'|supply_lost'];
- if(on.has(id+'|changeover'))return null;   // a switchboard on its generator is supplied
+ // moving to or from the generator leaves a short gap: if nothing else explains it, the changeover does
+ const gap=on.has(id+'|switched')?[id+'|changeover']:null;
+ if(on.has(id+'|changeover'))return gap;   // a switchboard on its generator is supplied
  seen.add(id);
  const into=TOPOLOGY.edges.filter(e=>(e.to===id||(e.bidir&&e.from===id))&&NODE[e.from].type!=='gen'&&(e.br!=='open'||on.has(e.id+'|standby_closed')));
  const all=[];
- for(const e of into){const got=via(e,e.to===id?e.from:e.to,on,seen);if(!got)return null;all.push(...got)}
- return into.length?all:null}
+ for(const e of into){const got=via(e,e.to===id?e.from:e.to,on,seen);if(!got)return gap;all.push(...got)}
+ return into.length?all:gap}
 function via(e,from,on,seen=new Set()){const cut=CUTS.map(k=>e.id+'|'+k).find(k=>on.has(k));return cut?[cut]:seen.has(from)?[]:blocked(from,on,seen)}
 // the root causes of one effect, as cause keys (empty = not identified); `why` holds the causes of earlier effects
 function explain(r,on,causes,why){
@@ -551,12 +553,16 @@ function explain(r,on,causes,why){
    return roots(on.has(gen+'|gen_manual')?[gen+'|gen_manual']:via(EDGE[b.main],b.from,on))}
   // chillers short: they lost power or failed, or else the data hall is drawing more than they can remove
   case'tes_discharge':case'tes_empty':{const lost=[...['CH','CHWP'].flatMap(cut),...broke(['CH','CHWP'])];if(lost.length)return roots(lost);
+   // a tank can run out after the chillers are back: it was drained by whatever started the discharge
+   if(r.kind==='tes_empty'&&why.has('TES|tes_discharge'))return roots(['TES|tes_discharge']);
    const b=BLOCK[blockOf('HALL')[0]],surge=b.from+'|overload';
    return roots(on.has(surge)?[surge]:(via(EDGE[b.main],b.from,on)||[]).filter(k=>k.endsWith('|overtemp_trip')))}
   case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
-  case'stopped':return roots([...cut(r.id),...broke([r.id])]);
-  case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
-   return roots([...(now.length?now:water),...broke(['CDU','CAHU','FWU'])])}   // data hall units that have failed
+  case'transfer_failed':case'interlock':{const[gen,b]=Object.entries(BLOCK).find(([,b])=>b.pm===r.id),stuck=[b.main,b.own].map(e=>e+'|breaker_fail');
+   return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
+  case'stopped':{const needs=r.id==='CH'?['CH','CHWP']:[r.id];return roots([...needs.flatMap(cut),...broke(needs)])}   // chillers also need the primary pumps
+  case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
+   return roots([...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU'])])}   // failed secondary pumps or data hall units
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
 // records split into incidents
 function incidents(rec){const open=new Set(),out=[];
@@ -566,7 +572,10 @@ function incidents(rec){const open=new Set(),out=[];
 function diagnose(rec){
  const key=r=>r.id+'|'+r.kind;
  const records=incidents(rec).at(-1)||[],on=new Map(),causes=new Map(),why=new Map(),effects=[],unknown=[];
- for(const r of records){const k=key(r);if(!r.on){on.delete(k);continue}
+ for(const r of records){const k=key(r);
+  for(const[x,at]of on)if(x.endsWith('|switched')&&r.t-at.t>SETTLE)on.delete(x);
+  if(r.kind==='changeover')on.set(r.id+'|switched',r);
+  if(!r.on){on.delete(k);continue}
   on.set(k,r);
   if(CAUSES.has(r.kind)){if(!causes.has(k))causes.set(k,r);
    // a generator or its breaker failing while its block is already without power: that is why the power stays off

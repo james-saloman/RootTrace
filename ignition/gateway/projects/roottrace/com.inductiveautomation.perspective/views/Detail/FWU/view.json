@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c992"
+     "name": "c1003"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c966"
+       "name": "c977"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c965"
+         "name": "c976"
         },
         "props": {
          "text": "Status",
@@ -72,7 +72,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c964"
+         "name": "c975"
         },
         "props": {
          "direction": "row",
@@ -88,7 +88,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c963"
+           "name": "c974"
           },
           "props": {
            "text": "State",
@@ -143,7 +143,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c977"
+       "name": "c988"
       },
       "props": {
        "direction": "column",
@@ -159,226 +159,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c976"
+         "name": "c987"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c969"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c968"
-          },
-          "props": {
-           "text": "Fan wall running feedback",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c967"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/FWU/I_FWU_Running}), if({[default]PLC/FWU/I_FWU_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c972"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c971"
-          },
-          "props": {
-           "text": "Fan wall fault contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c970"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/FWU/I_FWU_Fault}), if({[default]PLC/FWU/I_FWU_Fault}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c975"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c974"
-          },
-          "props": {
-           "text": "Fan wall run output",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "140px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c973"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/FWU/O_FWU_Run}), if({[default]PLC/FWU/O_FWU_Run}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c991"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "gap": "8px",
-        "classes": "card"
-       }
-      },
-      "position": {
-       "shrink": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c990"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -409,7 +193,7 @@
            "name": "c979"
           },
           "props": {
-           "text": "Fan wall fault contact",
+           "text": "Fan wall running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -424,6 +208,222 @@
           "type": "ia.display.label",
           "meta": {
            "name": "c978"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/FWU/I_FWU_Running}), if({[default]PLC/FWU/I_FWU_Running}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c983"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c982"
+          },
+          "props": {
+           "text": "Fan wall fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c981"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/FWU/I_FWU_Fault}), if({[default]PLC/FWU/I_FWU_Fault}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c986"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c985"
+          },
+          "props": {
+           "text": "Fan wall run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c984"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/FWU/O_FWU_Run}), if({[default]PLC/FWU/O_FWU_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1002"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1001"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c991"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c990"
+          },
+          "props": {
+           "text": "Fan wall fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c989"
           },
           "props": {
            "text": "",
@@ -459,7 +459,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c983"
+         "name": "c994"
         },
         "props": {
          "direction": "row",
@@ -475,7 +475,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c982"
+           "name": "c993"
           },
           "props": {
            "text": "Fan wall failed to start",
@@ -492,7 +492,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c981"
+           "name": "c992"
           },
           "props": {
            "text": "",
@@ -528,7 +528,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c986"
+         "name": "c997"
         },
         "props": {
          "direction": "row",
@@ -544,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c985"
+           "name": "c996"
           },
           "props": {
            "text": "Fan wall stopped unexpectedly",
@@ -561,7 +561,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c984"
+           "name": "c995"
           },
           "props": {
            "text": "",
@@ -597,7 +597,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c989"
+         "name": "c1000"
         },
         "props": {
          "direction": "row",
@@ -613,7 +613,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c988"
+           "name": "c999"
           },
           "props": {
            "text": "Fan wall not running",
@@ -630,7 +630,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c987"
+           "name": "c998"
           },
           "props": {
            "text": "",
@@ -670,7 +670,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1000"
+     "name": "c1011"
     },
     "props": {
      "direction": "column",
@@ -687,7 +687,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c999"
+       "name": "c1010"
       },
       "props": {
        "direction": "column",
@@ -704,7 +704,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c997"
+         "name": "c1008"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -719,7 +719,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c996"
+         "name": "c1007"
         },
         "props": {
          "direction": "row",
@@ -735,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c993"
+           "name": "c1004"
           },
           "props": {
            "text": "Fan wall running feedback",
@@ -750,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c994"
+           "name": "c1005"
           },
           "props": {
            "text": "Fan wall fault contact",
@@ -765,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c995"
+           "name": "c1006"
           },
           "props": {
            "text": "Fan wall run output",
@@ -782,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c998"
+         "name": "c1009"
         },
         "props": {
          "series": [

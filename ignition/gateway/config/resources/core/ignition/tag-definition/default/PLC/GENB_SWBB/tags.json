@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENB_SWBB_Closed",
   "documentation": "Building services generator breaker closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENB_SWBB_Open",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENB_SWBB_Open",
   "documentation": "Building services generator breaker open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_GENB_SWBB_Trip",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_GENB_SWBB_Trip",
   "documentation": "Building services generator breaker trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_GENB_SWBB_Close",
@@ -45,6 +48,7 @@
   "opcItemPath": "ns=1;s=[plc]O_GENB_SWBB_Close",
   "documentation": "Building services generator breaker close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.StartOut",
   "documentation": "Data hall generator sequence: Start and run output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "State",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.State",
   "documentation": "Data hall generator sequence: Sequence state",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Tries",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.Tries",
   "documentation": "Data hall generator sequence: Failed crank attempts",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "Ready",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.Ready",
   "documentation": "Data hall generator sequence: Ready to take load",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailStart",
@@ -57,7 +61,8 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.FailStart",
   "documentation": "Data hall generator sequence: Did not start",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "FailRun",
@@ -69,6 +74,7 @@
   "opcItemPath": "ns=1;s=[plc]GEN_GENI.FailRun",
   "documentation": "Data hall generator sequence: Stopped while running",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

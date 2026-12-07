@@ -10,6 +10,7 @@
   "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "TXM_Wind_Sensor",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXM_Wind_Sensor.Unacked",
   "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_TXM_Wind_Sensor.NewAlm",
   "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

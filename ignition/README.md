@@ -8,7 +8,7 @@ Logix Echo (our PLC program)  -->  Ignition  -->  Postgres (alarm journal and hi
 
 | Service | What it is | Address on this computer |
 |---|---|---|
-| `ignition` | Ignition 8.3 gateway, trial mode (2 hours, can be reset) | http://localhost:8080 |
+| `ignition` | Ignition 8.3 gateway, trial mode (2 hours, can be reset). **While expired, no alarms or history are stored** | http://localhost:8080 |
 | `db` | Postgres | `localhost:5433` |
 | `report` | Writes the incident reports for the Report screen from the stored alarms, every 5 s | none |
 | `setup` | Runs before the gateway, copies the ready-made setup into it, then stops | none |
@@ -60,6 +60,8 @@ The screens are at http://localhost:8080/data/perspective/client/roottrace: Over
 
 The **Report** screen lists each incident from the last 7 days. It shows the likely cause, what to inspect and fix, what followed and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
+Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table. It is the only thing a screen writes, and only to the database.
+
 Click an underlined equipment name for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 
 ## 4. Check the values
@@ -79,9 +81,12 @@ docker compose exec db psql -U ignition -d ignition -c 'select * from alarm_even
 
 Alarms closer together than the 250 ms tag group can be stored in the wrong order. `PLC/Site/FO_Code` holds the first cause as the PLC saw it.
 
-7. Open the Report screen. Or get the report in a terminal: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database.
+7. Open the Report screen. Or get the report in a terminal: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database: alarms from the journal, and changeovers and generator starts from the tag history.
 
 More faults to try are in `plc/out/faults.csv`.
+
+## Clocks
+The report orders events by the time the gateway stored them, so the controller clock does not affect it. The gateway and database use this computer's clock: keep it synchronised (`timedatectl`). The controller clock only stamps `SOE` and `FO_Time`. A real site needs every device on one time source.
 
 ## After a change
 1. After changing the PLC program, run `node plc/src/build.mjs` and download the program to the controller.

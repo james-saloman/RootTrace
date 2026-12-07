@@ -10,6 +10,7 @@
   "documentation": "UPS gateway communication lost: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "COMM_UPS_Lost",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_COMM_UPS_Lost.Unacked",
   "documentation": "UPS gateway communication lost: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_COMM_UPS_Lost.NewAlm",
   "documentation": "UPS gateway communication lost: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

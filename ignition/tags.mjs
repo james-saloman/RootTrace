@@ -18,7 +18,9 @@ const DATATYPE={BOOL:'Boolean',DINT:'Int4',REAL:'Float4'};
 const atomic=p=>({name:p.member||p.tag,tagType:'AtomicTag',valueSource:'opc',dataType:DATATYPE[p.type],tagGroup:'plc',
  // the device in Ignition is named plc
  opcServer:'Ignition OPC UA Server',opcItemPath:`ns=1;s=[plc]${p.path}`,documentation:p.doc,
- ...(p.tag.endsWith('_Beat')?{}:{historyEnabled:true,historyProvider:'history'}),
+ ...(p.tag.endsWith('_Beat')?{}:{historyEnabled:true,historyProvider:'history',
+  // store every change: the default compression for decimals holds a single step back until the next one
+  historicalDeadbandStyle:'Discrete'}),
  ...(p.alarm?{alarms:[{name:p.alarm.id,label:p.alarm.desc,mode:'Equality',setpointA:1,priority:PRIORITY[p.alarm.pri]}]}:{})});
 
 // folders: PLC / component / tag, or PLC / component / device / member
@@ -31,6 +33,6 @@ for(const p of POINTS){
 // not from the controller: the incident reports that the report service stores (report.mjs --watch).
 // One row even when there is no incident, so the screen can tell whether the service is running.
 ((TREE.PLC.Report??={})._tags??=[]).push({name:'List',tagType:'AtomicTag',valueSource:'db',dataType:'DataSet',tagGroup:'Default',datasource:'db',executionMode:'FixedRate',executionRate:5000,
- query:`select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true order by r.id desc`});
+ query:`select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, f.verdict, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true left join lateral (select concat(verdict, ' (', username, ', ', to_char(at at time zone 'UTC','YYYY-MM-DD HH24:MI'), ' UTC)', ' ' || nullif(note,'')) as verdict from rca_feedback where report_id=r.id order by at desc limit 1) f on true order by r.id desc`});
 // path used by screens, for example PLC/UA/UA_VoltPct
 export const TAG_PATHS=new Set([...POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')),'PLC/Report/List']);

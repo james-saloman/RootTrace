@@ -10,6 +10,7 @@
   "documentation": "Secondary pumps failed to start: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "SECP_FailStart",
@@ -30,7 +31,8 @@
   "opcItemPath": "ns=1;s=[plc]AL_SECP_FailStart.Unacked",
   "documentation": "Secondary pumps failed to start: Not yet acknowledged",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "NewAlm",
@@ -42,6 +44,7 @@
   "opcItemPath": "ns=1;s=[plc]AL_SECP_FailStart.NewAlm",
   "documentation": "Secondary pumps failed to start: One scan when the alarm appears",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]

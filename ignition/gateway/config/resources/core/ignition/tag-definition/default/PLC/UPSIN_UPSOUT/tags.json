@@ -9,7 +9,8 @@
   "opcItemPath": "ns=1;s=[plc]Op_Bypass_Close",
   "documentation": "Close the battery UPS bypass",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSIN_UPSOUT_Closed",
@@ -21,7 +22,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSIN_UPSOUT_Closed",
   "documentation": "Battery UPS bypass closed contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSIN_UPSOUT_Open",
@@ -33,7 +35,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSIN_UPSOUT_Open",
   "documentation": "Battery UPS bypass open contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "I_UPSIN_UPSOUT_Trip",
@@ -45,7 +48,8 @@
   "opcItemPath": "ns=1;s=[plc]I_UPSIN_UPSOUT_Trip",
   "documentation": "Battery UPS bypass trip contact",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  },
  {
   "name": "O_UPSIN_UPSOUT_Close",
@@ -57,6 +61,7 @@
   "opcItemPath": "ns=1;s=[plc]O_UPSIN_UPSOUT_Close",
   "documentation": "Battery UPS bypass close output",
   "historyEnabled": true,
-  "historyProvider": "history"
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
  }
 ]
