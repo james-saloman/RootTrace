@@ -1,0 +1,74 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.PV",
+  "documentation": "Data hall relative humidity, percent: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.SensorBad",
+  "documentation": "Data hall relative humidity, percent: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.AlmHH",
+  "documentation": "Data hall relative humidity, percent: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.AlmH",
+  "documentation": "Data hall relative humidity, percent: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.AlmL",
+  "documentation": "Data hall relative humidity, percent: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_HALL_Rh.AlmLL",
+  "documentation": "Data hall relative humidity, percent: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

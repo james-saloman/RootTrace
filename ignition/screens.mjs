@@ -75,6 +75,8 @@ const transformer=([k,what])=>{const c=`TX${k}`,title=`${what} transformer`;
   of(c,title,'Winding temperature',[number(`PLC/${c}/${c}_WindingC`,'0','°C')],'Winding temperature',false)]};
 const storage=()=>of('TES','Thermal storage','Level',[number('PLC/TES/TES_LevelPct','0','%')],'Thermal storage');
 const hall=(name,as,tag,format,unit)=>of('HALL','Data hall',as,[number(`PLC/HALL/${tag}`,format,unit)],name);
+const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Electrical room air handler','AHU']];
+const roomUnits=()=>ROOM.map(([name,id])=>motor(name,id));
 
 /* ---------- pages ---------- */
 const alarmTable=basis=>node('ia.display.alarmstatustable',{refreshRate:1000,style:{}},{position:{basis,grow:1,shrink:0}});
@@ -89,8 +91,8 @@ const overview=()=>page([banner(),cards([
  card('Utility and battery',[utility('UA'),utility('UB'),ups('Main battery','BATT')]),
  card('Switchboards',BLOCKS.map(board)),
  card('Generators',BLOCKS.flatMap(generator),'400px'),
- card('Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage()]),
- card('Data hall',[hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),
+ card('Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage(),...roomUnits()]),
+ card('Data hall',[hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%'),
   (()=>{const l='PLC/LDS/I_LDS_Leak';return of('LDS','Leak sensor','State',[badge([l],[[ref(l),'LEAK','bad']],['DRY','ok'])],'Leak sensor')})()])]),
  label('Active alarms',{classes:'text-heading'}),alarmTable('320px')]);
 
@@ -107,11 +109,12 @@ const power=()=>page([banner(),cards([
 
 const cooling=()=>page([banner(),cards([
  card('Machines',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),breaker('Chiller feeder','SWBM_CH')]),
+ card('Room cooling',roomUnits()),
  card('Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM')]),
  card('Chilled water',[storage(),
   (()=>{const s='PLC/CH/CHW_Short';return of('CH','Chillers','Capacity',[badge([s],[[ref(s),'SHORT','bad']],['ENOUGH','ok'])],'Capacity')})()]),
  card('Data hall',[hall('Temperature used','Temperature','HALL_TempC','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),
-  hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%')])])]);
+  hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')])])]);
 
 const alarms=()=>page([banner(),label('Active alarms',{classes:'text-heading'}),alarmTable('600px')]);
 const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-heading'}),
@@ -152,7 +155,7 @@ const detail=(comp,{status})=>{
   column([stack('Status',[...status].map(([as,items])=>row(as,...items))),
    stack('Signals',tags.map(t=>signal(comp,t))),
    stack('Alarms',alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')])],'600px',0),
-  column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:'300px',shrink:0})],'440px',1)],
+  column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
   {classes:'page',overflow:'auto'})};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',power],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/history','History',journal],['/trends','Trends',trends]];
@@ -164,6 +167,6 @@ const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
 
 // pages are built first: building them fills DETAILS
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
- return[['Nav',nav(),[1200,56]],...pages,...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,720]])]};
+ return[['Nav',nav(),[1200,56]],...pages,...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,820]])]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}]}};

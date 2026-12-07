@@ -29,6 +29,14 @@ Sim_CH_Fail,Chillers stop or do not start,CH_FailRun,no
 Sim_CH_Overload,Chillers report a fault,CH_Fault,no
 Sim_SECP_Fail,Secondary pumps stop or do not start,SECP_FailRun,no
 Sim_SECP_Overload,Secondary pumps report a fault,SECP_Fault,no
+Sim_CDU_Fail,Coolant distribution unit stop or do not start,CDU_FailRun,no
+Sim_CDU_Overload,Coolant distribution unit report a fault,CDU_Fault,no
+Sim_CAHU_Fail,Room air handler stop or do not start,CAHU_FailRun,no
+Sim_CAHU_Overload,Room air handler report a fault,CAHU_Fault,no
+Sim_FWU_Fail,Fan wall stop or do not start,FWU_FailRun,no
+Sim_FWU_Overload,Fan wall report a fault,FWU_Fault,no
+Sim_AHU_Fail,Electrical room air handler stop or do not start,AHU_FailRun,no
+Sim_AHU_Overload,Electrical room air handler report a fault,AHU_Fault,no
 Sim_TXI_WindSensor,data hall transformer temperature sensor broken,TXI_Wind_Sensor,no
 Sim_HALL_SensorA,data hall sensor A broken,HALL_TempA_Sensor,no
 Sim_HALL_DriftB,data hall sensor B reads high,HALL_TempDiff,no
@@ -36,3 +44,4 @@ Sim_COMM_Power,Power relay gateway communication lost,COMM_Power_Lost,no
 Sim_COMM_Cooling,Cooling controller gateway communication lost,COMM_Cooling_Lost,no
 Sim_COMM_UPS,UPS gateway communication lost,COMM_UPS_Lost,no
 Sim_Leak,leak in the data hall,LDS_Leak,no
+Sim_HALL_Humid,data hall air becomes too damp,HALL_RhHigh,no

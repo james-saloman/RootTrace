@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_AHU_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_AHU_Running",
+  "documentation": "Electrical room air handler running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_AHU_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_AHU_Fault",
+  "documentation": "Electrical room air handler fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_AHU_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_AHU_Run",
+  "documentation": "Electrical room air handler run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

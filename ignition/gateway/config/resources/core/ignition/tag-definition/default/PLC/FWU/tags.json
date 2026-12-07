@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_FWU_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_FWU_Running",
+  "documentation": "Fan wall running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_FWU_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_FWU_Fault",
+  "documentation": "Fan wall fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_FWU_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_FWU_Run",
+  "documentation": "Fan wall run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

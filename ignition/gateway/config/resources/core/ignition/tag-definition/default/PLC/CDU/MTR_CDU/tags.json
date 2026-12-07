@@ -1,0 +1,74 @@
+[
+ {
+  "name": "RunOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.RunOut",
+  "documentation": "Coolant distribution unit: Run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.Running",
+  "documentation": "Coolant distribution unit: Proven running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.FailStart",
+  "documentation": "Coolant distribution unit: Did not start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailRun",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.FailRun",
+  "documentation": "Coolant distribution unit: Stopped while commanded",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Faulted",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.Faulted",
+  "documentation": "Coolant distribution unit: Locked out until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Waiting",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CDU.Waiting",
+  "documentation": "Coolant distribution unit: Restart delay active",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

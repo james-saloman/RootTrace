@@ -24,7 +24,7 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Verified and running on the emulator. Some faults tested by hand there; **no full record of all 37 yet** |
+| Full PLC program | Earlier version verified and running on the emulator. **Room cooling units and humidity not yet verified there.** Some faults tested by hand; **no full record of all 46 yet** |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and from the emulator's stored alarms with `node ignition/report.mjs`. Cause text awaits engineer review |
 | SCADA connection | Connected to the emulator: tags, history and screens work. Proven from controller to database: leak, both utilities, three data links. **Generator, breaker and cooling faults not yet proven** |
@@ -109,7 +109,8 @@ It also explains the event in simple words for non-technical people.
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.5 s.
 - Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
-- The PLC models 21 of the simulator's 68 components: mostly power, with a basic cooling plant. Wider building management (air handlers, coolant distribution units, make-up water, humidity) is a later step.
+- The PLC models 25 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units and humidity. The water circuit (tanks, make-up water, treatment) and control loops are later steps.
+- Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 
 ## Open questions
 1. Can real data go to a cloud AI, or must everything stay on site?

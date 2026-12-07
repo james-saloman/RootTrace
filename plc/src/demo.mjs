@@ -20,7 +20,8 @@ const sim=(name,desc,o={})=>{add('Sim_'+name,'BOOL','sim','','FAULT INJECTION: '
 const BLOCKS=[{k:'I',what:'Data hall',load:65},{k:'M',what:'Cooling plant',load:30},{k:'B',what:'Building services',load:20}]
  .map(b=>({...b,tx:'TX'+b.k,swb:'SWB'+b.k,gen:'GEN'+b.k,feed:`RMU${b.k}_TX${b.k}`,main:`TX${b.k}_SWB${b.k}`,own:`GEN${b.k}_SWB${b.k}`}));
 const UPS=[{id:'BATT',what:'Main battery',drain:'0.1'},{id:'UPSM',what:'Cooling UPS',drain:'0.06'},{id:'UPSS',what:'Services UPS',drain:'0.02'}];
-const MOTORS=[{id:'CHWP',what:'Primary pumps'},{id:'CH',what:'Chillers'},{id:'SECP',what:'Secondary pumps'}];
+const MOTORS=[{id:'CHWP',what:'Primary pumps'},{id:'CH',what:'Chillers'},{id:'SECP',what:'Secondary pumps'},
+ {id:'CDU',what:'Coolant distribution unit'},{id:'CAHU',what:'Room air handler'},{id:'FWU',what:'Fan wall'},{id:'AHU',what:'Electrical room air handler'}];
 // breakers: closed = normally closed; stuck = a mechanism failure can be injected
 const BREAKERS=[
  {id:'UPSTXU_UPSOUT',what:'Battery UPS output',closed:true,cmd:'',permit:'XIC(BKR_UPSIN_UPSOUT.IsOpen)'},
@@ -41,7 +42,8 @@ const ANALOG=[
  ['TES_Level','TES','Thermal storage charge, percent',0,100,{LimL:25,LimLL:1},'TES_LevelPct'],
  ['HALL_TempA','HALL','Data hall temperature sensor A, degrees C',0,60,{},'HALL_TempA_C'],
  ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
- ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct']];
+ ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct'],
+ ['HALL_Rh','HALL','Data hall relative humidity, percent',0,100,{LimH:60},'HALL_RhPct']];
 const AREAS=[['Power','Power relay gateway'],['Cooling','Cooling controller gateway'],['UPS','UPS gateway']];
 
 /* ---------- tags ---------- */
@@ -84,6 +86,7 @@ sim('TXI_WindSensor','data hall transformer temperature sensor broken',{expect:'
 sim('HALL_SensorA','data hall sensor A broken',{expect:'HALL_TempA_Sensor'});sim('HALL_DriftB','data hall sensor B reads high',{expect:'HALL_TempDiff'});
 for(const [a,d] of AREAS)sim('COMM_'+a,d+' communication lost',{expect:'COMM_'+a+'_Lost'});
 sim('Leak','leak in the data hall',{expect:'LDS_Leak'});
+sim('HALL_Humid','data hall air becomes too damp',{expect:'HALL_RhHigh'});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
 
 /* ---------- alarms: list order is the priority for first-out within one scan ---------- */
@@ -107,6 +110,7 @@ for(const m of MOTORS){alm(m.id+'_Fault',m.id,'cause',1,m.what+' fault contact',
  alm(m.id+'_FailRun',m.id,'cause',1,m.what+' stopped unexpectedly',`XIC(MTR_${m.id}.FailRun)`,0)}
 for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC(AI_${n}.SensorBad)`,1000);
 alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
+alm('HALL_RhHigh','HALL','cause',3,'Data hall humidity above 60 percent','XIC(AI_HALL_Rh.AlmH)',5000);
 for(const b of BLOCKS){const s=b.swb;
  alm(b.tx+'_WindingHigh',b.tx,'symptom',2,b.what+' transformer winding hot',`XIC(AI_${b.tx}_Wind.AlmH)`,2000);
  alm(s+'_Dead',s,'symptom',1,b.what+' switchboard has no voltage',`XIO(I_${s}_VoltOk)`,2000);
@@ -168,6 +172,9 @@ const cooling=[
  ['Prove primary flow for 10 s before the chillers','XIC(MTR_CHWP.Running)TON(CHW_FlowTmr,?,?);'],
  ['Chillers need power, their feeder and flow','XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIC(CHW_FlowTmr.DN)OTE(Perm_CH);'],motor('CH','Perm_CH'),
  ['Secondary pumps are fed by the cooling UPS','XIC(I_UPSM_OutputOk)OTE(Perm_SECP);'],motor('SECP','Perm_SECP'),
+ ['The data hall units have no modelled power supply, so they are always permitted','OTE(Perm_CDU)OTE(Perm_CAHU)OTE(Perm_FWU);'],
+ ...['CDU','CAHU','FWU'].map(id=>motor(id,'Perm_'+id)),
+ ['The electrical room air handler needs the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_AHU);'],motor('AHU','Perm_AHU'),
  ['Short of cooling','[XIO(MTR_CH.Running),XIO(MTR_CHWP.Running),GRT(HALL_LoadPct,120.0)]OTE(CHW_Short);'],
  ['Use sensor A','XIO(AI_HALL_TempA.SensorBad)MOV(HALL_TempA_C,HALL_TempC);'],
  ['Use sensor B if A has failed','XIC(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)MOV(HALL_TempB_C,HALL_TempC);'],
@@ -198,7 +205,7 @@ for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'
 for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
 for(const u of UPS)P(u.id+'_Soc','REAL',100);
 for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
-for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0]])P(n,'REAL',init);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1]])P(n,'REAL',init);
 
 const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
 const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
@@ -250,6 +257,10 @@ ${raw(id+'_Soc',`P_${id}_Soc`,0,100)}`).join('\n')}`)}
 P_CHWP_Power := I_SWBM_VoltOk;
 P_CH_Power := I_SWBM_VoltOk AND (P_SWBM_CH_Pos >= 3);
 P_SECP_Power := I_UPSM_OutputOk;
+P_CDU_Power := 1;
+P_CAHU_Power := 1;
+P_FWU_Power := 1;
+P_AHU_Power := I_SWBM_VoltOk;
 ${MOTORS.map(({id})=>`IF O_${id}_Run AND P_${id}_Power AND NOT Sim_${id}_Fail AND NOT Sim_${id}_Overload THEN
 IF P_${id}_Run < 20 THEN P_${id}_Run := P_${id}_Run + 1; END_IF;
 ELSE P_${id}_Run := 0; END_IF;`).join('\n')}
@@ -260,7 +271,12 @@ IF (P_SECP_Run >= 20) AND (P_Spare < 0.0) THEN P_Level := P_Level + P_Spare * 20
 ELSIF P_SECP_Run >= 20 THEN P_Level := P_Level + P_Spare * 40.0 * 0.1 / 60.0; END_IF;
 ${clamp('P_Level')}
 IF (P_SECP_Run >= 20) AND ((P_Level > 0.0) OR ((P_CH_Run >= 20) AND (P_CHWP_Run >= 20))) THEN P_Cool := 1.0; ELSE P_Cool := 0.0; END_IF;
-IF P_Cool > 0.0 THEN P_Target := 21.0 + (P_HallLoad / 140.0 - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;
+// each data hall unit carries a share of the heat: losing any one overheats the hall
+P_Air := 0.0;
+IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;
+IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
+IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
+IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;
 ${clamp('P_Target','21.0','60.0')}
 P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;
 ${area('Cooling',`${MOTORS.map(({id})=>`I_${id}_Running := P_${id}_Run >= 20;
@@ -269,6 +285,7 @@ ${raw('TES_Level','P_Level',0,100)}
 ${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
 IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;
 ${raw('HALL_Load','P_HallLoad',0,300)}
+IF Sim_HALL_Humid THEN ${raw('HALL_Rh','75.0',0,100)} ELSE ${raw('HALL_Rh','45.0',0,100)} END_IF;
 I_LDS_Leak := Sim_Leak;`)}
 END_IF;`;
 

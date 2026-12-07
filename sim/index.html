@@ -523,7 +523,7 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','sensor_bad','comm_lost']);
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
 const blockFaults=g=>[g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
 const QUIET=60;   // s: an event this long after everything has ended starts a new incident
@@ -556,7 +556,7 @@ function explain(r,on,causes,why){
   case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
   case'stopped':return roots([...cut(r.id),...broke([r.id])]);
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
-   return roots(now.length?now:water)}
+   return roots([...(now.length?now:water),...broke(['CDU','CAHU','FWU'])])}   // data hall units that have failed
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
 // -> {records (latest incident), groups: [{causes, effects}] by first cause, unknown: effects with no cause found}
 // causes that explain the same effect form one group (a joint cause); otherwise they are separate problems

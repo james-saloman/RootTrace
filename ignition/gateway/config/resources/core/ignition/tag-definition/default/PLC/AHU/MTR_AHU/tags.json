@@ -1,0 +1,74 @@
+[
+ {
+  "name": "RunOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.RunOut",
+  "documentation": "Electrical room air handler: Run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.Running",
+  "documentation": "Electrical room air handler: Proven running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.FailStart",
+  "documentation": "Electrical room air handler: Did not start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailRun",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.FailRun",
+  "documentation": "Electrical room air handler: Stopped while commanded",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Faulted",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.Faulted",
+  "documentation": "Electrical room air handler: Locked out until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Waiting",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_AHU.Waiting",
+  "documentation": "Electrical room air handler: Restart delay active",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

@@ -72,6 +72,30 @@
   "historyProvider": "history"
  },
  {
+  "name": "I_HALL_Rh_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_Rh_Raw",
+  "documentation": "Data hall relative humidity, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "HALL_RhPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_RhPct",
+  "documentation": "Data hall relative humidity, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
   "name": "HALL_TempC",
   "tagType": "AtomicTag",
   "valueSource": "opc",
