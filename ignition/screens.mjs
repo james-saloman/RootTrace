@@ -2,7 +2,9 @@
 // Every state is shown as a word as well as a colour.
 import {ALARMS} from '../plc/src/demo.mjs';
 
-const COLOR={ok:'#1b5e20',warn:'#8a4b00',bad:'#b71c1c',off:'#455a64',none:'#6d6d6d'};
+import {PENS} from './theme.mjs';
+// status kind -> [style class, shape before the word]. Normal is grey; shapes and words carry state too (docs/DESIGN.md 4)
+const KIND={ok:['pill-normal',''],warn:['pill-warn','■ '],bad:['pill-fault','▲ '],off:['pill-off',''],none:['pill-comm','◇ ']};
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
 const ref=path=>{used.add(path);return`{[default]${path}}`};
 
@@ -11,7 +13,7 @@ let n=0;
 const node=(type,props={},o={})=>({type,meta:{name:o.name||`c${++n}`},props,...(o.position?{position:o.position}:{}),
  ...(o.propConfig?{propConfig:o.propConfig}:{}),...(o.children?{children:o.children}:{}),...(o.events?{events:o.events}:{})});
 const flex=(direction,children,style={},o={})=>node('ia.container.flex',{direction,style:{gap:'8px',...style},...(o.wrap?{wrap:'wrap'}:{})},{children,position:o.position});
-const label=(text,style={},position={shrink:0},propConfig)=>node('ia.display.label',{text,style},{position,propConfig});
+const label=(text,style={},position={shrink:0},propConfig)=>node('ia.display.label',{text,style:{classes:'text-body',...style}},{position,propConfig});
 const expr=expression=>({binding:{type:'expr',config:{expression}}});
 const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direct',tagPath:ref(path).slice(1,-1)},
  transforms:[{type:'map',inputType:'scalar',outputType:'scalar',fallback,mappings:Object.entries(mappings).map(([k,v])=>({input:+k,output:v}))}]}});
@@ -19,16 +21,16 @@ const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direc
 // badge(cases, fallback): cases = [[condition expression, text, colour]], first true one wins
 function badge(paths,cases,fallback){
  const good=paths.map(p=>`isGood(${ref(p)})`).join(' && ');
- const pick=i=>`if(!(${good}), ${i===1?'"NO DATA"':`"${COLOR.none}"`}, ${cases.reduceRight((rest,c)=>`if(${c[0]}, "${i===1?c[1]:COLOR[c[2]]}", ${rest})`,`"${i===1?fallback[0]:COLOR[fallback[1]]}"`)})`;
- return label('',{color:'#ffffff',fontWeight:'bold',borderRadius:'4px',padding:'2px 8px',textAlign:'center',minWidth:'110px'},{shrink:0,basis:'130px'},
-  {'props.text':expr(pick(1)),'props.style.backgroundColor':expr(pick(2))});
+ const part=(txt,k,i)=>i===1?`"${KIND[k][1]}${txt}"`:`"pill ${KIND[k][0]}"`;
+ const pick=i=>`if(!(${good}), ${part('NO DATA','none',i)}, ${cases.reduceRight((rest,c)=>`if(${c[0]}, ${part(c[1],c[2],i)}, ${rest})`,part(fallback[0],fallback[1],i))})`;
+ return label('',{},{shrink:0,basis:'130px'},{'props.text':expr(pick(1)),'props.style.classes':expr(pick(2))});
 }
-const number=(path,format,unit)=>label('',{textAlign:'right',minWidth:'80px'},{shrink:0,basis:'90px'},
+const number=(path,format,unit)=>label('',{classes:'value'},{shrink:0,basis:'90px'},
  {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});
 const row=(name,...items)=>flex('row',[label(name,{},{grow:1,shrink:1,basis:'140px'}),...items],{alignItems:'center'},{position:{shrink:0}});
-const card=(title,rows,basis='360px')=>flex('column',[label(title,{fontWeight:'bold',fontSize:'16px',borderBottom:'1px solid #9e9e9e',paddingBottom:'4px'}),...rows],
- {border:'1px solid #bdbdbd',borderRadius:'8px',padding:'12px'},{position:{basis,grow:1,shrink:0}});
-const page=children=>flex('column',children,{padding:'12px',overflow:'auto'});
+const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
+ {classes:'card'},{position:{basis,grow:1,shrink:0}});
+const page=children=>flex('column',children,{classes:'page',overflow:'auto'});
 const cards=items=>flex('row',items,{alignItems:'stretch'},{wrap:true,position:{shrink:0}});
 
 /* ---------- equipment rows ---------- */
@@ -46,7 +48,7 @@ const board=([k,what])=>{const v=`PLC/SWB${k}/I_SWB${k}_VoltOk`,g=`PLC/GEN${k}_S
 const STATES={0:'Stopped',1:'Start delay',2:'Cranking',3:'Resting',4:'Warming up',5:'Ready',6:'Cooling down'};
 const STEPS={0:'On utility',10:'Waiting for generator',20:'Opening incomer',30:'Closing generator breaker',40:'On generator',45:'Dropping generator',50:'Opening generator breaker',60:'Closing incomer',90:'LOCKED OUT'};
 const REASONS={0:'-',1:'Automatic transfer off',2:'Waiting for generator',3:'Incomer tripped',4:'Breaker failed',5:'Generator unavailable'};
-const stateText=(path,map)=>label('',{textAlign:'right'},{shrink:0,basis:'200px'},{'props.text':mapped(path,map,'-')});
+const stateText=(path,map)=>label('',{classes:'value'},{shrink:0,basis:'200px'},{'props.text':mapped(path,map,'-')});
 const generator=([k,what])=>{const p=`PLC/GEN${k}/GEN_GEN${k}`;
  return[row(`${what} generator`,stateText(`${p}/State`,STATES),badge([`${p}/FailStart`,`${p}/FailRun`,`${p}/Ready`],
    [[ref(`${p}/FailStart`),'NO START','bad'],[ref(`${p}/FailRun`),'STOPPED','bad'],[ref(`${p}/Ready`),'READY','ok']],['STANDBY','off'])),
@@ -62,9 +64,9 @@ const alarmTable=basis=>node('ia.display.alarmstatustable',{refreshRate:1000,sty
 const banner=()=>{const fo='PLC/Site/FO_Code';
  return flex('row',[
   badge([fo],[],['PLC DATA OK','ok']),
-  label('First cause:',{fontWeight:'bold'}),
-  label('',{fontSize:'16px'},{grow:1,shrink:1},{'props.text':mapped(fo,{0:'None recorded',...Object.fromEntries(ALARMS.map(a=>[a.code,a.desc]))},'No data from the PLC')})
- ],{alignItems:'center',padding:'8px 12px',border:'1px solid #bdbdbd',borderRadius:'8px'},{position:{shrink:0}})};
+  label('First cause:',{classes:'text-strong'}),
+  label('',{classes:'text-heading'},{grow:1,shrink:1},{'props.text':mapped(fo,{0:'None recorded',...Object.fromEntries(ALARMS.map(a=>[a.code,a.desc]))},'No data from the PLC')})
+ ],{classes:'banner',alignItems:'center'},{position:{shrink:0}})};
 
 const overview=()=>page([banner(),cards([
  card('Utility and battery',[utility('UA'),utility('UB'),ups('Main battery','BATT')]),
@@ -73,7 +75,7 @@ const overview=()=>page([banner(),cards([
  card('Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),row('Thermal storage',number('PLC/TES/TES_LevelPct','0','%'))]),
  card('Data hall',[row('Temperature',number('PLC/HALL/HALL_TempC','0.0','°C')),row('Cooling demand',number('PLC/HALL/HALL_LoadPct','0','%')),
   (()=>{const l='PLC/LDS/I_LDS_Leak';return row('Leak sensor',badge([l],[[ref(l),'LEAK','bad']],['DRY','ok']))})()])]),
- label('Active alarms',{fontWeight:'bold',fontSize:'16px'}),alarmTable('320px')]);
+ label('Active alarms',{classes:'text-heading'}),alarmTable('320px')]);
 
 const power=()=>page([banner(),cards([
  card('Utility',[utility('UA'),utility('UB')]),
@@ -94,21 +96,20 @@ const cooling=()=>page([banner(),cards([
  card('Data hall',[row('Temperature used',number('PLC/HALL/HALL_TempC','0.0','°C')),row('Sensor A',number('PLC/HALL/HALL_TempA_C','0.0','°C')),
   row('Sensor B',number('PLC/HALL/HALL_TempB_C','0.0','°C')),row('Cooling demand',number('PLC/HALL/HALL_LoadPct','0','%'))])])]);
 
-const alarms=()=>page([banner(),label('Active alarms',{fontWeight:'bold',fontSize:'16px'}),alarmTable('600px')]);
-const journal=()=>page([label('Alarm history (stored in the database)',{fontWeight:'bold',fontSize:'16px'}),
+const alarms=()=>page([banner(),label('Active alarms',{classes:'text-heading'}),alarmTable('600px')]);
+const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-heading'}),
  node('ia.display.alarmjournaltable',{name:'journal',refreshRate:5000},{position:{basis:'600px',grow:1,shrink:0}})]);
 
 // pens: [alias, tag path]
-const COLORS=['#1565c0','#c62828','#2e7d32','#6a1b9a','#ef6c00'];
 const chart=(title,pens)=>{pens.forEach(p=>used.add(p[1]));
- return flex('column',[label(title,{fontWeight:'bold',fontSize:'16px'}),node('ia.chart.timeseries',
+ return flex('column',[label(title,{classes:'text-heading'}),node('ia.chart.timeseries',
   {series:[{name:'data',data:[]}],
    plots:[{relativeWeight:1,trends:[{visible:true,type:'line',series:'data',interpolation:'curveStepAfter',breakLine:false,
-    columns:pens.map(([key],i)=>({key,color:COLORS[i%COLORS.length]}))}]}]},
+    columns:pens.map(([key],i)=>({key,color:PENS[i%PENS.length]}))}]}]},
   {position:{basis:'280px',grow:1},propConfig:{'props.series[0].data':{binding:{type:'tag-history',config:{
    dateRange:{mostRecent:'30',mostRecentUnits:'MIN'},polling:{enabled:true,rate:'5'},returnFormat:'Wide',valueFormat:'DATASET',aggregate:'LastValue',
    returnSize:{type:'FIXED',numRows:'360'},tags:pens.map(([alias,path])=>({alias,path:`[default]${path}`}))}}}}})],
-  {border:'1px solid #bdbdbd',borderRadius:'8px',padding:'12px'},{position:{basis:'520px',grow:1,shrink:0}})};
+  {classes:'card'},{position:{basis:'520px',grow:1,shrink:0}})};
 const trends=()=>page([cards([
  chart('Data hall temperature, °C',[['Used','PLC/HALL/HALL_TempC'],['Sensor A','PLC/HALL/HALL_TempA_C'],['Sensor B','PLC/HALL/HALL_TempB_C']]),
  chart('Transformer load, %',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_LoadPct`])),
@@ -117,9 +118,11 @@ const trends=()=>page([cards([
  chart('Storage and fuel, %',[['Thermal storage','PLC/TES/TES_LevelPct'],...BLOCKS.map(([k,what])=>[`${what} fuel`,`PLC/GEN${k}/GEN${k}_FuelPct`])])])]);
 
 export const PAGES=[['/','Overview',overview],['/power','Power',power],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/history','History',journal],['/trends','Trends',trends]];
-const nav=()=>flex('row',[label('Datacenter demo',{fontWeight:'bold',fontSize:'18px',color:'#ffffff',marginRight:'16px'}),
- ...PAGES.map(([url,title])=>node('ia.input.button',{text:title},{position:{shrink:0},events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
- {backgroundColor:'#263238',alignItems:'center',padding:'0 12px',overflow:'auto'});
+const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
+ ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0},
+  propConfig:{'props.style.classes':expr(`if({page.props.path} = "${url}", "nav-item nav-item-active", "nav-item")`)},
+  events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
+ {classes:'nav',alignItems:'stretch',overflow:'hidden',gap:'0px'});
 
 export const VIEWS=()=>[['Nav',nav(),[1200,56]],...PAGES.map(([,title,build])=>[title,build(),[1200,800]])];
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),

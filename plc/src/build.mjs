@@ -105,7 +105,7 @@ ${programs.map(p=>`<ScheduledProgram Name="${p.name}"/>`).join('\n')}
 `;
 
 // smoke test: a tiny project for checking import and the emulator connection
-export const SMOKE={name:'epms_smoke',
+export const SMOKE={name:'roottrace_smoke',
  tags:[
   {name:'Smoke_In',type:'BOOL',desc:'Set to 1 to start the timer'},
   {name:'Smoke_Done',type:'BOOL',desc:'On 3 s after Smoke_In'},

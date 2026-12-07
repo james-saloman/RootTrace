@@ -1,0 +1,258 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 56
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "row",
+   "style": {
+    "gap": "0px",
+    "classes": "nav",
+    "alignItems": "stretch",
+    "overflow": "hidden"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c1"
+    },
+    "props": {
+     "text": "RootTrace",
+     "style": {
+      "classes": "nav-title"
+     }
+    },
+    "position": {
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c2"
+    },
+    "props": {
+     "text": "Overview",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c3"
+    },
+    "props": {
+     "text": "Power",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/power\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/power"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c4"
+    },
+    "props": {
+     "text": "Cooling",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/cooling\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/cooling"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c5"
+    },
+    "props": {
+     "text": "Alarms",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/alarms\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/alarms"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c6"
+    },
+    "props": {
+     "text": "History",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/history\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/history"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c7"
+    },
+    "props": {
+     "text": "Trends",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "propConfig": {
+     "props.style.classes": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "if({page.props.path} = \"/trends\", \"nav-item nav-item-active\", \"nav-item\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/trends"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

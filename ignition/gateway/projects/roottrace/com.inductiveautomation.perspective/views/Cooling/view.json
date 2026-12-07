@@ -1,0 +1,1512 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 800
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "column",
+   "style": {
+    "gap": "8px",
+    "classes": "page",
+    "overflow": "auto"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c236"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "classes": "banner",
+      "alignItems": "center"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "children": [
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c233"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "130px"
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"◇ NO DATA\", \"PLC DATA OK\")"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-comm\", \"pill pill-normal\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c234"
+      },
+      "props": {
+       "text": "First cause:",
+       "style": {
+        "classes": "text-strong"
+       }
+      },
+      "position": {
+       "shrink": 0
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c235"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-heading"
+       }
+      },
+      "position": {
+       "grow": 1,
+       "shrink": 1
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "tag",
+         "config": {
+          "mode": "direct",
+          "tagPath": "[default]PLC/Site/FO_Code"
+         },
+         "transforms": [
+          {
+           "type": "map",
+           "inputType": "scalar",
+           "outputType": "scalar",
+           "fallback": "No data from the PLC",
+           "mappings": [
+            {
+             "input": 0,
+             "output": "None recorded"
+            },
+            {
+             "input": 1,
+             "output": "Power relay gateway communication lost"
+            },
+            {
+             "input": 2,
+             "output": "Cooling controller gateway communication lost"
+            },
+            {
+             "input": 3,
+             "output": "UPS gateway communication lost"
+            },
+            {
+             "input": 4,
+             "output": "Utility A lost"
+            },
+            {
+             "input": 5,
+             "output": "Utility B lost"
+            },
+            {
+             "input": 6,
+             "output": "Battery UPS output breaker tripped"
+            },
+            {
+             "input": 7,
+             "output": "Battery UPS output breaker failed to operate"
+            },
+            {
+             "input": 8,
+             "output": "Battery UPS bypass breaker tripped"
+            },
+            {
+             "input": 9,
+             "output": "Battery UPS bypass breaker failed to operate"
+            },
+            {
+             "input": 10,
+             "output": "Data hall transformer feeder breaker tripped"
+            },
+            {
+             "input": 11,
+             "output": "Data hall transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 12,
+             "output": "Data hall incomer breaker tripped"
+            },
+            {
+             "input": 13,
+             "output": "Data hall incomer breaker failed to operate"
+            },
+            {
+             "input": 14,
+             "output": "Data hall generator breaker breaker tripped"
+            },
+            {
+             "input": 15,
+             "output": "Data hall generator breaker breaker failed to operate"
+            },
+            {
+             "input": 16,
+             "output": "Cooling plant transformer feeder breaker tripped"
+            },
+            {
+             "input": 17,
+             "output": "Cooling plant transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 18,
+             "output": "Cooling plant incomer breaker tripped"
+            },
+            {
+             "input": 19,
+             "output": "Cooling plant incomer breaker failed to operate"
+            },
+            {
+             "input": 20,
+             "output": "Cooling plant generator breaker breaker tripped"
+            },
+            {
+             "input": 21,
+             "output": "Cooling plant generator breaker breaker failed to operate"
+            },
+            {
+             "input": 22,
+             "output": "Building services transformer feeder breaker tripped"
+            },
+            {
+             "input": 23,
+             "output": "Building services transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 24,
+             "output": "Building services incomer breaker tripped"
+            },
+            {
+             "input": 25,
+             "output": "Building services incomer breaker failed to operate"
+            },
+            {
+             "input": 26,
+             "output": "Building services generator breaker breaker tripped"
+            },
+            {
+             "input": 27,
+             "output": "Building services generator breaker breaker failed to operate"
+            },
+            {
+             "input": 28,
+             "output": "Chiller feeder breaker tripped"
+            },
+            {
+             "input": 29,
+             "output": "Chiller feeder breaker failed to operate"
+            },
+            {
+             "input": 30,
+             "output": "Data hall transformer overload"
+            },
+            {
+             "input": 31,
+             "output": "Cooling plant transformer overload"
+            },
+            {
+             "input": 32,
+             "output": "Building services transformer overload"
+            },
+            {
+             "input": 33,
+             "output": "Leak detected in the data hall"
+            },
+            {
+             "input": 34,
+             "output": "Data hall generator emergency stop"
+            },
+            {
+             "input": 35,
+             "output": "Data hall generator failed to start"
+            },
+            {
+             "input": 36,
+             "output": "Data hall generator stopped unexpectedly"
+            },
+            {
+             "input": 37,
+             "output": "Data hall generator out of service"
+            },
+            {
+             "input": 38,
+             "output": "Data hall generator fuel low"
+            },
+            {
+             "input": 39,
+             "output": "Cooling plant generator emergency stop"
+            },
+            {
+             "input": 40,
+             "output": "Cooling plant generator failed to start"
+            },
+            {
+             "input": 41,
+             "output": "Cooling plant generator stopped unexpectedly"
+            },
+            {
+             "input": 42,
+             "output": "Cooling plant generator out of service"
+            },
+            {
+             "input": 43,
+             "output": "Cooling plant generator fuel low"
+            },
+            {
+             "input": 44,
+             "output": "Building services generator emergency stop"
+            },
+            {
+             "input": 45,
+             "output": "Building services generator failed to start"
+            },
+            {
+             "input": 46,
+             "output": "Building services generator stopped unexpectedly"
+            },
+            {
+             "input": 47,
+             "output": "Building services generator out of service"
+            },
+            {
+             "input": 48,
+             "output": "Building services generator fuel low"
+            },
+            {
+             "input": 49,
+             "output": "Primary pumps fault contact"
+            },
+            {
+             "input": 50,
+             "output": "Primary pumps failed to start"
+            },
+            {
+             "input": 51,
+             "output": "Primary pumps stopped unexpectedly"
+            },
+            {
+             "input": 52,
+             "output": "Chillers fault contact"
+            },
+            {
+             "input": 53,
+             "output": "Chillers failed to start"
+            },
+            {
+             "input": 54,
+             "output": "Chillers stopped unexpectedly"
+            },
+            {
+             "input": 55,
+             "output": "Secondary pumps fault contact"
+            },
+            {
+             "input": 56,
+             "output": "Secondary pumps failed to start"
+            },
+            {
+             "input": 57,
+             "output": "Secondary pumps stopped unexpectedly"
+            },
+            {
+             "input": 58,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 59,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 60,
+             "output": "Data hall transformer load, percent: sensor failed"
+            },
+            {
+             "input": 61,
+             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 62,
+             "output": "Data hall generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 63,
+             "output": "Cooling plant transformer load, percent: sensor failed"
+            },
+            {
+             "input": 64,
+             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 65,
+             "output": "Cooling plant generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 66,
+             "output": "Building services transformer load, percent: sensor failed"
+            },
+            {
+             "input": 67,
+             "output": "Building services transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 68,
+             "output": "Building services generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 69,
+             "output": "Main battery charge, percent: sensor failed"
+            },
+            {
+             "input": 70,
+             "output": "Cooling UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 71,
+             "output": "Services UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 72,
+             "output": "Thermal storage charge, percent: sensor failed"
+            },
+            {
+             "input": 73,
+             "output": "Data hall temperature sensor A, degrees C: sensor failed"
+            },
+            {
+             "input": 74,
+             "output": "Data hall temperature sensor B, degrees C: sensor failed"
+            },
+            {
+             "input": 75,
+             "output": "Data hall cooling demand, percent of design: sensor failed"
+            },
+            {
+             "input": 76,
+             "output": "Data hall sensors disagree"
+            },
+            {
+             "input": 77,
+             "output": "Data hall transformer winding hot"
+            },
+            {
+             "input": 78,
+             "output": "Data hall switchboard has no voltage"
+            },
+            {
+             "input": 79,
+             "output": "Data hall changeover failed"
+            },
+            {
+             "input": 80,
+             "output": "Data hall utility and generator breakers closed together"
+            },
+            {
+             "input": 81,
+             "output": "Cooling plant transformer winding hot"
+            },
+            {
+             "input": 82,
+             "output": "Cooling plant switchboard has no voltage"
+            },
+            {
+             "input": 83,
+             "output": "Cooling plant changeover failed"
+            },
+            {
+             "input": 84,
+             "output": "Cooling plant utility and generator breakers closed together"
+            },
+            {
+             "input": 85,
+             "output": "Building services transformer winding hot"
+            },
+            {
+             "input": 86,
+             "output": "Building services switchboard has no voltage"
+            },
+            {
+             "input": 87,
+             "output": "Building services changeover failed"
+            },
+            {
+             "input": 88,
+             "output": "Building services utility and generator breakers closed together"
+            },
+            {
+             "input": 89,
+             "output": "Main battery on battery"
+            },
+            {
+             "input": 90,
+             "output": "Main battery charge low"
+            },
+            {
+             "input": 91,
+             "output": "Cooling UPS on battery"
+            },
+            {
+             "input": 92,
+             "output": "Cooling UPS charge low"
+            },
+            {
+             "input": 93,
+             "output": "Services UPS on battery"
+            },
+            {
+             "input": 94,
+             "output": "Services UPS charge low"
+            },
+            {
+             "input": 95,
+             "output": "Primary pumps not running"
+            },
+            {
+             "input": 96,
+             "output": "Chillers not running"
+            },
+            {
+             "input": 97,
+             "output": "Secondary pumps not running"
+            },
+            {
+             "input": 98,
+             "output": "Thermal storage discharging"
+            },
+            {
+             "input": 99,
+             "output": "Thermal storage used up"
+            },
+            {
+             "input": 100,
+             "output": "Data hall above 27 degrees C"
+            },
+            {
+             "input": 101,
+             "output": "Data hall above 32 degrees C"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c282"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "stretch"
+     },
+     "wrap": "wrap"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "children": [
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c250"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c249"
+        },
+        "props": {
+         "text": "Machines",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c239"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c238"
+          },
+          "props": {
+           "text": "Primary pumps",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c237"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"◇ NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"▲ FAULT\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"RUNNING\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"■ STARTING\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"■ WAITING\", \"STOPPED\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c242"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c241"
+          },
+          "props": {
+           "text": "Chillers",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c240"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ FAULT\", if({[default]PLC/CH/MTR_CH/Running}, \"RUNNING\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ STARTING\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ WAITING\", \"STOPPED\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c245"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c244"
+          },
+          "props": {
+           "text": "Secondary pumps",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c243"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"◇ NO DATA\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"▲ FAULT\", if({[default]PLC/SECP/MTR_SECP/Running}, \"RUNNING\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"■ STARTING\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"■ WAITING\", \"STOPPED\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c248"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c247"
+          },
+          "props": {
+           "text": "Chiller feeder",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c246"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"◇ NO DATA\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"▲ TRIPPED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"▲ FAILED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"CLOSED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"pill pill-comm\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"pill pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"pill pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"pill pill-normal\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c259"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c258"
+        },
+        "props": {
+         "text": "Supplies",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c253"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c252"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c251"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"▲ DEAD\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"■ GENERATOR\", \"UTILITY\")))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-warn\", \"pill pill-normal\")))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c257"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c256"
+          },
+          "props": {
+           "text": "Cooling UPS",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c254"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSM/UPSM_SocPct}), numberFormat({[default]PLC/UPSM/UPSM_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c255"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"◇ NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"■ ON BATTERY\", \"ON MAINS\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-warn\", \"pill pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c267"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c266"
+        },
+        "props": {
+         "text": "Chilled water",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c262"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c261"
+          },
+          "props": {
+           "text": "Thermal storage",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c260"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c265"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c264"
+          },
+          "props": {
+           "text": "Capacity",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c263"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ SHORT\", \"ENOUGH\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"pill pill-comm\", if({[default]PLC/CH/CHW_Short}, \"pill pill-fault\", \"pill pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c281"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c280"
+        },
+        "props": {
+         "text": "Data hall",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c270"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c269"
+          },
+          "props": {
+           "text": "Temperature used",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c268"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC}), numberFormat({[default]PLC/HALL/HALL_TempC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c273"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c272"
+          },
+          "props": {
+           "text": "Sensor A",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c271"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempA_C}), numberFormat({[default]PLC/HALL/HALL_TempA_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c276"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c275"
+          },
+          "props": {
+           "text": "Sensor B",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c274"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempB_C}), numberFormat({[default]PLC/HALL/HALL_TempB_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c279"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c278"
+          },
+          "props": {
+           "text": "Cooling demand",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c277"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_LoadPct}), numberFormat({[default]PLC/HALL/HALL_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

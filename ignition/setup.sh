@@ -10,10 +10,10 @@ case "$PLC_SLOT" in ''|*[!0-9]*) echo "PLC_SLOT must be a number" >&2; exit 1;; 
 
 # copy only when the generated files changed, so edits made in the Designer survive a restart
 version=$(cd /seed && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-if [ "$(cat "$data/.epms-setup" 2>/dev/null || true)" != "$version" ]; then
-  rm -rf "$data/projects/epms" "$core/ignition/tag-definition/default/PLC"
+if [ "$(cat "$data/.roottrace-setup" 2>/dev/null || true)" != "$version" ]; then
+  rm -rf "$data/projects/roottrace" "$core/ignition/tag-definition/default/PLC"
   cp -r /seed/. "$data/"
-  echo "$version" > "$data/.epms-setup"
+  echo "$version" > "$data/.roottrace-setup"
   echo "setup copied"
 else
   echo "setup unchanged"

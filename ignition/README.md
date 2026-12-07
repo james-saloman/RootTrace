@@ -17,13 +17,14 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | File | What it is |
 |---|---|
 | `build.mjs` | Writes `gateway/` and checks it |
-| `tags.mjs`, `screens.mjs` | Source: tags and operator screens |
+| `tags.mjs`, `screens.mjs`, `theme.mjs` | Source: tags, operator screens, colours and style classes |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
+| `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |
 | `setup.sh` | Copies `gateway/` into the gateway and sets the controller address |
 
 ## 1. Prepare the controller
-1. Download `plc/out/epms_demo.L5X` from Studio 5000 to the Echo controller and set it to Run.
+1. Download `plc/out/roottrace_demo.L5X` from Studio 5000 to the Echo controller and set it to Run.
 2. Note the controller's **IP address** and **slot number**.
 3. Check that this computer can reach that address: `ping <address>`.
 
@@ -50,11 +51,11 @@ Nothing needs to be created by hand.
 | Controller connection | `plc` (port `44818`) |
 | Tag group, 250 ms | `plc` |
 | Tags, with alarms and history | `PLC` folder in the `default` tag provider |
-| Operator screens, read only | project `epms` |
+| Operator screens, read only | project `roottrace` |
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
-The screens are at http://localhost:8080/data/perspective/client/epms: Overview, Power, Cooling, Alarms, History and Trends.
+The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, History and Trends.
 
 ## 4. Check the values
 `PLC/UA/UA_VoltPct` must show about 100.
@@ -82,7 +83,7 @@ More faults to try are in `plc/out/faults.csv`.
 2. Run `node ignition/build.mjs` from the project folder. It must print `ok`.
 3. Run `docker compose up -d --force-recreate` in `ignition/`.
 
-When the generated files change, step 3 replaces the `epms` project and the `PLC` tags: **Designer edits to them are lost**. Otherwise edits survive a restart.
+When the generated files change, step 3 replaces the `roottrace` project and the `PLC` tags: **Designer edits to them are lost**. Otherwise edits survive a restart.
 
 ## Stop
 ```bash

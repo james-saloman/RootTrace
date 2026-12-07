@@ -8,8 +8,8 @@ A Rockwell Logix project that behaves like a small data-center control system, t
 
 | Folder or file | What it is |
 |---|---|
-| `out/epms_demo.L5X` | The full program |
-| `out/epms_smoke.L5X` | A tiny program for testing import and connection |
+| `out/roottrace_demo.L5X` | The full program |
+| `out/roottrace_smoke.L5X` | A tiny program for testing import and connection |
 | `out/walkthrough.html` | Visual page: step through the program's reaction to each fault |
 | `out/tags.csv` | Tags with component and kind (input, output, command, value, device) |
 | `out/alarms.csv` | Alarm codes with component, class (cause or symptom) and priority |

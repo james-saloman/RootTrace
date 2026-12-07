@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
+import {THEME_NAME,THEME_FILES,CLASSES,HOVER} from './theme.mjs';
+import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
 rmSync(ROOT,{recursive:true,force:true});
@@ -52,8 +54,8 @@ const folder=(node,dir)=>{const {_tags,...children}=node;
 folder(TREE.PLC,'config/resources/core/ignition/tag-definition/default/PLC/');
 
 /* ---------- operator screens ---------- */
-out('projects/epms/project.json',{title:'Datacenter demo',description:'Operator screens for the demonstration PLC. Read only.',parent:'',enabled:true,inheritable:false});
-const PERSPECTIVE='projects/epms/com.inductiveautomation.perspective/';
+out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. Read only.',parent:'',enabled:true,inheritable:false});
+const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
@@ -63,7 +65,22 @@ for(const [name,root,[width,height]] of views){
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);
 out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
 
+/* ---------- theme and style classes (docs/DESIGN.md 9) ---------- */
+{const dir=`config/resources/core/com.inductiveautomation.perspective/themes/${THEME_NAME}/`;
+ for(const [file,body] of Object.entries(THEME_FILES)){const url=new URL(dir+file,ROOT);mkdirSync(new URL('./',url),{recursive:true});
+  writeFileSync(url,typeof body==='string'?body:JSON.stringify(body,null,1)+'\n')}
+ out(dir+'resource.json',meta('G',Object.keys(THEME_FILES),{uuid:uuid('theme/'+THEME_NAME)}))}
+for(const [name,declarations] of Object.entries(CLASSES)){
+ out(`${PERSPECTIVE}style-classes/${name}/style.json`,{base:{style:declarations},...(HOVER[name]?{variants:[{pseudo:'hover',style:HOVER[name]}]}:{})});
+ out(`${PERSPECTIVE}style-classes/${name}/resource.json`,meta('G',['style.json']))}
+out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME},custom:{}});
+out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
+
 /* ---------- checks ---------- */
+{const screens=readFileSync(new URL('screens.mjs',import.meta.url),'utf8');
+ assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(screens),'screens.mjs has a hex colour: use a style class from theme.mjs');
+ const names=new Set([...JSON.stringify(views).matchAll(/classes\\?":\\?"([^"\\]*)|"pill ([a-z-]+)/g)].flatMap(m=>(m[1]??'pill '+m[2]).split(' ')));
+ for(const c of names)assert.ok(CLASSES[c],'a screen uses a style class that theme.mjs does not define: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);

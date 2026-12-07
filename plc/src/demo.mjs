@@ -272,7 +272,7 @@ ${raw('HALL_Load','P_HallLoad',0,300)}
 I_LDS_Leak := Sim_Leak;`)}
 END_IF;`;
 
-export const DEMO={name:'epms_demo',tags,types:UDTS,aois:AOIS,programs:[
+export const DEMO={name:'roottrace_demo',tags,types:UDTS,aois:AOIS,programs:[
  {name:'P_Sim',main:'Plant',routines:[{name:'Plant',st:plant}]},
  {name:'P_Control',main:'Main',routines:[
   {name:'Main',rungs:Object.keys(ladder).map(n=>['Run '+n,`JSR(${n},0);`])},

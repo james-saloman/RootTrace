@@ -1,0 +1,56 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 800
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "column",
+   "style": {
+    "gap": "8px",
+    "classes": "page",
+    "overflow": "auto"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c291"
+    },
+    "props": {
+     "text": "Alarm history (stored in the database)",
+     "style": {
+      "classes": "text-heading"
+     }
+    },
+    "position": {
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.display.alarmjournaltable",
+    "meta": {
+     "name": "c292"
+    },
+    "props": {
+     "name": "journal",
+     "refreshRate": 5000
+    },
+    "position": {
+     "basis": "600px",
+     "grow": 1,
+     "shrink": 0
+    }
+   }
+  ]
+ }
+}
