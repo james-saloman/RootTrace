@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {DEMO,ALARMS,SIMS,AOIS} from './demo.mjs';
 import {load,parse} from './interp.mjs';
 
-const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps']];
+const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps'],['CDU','Coolant distribution unit'],['CAHU','Room air handler'],['FWU','Fan wall'],['AHU','Electrical room air handler']];
 const STEPS={0:'on utility',10:'waiting for the generator',20:'opening the incomer',30:'closing the generator breaker',40:'on generator',45:'dropping the generator',50:'opening the generator breaker',60:'closing the incomer',90:'locked out'};
 const STATES={0:'stopped',1:'start delay',2:'cranking',3:'resting between cranks',4:'warming up',5:'ready',6:'cooling down'};
 // the routines in the order the controller runs them, with the question each one answers
@@ -88,7 +88,7 @@ function record(id,title,seconds,plan){
 const LOSS={Sim_UA_Loss:1,Sim_UB_Loss:1},BACK={Sim_UA_Loss:0,Sim_UB_Loss:0};
 const scenarios=[record('story','Both utilities fail, then return',130,{0:[LOSS,'both utility supplies fail'],45:[BACK,'both utility supplies return']})];
 for(const f of SIMS){
- const slow=/CHWP|CH_|SECP|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
+ const slow=/CHWP|CH_|SECP|CDU|CAHU|FWU|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
  const plan=f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
  scenarios.push(record(f.name,text+(f.outage||f.late?' (during a utility failure)':''),slow,plan))}
 

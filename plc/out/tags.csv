@@ -118,6 +118,9 @@ HALL_TempB_C,REAL,value,HALL,"Data hall temperature sensor B, degrees C"
 I_HALL_Load_Raw,REAL,input,HALL,"Data hall cooling demand, percent of design, 4-20 mA"
 AI_HALL_Load,A_Analog,device,HALL,"Data hall cooling demand, percent of design"
 HALL_LoadPct,REAL,value,HALL,"Data hall cooling demand, percent of design"
+I_HALL_Rh_Raw,REAL,input,HALL,"Data hall relative humidity, percent, 4-20 mA"
+AI_HALL_Rh,A_Analog,device,HALL,"Data hall relative humidity, percent"
+HALL_RhPct,REAL,value,HALL,"Data hall relative humidity, percent"
 UPSIN_Ok,BOOL,value,UPSIN,At least one utility is healthy
 UA_Ok,BOOL,value,UA,Utility voltage healthy
 UB_Ok,BOOL,value,UB,Utility voltage healthy
@@ -163,6 +166,22 @@ I_SECP_Running,BOOL,input,SECP,Secondary pumps running feedback
 I_SECP_Fault,BOOL,input,SECP,Secondary pumps fault contact
 O_SECP_Run,BOOL,output,SECP,Secondary pumps run output
 MTR_SECP,A_Motor,device,SECP,Secondary pumps
+I_CDU_Running,BOOL,input,CDU,Coolant distribution unit running feedback
+I_CDU_Fault,BOOL,input,CDU,Coolant distribution unit fault contact
+O_CDU_Run,BOOL,output,CDU,Coolant distribution unit run output
+MTR_CDU,A_Motor,device,CDU,Coolant distribution unit
+I_CAHU_Running,BOOL,input,CAHU,Room air handler running feedback
+I_CAHU_Fault,BOOL,input,CAHU,Room air handler fault contact
+O_CAHU_Run,BOOL,output,CAHU,Room air handler run output
+MTR_CAHU,A_Motor,device,CAHU,Room air handler
+I_FWU_Running,BOOL,input,FWU,Fan wall running feedback
+I_FWU_Fault,BOOL,input,FWU,Fan wall fault contact
+O_FWU_Run,BOOL,output,FWU,Fan wall run output
+MTR_FWU,A_Motor,device,FWU,Fan wall
+I_AHU_Running,BOOL,input,AHU,Electrical room air handler running feedback
+I_AHU_Fault,BOOL,input,AHU,Electrical room air handler fault contact
+O_AHU_Run,BOOL,output,AHU,Electrical room air handler run output
+MTR_AHU,A_Motor,device,AHU,Electrical room air handler
 I_BATT_OnBattery,BOOL,input,BATT,Main battery discharging
 I_UPSM_OnBattery,BOOL,input,UPSM,Cooling UPS discharging
 I_UPSS_OnBattery,BOOL,input,UPSS,Services UPS discharging
@@ -233,6 +252,18 @@ AL_CH_FailRun,A_Alarm,device,CH,Chillers stopped unexpectedly
 AL_SECP_Fault,A_Alarm,device,SECP,Secondary pumps fault contact
 AL_SECP_FailStart,A_Alarm,device,SECP,Secondary pumps failed to start
 AL_SECP_FailRun,A_Alarm,device,SECP,Secondary pumps stopped unexpectedly
+AL_CDU_Fault,A_Alarm,device,CDU,Coolant distribution unit fault contact
+AL_CDU_FailStart,A_Alarm,device,CDU,Coolant distribution unit failed to start
+AL_CDU_FailRun,A_Alarm,device,CDU,Coolant distribution unit stopped unexpectedly
+AL_CAHU_Fault,A_Alarm,device,CAHU,Room air handler fault contact
+AL_CAHU_FailStart,A_Alarm,device,CAHU,Room air handler failed to start
+AL_CAHU_FailRun,A_Alarm,device,CAHU,Room air handler stopped unexpectedly
+AL_FWU_Fault,A_Alarm,device,FWU,Fan wall fault contact
+AL_FWU_FailStart,A_Alarm,device,FWU,Fan wall failed to start
+AL_FWU_FailRun,A_Alarm,device,FWU,Fan wall stopped unexpectedly
+AL_AHU_Fault,A_Alarm,device,AHU,Electrical room air handler fault contact
+AL_AHU_FailStart,A_Alarm,device,AHU,Electrical room air handler failed to start
+AL_AHU_FailRun,A_Alarm,device,AHU,Electrical room air handler stopped unexpectedly
 AL_UA_Volt_Sensor,A_Alarm,device,UA,"Utility voltage, percent: sensor failed"
 AL_UB_Volt_Sensor,A_Alarm,device,UB,"Utility voltage, percent: sensor failed"
 AL_TXI_Load_Sensor,A_Alarm,device,TXI,"Data hall transformer load, percent: sensor failed"
@@ -251,7 +282,9 @@ AL_TES_Level_Sensor,A_Alarm,device,TES,"Thermal storage charge, percent: sensor 
 AL_HALL_TempA_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor A, degrees C: sensor failed"
 AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degrees C: sensor failed"
 AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
+AL_HALL_Rh_Sensor,A_Alarm,device,HALL,"Data hall relative humidity, percent: sensor failed"
 AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree
+AL_HALL_RhHigh,A_Alarm,device,HALL,Data hall humidity above 60 percent
 AL_TXI_WindingHigh,A_Alarm,device,TXI,Data hall transformer winding hot
 AL_SWBI_Dead,A_Alarm,device,SWBI,Data hall switchboard has no voltage
 AL_SWBI_Transfer,A_Alarm,device,SWBI,Data hall changeover failed
@@ -273,6 +306,10 @@ AL_UPSS_Low,A_Alarm,device,UPSS,Services UPS charge low
 AL_CHWP_Stopped,A_Alarm,device,CHWP,Primary pumps not running
 AL_CH_Stopped,A_Alarm,device,CH,Chillers not running
 AL_SECP_Stopped,A_Alarm,device,SECP,Secondary pumps not running
+AL_CDU_Stopped,A_Alarm,device,CDU,Coolant distribution unit not running
+AL_CAHU_Stopped,A_Alarm,device,CAHU,Room air handler not running
+AL_FWU_Stopped,A_Alarm,device,FWU,Fan wall not running
+AL_AHU_Stopped,A_Alarm,device,AHU,Electrical room air handler not running
 AL_TES_Discharging,A_Alarm,device,TES,Thermal storage discharging
 AL_TES_Empty,A_Alarm,device,TES,Thermal storage used up
 AL_HALL_TempHigh,A_Alarm,device,HALL,Data hall above 27 degrees C

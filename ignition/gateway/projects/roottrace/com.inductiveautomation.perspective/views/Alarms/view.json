@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c279"
+     "name": "c311"
     },
     "props": {
      "direction": "row",
@@ -41,7 +41,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c276"
+       "name": "c308"
       },
       "props": {
        "text": "",
@@ -75,7 +75,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c277"
+       "name": "c309"
       },
       "props": {
        "text": "First cause:",
@@ -90,7 +90,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c278"
+       "name": "c310"
       },
       "props": {
        "text": "",
@@ -351,178 +351,250 @@
             },
             {
              "input": 58,
-             "output": "Utility voltage, percent: sensor failed"
+             "output": "Coolant distribution unit fault contact"
             },
             {
              "input": 59,
-             "output": "Utility voltage, percent: sensor failed"
+             "output": "Coolant distribution unit failed to start"
             },
             {
              "input": 60,
-             "output": "Data hall transformer load, percent: sensor failed"
+             "output": "Coolant distribution unit stopped unexpectedly"
             },
             {
              "input": 61,
-             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
+             "output": "Room air handler fault contact"
             },
             {
              "input": 62,
-             "output": "Data hall generator fuel, percent: sensor failed"
+             "output": "Room air handler failed to start"
             },
             {
              "input": 63,
-             "output": "Cooling plant transformer load, percent: sensor failed"
+             "output": "Room air handler stopped unexpectedly"
             },
             {
              "input": 64,
-             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
+             "output": "Fan wall fault contact"
             },
             {
              "input": 65,
-             "output": "Cooling plant generator fuel, percent: sensor failed"
+             "output": "Fan wall failed to start"
             },
             {
              "input": 66,
-             "output": "Building services transformer load, percent: sensor failed"
+             "output": "Fan wall stopped unexpectedly"
             },
             {
              "input": 67,
-             "output": "Building services transformer winding temperature, degrees C: sensor failed"
+             "output": "Electrical room air handler fault contact"
             },
             {
              "input": 68,
-             "output": "Building services generator fuel, percent: sensor failed"
+             "output": "Electrical room air handler failed to start"
             },
             {
              "input": 69,
-             "output": "Main battery charge, percent: sensor failed"
+             "output": "Electrical room air handler stopped unexpectedly"
             },
             {
              "input": 70,
-             "output": "Cooling UPS charge, percent: sensor failed"
+             "output": "Utility voltage, percent: sensor failed"
             },
             {
              "input": 71,
-             "output": "Services UPS charge, percent: sensor failed"
+             "output": "Utility voltage, percent: sensor failed"
             },
             {
              "input": 72,
-             "output": "Thermal storage charge, percent: sensor failed"
+             "output": "Data hall transformer load, percent: sensor failed"
             },
             {
              "input": 73,
-             "output": "Data hall temperature sensor A, degrees C: sensor failed"
+             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
             },
             {
              "input": 74,
-             "output": "Data hall temperature sensor B, degrees C: sensor failed"
+             "output": "Data hall generator fuel, percent: sensor failed"
             },
             {
              "input": 75,
-             "output": "Data hall cooling demand, percent of design: sensor failed"
+             "output": "Cooling plant transformer load, percent: sensor failed"
             },
             {
              "input": 76,
-             "output": "Data hall sensors disagree"
+             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
             },
             {
              "input": 77,
-             "output": "Data hall transformer winding hot"
+             "output": "Cooling plant generator fuel, percent: sensor failed"
             },
             {
              "input": 78,
-             "output": "Data hall switchboard has no voltage"
+             "output": "Building services transformer load, percent: sensor failed"
             },
             {
              "input": 79,
-             "output": "Data hall changeover failed"
+             "output": "Building services transformer winding temperature, degrees C: sensor failed"
             },
             {
              "input": 80,
-             "output": "Data hall utility and generator breakers closed together"
+             "output": "Building services generator fuel, percent: sensor failed"
             },
             {
              "input": 81,
-             "output": "Cooling plant transformer winding hot"
+             "output": "Main battery charge, percent: sensor failed"
             },
             {
              "input": 82,
-             "output": "Cooling plant switchboard has no voltage"
+             "output": "Cooling UPS charge, percent: sensor failed"
             },
             {
              "input": 83,
-             "output": "Cooling plant changeover failed"
+             "output": "Services UPS charge, percent: sensor failed"
             },
             {
              "input": 84,
-             "output": "Cooling plant utility and generator breakers closed together"
+             "output": "Thermal storage charge, percent: sensor failed"
             },
             {
              "input": 85,
-             "output": "Building services transformer winding hot"
+             "output": "Data hall temperature sensor A, degrees C: sensor failed"
             },
             {
              "input": 86,
-             "output": "Building services switchboard has no voltage"
+             "output": "Data hall temperature sensor B, degrees C: sensor failed"
             },
             {
              "input": 87,
-             "output": "Building services changeover failed"
+             "output": "Data hall cooling demand, percent of design: sensor failed"
             },
             {
              "input": 88,
-             "output": "Building services utility and generator breakers closed together"
+             "output": "Data hall relative humidity, percent: sensor failed"
             },
             {
              "input": 89,
-             "output": "Main battery on battery"
+             "output": "Data hall sensors disagree"
             },
             {
              "input": 90,
-             "output": "Main battery charge low"
+             "output": "Data hall humidity above 60 percent"
             },
             {
              "input": 91,
-             "output": "Cooling UPS on battery"
+             "output": "Data hall transformer winding hot"
             },
             {
              "input": 92,
-             "output": "Cooling UPS charge low"
+             "output": "Data hall switchboard has no voltage"
             },
             {
              "input": 93,
-             "output": "Services UPS on battery"
+             "output": "Data hall changeover failed"
             },
             {
              "input": 94,
-             "output": "Services UPS charge low"
+             "output": "Data hall utility and generator breakers closed together"
             },
             {
              "input": 95,
-             "output": "Primary pumps not running"
+             "output": "Cooling plant transformer winding hot"
             },
             {
              "input": 96,
-             "output": "Chillers not running"
+             "output": "Cooling plant switchboard has no voltage"
             },
             {
              "input": 97,
-             "output": "Secondary pumps not running"
+             "output": "Cooling plant changeover failed"
             },
             {
              "input": 98,
-             "output": "Thermal storage discharging"
+             "output": "Cooling plant utility and generator breakers closed together"
             },
             {
              "input": 99,
-             "output": "Thermal storage used up"
+             "output": "Building services transformer winding hot"
             },
             {
              "input": 100,
-             "output": "Data hall above 27 degrees C"
+             "output": "Building services switchboard has no voltage"
             },
             {
              "input": 101,
+             "output": "Building services changeover failed"
+            },
+            {
+             "input": 102,
+             "output": "Building services utility and generator breakers closed together"
+            },
+            {
+             "input": 103,
+             "output": "Main battery on battery"
+            },
+            {
+             "input": 104,
+             "output": "Main battery charge low"
+            },
+            {
+             "input": 105,
+             "output": "Cooling UPS on battery"
+            },
+            {
+             "input": 106,
+             "output": "Cooling UPS charge low"
+            },
+            {
+             "input": 107,
+             "output": "Services UPS on battery"
+            },
+            {
+             "input": 108,
+             "output": "Services UPS charge low"
+            },
+            {
+             "input": 109,
+             "output": "Primary pumps not running"
+            },
+            {
+             "input": 110,
+             "output": "Chillers not running"
+            },
+            {
+             "input": 111,
+             "output": "Secondary pumps not running"
+            },
+            {
+             "input": 112,
+             "output": "Coolant distribution unit not running"
+            },
+            {
+             "input": 113,
+             "output": "Room air handler not running"
+            },
+            {
+             "input": 114,
+             "output": "Fan wall not running"
+            },
+            {
+             "input": 115,
+             "output": "Electrical room air handler not running"
+            },
+            {
+             "input": 116,
+             "output": "Thermal storage discharging"
+            },
+            {
+             "input": 117,
+             "output": "Thermal storage used up"
+            },
+            {
+             "input": 118,
+             "output": "Data hall above 27 degrees C"
+            },
+            {
+             "input": 119,
              "output": "Data hall above 32 degrees C"
             }
            ]
@@ -537,7 +609,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c280"
+     "name": "c312"
     },
     "props": {
      "text": "Active alarms",
@@ -552,7 +624,7 @@
    {
     "type": "ia.display.alarmstatustable",
     "meta": {
-     "name": "c281"
+     "name": "c313"
     },
     "props": {
      "refreshRate": 1000,

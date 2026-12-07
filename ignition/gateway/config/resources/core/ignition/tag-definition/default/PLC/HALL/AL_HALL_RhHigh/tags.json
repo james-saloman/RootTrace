@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_RhHigh.Active",
+  "documentation": "Data hall humidity above 60 percent: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "alarms": [
+   {
+    "name": "HALL_RhHigh",
+    "label": "Data hall humidity above 60 percent",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_RhHigh.Unacked",
+  "documentation": "Data hall humidity above 60 percent: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_RhHigh.NewAlm",
+  "documentation": "Data hall humidity above 60 percent: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]
