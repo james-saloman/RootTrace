@@ -1,0 +1,3979 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 800
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "column",
+   "style": {
+    "gap": "8px",
+    "padding": "12px",
+    "overflow": "auto"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c93"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "center",
+      "padding": "8px 12px",
+      "border": "1px solid #bdbdbd",
+      "borderRadius": "8px"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "children": [
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c90"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "color": "#ffffff",
+        "fontWeight": "bold",
+        "borderRadius": "4px",
+        "padding": "2px 8px",
+        "textAlign": "center",
+        "minWidth": "110px"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "130px"
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"NO DATA\", \"PLC DATA OK\")"
+         }
+        }
+       },
+       "props.style.backgroundColor": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"#6d6d6d\", \"#1b5e20\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c91"
+      },
+      "props": {
+       "text": "First cause:",
+       "style": {
+        "fontWeight": "bold"
+       }
+      },
+      "position": {
+       "shrink": 0
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c92"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "fontSize": "16px"
+       }
+      },
+      "position": {
+       "grow": 1,
+       "shrink": 1
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "tag",
+         "config": {
+          "mode": "direct",
+          "tagPath": "[default]PLC/Site/FO_Code"
+         },
+         "transforms": [
+          {
+           "type": "map",
+           "inputType": "scalar",
+           "outputType": "scalar",
+           "fallback": "No data from the PLC",
+           "mappings": [
+            {
+             "input": 0,
+             "output": "None recorded"
+            },
+            {
+             "input": 1,
+             "output": "Power relay gateway communication lost"
+            },
+            {
+             "input": 2,
+             "output": "Cooling controller gateway communication lost"
+            },
+            {
+             "input": 3,
+             "output": "UPS gateway communication lost"
+            },
+            {
+             "input": 4,
+             "output": "Utility A lost"
+            },
+            {
+             "input": 5,
+             "output": "Utility B lost"
+            },
+            {
+             "input": 6,
+             "output": "Battery UPS output breaker tripped"
+            },
+            {
+             "input": 7,
+             "output": "Battery UPS output breaker failed to operate"
+            },
+            {
+             "input": 8,
+             "output": "Battery UPS bypass breaker tripped"
+            },
+            {
+             "input": 9,
+             "output": "Battery UPS bypass breaker failed to operate"
+            },
+            {
+             "input": 10,
+             "output": "Data hall transformer feeder breaker tripped"
+            },
+            {
+             "input": 11,
+             "output": "Data hall transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 12,
+             "output": "Data hall incomer breaker tripped"
+            },
+            {
+             "input": 13,
+             "output": "Data hall incomer breaker failed to operate"
+            },
+            {
+             "input": 14,
+             "output": "Data hall generator breaker breaker tripped"
+            },
+            {
+             "input": 15,
+             "output": "Data hall generator breaker breaker failed to operate"
+            },
+            {
+             "input": 16,
+             "output": "Cooling plant transformer feeder breaker tripped"
+            },
+            {
+             "input": 17,
+             "output": "Cooling plant transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 18,
+             "output": "Cooling plant incomer breaker tripped"
+            },
+            {
+             "input": 19,
+             "output": "Cooling plant incomer breaker failed to operate"
+            },
+            {
+             "input": 20,
+             "output": "Cooling plant generator breaker breaker tripped"
+            },
+            {
+             "input": 21,
+             "output": "Cooling plant generator breaker breaker failed to operate"
+            },
+            {
+             "input": 22,
+             "output": "Building services transformer feeder breaker tripped"
+            },
+            {
+             "input": 23,
+             "output": "Building services transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 24,
+             "output": "Building services incomer breaker tripped"
+            },
+            {
+             "input": 25,
+             "output": "Building services incomer breaker failed to operate"
+            },
+            {
+             "input": 26,
+             "output": "Building services generator breaker breaker tripped"
+            },
+            {
+             "input": 27,
+             "output": "Building services generator breaker breaker failed to operate"
+            },
+            {
+             "input": 28,
+             "output": "Chiller feeder breaker tripped"
+            },
+            {
+             "input": 29,
+             "output": "Chiller feeder breaker failed to operate"
+            },
+            {
+             "input": 30,
+             "output": "Data hall transformer overload"
+            },
+            {
+             "input": 31,
+             "output": "Cooling plant transformer overload"
+            },
+            {
+             "input": 32,
+             "output": "Building services transformer overload"
+            },
+            {
+             "input": 33,
+             "output": "Leak detected in the data hall"
+            },
+            {
+             "input": 34,
+             "output": "Data hall generator emergency stop"
+            },
+            {
+             "input": 35,
+             "output": "Data hall generator failed to start"
+            },
+            {
+             "input": 36,
+             "output": "Data hall generator stopped unexpectedly"
+            },
+            {
+             "input": 37,
+             "output": "Data hall generator out of service"
+            },
+            {
+             "input": 38,
+             "output": "Data hall generator fuel low"
+            },
+            {
+             "input": 39,
+             "output": "Cooling plant generator emergency stop"
+            },
+            {
+             "input": 40,
+             "output": "Cooling plant generator failed to start"
+            },
+            {
+             "input": 41,
+             "output": "Cooling plant generator stopped unexpectedly"
+            },
+            {
+             "input": 42,
+             "output": "Cooling plant generator out of service"
+            },
+            {
+             "input": 43,
+             "output": "Cooling plant generator fuel low"
+            },
+            {
+             "input": 44,
+             "output": "Building services generator emergency stop"
+            },
+            {
+             "input": 45,
+             "output": "Building services generator failed to start"
+            },
+            {
+             "input": 46,
+             "output": "Building services generator stopped unexpectedly"
+            },
+            {
+             "input": 47,
+             "output": "Building services generator out of service"
+            },
+            {
+             "input": 48,
+             "output": "Building services generator fuel low"
+            },
+            {
+             "input": 49,
+             "output": "Primary pumps fault contact"
+            },
+            {
+             "input": 50,
+             "output": "Primary pumps failed to start"
+            },
+            {
+             "input": 51,
+             "output": "Primary pumps stopped unexpectedly"
+            },
+            {
+             "input": 52,
+             "output": "Chillers fault contact"
+            },
+            {
+             "input": 53,
+             "output": "Chillers failed to start"
+            },
+            {
+             "input": 54,
+             "output": "Chillers stopped unexpectedly"
+            },
+            {
+             "input": 55,
+             "output": "Secondary pumps fault contact"
+            },
+            {
+             "input": 56,
+             "output": "Secondary pumps failed to start"
+            },
+            {
+             "input": 57,
+             "output": "Secondary pumps stopped unexpectedly"
+            },
+            {
+             "input": 58,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 59,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 60,
+             "output": "Data hall transformer load, percent: sensor failed"
+            },
+            {
+             "input": 61,
+             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 62,
+             "output": "Data hall generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 63,
+             "output": "Cooling plant transformer load, percent: sensor failed"
+            },
+            {
+             "input": 64,
+             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 65,
+             "output": "Cooling plant generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 66,
+             "output": "Building services transformer load, percent: sensor failed"
+            },
+            {
+             "input": 67,
+             "output": "Building services transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 68,
+             "output": "Building services generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 69,
+             "output": "Main battery charge, percent: sensor failed"
+            },
+            {
+             "input": 70,
+             "output": "Cooling UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 71,
+             "output": "Services UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 72,
+             "output": "Thermal storage charge, percent: sensor failed"
+            },
+            {
+             "input": 73,
+             "output": "Data hall temperature sensor A, degrees C: sensor failed"
+            },
+            {
+             "input": 74,
+             "output": "Data hall temperature sensor B, degrees C: sensor failed"
+            },
+            {
+             "input": 75,
+             "output": "Data hall cooling demand, percent of design: sensor failed"
+            },
+            {
+             "input": 76,
+             "output": "Data hall sensors disagree"
+            },
+            {
+             "input": 77,
+             "output": "Data hall transformer winding hot"
+            },
+            {
+             "input": 78,
+             "output": "Data hall switchboard has no voltage"
+            },
+            {
+             "input": 79,
+             "output": "Data hall changeover failed"
+            },
+            {
+             "input": 80,
+             "output": "Data hall utility and generator breakers closed together"
+            },
+            {
+             "input": 81,
+             "output": "Cooling plant transformer winding hot"
+            },
+            {
+             "input": 82,
+             "output": "Cooling plant switchboard has no voltage"
+            },
+            {
+             "input": 83,
+             "output": "Cooling plant changeover failed"
+            },
+            {
+             "input": 84,
+             "output": "Cooling plant utility and generator breakers closed together"
+            },
+            {
+             "input": 85,
+             "output": "Building services transformer winding hot"
+            },
+            {
+             "input": 86,
+             "output": "Building services switchboard has no voltage"
+            },
+            {
+             "input": 87,
+             "output": "Building services changeover failed"
+            },
+            {
+             "input": 88,
+             "output": "Building services utility and generator breakers closed together"
+            },
+            {
+             "input": 89,
+             "output": "Main battery on battery"
+            },
+            {
+             "input": 90,
+             "output": "Main battery charge low"
+            },
+            {
+             "input": 91,
+             "output": "Cooling UPS on battery"
+            },
+            {
+             "input": 92,
+             "output": "Cooling UPS charge low"
+            },
+            {
+             "input": 93,
+             "output": "Services UPS on battery"
+            },
+            {
+             "input": 94,
+             "output": "Services UPS charge low"
+            },
+            {
+             "input": 95,
+             "output": "Primary pumps not running"
+            },
+            {
+             "input": 96,
+             "output": "Chillers not running"
+            },
+            {
+             "input": 97,
+             "output": "Secondary pumps not running"
+            },
+            {
+             "input": 98,
+             "output": "Thermal storage discharging"
+            },
+            {
+             "input": 99,
+             "output": "Thermal storage used up"
+            },
+            {
+             "input": 100,
+             "output": "Data hall above 27 degrees C"
+            },
+            {
+             "input": 101,
+             "output": "Data hall above 32 degrees C"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c231"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "stretch"
+     },
+     "wrap": "wrap"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "children": [
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c103"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c102"
+        },
+        "props": {
+         "text": "Utility",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c97"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c96"
+          },
+          "props": {
+           "text": "Utility A",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c94"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UA/UA_VoltPct}), numberFormat({[default]PLC/UA/UA_VoltPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c95"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"NO DATA\", if({[default]PLC/UA/UA_Ok}, \"HEALTHY\", \"LOST\"))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"#6d6d6d\", if({[default]PLC/UA/UA_Ok}, \"#1b5e20\", \"#b71c1c\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c101"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c100"
+          },
+          "props": {
+           "text": "Utility B",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c98"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UB/UB_VoltPct}), numberFormat({[default]PLC/UB/UB_VoltPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c99"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"NO DATA\", if({[default]PLC/UB/UB_Ok}, \"HEALTHY\", \"LOST\"))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"#6d6d6d\", if({[default]PLC/UB/UB_Ok}, \"#1b5e20\", \"#b71c1c\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c123"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c122"
+        },
+        "props": {
+         "text": "Battery UPS",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c106"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c105"
+          },
+          "props": {
+           "text": "Output breaker",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c104"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"NO DATA\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"TRIPPED\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"FAILED\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"CLOSED\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"#6d6d6d\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"#b71c1c\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"#b71c1c\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"#1b5e20\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c109"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c108"
+          },
+          "props": {
+           "text": "Bypass breaker",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c107"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"NO DATA\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"TRIPPED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"FAILED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"CLOSED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"#6d6d6d\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"#b71c1c\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"#b71c1c\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"#1b5e20\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c113"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c112"
+          },
+          "props": {
+           "text": "Main battery",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c110"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/BATT/BATT_SocPct}), numberFormat({[default]PLC/BATT/BATT_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c111"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"NO DATA\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"ON BATTERY\", \"ON MAINS\"))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"#6d6d6d\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"#8a4b00\", \"#1b5e20\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c117"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c116"
+          },
+          "props": {
+           "text": "Cooling UPS",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c114"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSM/UPSM_SocPct}), numberFormat({[default]PLC/UPSM/UPSM_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c115"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"ON BATTERY\", \"ON MAINS\"))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"#6d6d6d\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"#8a4b00\", \"#1b5e20\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c121"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c120"
+          },
+          "props": {
+           "text": "Services UPS",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c118"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSS/UPSS_SocPct}), numberFormat({[default]PLC/UPSS/UPSS_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c119"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"NO DATA\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"ON BATTERY\", \"ON MAINS\"))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"#6d6d6d\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"#8a4b00\", \"#1b5e20\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c134"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c133"
+        },
+        "props": {
+         "text": "Feeders to transformers",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c126"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c125"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c124"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Tripped}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailClose}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailOpen}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Discrepancy}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsClosed}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsOpen})), \"NO DATA\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Tripped}, \"TRIPPED\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailClose} || {[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailOpen} || {[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Discrepancy}, \"FAILED\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsClosed}, \"CLOSED\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Tripped}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailClose}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailOpen}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Discrepancy}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsClosed}) && isGood({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsOpen})), \"#6d6d6d\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Tripped}, \"#b71c1c\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailClose} || {[default]PLC/RMUI_TXI/BKR_RMUI_TXI/FailOpen} || {[default]PLC/RMUI_TXI/BKR_RMUI_TXI/Discrepancy}, \"#b71c1c\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsClosed}, \"#1b5e20\", if({[default]PLC/RMUI_TXI/BKR_RMUI_TXI/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c129"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c128"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c127"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"NO DATA\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"TRIPPED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"FAILED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"CLOSED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"#6d6d6d\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"#b71c1c\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"#b71c1c\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"#1b5e20\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c132"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c131"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c130"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"NO DATA\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"TRIPPED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"FAILED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"CLOSED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"#6d6d6d\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"#b71c1c\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"#b71c1c\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"#1b5e20\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c154"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c153"
+        },
+        "props": {
+         "text": "Transformers",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c137"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c136"
+          },
+          "props": {
+           "text": "Data hall load",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c135"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXI/TXI_LoadPct}), numberFormat({[default]PLC/TXI/TXI_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c140"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c139"
+          },
+          "props": {
+           "text": "Winding temperature",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c138"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c143"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c142"
+          },
+          "props": {
+           "text": "Cooling plant load",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c141"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXM/TXM_LoadPct}), numberFormat({[default]PLC/TXM/TXM_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c146"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c145"
+          },
+          "props": {
+           "text": "Winding temperature",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c144"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXM/TXM_WindingC}), numberFormat({[default]PLC/TXM/TXM_WindingC}, \"0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c149"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c148"
+          },
+          "props": {
+           "text": "Building services load",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c147"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c152"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c151"
+          },
+          "props": {
+           "text": "Winding temperature",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c150"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c165"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c164"
+        },
+        "props": {
+         "text": "Incomers",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c157"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c156"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c155"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"NO DATA\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"TRIPPED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"FAILED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"CLOSED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"#6d6d6d\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"#b71c1c\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"#b71c1c\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"#1b5e20\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c160"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c159"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c158"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Tripped}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailClose}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailOpen}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Discrepancy}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsClosed}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsOpen})), \"NO DATA\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Tripped}, \"TRIPPED\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailClose} || {[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailOpen} || {[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Discrepancy}, \"FAILED\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsClosed}, \"CLOSED\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Tripped}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailClose}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailOpen}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Discrepancy}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsClosed}) && isGood({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsOpen})), \"#6d6d6d\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Tripped}, \"#b71c1c\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailClose} || {[default]PLC/TXM_SWBM/BKR_TXM_SWBM/FailOpen} || {[default]PLC/TXM_SWBM/BKR_TXM_SWBM/Discrepancy}, \"#b71c1c\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsClosed}, \"#1b5e20\", if({[default]PLC/TXM_SWBM/BKR_TXM_SWBM/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c163"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c162"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c161"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen})), \"NO DATA\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}, \"TRIPPED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}, \"FAILED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}, \"CLOSED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen})), \"#6d6d6d\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}, \"#b71c1c\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}, \"#b71c1c\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}, \"#1b5e20\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c176"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c175"
+        },
+        "props": {
+         "text": "Generator breakers",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c168"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c167"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c166"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"NO DATA\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"TRIPPED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"FAILED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"CLOSED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"#6d6d6d\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"#b71c1c\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"#b71c1c\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"#1b5e20\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c171"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c170"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c169"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"NO DATA\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"TRIPPED\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"FAILED\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"CLOSED\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"#6d6d6d\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"#b71c1c\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"#b71c1c\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"#1b5e20\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c174"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c173"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c172"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"NO DATA\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"TRIPPED\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"FAILED\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"CLOSED\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"OPEN\", \"MOVING\")))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"#6d6d6d\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"#b71c1c\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"#b71c1c\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"#1b5e20\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"#455a64\", \"#8a4b00\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c187"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c186"
+        },
+        "props": {
+         "text": "Switchboards",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c179"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c178"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c177"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"DEAD\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"GENERATOR\", \"UTILITY\")))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"#6d6d6d\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"#b71c1c\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"#8a4b00\", \"#1b5e20\")))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c182"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c181"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c180"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"DEAD\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"GENERATOR\", \"UTILITY\")))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"#6d6d6d\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"#b71c1c\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"#8a4b00\", \"#1b5e20\")))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c185"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c184"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c183"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"DEAD\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"GENERATOR\", \"UTILITY\")))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"#6d6d6d\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"#b71c1c\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"#8a4b00\", \"#1b5e20\")))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c207"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c206"
+        },
+        "props": {
+         "text": "Changeover",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c190"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c189"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c188"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBI/ATS_SWBI/SeqStep"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "On utility"
+                },
+                {
+                 "input": 10,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 20,
+                 "output": "Opening incomer"
+                },
+                {
+                 "input": 30,
+                 "output": "Closing generator breaker"
+                },
+                {
+                 "input": 40,
+                 "output": "On generator"
+                },
+                {
+                 "input": 45,
+                 "output": "Dropping generator"
+                },
+                {
+                 "input": 50,
+                 "output": "Opening generator breaker"
+                },
+                {
+                 "input": 60,
+                 "output": "Closing incomer"
+                },
+                {
+                 "input": 90,
+                 "output": "LOCKED OUT"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c193"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c192"
+          },
+          "props": {
+           "text": "Blocked by",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c191"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBI/ATS_SWBI/BlockReason"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "-"
+                },
+                {
+                 "input": 1,
+                 "output": "Automatic transfer off"
+                },
+                {
+                 "input": 2,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 3,
+                 "output": "Incomer tripped"
+                },
+                {
+                 "input": 4,
+                 "output": "Breaker failed"
+                },
+                {
+                 "input": 5,
+                 "output": "Generator unavailable"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c196"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c195"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c194"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBM/ATS_SWBM/SeqStep"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "On utility"
+                },
+                {
+                 "input": 10,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 20,
+                 "output": "Opening incomer"
+                },
+                {
+                 "input": 30,
+                 "output": "Closing generator breaker"
+                },
+                {
+                 "input": 40,
+                 "output": "On generator"
+                },
+                {
+                 "input": 45,
+                 "output": "Dropping generator"
+                },
+                {
+                 "input": 50,
+                 "output": "Opening generator breaker"
+                },
+                {
+                 "input": 60,
+                 "output": "Closing incomer"
+                },
+                {
+                 "input": 90,
+                 "output": "LOCKED OUT"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c199"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c198"
+          },
+          "props": {
+           "text": "Blocked by",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c197"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBM/ATS_SWBM/BlockReason"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "-"
+                },
+                {
+                 "input": 1,
+                 "output": "Automatic transfer off"
+                },
+                {
+                 "input": 2,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 3,
+                 "output": "Incomer tripped"
+                },
+                {
+                 "input": 4,
+                 "output": "Breaker failed"
+                },
+                {
+                 "input": 5,
+                 "output": "Generator unavailable"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c202"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c201"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c200"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBB/ATS_SWBB/SeqStep"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "On utility"
+                },
+                {
+                 "input": 10,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 20,
+                 "output": "Opening incomer"
+                },
+                {
+                 "input": 30,
+                 "output": "Closing generator breaker"
+                },
+                {
+                 "input": 40,
+                 "output": "On generator"
+                },
+                {
+                 "input": 45,
+                 "output": "Dropping generator"
+                },
+                {
+                 "input": 50,
+                 "output": "Opening generator breaker"
+                },
+                {
+                 "input": 60,
+                 "output": "Closing incomer"
+                },
+                {
+                 "input": 90,
+                 "output": "LOCKED OUT"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c205"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c204"
+          },
+          "props": {
+           "text": "Blocked by",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c203"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/SWBB/ATS_SWBB/BlockReason"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "-"
+                },
+                {
+                 "input": 1,
+                 "output": "Automatic transfer off"
+                },
+                {
+                 "input": 2,
+                 "output": "Waiting for generator"
+                },
+                {
+                 "input": 3,
+                 "output": "Incomer tripped"
+                },
+                {
+                 "input": 4,
+                 "output": "Breaker failed"
+                },
+                {
+                 "input": 5,
+                 "output": "Generator unavailable"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c230"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "border": "1px solid #bdbdbd",
+        "borderRadius": "8px",
+        "padding": "12px"
+       }
+      },
+      "position": {
+       "basis": "360px",
+       "grow": 1,
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c229"
+        },
+        "props": {
+         "text": "Generators",
+         "style": {
+          "fontWeight": "bold",
+          "fontSize": "16px",
+          "borderBottom": "1px solid #9e9e9e",
+          "paddingBottom": "4px"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c211"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c210"
+          },
+          "props": {
+           "text": "Data hall generator",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c208"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/GENI/GEN_GENI/State"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "Stopped"
+                },
+                {
+                 "input": 1,
+                 "output": "Start delay"
+                },
+                {
+                 "input": 2,
+                 "output": "Cranking"
+                },
+                {
+                 "input": 3,
+                 "output": "Resting"
+                },
+                {
+                 "input": 4,
+                 "output": "Warming up"
+                },
+                {
+                 "input": 5,
+                 "output": "Ready"
+                },
+                {
+                 "input": 6,
+                 "output": "Cooling down"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c209"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"NO DATA\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"NO START\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"STOPPED\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"READY\", \"STANDBY\"))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"#6d6d6d\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"#b71c1c\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"#b71c1c\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"#1b5e20\", \"#455a64\"))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c214"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c213"
+          },
+          "props": {
+           "text": "Fuel",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c212"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c218"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c217"
+          },
+          "props": {
+           "text": "Cooling plant generator",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c215"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/GENM/GEN_GENM/State"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "Stopped"
+                },
+                {
+                 "input": 1,
+                 "output": "Start delay"
+                },
+                {
+                 "input": 2,
+                 "output": "Cranking"
+                },
+                {
+                 "input": 3,
+                 "output": "Resting"
+                },
+                {
+                 "input": 4,
+                 "output": "Warming up"
+                },
+                {
+                 "input": 5,
+                 "output": "Ready"
+                },
+                {
+                 "input": 6,
+                 "output": "Cooling down"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c216"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"NO DATA\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"NO START\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"STOPPED\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"READY\", \"STANDBY\"))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"#6d6d6d\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"#b71c1c\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"#b71c1c\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"#1b5e20\", \"#455a64\"))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c221"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c220"
+          },
+          "props": {
+           "text": "Fuel",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c219"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENM/GENM_FuelPct}), numberFormat({[default]PLC/GENM/GENM_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c225"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c224"
+          },
+          "props": {
+           "text": "Building services generator",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c222"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "200px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "tag",
+             "config": {
+              "mode": "direct",
+              "tagPath": "[default]PLC/GENB/GEN_GENB/State"
+             },
+             "transforms": [
+              {
+               "type": "map",
+               "inputType": "scalar",
+               "outputType": "scalar",
+               "fallback": "-",
+               "mappings": [
+                {
+                 "input": 0,
+                 "output": "Stopped"
+                },
+                {
+                 "input": 1,
+                 "output": "Start delay"
+                },
+                {
+                 "input": 2,
+                 "output": "Cranking"
+                },
+                {
+                 "input": 3,
+                 "output": "Resting"
+                },
+                {
+                 "input": 4,
+                 "output": "Warming up"
+                },
+                {
+                 "input": 5,
+                 "output": "Ready"
+                },
+                {
+                 "input": 6,
+                 "output": "Cooling down"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c223"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "color": "#ffffff",
+            "fontWeight": "bold",
+            "borderRadius": "4px",
+            "padding": "2px 8px",
+            "textAlign": "center",
+            "minWidth": "110px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "130px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"NO DATA\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"NO START\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"STOPPED\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"READY\", \"STANDBY\"))))"
+             }
+            }
+           },
+           "props.style.backgroundColor": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"#6d6d6d\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"#b71c1c\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"#b71c1c\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"#1b5e20\", \"#455a64\"))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c228"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c227"
+          },
+          "props": {
+           "text": "Fuel",
+           "style": {}
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "140px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c226"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "textAlign": "right",
+            "minWidth": "80px"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "90px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

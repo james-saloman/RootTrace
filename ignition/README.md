@@ -1,0 +1,91 @@
+# Local test setup
+
+```
+Logix Echo (our PLC program)  -->  Ignition  -->  Postgres (alarm journal and history)
+```
+
+**Demonstration only.** Tested with Echo: tags, screens, and a leak and a utility failure stored in the alarm journal. Most alarms are **not proven yet**.
+
+| Service | What it is | Address on this computer |
+|---|---|---|
+| `ignition` | Ignition 8.3 gateway, trial mode (2 hours, can be reset) | http://localhost:8080 |
+| `db` | Postgres | `localhost:5433` |
+| `setup` | Runs before the gateway, copies the ready-made setup into it, then stops | none |
+
+Echo runs outside Docker, on Windows. Both ports open on this computer only. Change them with `IGNITION_PORT` and `DB_PORT` in `.env`.
+
+| File | What it is |
+|---|---|
+| `build.mjs` | Writes `gateway/` and checks it |
+| `tags.mjs`, `screens.mjs` | Source: tags and operator screens |
+| `gateway/` | Generated gateway setup. Edit the sources, not these files |
+| `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
+| `setup.sh` | Copies `gateway/` into the gateway and sets the controller address |
+
+## 1. Prepare the controller
+1. Download `plc/out/epms_demo.L5X` from Studio 5000 to the Echo controller and set it to Run.
+2. Note the controller's **IP address** and **slot number**.
+3. Check that this computer can reach that address: `ping <address>`.
+
+## 2. Start
+```bash
+cd ignition
+cp .env.example .env      # only if .env does not exist
+# edit .env: set both passwords, PLC_ADDRESS and PLC_SLOT,
+# and ACCEPT_IGNITION_EULA=Y after reading the license
+docker compose up -d --force-recreate --remove-orphans
+docker compose ps
+```
+
+Without `PLC_ADDRESS` the gateway starts, but tags show no data. After changing it, run the `up` command again.
+
+## 3. What is set up for you
+Nothing needs to be created by hand.
+
+| Item | Name in Ignition |
+|---|---|
+| Database connection | `db` |
+| Historian | `history` |
+| Alarm journal | `journal` |
+| Controller connection | `plc` (port `44818`) |
+| Tag group, 250 ms | `plc` |
+| Tags, with alarms and history | `PLC` folder in the `default` tag provider |
+| Operator screens, read only | project `epms` |
+
+Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
+
+The screens are at http://localhost:8080/data/perspective/client/epms: Overview, Power, Cooling, Alarms, History and Trends.
+
+## 4. Check the values
+`PLC/UA/UA_VoltPct` must show about 100.
+
+## 5. Run a whole cycle
+1. Wait 30 s after the controller starts (alarms are suppressed).
+2. In Studio 5000, set `Sim_UA_Loss` and `Sim_UB_Loss` to `1`.
+3. Watch the screens: battery on, generators start, switchboards change over.
+4. Set both to `0`. After 30 s the site returns to utility power.
+5. Set `Op_Reset` to `1` to clear the first cause.
+6. See the stored records:
+```bash
+docker compose exec db psql -U ignition -d ignition -c '\dt'
+docker compose exec db psql -U ignition -d ignition -c 'select * from alarm_events order by eventtime desc limit 20'
+```
+
+Alarms closer together than the 250 ms tag group can be stored in the wrong order. `PLC/Site/FO_Code` holds the first cause as the PLC saw it.
+
+7. Get the incident report: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database.
+
+More faults to try are in `plc/out/faults.csv`.
+
+## After a change
+1. After changing the PLC program, run `node plc/src/build.mjs` and download the program to the controller.
+2. Run `node ignition/build.mjs` from the project folder. It must print `ok`.
+3. Run `docker compose up -d --force-recreate` in `ignition/`.
+
+When the generated files change, step 3 replaces the `epms` project and the `PLC` tags: **Designer edits to them are lost**. Otherwise edits survive a restart.
+
+## Stop
+```bash
+docker compose down       # keeps your setup
+docker compose down -v    # deletes the setup and all stored data
+```

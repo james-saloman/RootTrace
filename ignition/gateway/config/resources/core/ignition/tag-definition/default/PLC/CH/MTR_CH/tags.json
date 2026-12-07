@@ -1,0 +1,74 @@
+[
+ {
+  "name": "RunOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.RunOut",
+  "documentation": "Chillers: Run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.Running",
+  "documentation": "Chillers: Proven running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.FailStart",
+  "documentation": "Chillers: Did not start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailRun",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.FailRun",
+  "documentation": "Chillers: Stopped while commanded",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Faulted",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.Faulted",
+  "documentation": "Chillers: Locked out until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Waiting",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CH.Waiting",
+  "documentation": "Chillers: Restart delay active",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

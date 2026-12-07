@@ -1,0 +1,50 @@
+[
+ {
+  "name": "I_UPSTXU_UPSOUT_Closed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Closed",
+  "documentation": "Battery UPS output closed contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_UPSTXU_UPSOUT_Open",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Open",
+  "documentation": "Battery UPS output open contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_UPSTXU_UPSOUT_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSTXU_UPSOUT_Trip",
+  "documentation": "Battery UPS output trip contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_UPSTXU_UPSOUT_Close",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_UPSTXU_UPSOUT_Close",
+  "documentation": "Battery UPS output close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "name": "StartOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.StartOut",
+  "documentation": "Data hall generator sequence: Start and run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "State",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.State",
+  "documentation": "Data hall generator sequence: Sequence state",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Tries",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.Tries",
+  "documentation": "Data hall generator sequence: Failed crank attempts",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Ready",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.Ready",
+  "documentation": "Data hall generator sequence: Ready to take load",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.FailStart",
+  "documentation": "Data hall generator sequence: Did not start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailRun",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GEN_GENI.FailRun",
+  "documentation": "Data hall generator sequence: Stopped while running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

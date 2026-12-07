@@ -1,0 +1,62 @@
+[
+ {
+  "name": "I_RMUI_TXI_Closed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUI_TXI_Closed",
+  "documentation": "Data hall transformer feeder closed contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_RMUI_TXI_Open",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUI_TXI_Open",
+  "documentation": "Data hall transformer feeder open contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_RMUI_TXI_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUI_TXI_Trip",
+  "documentation": "Data hall transformer feeder trip contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_RMUI_TXI_Close",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_RMUI_TXI_Close",
+  "documentation": "Data hall transformer feeder close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_RMUI_TXI_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_RMUI_TXI_Trip",
+  "documentation": "Data hall transformer protection trip output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

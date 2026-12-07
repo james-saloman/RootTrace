@@ -1,0 +1,74 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.PV",
+  "documentation": "Data hall transformer winding temperature, degrees C: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.SensorBad",
+  "documentation": "Data hall transformer winding temperature, degrees C: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.AlmHH",
+  "documentation": "Data hall transformer winding temperature, degrees C: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.AlmH",
+  "documentation": "Data hall transformer winding temperature, degrees C: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.AlmL",
+  "documentation": "Data hall transformer winding temperature, degrees C: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXI_Wind.AlmLL",
+  "documentation": "Data hall transformer winding temperature, degrees C: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

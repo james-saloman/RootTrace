@@ -1,0 +1,86 @@
+[
+ {
+  "name": "I_HALL_TempA_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_TempA_Raw",
+  "documentation": "Data hall temperature sensor A, degrees C, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "HALL_TempA_C",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_TempA_C",
+  "documentation": "Data hall temperature sensor A, degrees C",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_HALL_TempB_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_TempB_Raw",
+  "documentation": "Data hall temperature sensor B, degrees C, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "HALL_TempB_C",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_TempB_C",
+  "documentation": "Data hall temperature sensor B, degrees C",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_HALL_Load_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_Load_Raw",
+  "documentation": "Data hall cooling demand, percent of design, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "HALL_LoadPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_LoadPct",
+  "documentation": "Data hall cooling demand, percent of design",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "HALL_TempC",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_TempC",
+  "documentation": "Data hall temperature used for alarms",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

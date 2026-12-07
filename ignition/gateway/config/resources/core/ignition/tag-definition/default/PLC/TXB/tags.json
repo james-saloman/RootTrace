@@ -1,0 +1,62 @@
+[
+ {
+  "name": "I_TXB_Load_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_TXB_Load_Raw",
+  "documentation": "Building services transformer load, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "TXB_LoadPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]TXB_LoadPct",
+  "documentation": "Building services transformer load, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_TXB_Wind_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_TXB_Wind_Raw",
+  "documentation": "Building services transformer winding temperature, degrees C, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "TXB_WindingC",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]TXB_WindingC",
+  "documentation": "Building services transformer winding temperature, degrees C",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "TXB_GridOk",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]TXB_GridOk",
+  "documentation": "Building services utility supply available",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

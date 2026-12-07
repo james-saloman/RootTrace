@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENB_SWBB_Fail.Active",
+  "documentation": "Building services generator breaker breaker failed to operate: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "alarms": [
+   {
+    "name": "GENB_SWBB_Fail",
+    "label": "Building services generator breaker breaker failed to operate",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Critical"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENB_SWBB_Fail.Unacked",
+  "documentation": "Building services generator breaker breaker failed to operate: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENB_SWBB_Fail.NewAlm",
+  "documentation": "Building services generator breaker breaker failed to operate: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

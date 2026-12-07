@@ -1,0 +1,184 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 56
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "row",
+   "style": {
+    "gap": "8px",
+    "backgroundColor": "#263238",
+    "alignItems": "center",
+    "padding": "0 12px",
+    "overflow": "auto"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c1"
+    },
+    "props": {
+     "text": "Datacenter demo",
+     "style": {
+      "fontWeight": "bold",
+      "fontSize": "18px",
+      "color": "#ffffff",
+      "marginRight": "16px"
+     }
+    },
+    "position": {
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c2"
+    },
+    "props": {
+     "text": "Overview"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c3"
+    },
+    "props": {
+     "text": "Power"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/power"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c4"
+    },
+    "props": {
+     "text": "Cooling"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/cooling"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c5"
+    },
+    "props": {
+     "text": "Alarms"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/alarms"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c6"
+    },
+    "props": {
+     "text": "History"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/history"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c7"
+    },
+    "props": {
+     "text": "Trends"
+    },
+    "position": {
+     "shrink": 0
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "nav",
+       "scope": "C",
+       "config": {
+        "page": "/trends"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

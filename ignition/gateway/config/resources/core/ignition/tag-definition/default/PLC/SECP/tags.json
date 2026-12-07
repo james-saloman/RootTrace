@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_SECP_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_SECP_Running",
+  "documentation": "Secondary pumps running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_SECP_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_SECP_Fault",
+  "documentation": "Secondary pumps fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_SECP_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_SECP_Run",
+  "documentation": "Secondary pumps run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

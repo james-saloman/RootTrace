@@ -1,0 +1,50 @@
+[
+ {
+  "name": "I_CH_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_CH_Running",
+  "documentation": "Chillers running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_CH_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_CH_Fault",
+  "documentation": "Chillers fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_CH_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_CH_Run",
+  "documentation": "Chillers run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "CHW_Short",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]CHW_Short",
+  "documentation": "Chiller capacity below demand",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

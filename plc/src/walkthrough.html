@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLC walkthrough</title>
+<style>
+/*TOKENS*/
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-app);color:var(--text-primary);font:var(--fw-regular) var(--fs-13)/var(--lh-13) var(--font-ui)}
+header{position:sticky;top:0;z-index:var(--z-topbar);background:var(--bg-panel);border-bottom:1px solid var(--border-subtle);padding:var(--sp-3) var(--sp-4);display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center}
+h1{margin:0;font-size:var(--fs-16);line-height:var(--lh-16);color:var(--accent)}h2{margin:0 0 var(--sp-2);font-size:var(--fs-14);line-height:var(--lh-14)}
+button,select{min-height:32px;padding:0 var(--sp-3);background:var(--bg-raised);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-md);font:inherit;cursor:pointer}
+button:hover{background:var(--bg-hover)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:flex;gap:var(--sp-2);align-items:center;max-width:100%}select{flex:1;min-width:0}input[type=range]{flex:1 1 200px;accent-color:var(--accent)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.muted{color:var(--text-muted);font-size:var(--fs-12);line-height:var(--lh-12)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--sp-4);padding:var(--sp-4);align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}header{position:static}}
+.card{background:var(--bg-panel);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:var(--sp-3);margin-bottom:var(--sp-3)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:2px 0}
+.s{display:inline-flex;gap:var(--sp-1);align-items:center;padding:0 var(--sp-2);border-radius:var(--radius-pill);border:1px solid currentColor;font-size:var(--fs-12);white-space:nowrap;text-align:right}
+.ok{color:var(--state-closed)}.off{color:var(--state-open-text)}.bad{color:var(--state-fault-text)}.wait{color:var(--sev-medium)}.gen{color:var(--src-generator)}.bat{color:var(--src-battery)}
+.changed{background:var(--accent-bg);border-radius:var(--radius-sm)}
+.routine{border-left:3px solid var(--border-subtle);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin-bottom:var(--sp-1);color:var(--text-muted)}
+.routine.on{border-color:var(--accent);color:var(--text-primary)}.routine b{margin-right:var(--sp-2)}
+.routine ul{list-style:none;margin:var(--sp-1) 0 0;padding:0}.routine li{background:var(--bg-raised);border-radius:var(--radius-md);padding:var(--sp-2);margin-bottom:var(--sp-1)}
+summary{cursor:pointer;color:var(--accent);font-size:var(--fs-12)}code{display:block;overflow-wrap:anywhere;background:var(--bg-app);border-radius:var(--radius-sm);padding:var(--sp-2);margin-top:var(--sp-1);font:var(--fs-12)/var(--lh-12) var(--font-mono)}
+</style></head><body>
+<header>
+ <h1>PLC walkthrough</h1>
+ <label>Fault <select id="pick"></select></label>
+ <button id="prev">← Back</button><button id="play">▶ Play</button><button id="next">Next →</button>
+ <input id="pos" type="range" min="0" value="0" aria-label="Step">
+ <span id="when" class="mono" aria-live="polite"></span>
+</header>
+<main>
+ <section aria-label="Plant"><h2>The plant after this step</h2><div id="plant"></div></section>
+ <section aria-label="Program"><h2>What the program did</h2>
+  <p class="muted">The controller runs these from top to bottom, 10 times a second. A routine lights up when it changed something. Left and right arrow keys step.</p><div id="program"></div></section>
+</main>
+<p class="muted" style="padding:0 var(--sp-4)">Demonstration only. Recorded with a stand-in interpreter, not a Logix controller. Quiet moments are skipped, and changes within half a second share a step.</p>
+<script>
+const D="DATA",$=id=>document.getElementById(id);
+if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';
+let sc=0,i=0,timer=null;const open=new Set();
+const pill=(c,icon,t)=>`<span class="s ${c}"><span aria-hidden="true">${icon}</span>${t}</span>`;
+const BKR={closed:['ok','■','closed'],open:['off','□','open'],moving:['wait','◆','moving'],tripped:['bad','✖','tripped'],failed:['bad','✖','failed']};
+const yes=(v,on,off)=>v?pill('ok','✔',on):pill('bad','✖',off);
+function plantRows(p){
+ const cards=[['Supply',[['Utility A',yes(p.ua,'healthy','lost')],['Utility B',yes(p.ub,'healthy','lost')],['Battery UPS output breaker',pill(...BKR[p.ups])],['Bypass breaker',pill(...BKR[p.bypass])],
+   ['Main battery',p.onBatt?pill('bat','▮',`supplying, ${p.batt}%`):pill('off','○',`standing by, ${p.batt}%`)]]]];
+ p.boards.forEach((b,k)=>cards.push([D.boards[k]+' switchboard',[['Voltage',yes(b.volt,'present','none')],['Transformer feeder',pill(...BKR[b.feed])],['Incomer breaker',pill(...BKR[b.main])],['Generator breaker',pill(...BKR[b.own])],
+   ['Generator',pill(b.bad?'bad':b.gen===0?'off':b.gen===5?'gen':'wait',b.bad?'✖':b.gen===5?'▲':'○',b.bad?'failed':D.STATES[b.gen])],
+   ['Changeover step',pill(b.step===90?'bad':b.step===40?'gen':b.step?'wait':'ok',b.step===90?'✖':'⇄',`${b.step}: ${D.STEPS[b.step]}`)]]]));
+ cards.push(['Cooling',[...p.motors.map((m,k)=>[D.motors[k],pill(m==='running'?'ok':m==='fault'?'bad':'off',m==='running'?'■':m==='fault'?'✖':'○',m)]),['Thermal storage',`<span class="mono">${p.tes}%</span>`],['Data hall temperature',`<span class="mono">${p.temp} °C</span>`]]]);
+ cards.push(['Diagnosis',[['Active alarms',`<span class="mono">${p.alarms}</span>`],['First cause',p.first||'none recorded']]]);
+ return cards}
+function draw(){
+ const s=D.scenarios[sc],step=s.steps[i],now=plantRows(step.snap),was=plantRows(s.steps[Math.max(0,i-1)].snap);
+ $('pos').max=s.steps.length-1;$('pos').value=i;$('prev').disabled=!i;$('next').disabled=i===s.steps.length-1;
+ $('when').textContent=`Step ${i} of ${s.steps.length-1} · ${step.t.toFixed(1)} s`;
+ $('plant').innerHTML=now.map(([h,rows],c)=>`<div class="card"><b>${h}</b>${rows.map(([k,v],r)=>`<div class="row${was[c][1][r][1]!==v?' changed':''}"><span>${k}</span>${v}</div>`).join('')}</div>`).join('');
+ $('program').innerHTML=(i?'':'<p>Normal operation, before anything happens. Press <b>Next</b>.</p>')+D.routines.map(([name,q])=>{const ev=step.events.filter(e=>e.r===name);
+  return`<div class="routine${ev.length?' on':''}"><b>${name}</b>${q}${ev.length?`<ul>${ev.map(e=>{const g=D.rungs[e.rung],key=e.tag+e.rung;
+   return`<li>${e.text}${e.tag?` <span class="muted mono">${e.tag} = ${e.v}</span>`:''}${g?`<details data-k="${key}"${open.has(key)?' open':''}><summary>Rung that did it: ${g.comment}</summary><code>${g.words}</code><code>${g.where}: ${g.text}</code></details>`:''}</li>`}).join('')}</ul>`:''}</div>`}).join('')}
+const go=n=>{i=Math.max(0,Math.min(D.scenarios[sc].steps.length-1,n));draw()},stop=()=>{clearInterval(timer);timer=null;$('play').textContent='▶ Play'};
+$('pick').innerHTML=D.scenarios.map((s,k)=>`<option value="${k}">${s.title}</option>`).join('');
+$('pick').onchange=e=>{stop();sc=+e.target.value;open.clear();go(0)};
+$('prev').onclick=()=>{stop();go(i-1)};$('next').onclick=()=>{stop();go(i+1)};$('pos').oninput=e=>{stop();go(+e.target.value)};
+$('play').onclick=()=>{if(timer)return stop();if(i===D.scenarios[sc].steps.length-1)go(0);$('play').textContent='❚❚ Pause';timer=setInterval(()=>{go(i+1);if(i===D.scenarios[sc].steps.length-1)stop()},1800)};
+$('program').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)open[e.target.open?'add':'delete'](k)},true);
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();stop();go(i+d)}});
+draw();
+</script></body></html>

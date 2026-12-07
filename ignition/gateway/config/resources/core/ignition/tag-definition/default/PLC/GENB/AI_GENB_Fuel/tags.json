@@ -1,0 +1,74 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.PV",
+  "documentation": "Building services generator fuel, percent: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.SensorBad",
+  "documentation": "Building services generator fuel, percent: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.AlmHH",
+  "documentation": "Building services generator fuel, percent: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.AlmH",
+  "documentation": "Building services generator fuel, percent: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.AlmL",
+  "documentation": "Building services generator fuel, percent: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_GENB_Fuel.AlmLL",
+  "documentation": "Building services generator fuel, percent: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

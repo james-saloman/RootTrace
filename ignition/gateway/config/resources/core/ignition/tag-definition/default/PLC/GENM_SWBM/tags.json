@@ -1,0 +1,50 @@
+[
+ {
+  "name": "I_GENM_SWBM_Closed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Closed",
+  "documentation": "Cooling plant generator breaker closed contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_GENM_SWBM_Open",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Open",
+  "documentation": "Cooling plant generator breaker open contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_GENM_SWBM_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENM_SWBM_Trip",
+  "documentation": "Cooling plant generator breaker trip contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_GENM_SWBM_Close",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_GENM_SWBM_Close",
+  "documentation": "Cooling plant generator breaker close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

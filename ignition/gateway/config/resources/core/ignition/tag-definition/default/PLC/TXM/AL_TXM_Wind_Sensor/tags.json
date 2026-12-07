@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_TXM_Wind_Sensor.Active",
+  "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "alarms": [
+   {
+    "name": "TXM_Wind_Sensor",
+    "label": "Cooling plant transformer winding temperature, degrees C: sensor failed",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_TXM_Wind_Sensor.Unacked",
+  "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_TXM_Wind_Sensor.NewAlm",
+  "documentation": "Cooling plant transformer winding temperature, degrees C: sensor failed: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

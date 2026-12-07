@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENM_LowFuel.Active",
+  "documentation": "Cooling plant generator fuel low: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "alarms": [
+   {
+    "name": "GENM_LowFuel",
+    "label": "Cooling plant generator fuel low",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "High"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENM_LowFuel.Unacked",
+  "documentation": "Cooling plant generator fuel low: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_GENM_LowFuel.NewAlm",
+  "documentation": "Cooling plant generator fuel low: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

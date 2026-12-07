@@ -1,0 +1,74 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.PV",
+  "documentation": "Cooling UPS charge, percent: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.SensorBad",
+  "documentation": "Cooling UPS charge, percent: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.AlmHH",
+  "documentation": "Cooling UPS charge, percent: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.AlmH",
+  "documentation": "Cooling UPS charge, percent: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.AlmL",
+  "documentation": "Cooling UPS charge, percent: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_UPSM_Soc.AlmLL",
+  "documentation": "Cooling UPS charge, percent: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

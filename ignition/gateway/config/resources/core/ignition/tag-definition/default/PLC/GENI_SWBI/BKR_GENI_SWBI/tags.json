@@ -1,0 +1,98 @@
+[
+ {
+  "name": "CloseOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.CloseOut",
+  "documentation": "Data hall generator breaker breaker: Close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsClosed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.IsClosed",
+  "documentation": "Data hall generator breaker breaker: Proven closed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.IsOpen",
+  "documentation": "Data hall generator breaker breaker: Proven open",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Tripped",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Tripped",
+  "documentation": "Data hall generator breaker breaker: Tripped, until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailClose",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.FailClose",
+  "documentation": "Data hall generator breaker breaker: Did not close in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.FailOpen",
+  "documentation": "Data hall generator breaker breaker: Did not open in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Discrepancy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Discrepancy",
+  "documentation": "Data hall generator breaker breaker: Both contacts agree: impossible",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Healthy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_GENI_SWBI.Healthy",
+  "documentation": "Data hall generator breaker breaker: No fault",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

@@ -1,0 +1,284 @@
+tag,type,kind,component,meaning
+Op_Ack,BOOL,command,,Acknowledge all alarms. Clears itself
+Op_Reset,BOOL,command,,"Reset faults, trips and first-out. Clears itself"
+Op_Gen_Auto,BOOL,command,,Automatic transfer to generators
+Op_Bypass_Close,BOOL,command,UPSIN-UPSOUT,Close the battery UPS bypass
+SYS_Starting,BOOL,value,,Start-up: alarms are suppressed
+I_UPSTXU_UPSOUT_Closed,BOOL,input,UPSTXU-UPSOUT,Battery UPS output closed contact
+I_UPSTXU_UPSOUT_Open,BOOL,input,UPSTXU-UPSOUT,Battery UPS output open contact
+I_UPSTXU_UPSOUT_Trip,BOOL,input,UPSTXU-UPSOUT,Battery UPS output trip contact
+O_UPSTXU_UPSOUT_Close,BOOL,output,UPSTXU-UPSOUT,Battery UPS output close output
+BKR_UPSTXU_UPSOUT,A_Breaker,device,UPSTXU-UPSOUT,Battery UPS output breaker
+I_UPSIN_UPSOUT_Closed,BOOL,input,UPSIN-UPSOUT,Battery UPS bypass closed contact
+I_UPSIN_UPSOUT_Open,BOOL,input,UPSIN-UPSOUT,Battery UPS bypass open contact
+I_UPSIN_UPSOUT_Trip,BOOL,input,UPSIN-UPSOUT,Battery UPS bypass trip contact
+O_UPSIN_UPSOUT_Close,BOOL,output,UPSIN-UPSOUT,Battery UPS bypass close output
+BKR_UPSIN_UPSOUT,A_Breaker,device,UPSIN-UPSOUT,Battery UPS bypass breaker
+I_RMUI_TXI_Closed,BOOL,input,RMUI-TXI,Data hall transformer feeder closed contact
+I_RMUI_TXI_Open,BOOL,input,RMUI-TXI,Data hall transformer feeder open contact
+I_RMUI_TXI_Trip,BOOL,input,RMUI-TXI,Data hall transformer feeder trip contact
+O_RMUI_TXI_Close,BOOL,output,RMUI-TXI,Data hall transformer feeder close output
+BKR_RMUI_TXI,A_Breaker,device,RMUI-TXI,Data hall transformer feeder breaker
+I_TXI_SWBI_Closed,BOOL,input,TXI-SWBI,Data hall incomer closed contact
+I_TXI_SWBI_Open,BOOL,input,TXI-SWBI,Data hall incomer open contact
+I_TXI_SWBI_Trip,BOOL,input,TXI-SWBI,Data hall incomer trip contact
+O_TXI_SWBI_Close,BOOL,output,TXI-SWBI,Data hall incomer close output
+BKR_TXI_SWBI,A_Breaker,device,TXI-SWBI,Data hall incomer breaker
+I_GENI_SWBI_Closed,BOOL,input,GENI-SWBI,Data hall generator breaker closed contact
+I_GENI_SWBI_Open,BOOL,input,GENI-SWBI,Data hall generator breaker open contact
+I_GENI_SWBI_Trip,BOOL,input,GENI-SWBI,Data hall generator breaker trip contact
+O_GENI_SWBI_Close,BOOL,output,GENI-SWBI,Data hall generator breaker close output
+BKR_GENI_SWBI,A_Breaker,device,GENI-SWBI,Data hall generator breaker breaker
+I_RMUM_TXM_Closed,BOOL,input,RMUM-TXM,Cooling plant transformer feeder closed contact
+I_RMUM_TXM_Open,BOOL,input,RMUM-TXM,Cooling plant transformer feeder open contact
+I_RMUM_TXM_Trip,BOOL,input,RMUM-TXM,Cooling plant transformer feeder trip contact
+O_RMUM_TXM_Close,BOOL,output,RMUM-TXM,Cooling plant transformer feeder close output
+BKR_RMUM_TXM,A_Breaker,device,RMUM-TXM,Cooling plant transformer feeder breaker
+I_TXM_SWBM_Closed,BOOL,input,TXM-SWBM,Cooling plant incomer closed contact
+I_TXM_SWBM_Open,BOOL,input,TXM-SWBM,Cooling plant incomer open contact
+I_TXM_SWBM_Trip,BOOL,input,TXM-SWBM,Cooling plant incomer trip contact
+O_TXM_SWBM_Close,BOOL,output,TXM-SWBM,Cooling plant incomer close output
+BKR_TXM_SWBM,A_Breaker,device,TXM-SWBM,Cooling plant incomer breaker
+I_GENM_SWBM_Closed,BOOL,input,GENM-SWBM,Cooling plant generator breaker closed contact
+I_GENM_SWBM_Open,BOOL,input,GENM-SWBM,Cooling plant generator breaker open contact
+I_GENM_SWBM_Trip,BOOL,input,GENM-SWBM,Cooling plant generator breaker trip contact
+O_GENM_SWBM_Close,BOOL,output,GENM-SWBM,Cooling plant generator breaker close output
+BKR_GENM_SWBM,A_Breaker,device,GENM-SWBM,Cooling plant generator breaker breaker
+I_RMUB_TXB_Closed,BOOL,input,RMUB-TXB,Building services transformer feeder closed contact
+I_RMUB_TXB_Open,BOOL,input,RMUB-TXB,Building services transformer feeder open contact
+I_RMUB_TXB_Trip,BOOL,input,RMUB-TXB,Building services transformer feeder trip contact
+O_RMUB_TXB_Close,BOOL,output,RMUB-TXB,Building services transformer feeder close output
+BKR_RMUB_TXB,A_Breaker,device,RMUB-TXB,Building services transformer feeder breaker
+I_TXB_SWBB_Closed,BOOL,input,TXB-SWBB,Building services incomer closed contact
+I_TXB_SWBB_Open,BOOL,input,TXB-SWBB,Building services incomer open contact
+I_TXB_SWBB_Trip,BOOL,input,TXB-SWBB,Building services incomer trip contact
+O_TXB_SWBB_Close,BOOL,output,TXB-SWBB,Building services incomer close output
+BKR_TXB_SWBB,A_Breaker,device,TXB-SWBB,Building services incomer breaker
+I_GENB_SWBB_Closed,BOOL,input,GENB-SWBB,Building services generator breaker closed contact
+I_GENB_SWBB_Open,BOOL,input,GENB-SWBB,Building services generator breaker open contact
+I_GENB_SWBB_Trip,BOOL,input,GENB-SWBB,Building services generator breaker trip contact
+O_GENB_SWBB_Close,BOOL,output,GENB-SWBB,Building services generator breaker close output
+BKR_GENB_SWBB,A_Breaker,device,GENB-SWBB,Building services generator breaker breaker
+I_SWBM_CH_Closed,BOOL,input,SWBM-CH,Chiller feeder closed contact
+I_SWBM_CH_Open,BOOL,input,SWBM-CH,Chiller feeder open contact
+I_SWBM_CH_Trip,BOOL,input,SWBM-CH,Chiller feeder trip contact
+O_SWBM_CH_Close,BOOL,output,SWBM-CH,Chiller feeder close output
+BKR_SWBM_CH,A_Breaker,device,SWBM-CH,Chiller feeder breaker
+I_UA_Volt_Raw,REAL,input,UA,"Utility voltage, percent, 4-20 mA"
+AI_UA_Volt,A_Analog,device,UA,"Utility voltage, percent"
+UA_VoltPct,REAL,value,UA,"Utility voltage, percent"
+I_UB_Volt_Raw,REAL,input,UB,"Utility voltage, percent, 4-20 mA"
+AI_UB_Volt,A_Analog,device,UB,"Utility voltage, percent"
+UB_VoltPct,REAL,value,UB,"Utility voltage, percent"
+I_TXI_Load_Raw,REAL,input,TXI,"Data hall transformer load, percent, 4-20 mA"
+AI_TXI_Load,A_Analog,device,TXI,"Data hall transformer load, percent"
+TXI_LoadPct,REAL,value,TXI,"Data hall transformer load, percent"
+I_TXI_Wind_Raw,REAL,input,TXI,"Data hall transformer winding temperature, degrees C, 4-20 mA"
+AI_TXI_Wind,A_Analog,device,TXI,"Data hall transformer winding temperature, degrees C"
+TXI_WindingC,REAL,value,TXI,"Data hall transformer winding temperature, degrees C"
+I_GENI_Fuel_Raw,REAL,input,GENI,"Data hall generator fuel, percent, 4-20 mA"
+AI_GENI_Fuel,A_Analog,device,GENI,"Data hall generator fuel, percent"
+GENI_FuelPct,REAL,value,GENI,"Data hall generator fuel, percent"
+I_TXM_Load_Raw,REAL,input,TXM,"Cooling plant transformer load, percent, 4-20 mA"
+AI_TXM_Load,A_Analog,device,TXM,"Cooling plant transformer load, percent"
+TXM_LoadPct,REAL,value,TXM,"Cooling plant transformer load, percent"
+I_TXM_Wind_Raw,REAL,input,TXM,"Cooling plant transformer winding temperature, degrees C, 4-20 mA"
+AI_TXM_Wind,A_Analog,device,TXM,"Cooling plant transformer winding temperature, degrees C"
+TXM_WindingC,REAL,value,TXM,"Cooling plant transformer winding temperature, degrees C"
+I_GENM_Fuel_Raw,REAL,input,GENM,"Cooling plant generator fuel, percent, 4-20 mA"
+AI_GENM_Fuel,A_Analog,device,GENM,"Cooling plant generator fuel, percent"
+GENM_FuelPct,REAL,value,GENM,"Cooling plant generator fuel, percent"
+I_TXB_Load_Raw,REAL,input,TXB,"Building services transformer load, percent, 4-20 mA"
+AI_TXB_Load,A_Analog,device,TXB,"Building services transformer load, percent"
+TXB_LoadPct,REAL,value,TXB,"Building services transformer load, percent"
+I_TXB_Wind_Raw,REAL,input,TXB,"Building services transformer winding temperature, degrees C, 4-20 mA"
+AI_TXB_Wind,A_Analog,device,TXB,"Building services transformer winding temperature, degrees C"
+TXB_WindingC,REAL,value,TXB,"Building services transformer winding temperature, degrees C"
+I_GENB_Fuel_Raw,REAL,input,GENB,"Building services generator fuel, percent, 4-20 mA"
+AI_GENB_Fuel,A_Analog,device,GENB,"Building services generator fuel, percent"
+GENB_FuelPct,REAL,value,GENB,"Building services generator fuel, percent"
+I_BATT_Soc_Raw,REAL,input,BATT,"Main battery charge, percent, 4-20 mA"
+AI_BATT_Soc,A_Analog,device,BATT,"Main battery charge, percent"
+BATT_SocPct,REAL,value,BATT,"Main battery charge, percent"
+I_UPSM_Soc_Raw,REAL,input,UPSM,"Cooling UPS charge, percent, 4-20 mA"
+AI_UPSM_Soc,A_Analog,device,UPSM,"Cooling UPS charge, percent"
+UPSM_SocPct,REAL,value,UPSM,"Cooling UPS charge, percent"
+I_UPSS_Soc_Raw,REAL,input,UPSS,"Services UPS charge, percent, 4-20 mA"
+AI_UPSS_Soc,A_Analog,device,UPSS,"Services UPS charge, percent"
+UPSS_SocPct,REAL,value,UPSS,"Services UPS charge, percent"
+I_TES_Level_Raw,REAL,input,TES,"Thermal storage charge, percent, 4-20 mA"
+AI_TES_Level,A_Analog,device,TES,"Thermal storage charge, percent"
+TES_LevelPct,REAL,value,TES,"Thermal storage charge, percent"
+I_HALL_TempA_Raw,REAL,input,HALL,"Data hall temperature sensor A, degrees C, 4-20 mA"
+AI_HALL_TempA,A_Analog,device,HALL,"Data hall temperature sensor A, degrees C"
+HALL_TempA_C,REAL,value,HALL,"Data hall temperature sensor A, degrees C"
+I_HALL_TempB_Raw,REAL,input,HALL,"Data hall temperature sensor B, degrees C, 4-20 mA"
+AI_HALL_TempB,A_Analog,device,HALL,"Data hall temperature sensor B, degrees C"
+HALL_TempB_C,REAL,value,HALL,"Data hall temperature sensor B, degrees C"
+I_HALL_Load_Raw,REAL,input,HALL,"Data hall cooling demand, percent of design, 4-20 mA"
+AI_HALL_Load,A_Analog,device,HALL,"Data hall cooling demand, percent of design"
+HALL_LoadPct,REAL,value,HALL,"Data hall cooling demand, percent of design"
+UPSIN_Ok,BOOL,value,UPSIN,At least one utility is healthy
+UA_Ok,BOOL,value,UA,Utility voltage healthy
+UB_Ok,BOOL,value,UB,Utility voltage healthy
+I_SWBI_VoltOk,BOOL,input,SWBI,Data hall switchboard voltage present
+I_GENI_Running,BOOL,input,GENI,Data hall generator running
+I_GENI_EStop,BOOL,input,GENI,Data hall generator emergency stop
+O_GENI_Start,BOOL,output,GENI,Data hall generator start output
+O_RMUI_TXI_Trip,BOOL,output,RMUI-TXI,Data hall transformer protection trip output
+TXI_GridOk,BOOL,value,TXI,Data hall utility supply available
+GEN_GENI,A_Generator,device,GENI,Data hall generator sequence
+ATS_SWBI,A_Transfer,device,SWBI,Data hall changeover sequence
+Op_GENI_ManualStart,BOOL,command,GENI,Data hall generator manual start
+Op_GENI_Inhibit,BOOL,command,GENI,Data hall generator taken out of service
+I_SWBM_VoltOk,BOOL,input,SWBM,Cooling plant switchboard voltage present
+I_GENM_Running,BOOL,input,GENM,Cooling plant generator running
+I_GENM_EStop,BOOL,input,GENM,Cooling plant generator emergency stop
+O_GENM_Start,BOOL,output,GENM,Cooling plant generator start output
+O_RMUM_TXM_Trip,BOOL,output,RMUM-TXM,Cooling plant transformer protection trip output
+TXM_GridOk,BOOL,value,TXM,Cooling plant utility supply available
+GEN_GENM,A_Generator,device,GENM,Cooling plant generator sequence
+ATS_SWBM,A_Transfer,device,SWBM,Cooling plant changeover sequence
+Op_GENM_ManualStart,BOOL,command,GENM,Cooling plant generator manual start
+Op_GENM_Inhibit,BOOL,command,GENM,Cooling plant generator taken out of service
+I_SWBB_VoltOk,BOOL,input,SWBB,Building services switchboard voltage present
+I_GENB_Running,BOOL,input,GENB,Building services generator running
+I_GENB_EStop,BOOL,input,GENB,Building services generator emergency stop
+O_GENB_Start,BOOL,output,GENB,Building services generator start output
+O_RMUB_TXB_Trip,BOOL,output,RMUB-TXB,Building services transformer protection trip output
+TXB_GridOk,BOOL,value,TXB,Building services utility supply available
+GEN_GENB,A_Generator,device,GENB,Building services generator sequence
+ATS_SWBB,A_Transfer,device,SWBB,Building services changeover sequence
+Op_GENB_ManualStart,BOOL,command,GENB,Building services generator manual start
+Op_GENB_Inhibit,BOOL,command,GENB,Building services generator taken out of service
+I_CHWP_Running,BOOL,input,CHWP,Primary pumps running feedback
+I_CHWP_Fault,BOOL,input,CHWP,Primary pumps fault contact
+O_CHWP_Run,BOOL,output,CHWP,Primary pumps run output
+MTR_CHWP,A_Motor,device,CHWP,Primary pumps
+I_CH_Running,BOOL,input,CH,Chillers running feedback
+I_CH_Fault,BOOL,input,CH,Chillers fault contact
+O_CH_Run,BOOL,output,CH,Chillers run output
+MTR_CH,A_Motor,device,CH,Chillers
+I_SECP_Running,BOOL,input,SECP,Secondary pumps running feedback
+I_SECP_Fault,BOOL,input,SECP,Secondary pumps fault contact
+O_SECP_Run,BOOL,output,SECP,Secondary pumps run output
+MTR_SECP,A_Motor,device,SECP,Secondary pumps
+I_BATT_OnBattery,BOOL,input,BATT,Main battery discharging
+I_UPSM_OnBattery,BOOL,input,UPSM,Cooling UPS discharging
+I_UPSS_OnBattery,BOOL,input,UPSS,Services UPS discharging
+I_UPSM_OutputOk,BOOL,input,UPSM,Cooling UPS output healthy
+I_LDS_Leak,BOOL,input,LDS,Leak sensor
+I_COMM_Power_Beat,DINT,input,,Power relay gateway heartbeat
+WD_Power,A_Watchdog,device,,Power relay gateway communication check
+I_COMM_Cooling_Beat,DINT,input,,Cooling controller gateway heartbeat
+WD_Cooling,A_Watchdog,device,,Cooling controller gateway communication check
+I_COMM_UPS_Beat,DINT,input,,UPS gateway heartbeat
+WD_UPS,A_Watchdog,device,,UPS gateway communication check
+HALL_TempC,REAL,value,HALL,Data hall temperature used for alarms
+CHW_Short,BOOL,value,CH,Chiller capacity below demand
+AL_COMM_Power_Lost,A_Alarm,device,,Power relay gateway communication lost
+AL_COMM_Cooling_Lost,A_Alarm,device,,Cooling controller gateway communication lost
+AL_COMM_UPS_Lost,A_Alarm,device,,UPS gateway communication lost
+AL_UA_Lost,A_Alarm,device,UA,Utility A lost
+AL_UB_Lost,A_Alarm,device,UB,Utility B lost
+AL_UPSTXU_UPSOUT_Trip,A_Alarm,device,UPSTXU-UPSOUT,Battery UPS output breaker tripped
+AL_UPSTXU_UPSOUT_Fail,A_Alarm,device,UPSTXU-UPSOUT,Battery UPS output breaker failed to operate
+AL_UPSIN_UPSOUT_Trip,A_Alarm,device,UPSIN-UPSOUT,Battery UPS bypass breaker tripped
+AL_UPSIN_UPSOUT_Fail,A_Alarm,device,UPSIN-UPSOUT,Battery UPS bypass breaker failed to operate
+AL_RMUI_TXI_Trip,A_Alarm,device,RMUI-TXI,Data hall transformer feeder breaker tripped
+AL_RMUI_TXI_Fail,A_Alarm,device,RMUI-TXI,Data hall transformer feeder breaker failed to operate
+AL_TXI_SWBI_Trip,A_Alarm,device,TXI-SWBI,Data hall incomer breaker tripped
+AL_TXI_SWBI_Fail,A_Alarm,device,TXI-SWBI,Data hall incomer breaker failed to operate
+AL_GENI_SWBI_Trip,A_Alarm,device,GENI-SWBI,Data hall generator breaker breaker tripped
+AL_GENI_SWBI_Fail,A_Alarm,device,GENI-SWBI,Data hall generator breaker breaker failed to operate
+AL_RMUM_TXM_Trip,A_Alarm,device,RMUM-TXM,Cooling plant transformer feeder breaker tripped
+AL_RMUM_TXM_Fail,A_Alarm,device,RMUM-TXM,Cooling plant transformer feeder breaker failed to operate
+AL_TXM_SWBM_Trip,A_Alarm,device,TXM-SWBM,Cooling plant incomer breaker tripped
+AL_TXM_SWBM_Fail,A_Alarm,device,TXM-SWBM,Cooling plant incomer breaker failed to operate
+AL_GENM_SWBM_Trip,A_Alarm,device,GENM-SWBM,Cooling plant generator breaker breaker tripped
+AL_GENM_SWBM_Fail,A_Alarm,device,GENM-SWBM,Cooling plant generator breaker breaker failed to operate
+AL_RMUB_TXB_Trip,A_Alarm,device,RMUB-TXB,Building services transformer feeder breaker tripped
+AL_RMUB_TXB_Fail,A_Alarm,device,RMUB-TXB,Building services transformer feeder breaker failed to operate
+AL_TXB_SWBB_Trip,A_Alarm,device,TXB-SWBB,Building services incomer breaker tripped
+AL_TXB_SWBB_Fail,A_Alarm,device,TXB-SWBB,Building services incomer breaker failed to operate
+AL_GENB_SWBB_Trip,A_Alarm,device,GENB-SWBB,Building services generator breaker breaker tripped
+AL_GENB_SWBB_Fail,A_Alarm,device,GENB-SWBB,Building services generator breaker breaker failed to operate
+AL_SWBM_CH_Trip,A_Alarm,device,SWBM-CH,Chiller feeder breaker tripped
+AL_SWBM_CH_Fail,A_Alarm,device,SWBM-CH,Chiller feeder breaker failed to operate
+AL_TXI_Overload,A_Alarm,device,TXI,Data hall transformer overload
+AL_TXM_Overload,A_Alarm,device,TXM,Cooling plant transformer overload
+AL_TXB_Overload,A_Alarm,device,TXB,Building services transformer overload
+AL_LDS_Leak,A_Alarm,device,LDS,Leak detected in the data hall
+AL_GENI_EStop,A_Alarm,device,GENI,Data hall generator emergency stop
+AL_GENI_FailStart,A_Alarm,device,GENI,Data hall generator failed to start
+AL_GENI_FailRun,A_Alarm,device,GENI,Data hall generator stopped unexpectedly
+AL_GENI_Inhibit,A_Alarm,device,GENI,Data hall generator out of service
+AL_GENI_LowFuel,A_Alarm,device,GENI,Data hall generator fuel low
+AL_GENM_EStop,A_Alarm,device,GENM,Cooling plant generator emergency stop
+AL_GENM_FailStart,A_Alarm,device,GENM,Cooling plant generator failed to start
+AL_GENM_FailRun,A_Alarm,device,GENM,Cooling plant generator stopped unexpectedly
+AL_GENM_Inhibit,A_Alarm,device,GENM,Cooling plant generator out of service
+AL_GENM_LowFuel,A_Alarm,device,GENM,Cooling plant generator fuel low
+AL_GENB_EStop,A_Alarm,device,GENB,Building services generator emergency stop
+AL_GENB_FailStart,A_Alarm,device,GENB,Building services generator failed to start
+AL_GENB_FailRun,A_Alarm,device,GENB,Building services generator stopped unexpectedly
+AL_GENB_Inhibit,A_Alarm,device,GENB,Building services generator out of service
+AL_GENB_LowFuel,A_Alarm,device,GENB,Building services generator fuel low
+AL_CHWP_Fault,A_Alarm,device,CHWP,Primary pumps fault contact
+AL_CHWP_FailStart,A_Alarm,device,CHWP,Primary pumps failed to start
+AL_CHWP_FailRun,A_Alarm,device,CHWP,Primary pumps stopped unexpectedly
+AL_CH_Fault,A_Alarm,device,CH,Chillers fault contact
+AL_CH_FailStart,A_Alarm,device,CH,Chillers failed to start
+AL_CH_FailRun,A_Alarm,device,CH,Chillers stopped unexpectedly
+AL_SECP_Fault,A_Alarm,device,SECP,Secondary pumps fault contact
+AL_SECP_FailStart,A_Alarm,device,SECP,Secondary pumps failed to start
+AL_SECP_FailRun,A_Alarm,device,SECP,Secondary pumps stopped unexpectedly
+AL_UA_Volt_Sensor,A_Alarm,device,UA,"Utility voltage, percent: sensor failed"
+AL_UB_Volt_Sensor,A_Alarm,device,UB,"Utility voltage, percent: sensor failed"
+AL_TXI_Load_Sensor,A_Alarm,device,TXI,"Data hall transformer load, percent: sensor failed"
+AL_TXI_Wind_Sensor,A_Alarm,device,TXI,"Data hall transformer winding temperature, degrees C: sensor failed"
+AL_GENI_Fuel_Sensor,A_Alarm,device,GENI,"Data hall generator fuel, percent: sensor failed"
+AL_TXM_Load_Sensor,A_Alarm,device,TXM,"Cooling plant transformer load, percent: sensor failed"
+AL_TXM_Wind_Sensor,A_Alarm,device,TXM,"Cooling plant transformer winding temperature, degrees C: sensor failed"
+AL_GENM_Fuel_Sensor,A_Alarm,device,GENM,"Cooling plant generator fuel, percent: sensor failed"
+AL_TXB_Load_Sensor,A_Alarm,device,TXB,"Building services transformer load, percent: sensor failed"
+AL_TXB_Wind_Sensor,A_Alarm,device,TXB,"Building services transformer winding temperature, degrees C: sensor failed"
+AL_GENB_Fuel_Sensor,A_Alarm,device,GENB,"Building services generator fuel, percent: sensor failed"
+AL_BATT_Soc_Sensor,A_Alarm,device,BATT,"Main battery charge, percent: sensor failed"
+AL_UPSM_Soc_Sensor,A_Alarm,device,UPSM,"Cooling UPS charge, percent: sensor failed"
+AL_UPSS_Soc_Sensor,A_Alarm,device,UPSS,"Services UPS charge, percent: sensor failed"
+AL_TES_Level_Sensor,A_Alarm,device,TES,"Thermal storage charge, percent: sensor failed"
+AL_HALL_TempA_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor A, degrees C: sensor failed"
+AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degrees C: sensor failed"
+AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
+AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree
+AL_TXI_WindingHigh,A_Alarm,device,TXI,Data hall transformer winding hot
+AL_SWBI_Dead,A_Alarm,device,SWBI,Data hall switchboard has no voltage
+AL_SWBI_Transfer,A_Alarm,device,SWBI,Data hall changeover failed
+AL_SWBI_Interlock,A_Alarm,device,SWBI,Data hall utility and generator breakers closed together
+AL_TXM_WindingHigh,A_Alarm,device,TXM,Cooling plant transformer winding hot
+AL_SWBM_Dead,A_Alarm,device,SWBM,Cooling plant switchboard has no voltage
+AL_SWBM_Transfer,A_Alarm,device,SWBM,Cooling plant changeover failed
+AL_SWBM_Interlock,A_Alarm,device,SWBM,Cooling plant utility and generator breakers closed together
+AL_TXB_WindingHigh,A_Alarm,device,TXB,Building services transformer winding hot
+AL_SWBB_Dead,A_Alarm,device,SWBB,Building services switchboard has no voltage
+AL_SWBB_Transfer,A_Alarm,device,SWBB,Building services changeover failed
+AL_SWBB_Interlock,A_Alarm,device,SWBB,Building services utility and generator breakers closed together
+AL_BATT_OnBattery,A_Alarm,device,BATT,Main battery on battery
+AL_BATT_Low,A_Alarm,device,BATT,Main battery charge low
+AL_UPSM_OnBattery,A_Alarm,device,UPSM,Cooling UPS on battery
+AL_UPSM_Low,A_Alarm,device,UPSM,Cooling UPS charge low
+AL_UPSS_OnBattery,A_Alarm,device,UPSS,Services UPS on battery
+AL_UPSS_Low,A_Alarm,device,UPSS,Services UPS charge low
+AL_CHWP_Stopped,A_Alarm,device,CHWP,Primary pumps not running
+AL_CH_Stopped,A_Alarm,device,CH,Chillers not running
+AL_SECP_Stopped,A_Alarm,device,SECP,Secondary pumps not running
+AL_TES_Discharging,A_Alarm,device,TES,Thermal storage discharging
+AL_TES_Empty,A_Alarm,device,TES,Thermal storage used up
+AL_HALL_TempHigh,A_Alarm,device,HALL,Data hall above 27 degrees C
+AL_HALL_TempCrit,A_Alarm,device,HALL,Data hall above 32 degrees C
+SOE,U_Event,value,,"Sequence of events, a ring of 100 entries"
+SOE_Next,DINT,value,,Next entry to be written
+SOE_Total,DINT,value,,Events since reset
+FO_Code,DINT,value,,"First-out: code of the first cause since reset, 0 = none"
+FO_Time,LINT,value,,"First-out: controller time, microseconds"

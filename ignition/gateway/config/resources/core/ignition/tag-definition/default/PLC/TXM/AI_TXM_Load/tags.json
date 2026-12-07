@@ -1,0 +1,74 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.PV",
+  "documentation": "Cooling plant transformer load, percent: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.SensorBad",
+  "documentation": "Cooling plant transformer load, percent: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.AlmHH",
+  "documentation": "Cooling plant transformer load, percent: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.AlmH",
+  "documentation": "Cooling plant transformer load, percent: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.AlmL",
+  "documentation": "Cooling plant transformer load, percent: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_TXM_Load.AlmLL",
+  "documentation": "Cooling plant transformer load, percent: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "driver": "PostgreSQL",
+ "translator": "POSTGRES",
+ "connectURL": "jdbc:postgresql://db:5432/ignition",
+ "username": "ignition",
+ "password": {
+  "type": "Referenced",
+  "data": {
+   "providerName": "docker",
+   "secretName": "db-password"
+  }
+ },
+ "validationQuery": "SELECT 1",
+ "testOnBorrow": true,
+ "poolInitSize": 0,
+ "poolMaxActive": 8,
+ "poolMaxIdle": 8,
+ "poolMinIdle": 0,
+ "poolMaxWait": 5000
+}

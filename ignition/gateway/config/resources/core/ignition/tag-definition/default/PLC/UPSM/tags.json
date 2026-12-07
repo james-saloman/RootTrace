@@ -1,0 +1,50 @@
+[
+ {
+  "name": "I_UPSM_Soc_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSM_Soc_Raw",
+  "documentation": "Cooling UPS charge, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "UPSM_SocPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]UPSM_SocPct",
+  "documentation": "Cooling UPS charge, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_UPSM_OnBattery",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSM_OnBattery",
+  "documentation": "Cooling UPS discharging",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_UPSM_OutputOk",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UPSM_OutputOk",
+  "documentation": "Cooling UPS output healthy",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

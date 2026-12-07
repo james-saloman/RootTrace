@@ -1,0 +1,577 @@
+{
+ "custom": {},
+ "params": {},
+ "props": {
+  "defaultSize": {
+   "width": 1200,
+   "height": 800
+  }
+ },
+ "root": {
+  "type": "ia.container.flex",
+  "meta": {
+   "name": "root"
+  },
+  "props": {
+   "direction": "column",
+   "style": {
+    "gap": "8px",
+    "padding": "12px",
+    "overflow": "auto"
+   }
+  },
+  "children": [
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c287"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "center",
+      "padding": "8px 12px",
+      "border": "1px solid #bdbdbd",
+      "borderRadius": "8px"
+     }
+    },
+    "position": {
+     "shrink": 0
+    },
+    "children": [
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c284"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "color": "#ffffff",
+        "fontWeight": "bold",
+        "borderRadius": "4px",
+        "padding": "2px 8px",
+        "textAlign": "center",
+        "minWidth": "110px"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "130px"
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"NO DATA\", \"PLC DATA OK\")"
+         }
+        }
+       },
+       "props.style.backgroundColor": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"#6d6d6d\", \"#1b5e20\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c285"
+      },
+      "props": {
+       "text": "First cause:",
+       "style": {
+        "fontWeight": "bold"
+       }
+      },
+      "position": {
+       "shrink": 0
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c286"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "fontSize": "16px"
+       }
+      },
+      "position": {
+       "grow": 1,
+       "shrink": 1
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "tag",
+         "config": {
+          "mode": "direct",
+          "tagPath": "[default]PLC/Site/FO_Code"
+         },
+         "transforms": [
+          {
+           "type": "map",
+           "inputType": "scalar",
+           "outputType": "scalar",
+           "fallback": "No data from the PLC",
+           "mappings": [
+            {
+             "input": 0,
+             "output": "None recorded"
+            },
+            {
+             "input": 1,
+             "output": "Power relay gateway communication lost"
+            },
+            {
+             "input": 2,
+             "output": "Cooling controller gateway communication lost"
+            },
+            {
+             "input": 3,
+             "output": "UPS gateway communication lost"
+            },
+            {
+             "input": 4,
+             "output": "Utility A lost"
+            },
+            {
+             "input": 5,
+             "output": "Utility B lost"
+            },
+            {
+             "input": 6,
+             "output": "Battery UPS output breaker tripped"
+            },
+            {
+             "input": 7,
+             "output": "Battery UPS output breaker failed to operate"
+            },
+            {
+             "input": 8,
+             "output": "Battery UPS bypass breaker tripped"
+            },
+            {
+             "input": 9,
+             "output": "Battery UPS bypass breaker failed to operate"
+            },
+            {
+             "input": 10,
+             "output": "Data hall transformer feeder breaker tripped"
+            },
+            {
+             "input": 11,
+             "output": "Data hall transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 12,
+             "output": "Data hall incomer breaker tripped"
+            },
+            {
+             "input": 13,
+             "output": "Data hall incomer breaker failed to operate"
+            },
+            {
+             "input": 14,
+             "output": "Data hall generator breaker breaker tripped"
+            },
+            {
+             "input": 15,
+             "output": "Data hall generator breaker breaker failed to operate"
+            },
+            {
+             "input": 16,
+             "output": "Cooling plant transformer feeder breaker tripped"
+            },
+            {
+             "input": 17,
+             "output": "Cooling plant transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 18,
+             "output": "Cooling plant incomer breaker tripped"
+            },
+            {
+             "input": 19,
+             "output": "Cooling plant incomer breaker failed to operate"
+            },
+            {
+             "input": 20,
+             "output": "Cooling plant generator breaker breaker tripped"
+            },
+            {
+             "input": 21,
+             "output": "Cooling plant generator breaker breaker failed to operate"
+            },
+            {
+             "input": 22,
+             "output": "Building services transformer feeder breaker tripped"
+            },
+            {
+             "input": 23,
+             "output": "Building services transformer feeder breaker failed to operate"
+            },
+            {
+             "input": 24,
+             "output": "Building services incomer breaker tripped"
+            },
+            {
+             "input": 25,
+             "output": "Building services incomer breaker failed to operate"
+            },
+            {
+             "input": 26,
+             "output": "Building services generator breaker breaker tripped"
+            },
+            {
+             "input": 27,
+             "output": "Building services generator breaker breaker failed to operate"
+            },
+            {
+             "input": 28,
+             "output": "Chiller feeder breaker tripped"
+            },
+            {
+             "input": 29,
+             "output": "Chiller feeder breaker failed to operate"
+            },
+            {
+             "input": 30,
+             "output": "Data hall transformer overload"
+            },
+            {
+             "input": 31,
+             "output": "Cooling plant transformer overload"
+            },
+            {
+             "input": 32,
+             "output": "Building services transformer overload"
+            },
+            {
+             "input": 33,
+             "output": "Leak detected in the data hall"
+            },
+            {
+             "input": 34,
+             "output": "Data hall generator emergency stop"
+            },
+            {
+             "input": 35,
+             "output": "Data hall generator failed to start"
+            },
+            {
+             "input": 36,
+             "output": "Data hall generator stopped unexpectedly"
+            },
+            {
+             "input": 37,
+             "output": "Data hall generator out of service"
+            },
+            {
+             "input": 38,
+             "output": "Data hall generator fuel low"
+            },
+            {
+             "input": 39,
+             "output": "Cooling plant generator emergency stop"
+            },
+            {
+             "input": 40,
+             "output": "Cooling plant generator failed to start"
+            },
+            {
+             "input": 41,
+             "output": "Cooling plant generator stopped unexpectedly"
+            },
+            {
+             "input": 42,
+             "output": "Cooling plant generator out of service"
+            },
+            {
+             "input": 43,
+             "output": "Cooling plant generator fuel low"
+            },
+            {
+             "input": 44,
+             "output": "Building services generator emergency stop"
+            },
+            {
+             "input": 45,
+             "output": "Building services generator failed to start"
+            },
+            {
+             "input": 46,
+             "output": "Building services generator stopped unexpectedly"
+            },
+            {
+             "input": 47,
+             "output": "Building services generator out of service"
+            },
+            {
+             "input": 48,
+             "output": "Building services generator fuel low"
+            },
+            {
+             "input": 49,
+             "output": "Primary pumps fault contact"
+            },
+            {
+             "input": 50,
+             "output": "Primary pumps failed to start"
+            },
+            {
+             "input": 51,
+             "output": "Primary pumps stopped unexpectedly"
+            },
+            {
+             "input": 52,
+             "output": "Chillers fault contact"
+            },
+            {
+             "input": 53,
+             "output": "Chillers failed to start"
+            },
+            {
+             "input": 54,
+             "output": "Chillers stopped unexpectedly"
+            },
+            {
+             "input": 55,
+             "output": "Secondary pumps fault contact"
+            },
+            {
+             "input": 56,
+             "output": "Secondary pumps failed to start"
+            },
+            {
+             "input": 57,
+             "output": "Secondary pumps stopped unexpectedly"
+            },
+            {
+             "input": 58,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 59,
+             "output": "Utility voltage, percent: sensor failed"
+            },
+            {
+             "input": 60,
+             "output": "Data hall transformer load, percent: sensor failed"
+            },
+            {
+             "input": 61,
+             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 62,
+             "output": "Data hall generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 63,
+             "output": "Cooling plant transformer load, percent: sensor failed"
+            },
+            {
+             "input": 64,
+             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 65,
+             "output": "Cooling plant generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 66,
+             "output": "Building services transformer load, percent: sensor failed"
+            },
+            {
+             "input": 67,
+             "output": "Building services transformer winding temperature, degrees C: sensor failed"
+            },
+            {
+             "input": 68,
+             "output": "Building services generator fuel, percent: sensor failed"
+            },
+            {
+             "input": 69,
+             "output": "Main battery charge, percent: sensor failed"
+            },
+            {
+             "input": 70,
+             "output": "Cooling UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 71,
+             "output": "Services UPS charge, percent: sensor failed"
+            },
+            {
+             "input": 72,
+             "output": "Thermal storage charge, percent: sensor failed"
+            },
+            {
+             "input": 73,
+             "output": "Data hall temperature sensor A, degrees C: sensor failed"
+            },
+            {
+             "input": 74,
+             "output": "Data hall temperature sensor B, degrees C: sensor failed"
+            },
+            {
+             "input": 75,
+             "output": "Data hall cooling demand, percent of design: sensor failed"
+            },
+            {
+             "input": 76,
+             "output": "Data hall sensors disagree"
+            },
+            {
+             "input": 77,
+             "output": "Data hall transformer winding hot"
+            },
+            {
+             "input": 78,
+             "output": "Data hall switchboard has no voltage"
+            },
+            {
+             "input": 79,
+             "output": "Data hall changeover failed"
+            },
+            {
+             "input": 80,
+             "output": "Data hall utility and generator breakers closed together"
+            },
+            {
+             "input": 81,
+             "output": "Cooling plant transformer winding hot"
+            },
+            {
+             "input": 82,
+             "output": "Cooling plant switchboard has no voltage"
+            },
+            {
+             "input": 83,
+             "output": "Cooling plant changeover failed"
+            },
+            {
+             "input": 84,
+             "output": "Cooling plant utility and generator breakers closed together"
+            },
+            {
+             "input": 85,
+             "output": "Building services transformer winding hot"
+            },
+            {
+             "input": 86,
+             "output": "Building services switchboard has no voltage"
+            },
+            {
+             "input": 87,
+             "output": "Building services changeover failed"
+            },
+            {
+             "input": 88,
+             "output": "Building services utility and generator breakers closed together"
+            },
+            {
+             "input": 89,
+             "output": "Main battery on battery"
+            },
+            {
+             "input": 90,
+             "output": "Main battery charge low"
+            },
+            {
+             "input": 91,
+             "output": "Cooling UPS on battery"
+            },
+            {
+             "input": 92,
+             "output": "Cooling UPS charge low"
+            },
+            {
+             "input": 93,
+             "output": "Services UPS on battery"
+            },
+            {
+             "input": 94,
+             "output": "Services UPS charge low"
+            },
+            {
+             "input": 95,
+             "output": "Primary pumps not running"
+            },
+            {
+             "input": 96,
+             "output": "Chillers not running"
+            },
+            {
+             "input": 97,
+             "output": "Secondary pumps not running"
+            },
+            {
+             "input": 98,
+             "output": "Thermal storage discharging"
+            },
+            {
+             "input": 99,
+             "output": "Thermal storage used up"
+            },
+            {
+             "input": 100,
+             "output": "Data hall above 27 degrees C"
+            },
+            {
+             "input": 101,
+             "output": "Data hall above 32 degrees C"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c288"
+    },
+    "props": {
+     "text": "Active alarms",
+     "style": {
+      "fontWeight": "bold",
+      "fontSize": "16px"
+     }
+    },
+    "position": {
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.display.alarmstatustable",
+    "meta": {
+     "name": "c289"
+    },
+    "props": {
+     "refreshRate": 1000,
+     "style": {}
+    },
+    "position": {
+     "basis": "600px",
+     "grow": 1,
+     "shrink": 0
+    }
+   }
+  ]
+ }
+}

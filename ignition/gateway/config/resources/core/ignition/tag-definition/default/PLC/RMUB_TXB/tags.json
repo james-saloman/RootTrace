@@ -1,0 +1,62 @@
+[
+ {
+  "name": "I_RMUB_TXB_Closed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUB_TXB_Closed",
+  "documentation": "Building services transformer feeder closed contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_RMUB_TXB_Open",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUB_TXB_Open",
+  "documentation": "Building services transformer feeder open contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_RMUB_TXB_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_RMUB_TXB_Trip",
+  "documentation": "Building services transformer feeder trip contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_RMUB_TXB_Close",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_RMUB_TXB_Close",
+  "documentation": "Building services transformer feeder close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_RMUB_TXB_Trip",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_RMUB_TXB_Trip",
+  "documentation": "Building services transformer protection trip output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

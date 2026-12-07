@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempDiff.Active",
+  "documentation": "Data hall sensors disagree: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "alarms": [
+   {
+    "name": "HALL_TempDiff",
+    "label": "Data hall sensors disagree",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempDiff.Unacked",
+  "documentation": "Data hall sensors disagree: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempDiff.NewAlm",
+  "documentation": "Data hall sensors disagree: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

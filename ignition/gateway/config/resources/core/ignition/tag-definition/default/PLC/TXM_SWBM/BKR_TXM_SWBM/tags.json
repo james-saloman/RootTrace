@@ -1,0 +1,98 @@
+[
+ {
+  "name": "CloseOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.CloseOut",
+  "documentation": "Cooling plant incomer breaker: Close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsClosed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.IsClosed",
+  "documentation": "Cooling plant incomer breaker: Proven closed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.IsOpen",
+  "documentation": "Cooling plant incomer breaker: Proven open",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Tripped",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.Tripped",
+  "documentation": "Cooling plant incomer breaker: Tripped, until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailClose",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.FailClose",
+  "documentation": "Cooling plant incomer breaker: Did not close in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.FailOpen",
+  "documentation": "Cooling plant incomer breaker: Did not open in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Discrepancy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.Discrepancy",
+  "documentation": "Cooling plant incomer breaker: Both contacts agree: impossible",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Healthy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXM_SWBM.Healthy",
+  "documentation": "Cooling plant incomer breaker: No fault",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

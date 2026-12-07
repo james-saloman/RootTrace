@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_UA_Volt_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_UA_Volt_Raw",
+  "documentation": "Utility voltage, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "UA_VoltPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]UA_VoltPct",
+  "documentation": "Utility voltage, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "UA_Ok",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]UA_Ok",
+  "documentation": "Utility voltage healthy",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

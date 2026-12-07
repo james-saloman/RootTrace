@@ -1,0 +1,74 @@
+[
+ {
+  "name": "RunOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.RunOut",
+  "documentation": "Primary pumps: Run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Running",
+  "documentation": "Primary pumps: Proven running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.FailStart",
+  "documentation": "Primary pumps: Did not start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailRun",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.FailRun",
+  "documentation": "Primary pumps: Stopped while commanded",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Faulted",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Faulted",
+  "documentation": "Primary pumps: Locked out until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Waiting",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]MTR_CHWP.Waiting",
+  "documentation": "Primary pumps: Restart delay active",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

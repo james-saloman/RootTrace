@@ -1,0 +1,279 @@
+// The demonstration program: tags, control logic (Ladder) and plant simulation (Structured Text).
+// Control logic reads only I_ (inputs) and Op_ (operator) tags and writes O_ (outputs).
+// Only the plant simulation reads Sim_ (fault injection) tags. On real equipment it is replaced by input/output mapping.
+import {AOIS,UDTS} from './blocks.mjs';
+export {AOIS,UDTS};
+
+export const tags=[],ALARMS=[],SIMS=[];
+// kind: input | output | command | value | device | internal | sim
+const add=(name,type,kind,comp,desc,o={})=>{tags.push({name,type,kind,comp,desc,...o});return name};
+const I=(name,comp,desc,o={})=>add('I_'+name,o.type||'BOOL','input',comp,desc,o);
+const AIraw=(name,comp,desc)=>I(name+'_Raw',comp,desc+', 4-20 mA',{type:'REAL'});
+const O=(name,comp,desc)=>add('O_'+name,'BOOL','output',comp,desc);
+const Op=(name,comp,desc,o={})=>add('Op_'+name,'BOOL','command',comp,desc,o);
+const internal=(name,type='BOOL',o={})=>add(name,type,'internal','','Internal',o);
+const timer=(name,pre)=>add(name,'TIMER','internal','','Timer',{pre});
+const device=(name,type,comp,desc)=>add(name,type,'device',comp,desc);
+const value=(name,type,comp,desc)=>add(name,type,'value',comp,desc);
+const sim=(name,desc,o={})=>{add('Sim_'+name,'BOOL','sim','','FAULT INJECTION: '+desc);SIMS.push({name:'Sim_'+name,desc,...o});return'Sim_'+name};
+
+const BLOCKS=[{k:'I',what:'Data hall',load:65},{k:'M',what:'Cooling plant',load:30},{k:'B',what:'Building services',load:20}]
+ .map(b=>({...b,tx:'TX'+b.k,swb:'SWB'+b.k,gen:'GEN'+b.k,feed:`RMU${b.k}_TX${b.k}`,main:`TX${b.k}_SWB${b.k}`,own:`GEN${b.k}_SWB${b.k}`}));
+const UPS=[{id:'BATT',what:'Main battery',drain:'0.1'},{id:'UPSM',what:'Cooling UPS',drain:'0.06'},{id:'UPSS',what:'Services UPS',drain:'0.02'}];
+const MOTORS=[{id:'CHWP',what:'Primary pumps'},{id:'CH',what:'Chillers'},{id:'SECP',what:'Secondary pumps'}];
+// breakers: closed = normally closed; stuck = a mechanism failure can be injected
+const BREAKERS=[
+ {id:'UPSTXU_UPSOUT',what:'Battery UPS output',closed:true,cmd:'',permit:'XIC(BKR_UPSIN_UPSOUT.IsOpen)'},
+ {id:'UPSIN_UPSOUT',what:'Battery UPS bypass',closed:false,cmd:'XIC(Op_Bypass_Close)',permit:'XIO(BKR_UPSTXU_UPSOUT.IsClosed)'},
+ ...BLOCKS.flatMap(b=>[{id:b.feed,what:b.what+' transformer feeder',closed:true,cmd:''},
+  {id:b.main,what:b.what+' incomer',closed:true,cmd:`XIC(CmdMain_${b.swb})`,stuck:true},
+  {id:b.own,what:b.what+' generator breaker',closed:false,cmd:`XIC(CmdGen_${b.swb})`,stuck:true}]),
+ {id:'SWBM_CH',what:'Chiller feeder',closed:true,cmd:''}];
+const comp=id=>id.replace('_','-');
+const TRIP_INJECT=['UPSTXU_UPSOUT','TXM_SWBM','SWBM_CH'];
+// analog inputs: [name, component, description, scale low, scale high, limits, tag for the value]
+const ANALOG=[
+ ...['UA','UB'].map(u=>[u+'_Volt',u,'Utility voltage, percent',0,120,{LimH:110,LimL:90},u+'_VoltPct']),
+ ...BLOCKS.flatMap(b=>[[b.tx+'_Load',b.tx,b.what+' transformer load, percent',0,300,{LimH:100},b.tx+'_LoadPct'],
+  [b.tx+'_Wind',b.tx,b.what+' transformer winding temperature, degrees C',0,250,{LimHH:150,LimH:130},b.tx+'_WindingC'],
+  [b.gen+'_Fuel',b.gen,b.what+' generator fuel, percent',0,100,{LimL:20},b.gen+'_FuelPct']]),
+ ...UPS.map(u=>[u.id+'_Soc',u.id,u.what+' charge, percent',0,100,{LimL:25},u.id+'_SocPct']),
+ ['TES_Level','TES','Thermal storage charge, percent',0,100,{LimL:25,LimLL:1},'TES_LevelPct'],
+ ['HALL_TempA','HALL','Data hall temperature sensor A, degrees C',0,60,{},'HALL_TempA_C'],
+ ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
+ ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct']];
+const AREAS=[['Power','Power relay gateway'],['Cooling','Cooling controller gateway'],['UPS','UPS gateway']];
+
+/* ---------- tags ---------- */
+Op('Ack','','Acknowledge all alarms. Clears itself');Op('Reset','','Reset faults, trips and first-out. Clears itself');
+Op('Gen_Auto','','Automatic transfer to generators',{init:1});Op('Bypass_Close','UPSIN-UPSOUT','Close the battery UPS bypass');
+add('SYS_Starting','BOOL','value','','Start-up: alarms are suppressed');internal('SYS_RunUp');internal('SYS_Configured');internal('SYS_ResetOns');timer('SYS_StartTmr',30000);timer('SYS_ResetTmr',1000);timer('SYS_AckTmr',1000);
+for(const b of BREAKERS){I(b.id+'_Closed',comp(b.id),b.what+' closed contact');I(b.id+'_Open',comp(b.id),b.what+' open contact');I(b.id+'_Trip',comp(b.id),b.what+' trip contact');
+ O(b.id+'_Close',comp(b.id),b.what+' close output');device('BKR_'+b.id,'A_Breaker',comp(b.id),b.what+' breaker');internal('Cmd_'+b.id);internal('Perm_'+b.id)}
+for(const [n,c,d,,,,pv] of ANALOG){AIraw(n,c,d);device('AI_'+n,'A_Analog',c,d);value(pv,'REAL',c,d)}
+value('UPSIN_Ok','BOOL','UPSIN','At least one utility is healthy');
+for(const u of ['UA','UB'])value(u+'_Ok','BOOL',u,'Utility voltage healthy');
+for(const b of BLOCKS){const {k,what,tx,swb,gen,feed}=b;
+ I(swb+'_VoltOk',swb,what+' switchboard voltage present');I(gen+'_Running',gen,what+' generator running');I(gen+'_EStop',gen,what+' generator emergency stop');
+ O(gen+'_Start',gen,what+' generator start output');O(feed+'_Trip',comp(feed),what+' transformer protection trip output');
+ value(tx+'_GridOk',`BOOL`,tx,what+' utility supply available');
+ device('GEN_'+gen,'A_Generator',gen,what+' generator sequence');device('ATS_'+swb,'A_Transfer',swb,what+' changeover sequence');
+ for(const n of ['CmdMain_','CmdGen_','Demand_'])internal(n+swb);internal('GenRun_'+gen);internal('GenOk_'+gen);
+ Op(gen+'_ManualStart',gen,what+' generator manual start');Op(gen+'_Inhibit',gen,what+' generator taken out of service')}
+for(const m of MOTORS){I(m.id+'_Running',m.id,m.what+' running feedback');I(m.id+'_Fault',m.id,m.what+' fault contact');O(m.id+'_Run',m.id,m.what+' run output');
+ device('MTR_'+m.id,'A_Motor',m.id,m.what);internal('Perm_'+m.id)}
+timer('CHW_FlowTmr',10000);
+for(const u of UPS){I(u.id+'_OnBattery',u.id,u.what+' discharging')}
+I('UPSM_OutputOk','UPSM','Cooling UPS output healthy');I('LDS_Leak','LDS','Leak sensor');
+for(const [a,d] of AREAS){I('COMM_'+a+'_Beat','',d+' heartbeat',{type:'DINT'});device('WD_'+a,'A_Watchdog','',d+' communication check')}
+value('HALL_TempC','REAL','HALL','Data hall temperature used for alarms');internal('HALL_Dev','REAL');internal('HALL_DevHigh');
+value('CHW_Short','BOOL','CH','Chiller capacity below demand');
+
+/* ---------- fault injection ---------- */
+const S={};
+for(const u of ['A','B'])S['U'+u]=sim(`U${u}_Loss`,`lose utility ${u}`,{expect:`U${u}_Lost`});
+for(const id of TRIP_INJECT)sim(id+'_Trip',BREAKERS.find(b=>b.id===id).what+' trips',{expect:id+'_Trip'});
+for(const b of BREAKERS.filter(b=>b.stuck))sim(b.id+'_Stuck',b.what+' mechanism stuck',{expect:b.id+'_Fail',outage:true});
+sim('Overload','load surge',{expect:'TXI_Overload'});
+for(const b of BLOCKS){sim(b.gen+'_FailStart',b.what+' generator does not start',{expect:b.gen+'_FailStart',outage:true,seconds:60});
+ sim(b.gen+'_FailRun',b.what+' generator stops while running',{expect:b.gen+'_FailRun',outage:true,late:true});
+ sim(b.gen+'_EStop',b.what+' generator emergency stop pressed',{expect:b.gen+'_EStop'});
+ sim(b.gen+'_LowFuel',b.what+' generator low fuel',{expect:b.gen+'_LowFuel'})}
+for(const m of MOTORS){sim(m.id+'_Fail',m.what+' stop or do not start',{expect:m.id+'_FailRun'});sim(m.id+'_Overload',m.what+' report a fault',{expect:m.id+'_Fault'})}
+sim('TXI_WindSensor','data hall transformer temperature sensor broken',{expect:'TXI_Wind_Sensor'});
+sim('HALL_SensorA','data hall sensor A broken',{expect:'HALL_TempA_Sensor'});sim('HALL_DriftB','data hall sensor B reads high',{expect:'HALL_TempDiff'});
+for(const [a,d] of AREAS)sim('COMM_'+a,d+' communication lost',{expect:'COMM_'+a+'_Lost'});
+sim('Leak','leak in the data hall',{expect:'LDS_Leak'});
+add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
+
+/* ---------- alarms: list order is the priority for first-out within one scan ---------- */
+// alarm(id, component, class, priority, text, condition rung, delay ms)
+const alm=(id,c,cls,pri,desc,when,delay=500)=>ALARMS.push({code:ALARMS.length+1,id,tag:'AL_'+id,comp:c,cls,pri,desc,when,delay});
+for(const [a,d] of AREAS)alm('COMM_'+a+'_Lost','','cause',2,d+' communication lost',`XIC(WD_${a}.Lost)`);
+for(const u of ['UA','UB'])alm(u+'_Lost',u,'cause',1,`Utility ${u[1]} lost`,`XIO(${u}_Ok)`);
+for(const b of BREAKERS){const isFeed=BLOCKS.some(x=>x.feed===b.id);
+ alm(b.id+'_Trip',comp(b.id),isFeed?'symptom':'cause',1,b.what+' breaker tripped',`XIC(BKR_${b.id}.Tripped)`);
+ alm(b.id+'_Fail',comp(b.id),'cause',1,b.what+' breaker failed to operate',`[XIC(BKR_${b.id}.FailClose),XIC(BKR_${b.id}.FailOpen),XIC(BKR_${b.id}.Discrepancy)]`,100)}
+for(const b of BLOCKS)alm(b.tx+'_Overload',b.tx,'cause',2,b.what+' transformer overload',`XIC(AI_${b.tx}_Load.AlmH)`,2000);
+alm('LDS_Leak','LDS','cause',1,'Leak detected in the data hall','XIC(I_LDS_Leak)',1000);
+for(const b of BLOCKS){const g=b.gen;
+ alm(g+'_EStop',g,'cause',1,b.what+' generator emergency stop',`XIC(I_${g}_EStop)`);
+ alm(g+'_FailStart',g,'cause',1,b.what+' generator failed to start',`XIC(GEN_${g}.FailStart)`,0);
+ alm(g+'_FailRun',g,'cause',1,b.what+' generator stopped unexpectedly',`XIC(GEN_${g}.FailRun)`,0);
+ alm(g+'_Inhibit',g,'cause',3,b.what+' generator out of service',`XIC(Op_${g}_Inhibit)`);
+ alm(g+'_LowFuel',g,'cause',2,b.what+' generator fuel low',`XIC(AI_${g}_Fuel.AlmL)`,5000)}
+for(const m of MOTORS){alm(m.id+'_Fault',m.id,'cause',1,m.what+' fault contact',`XIC(I_${m.id}_Fault)`,100);
+ alm(m.id+'_FailStart',m.id,'cause',1,m.what+' failed to start',`XIC(MTR_${m.id}.FailStart)`,0);
+ alm(m.id+'_FailRun',m.id,'cause',1,m.what+' stopped unexpectedly',`XIC(MTR_${m.id}.FailRun)`,0)}
+for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC(AI_${n}.SensorBad)`,1000);
+alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
+for(const b of BLOCKS){const s=b.swb;
+ alm(b.tx+'_WindingHigh',b.tx,'symptom',2,b.what+' transformer winding hot',`XIC(AI_${b.tx}_Wind.AlmH)`,2000);
+ alm(s+'_Dead',s,'symptom',1,b.what+' switchboard has no voltage',`XIO(I_${s}_VoltOk)`,2000);
+ alm(s+'_Transfer',s,'symptom',1,b.what+' changeover failed',`[EQU(ATS_${s}.SeqStep,90),XIC(ATS_${s}.WaitFail)]`,0);
+ alm(s+'_Interlock',s,'symptom',1,b.what+' utility and generator breakers closed together',`XIC(BKR_${b.main}.IsClosed)XIC(BKR_${b.own}.IsClosed)`,100)}
+for(const u of UPS){alm(u.id+'_OnBattery',u.id,'symptom',2,u.what+' on battery',`XIC(I_${u.id}_OnBattery)`,1000);alm(u.id+'_Low',u.id,'symptom',1,u.what+' charge low',`XIC(AI_${u.id}_Soc.AlmL)`,1000)}
+for(const m of MOTORS)alm(m.id+'_Stopped',m.id,'symptom',2,m.what+' not running',`XIO(MTR_${m.id}.Running)`,5000);
+alm('TES_Discharging','TES','symptom',2,'Thermal storage discharging','XIC(MTR_SECP.Running)XIC(CHW_Short)XIO(AI_TES_Level.AlmLL)',5000);
+alm('TES_Empty','TES','symptom',1,'Thermal storage used up','XIC(CHW_Short)XIC(AI_TES_Level.AlmLL)',1000);
+alm('HALL_TempHigh','HALL','symptom',2,'Data hall above 27 degrees C','GRT(HALL_TempC,27.0)',5000);
+alm('HALL_TempCrit','HALL','symptom',1,'Data hall above 32 degrees C','GRT(HALL_TempC,32.0)',5000);
+for(const a of ALARMS){device(a.tag,'A_Alarm',a.comp,a.desc);internal('Cond_'+a.id)}
+
+add('SOE','U_Event','value','','Sequence of events, a ring of 100 entries',{dim:100});
+value('SOE_Next','DINT','','Next entry to be written');value('SOE_Total','DINT','','Events since reset');
+value('FO_Code','DINT','','First-out: code of the first cause since reset, 0 = none');value('FO_Time','LINT','','First-out: controller time, microseconds');
+internal('Clock_Now','LINT');
+
+/* ---------- control routines (Ladder) ---------- */
+// Block settings are written once after a download, then kept, so values tuned on site survive a restart.
+const settings={'MTR_CH':{RestartMs:60000}};
+for(const [n,,,lo,hi,lim] of ANALOG)settings['AI_'+n]={ScaleLo:lo,ScaleHi:hi,...lim};
+for(const a of ALARMS)settings[a.tag]={DelayMs:a.delay};
+const init=[
+ ['First scan: start up again','XIC(S:FS)OTU(SYS_RunUp);'],
+ ['Time the start-up','XIO(SYS_RunUp)TON(SYS_StartTmr,?,?);'],
+ ['The plant has settled','XIC(SYS_StartTmr.DN)OTL(SYS_RunUp);'],
+ ['Alarms are suppressed during start-up','XIO(SYS_RunUp)OTE(SYS_Starting);'],
+ ...tags.filter(t=>t.kind==='device').map(t=>{const block=AOIS.find(a=>a.name===t.type);
+  // BOOL settings are left out: MOV cannot write a BOOL, and they start from the block's default value
+  return[`Settings: ${t.desc}`,'XIO(SYS_Configured)'+block.params.filter(p=>p[4].init!==undefined&&p[1]!=='BOOL')
+   .map(([n,type,,,o])=>{const v=settings[t.name]?.[n]??o.init;return`MOV(${type==='REAL'?Number(v).toFixed(1):v},${t.name}.${n})`}).join('')+';']}),
+ ['Settings are written','OTL(SYS_Configured);']];
+
+const signals=[
+ ...ANALOG.map(([n,,d,,,,pv])=>[d,`A_Analog(AI_${n},I_${n}_Raw,${pv});`]),
+ ...AREAS.map(([a,d])=>[d,`A_Watchdog(WD_${a},I_COMM_${a}_Beat);`]),
+ ...['UA','UB'].map(u=>[`${u} healthy: voltage in limits and sensor good`,`XIO(AI_${u}_Volt.AlmL)XIO(AI_${u}_Volt.AlmH)XIO(AI_${u}_Volt.SensorBad)OTE(${u}_Ok);`]),
+ ['Battery UPS input available','[XIC(UA_Ok),XIC(UB_Ok)]OTE(UPSIN_Ok);'],
+ ...BLOCKS.map(b=>[b.what+' utility supply reaches the transformer',`XIC(UPSIN_Ok)[XIC(BKR_UPSTXU_UPSOUT.IsClosed),XIC(BKR_UPSIN_UPSOUT.IsClosed)]XIC(BKR_${b.feed}.IsClosed)OTE(${b.tx}_GridOk);`])];
+
+const gens=BLOCKS.flatMap(({what,tx,swb,gen,main,own})=>[
+ [what+': generator available',`XIO(GEN_${gen}.FailStart)XIO(GEN_${gen}.FailRun)XIO(I_${gen}_EStop)XIO(Op_${gen}_Inhibit)OTE(GenOk_${gen});`],
+ [what+': changeover sequence',`A_Transfer(ATS_${swb},${tx}_GridOk,Op_Gen_Auto,GEN_${gen}.Ready,GenOk_${gen},BKR_${main}.IsClosed,BKR_${main}.IsOpen,BKR_${main}.Tripped,BKR_${main}.Healthy,BKR_${own}.IsClosed,BKR_${own}.IsOpen,BKR_${own}.Healthy,Op_Reset,CmdMain_${swb},CmdGen_${swb},Demand_${swb});`],
+ [what+': engine demand from the sequence or the operator',`[XIC(Demand_${swb}),XIC(Op_${gen}_ManualStart)]XIO(Op_${gen}_Inhibit)OTE(GenRun_${gen});`],
+ [what+': engine sequence',`A_Generator(GEN_${gen},GenRun_${gen},I_${gen}_EStop,I_${gen}_Running,Op_Reset,O_${gen}_Start);`]]);
+
+const breakers=BREAKERS.flatMap(b=>[
+ [b.what+': close request',(b.cmd||'')+`OTE(Cmd_${b.id});`],
+ [b.what+': permit',(b.permit||'')+`OTE(Perm_${b.id});`],
+ [b.what+': breaker',`A_Breaker(BKR_${b.id},Cmd_${b.id},Perm_${b.id},I_${b.id}_Closed,I_${b.id}_Open,I_${b.id}_Trip,Op_Reset,O_${b.id}_Close);`]]);
+
+const protection=BLOCKS.map(({what,tx,feed})=>[what+' transformer over-temperature trip, held until cooled and reset. A broken sensor never trips',
+ `[XIC(AI_${tx}_Wind.AlmHH),XIC(O_${feed}_Trip)XIO(Op_Reset),XIC(O_${feed}_Trip)XIC(AI_${tx}_Wind.AlmH)]OTE(O_${feed}_Trip);`]);
+
+const motor=(id,request)=>[id+' control',`A_Motor(MTR_${id},${request},Perm_${id},I_${id}_Running,I_${id}_Fault,Op_Reset,O_${id}_Run);`];
+const cooling=[
+ ['Primary pumps need the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_CHWP);'],motor('CHWP','Perm_CHWP'),
+ ['Prove primary flow for 10 s before the chillers','XIC(MTR_CHWP.Running)TON(CHW_FlowTmr,?,?);'],
+ ['Chillers need power, their feeder and flow','XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIC(CHW_FlowTmr.DN)OTE(Perm_CH);'],motor('CH','Perm_CH'),
+ ['Secondary pumps are fed by the cooling UPS','XIC(I_UPSM_OutputOk)OTE(Perm_SECP);'],motor('SECP','Perm_SECP'),
+ ['Short of cooling','[XIO(MTR_CH.Running),XIO(MTR_CHWP.Running),GRT(HALL_LoadPct,120.0)]OTE(CHW_Short);'],
+ ['Use sensor A','XIO(AI_HALL_TempA.SensorBad)MOV(HALL_TempA_C,HALL_TempC);'],
+ ['Use sensor B if A has failed','XIC(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)MOV(HALL_TempB_C,HALL_TempC);'],
+ ['Take the higher of two good sensors','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_TempB_C,HALL_TempC)MOV(HALL_TempB_C,HALL_TempC);'],
+ ['Difference between the sensors','SUB(HALL_TempA_C,HALL_TempB_C,HALL_Dev)ABS(HALL_Dev,HALL_Dev);'],
+ ['Sensors disagree','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);']];
+
+const alarms=ALARMS.flatMap(a=>[
+ [`${a.code} ${a.desc}`,`${a.when}OTE(Cond_${a.id});`],
+ ['Alarm block',`A_Alarm(${a.tag},Cond_${a.id},Op_Ack,Op_Reset,SYS_Starting);`]]);
+
+const events=[
+ ['Read the controller clock','GSV(WallClockTime,,CurrentValue,Clock_Now);'],
+ ['Operator reset: clear the first-out and event list once','XIC(Op_Reset)ONS(SYS_ResetOns)CLR(FO_Code)CLR(SOE_Next)CLR(SOE_Total);'],
+ ...ALARMS.filter(a=>a.cls==='cause').map(a=>[`First-out ${a.code}`,`XIC(${a.tag}.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(${a.code},FO_Code);`]),
+ ...ALARMS.map(a=>[`Event ${a.code}: ${a.desc}`,`XIC(${a.tag}.NewAlm)MOV(${a.code},SOE[SOE_Next].Code)MOV(${a.pri},SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);`])];
+
+const housekeeping=[
+ ['Operator reset lasts 1 s so every device sees it','XIC(Op_Reset)TON(SYS_ResetTmr,?,?);'],['End of reset','XIC(SYS_ResetTmr.DN)OTU(Op_Reset);'],
+ ['Acknowledge lasts 1 s','XIC(Op_Ack)TON(SYS_AckTmr,?,?);'],['End of acknowledge','XIC(SYS_AckTmr.DN)OTU(Op_Ack);']];
+
+const ladder={Init:init,Signals:signals,Breakers:breakers,Generators:gens,Protection:protection,Cooling:cooling,Alarms:alarms,Events:events,Housekeeping:housekeeping};
+
+/* ---------- plant simulation (Structured Text): stands in for the field wiring ---------- */
+const P=(name,type='BOOL',init)=>internal('P_'+name,type,init===undefined?{}:{init});
+for(const b of BREAKERS){P(b.id+'_Pos','DINT',b.closed?3:0);P(b.id+'_Trip')}
+for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'_Fuel','REAL',92);P(b.tx+'_Wind','REAL',45);P(b.tx+'_Load','REAL')}
+for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
+for(const u of UPS)P(u.id+'_Soc','REAL',100);
+for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0]])P(n,'REAL',init);
+
+const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
+const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
+IF ${t} < ${lo} THEN ${t} := ${lo}; END_IF;`;
+const area=(a,body)=>`// ${a} signals freeze when communication is lost
+IF NOT Sim_COMM_${a} THEN
+I_COMM_${a}_Beat := I_COMM_${a}_Beat + 1;
+${body}
+END_IF;`;
+const plant=`IF Sim_Enable THEN
+IF Sim_Overload THEN P_Factor := 2.2; ELSE P_Factor := 1.0; END_IF;
+// breaker mechanisms: 3 scans of travel
+${BREAKERS.map(({id,stuck})=>{const trip=[TRIP_INJECT.includes(id)&&`Sim_${id}_Trip`,BLOCKS.some(b=>b.feed===id)&&`O_${id}_Trip`].filter(Boolean).join(' OR ');
+ return`${trip?`IF ${trip} THEN P_${id}_Trip := 1; ELSIF Op_Reset THEN P_${id}_Trip := 0; END_IF;\n`:''}IF P_${id}_Trip THEN P_${id}_Pos := 0;
+ELSIF ${stuck?`NOT Sim_${id}_Stuck AND `:''}O_${id}_Close AND (P_${id}_Pos < 3) THEN P_${id}_Pos := P_${id}_Pos + 1;
+ELSIF ${stuck?`NOT Sim_${id}_Stuck AND `:''}NOT O_${id}_Close AND (P_${id}_Pos > 0) THEN P_${id}_Pos := P_${id}_Pos - 1; END_IF;`}).join('\n')}
+// power flow
+P_UPSIN := NOT Sim_UA_Loss OR NOT Sim_UB_Loss;
+P_UpsGrid := P_UPSIN AND ((P_UPSTXU_UPSOUT_Pos >= 3) OR (P_UPSIN_UPSOUT_Pos >= 3));
+P_UpsOut := P_UpsGrid OR (NOT P_UPSIN AND (P_UPSTXU_UPSOUT_Pos >= 3) AND (P_BATT_Soc > 0.0));
+${BLOCKS.map(({tx,swb,gen,feed,main,own,load})=>`// ${swb}
+P_${tx} := P_UpsOut AND (P_${feed}_Pos >= 3);
+P_${swb}_Grid := P_${tx} AND (P_${main}_Pos >= 3);
+IF O_${gen}_Start AND NOT Sim_${gen}_FailStart AND (P_${gen}_Run < 30) THEN P_${gen}_Run := P_${gen}_Run + 1; END_IF;
+IF NOT O_${gen}_Start OR Sim_${gen}_FailRun OR Sim_${gen}_EStop THEN P_${gen}_Run := 0; END_IF;
+IF Sim_${gen}_LowFuel THEN P_${gen}_Fuel := 10.0; ELSIF Op_Reset THEN P_${gen}_Fuel := 92.0; END_IF;
+I_${swb}_VoltOk := P_${swb}_Grid OR ((P_${gen}_Run >= 30) AND (P_${own}_Pos >= 3));
+IF P_${swb}_Grid THEN P_${tx}_Load := ${load}.0 * P_Factor; ELSE P_${tx}_Load := 0.0; END_IF;
+IF P_${tx} THEN P_Target := 55.0 + 95.0 * (P_${tx}_Load / 100.0) * (P_${tx}_Load / 100.0); ELSE P_Target := 30.0; END_IF;
+P_${tx}_Wind := P_${tx}_Wind + (P_Target - P_${tx}_Wind) * 0.1 / 60.0;`).join('\n')}
+${area('Power',`${BREAKERS.map(({id})=>`I_${id}_Closed := P_${id}_Pos >= 3;
+I_${id}_Open := P_${id}_Pos <= 0;
+I_${id}_Trip := P_${id}_Trip;`).join('\n')}
+IF Sim_UA_Loss THEN I_UA_Volt_Raw := 4.0; ELSE ${raw('UA_Volt','100.0',0,120)} END_IF;
+IF Sim_UB_Loss THEN I_UB_Volt_Raw := 4.0; ELSE ${raw('UB_Volt','100.0',0,120)} END_IF;
+${BLOCKS.map(({tx,gen})=>`${raw(tx+'_Load',`P_${tx}_Load`,0,300)}
+${raw(tx+'_Wind',`P_${tx}_Wind`,0,250,tx==='TXI'&&'Sim_TXI_WindSensor')}
+I_${gen}_Running := P_${gen}_Run >= 30;
+I_${gen}_EStop := Sim_${gen}_EStop;
+${raw(gen+'_Fuel',`P_${gen}_Fuel`,0,100)}`).join('\n')}`)}
+${area('UPS',`I_BATT_OnBattery := NOT P_UPSIN AND (P_SWBI_Grid OR P_SWBM_Grid OR P_SWBB_Grid);
+I_UPSM_OnBattery := NOT I_SWBM_VoltOk AND (P_UPSM_Soc > 0.0);
+I_UPSS_OnBattery := NOT I_SWBB_VoltOk AND (P_UPSS_Soc > 0.0);
+I_UPSM_OutputOk := I_SWBM_VoltOk OR I_UPSM_OnBattery;
+${UPS.map(({id,drain})=>`IF I_${id}_OnBattery THEN P_${id}_Soc := P_${id}_Soc - ${drain} * 0.1; ELSE P_${id}_Soc := P_${id}_Soc + 0.01; END_IF;
+${clamp(`P_${id}_Soc`)}
+${raw(id+'_Soc',`P_${id}_Soc`,0,100)}`).join('\n')}`)}
+// machines: 2 s to report running
+P_CHWP_Power := I_SWBM_VoltOk;
+P_CH_Power := I_SWBM_VoltOk AND (P_SWBM_CH_Pos >= 3);
+P_SECP_Power := I_UPSM_OutputOk;
+${MOTORS.map(({id})=>`IF O_${id}_Run AND P_${id}_Power AND NOT Sim_${id}_Fail AND NOT Sim_${id}_Overload THEN
+IF P_${id}_Run < 20 THEN P_${id}_Run := P_${id}_Run + 1; END_IF;
+ELSE P_${id}_Run := 0; END_IF;`).join('\n')}
+// cooling water and data hall
+IF I_SWBI_VoltOk THEN P_HallLoad := 100.0 * P_Factor; ELSE P_HallLoad := 0.0; END_IF;
+IF (P_CH_Run >= 20) AND (P_CHWP_Run >= 20) THEN P_Spare := 1.2 - P_HallLoad / 100.0; ELSE P_Spare := 0.0 - P_HallLoad / 100.0; END_IF;
+IF (P_SECP_Run >= 20) AND (P_Spare < 0.0) THEN P_Level := P_Level + P_Spare * 20.0 * 0.1 / 60.0;
+ELSIF P_SECP_Run >= 20 THEN P_Level := P_Level + P_Spare * 40.0 * 0.1 / 60.0; END_IF;
+${clamp('P_Level')}
+IF (P_SECP_Run >= 20) AND ((P_Level > 0.0) OR ((P_CH_Run >= 20) AND (P_CHWP_Run >= 20))) THEN P_Cool := 1.0; ELSE P_Cool := 0.0; END_IF;
+IF P_Cool > 0.0 THEN P_Target := 21.0 + (P_HallLoad / 140.0 - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;
+${clamp('P_Target','21.0','60.0')}
+P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;
+${area('Cooling',`${MOTORS.map(({id})=>`I_${id}_Running := P_${id}_Run >= 20;
+I_${id}_Fault := Sim_${id}_Overload;`).join('\n')}
+${raw('TES_Level','P_Level',0,100)}
+${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
+IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;
+${raw('HALL_Load','P_HallLoad',0,300)}
+I_LDS_Leak := Sim_Leak;`)}
+END_IF;`;
+
+export const DEMO={name:'epms_demo',tags,types:UDTS,aois:AOIS,programs:[
+ {name:'P_Sim',main:'Plant',routines:[{name:'Plant',st:plant}]},
+ {name:'P_Control',main:'Main',routines:[
+  {name:'Main',rungs:Object.keys(ladder).map(n=>['Run '+n,`JSR(${n},0);`])},
+  ...Object.entries(ladder).map(([name,rungs])=>({name,rungs}))]}]};

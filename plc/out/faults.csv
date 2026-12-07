@@ -1,0 +1,38 @@
+fault_tag,what_it_does,first_alarm_expected,needs_utility_loss
+Sim_UA_Loss,lose utility A,UA_Lost,no
+Sim_UB_Loss,lose utility B,UB_Lost,no
+Sim_UPSTXU_UPSOUT_Trip,Battery UPS output trips,UPSTXU_UPSOUT_Trip,no
+Sim_TXM_SWBM_Trip,Cooling plant incomer trips,TXM_SWBM_Trip,no
+Sim_SWBM_CH_Trip,Chiller feeder trips,SWBM_CH_Trip,no
+Sim_TXI_SWBI_Stuck,Data hall incomer mechanism stuck,TXI_SWBI_Fail,yes
+Sim_GENI_SWBI_Stuck,Data hall generator breaker mechanism stuck,GENI_SWBI_Fail,yes
+Sim_TXM_SWBM_Stuck,Cooling plant incomer mechanism stuck,TXM_SWBM_Fail,yes
+Sim_GENM_SWBM_Stuck,Cooling plant generator breaker mechanism stuck,GENM_SWBM_Fail,yes
+Sim_TXB_SWBB_Stuck,Building services incomer mechanism stuck,TXB_SWBB_Fail,yes
+Sim_GENB_SWBB_Stuck,Building services generator breaker mechanism stuck,GENB_SWBB_Fail,yes
+Sim_Overload,load surge,TXI_Overload,no
+Sim_GENI_FailStart,Data hall generator does not start,GENI_FailStart,yes
+Sim_GENI_FailRun,Data hall generator stops while running,GENI_FailRun,yes
+Sim_GENI_EStop,Data hall generator emergency stop pressed,GENI_EStop,no
+Sim_GENI_LowFuel,Data hall generator low fuel,GENI_LowFuel,no
+Sim_GENM_FailStart,Cooling plant generator does not start,GENM_FailStart,yes
+Sim_GENM_FailRun,Cooling plant generator stops while running,GENM_FailRun,yes
+Sim_GENM_EStop,Cooling plant generator emergency stop pressed,GENM_EStop,no
+Sim_GENM_LowFuel,Cooling plant generator low fuel,GENM_LowFuel,no
+Sim_GENB_FailStart,Building services generator does not start,GENB_FailStart,yes
+Sim_GENB_FailRun,Building services generator stops while running,GENB_FailRun,yes
+Sim_GENB_EStop,Building services generator emergency stop pressed,GENB_EStop,no
+Sim_GENB_LowFuel,Building services generator low fuel,GENB_LowFuel,no
+Sim_CHWP_Fail,Primary pumps stop or do not start,CHWP_FailRun,no
+Sim_CHWP_Overload,Primary pumps report a fault,CHWP_Fault,no
+Sim_CH_Fail,Chillers stop or do not start,CH_FailRun,no
+Sim_CH_Overload,Chillers report a fault,CH_Fault,no
+Sim_SECP_Fail,Secondary pumps stop or do not start,SECP_FailRun,no
+Sim_SECP_Overload,Secondary pumps report a fault,SECP_Fault,no
+Sim_TXI_WindSensor,data hall transformer temperature sensor broken,TXI_Wind_Sensor,no
+Sim_HALL_SensorA,data hall sensor A broken,HALL_TempA_Sensor,no
+Sim_HALL_DriftB,data hall sensor B reads high,HALL_TempDiff,no
+Sim_COMM_Power,Power relay gateway communication lost,COMM_Power_Lost,no
+Sim_COMM_Cooling,Cooling controller gateway communication lost,COMM_Cooling_Lost,no
+Sim_COMM_UPS,UPS gateway communication lost,COMM_UPS_Lost,no
+Sim_Leak,leak in the data hall,LDS_Leak,no

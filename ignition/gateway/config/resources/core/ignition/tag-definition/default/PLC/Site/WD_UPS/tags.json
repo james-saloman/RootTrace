@@ -1,0 +1,14 @@
+[
+ {
+  "name": "Lost",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]WD_UPS.Lost",
+  "documentation": "UPS gateway communication check: Communication lost",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

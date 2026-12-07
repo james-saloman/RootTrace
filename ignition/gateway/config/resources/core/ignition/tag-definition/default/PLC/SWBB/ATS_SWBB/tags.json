@@ -1,0 +1,86 @@
+[
+ {
+  "name": "CmdMain",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.CmdMain",
+  "documentation": "Building services changeover sequence: Close incomer request",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "CmdGen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.CmdGen",
+  "documentation": "Building services changeover sequence: Close generator breaker request",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "GenDemand",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.GenDemand",
+  "documentation": "Building services changeover sequence: Generator demand",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SeqStep",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.SeqStep",
+  "documentation": "Building services changeover sequence: Sequence step",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "BlockReason",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.BlockReason",
+  "documentation": "Building services changeover sequence: Why not transferred: 0 none, 1 auto off, 2 waiting, 3 incomer trip, 4 breaker failed, 5 generator unavailable",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "StepFail",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.StepFail",
+  "documentation": "Building services changeover sequence: A breaker step failed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "WaitFail",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]ATS_SWBB.WaitFail",
+  "documentation": "Building services changeover sequence: Generator took too long",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

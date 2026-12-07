@@ -1,0 +1,26 @@
+[
+ {
+  "name": "I_TES_Level_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_TES_Level_Raw",
+  "documentation": "Thermal storage charge, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "TES_LevelPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]TES_LevelPct",
+  "documentation": "Thermal storage charge, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

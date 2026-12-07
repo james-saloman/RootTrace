@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Op_Ack",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_Ack",
+  "documentation": "Acknowledge all alarms. Clears itself",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Op_Reset",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_Reset",
+  "documentation": "Reset faults, trips and first-out. Clears itself",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Op_Gen_Auto",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_Gen_Auto",
+  "documentation": "Automatic transfer to generators",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "SYS_Starting",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]SYS_Starting",
+  "documentation": "Start-up: alarms are suppressed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_COMM_Power_Beat",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_COMM_Power_Beat",
+  "documentation": "Power relay gateway heartbeat"
+ },
+ {
+  "name": "I_COMM_Cooling_Beat",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_COMM_Cooling_Beat",
+  "documentation": "Cooling controller gateway heartbeat"
+ },
+ {
+  "name": "I_COMM_UPS_Beat",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_COMM_UPS_Beat",
+  "documentation": "UPS gateway heartbeat"
+ },
+ {
+  "name": "FO_Code",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Int4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]FO_Code",
+  "documentation": "First-out: code of the first cause since reset, 0 = none",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

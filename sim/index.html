@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datacenter Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="styles/tokens.css"><link rel="stylesheet" href="styles/ui.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>/* Tailwind theme maps to the design tokens (no hex): see styles/tokens.css / docs/DESIGN.md */
+tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{app:'var(--bg-app)',panel:'var(--bg-panel)',raised:'var(--bg-raised)',hover:'var(--bg-hover)',subtle:'var(--border-subtle)',strong:'var(--border-strong)',primary:'var(--text-primary)',secondary:'var(--text-secondary)',muted:'var(--text-muted)',accent:'var(--accent)'},fontFamily:{sans:['var(--font-ui)'],mono:['var(--font-mono)']}}}}</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header id="top">
+ <button id="menuBtn" class="btn icon-btn" aria-label="Toggle controls">☰</button>
+ <b style="color:var(--accent)">Datacenter Simulator</b>
+ <div class="seg" id="modeSeg" role="group" aria-label="View mode"><button data-m="epms" aria-pressed="true">EPMS</button><button data-m="bms" aria-pressed="false">BMS</button></div>
+ <span id="status" class="pill pill-ok" role="status"></span>
+ <span class="stat">IT load <b id="itkw">0</b> kW</span>
+ <span class="stat">Source <b id="srcind">—</b></span>
+ <span class="stat">PUE <b id="pue">—</b></span>
+ <span class="stat hidden md:flex">OAT <b id="oat">—</b></span>
+ <span id="clock" class="mono" style="color:var(--text-muted)"></span>
+ <button id="bTheme" class="btn icon-btn" style="margin-left:auto" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">◐</button>
+ <button id="bSearch" class="btn" aria-label="Search components">Search<span class="wide">components</span><span class="kbd">Ctrl K</span></button>
+</header>
+<button id="sideT" class="btn" aria-expanded="true" aria-controls="side" aria-label="Collapse scenarios sidebar" title="Collapse / expand scenarios">◂</button>
+<aside id="side" aria-label="Scenarios">
+ <div class="label">Guided tours</div>
+ <div class="tours"><button class="btn" id="bTourP" aria-pressed="false" aria-label="Follow the power"><span aria-hidden="true">▶</span>Power</button>
+ <button class="btn" id="bTourW" aria-pressed="false" aria-label="Follow the cooling water"><span aria-hidden="true">▶</span>Cooling water</button></div>
+ <div role="group" aria-labelledby="gU"><div class="label" id="gU">What if: utility</div>
+ <button class="scen" id="bUA" aria-pressed="false"><span>Utility A loss<small></small></span></button>
+ <button class="scen" id="bUB" aria-pressed="false"><span>Utility B loss<small></small></span></button>
+ <button class="scen" id="bBoth" aria-pressed="false"><span>Both utilities lost<small></small></span></button>
+ </div>
+ <div role="group" aria-labelledby="gE"><div class="label" id="gE">What if: equipment</div>
+ <button class="scen" id="bBess" aria-pressed="false"><span>Battery UPS fault<small></small></span></button>
+ <button class="scen" id="bOvl" aria-pressed="false"><span>Transformer overload<small></small></span></button>
+ </div>
+ <div role="group" aria-labelledby="gC"><div class="label" id="gC">What if: cooling</div>
+ <button class="scen" id="bMech" aria-pressed="false"><span>Cooling switchboard outage<small></small></span></button>
+ <button class="scen" id="bCH" aria-pressed="false"><span>Chillers lose power<small></small></span></button>
+ <button class="scen" id="bLeak" aria-pressed="false"><span>Leak in data hall<small></small></span></button>
+ </div>
+ <div role="group" aria-labelledby="gF"><div class="label" id="gF">What if: faults</div>
+ <button class="scen" id="bGen" aria-pressed="false"><span>Generator fails to start<small></small></span></button>
+ <button class="scen" id="bStuck" aria-pressed="false"><span>Generator breaker stuck<small></small></span></button>
+ <button class="scen" id="bPump" aria-pressed="false"><span>Primary pumps fail<small></small></span></button>
+ <button class="scen" id="bSensor" aria-pressed="false"><span>Temperature sensor fails<small></small></span></button>
+ <button class="scen" id="bComm" aria-pressed="false"><span>Cooling data link lost<small></small></span></button>
+ </div>
+ <div class="side-foot"><button class="btn" id="bReport" aria-haspopup="dialog">Incident report</button><button class="btn btn-primary" id="bReset">Reset to normal</button></div>
+</aside>
+<div id="view"><div id="labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+ <button id="camBtn" class="btn icon-btn" aria-expanded="false" aria-controls="viewbar" aria-label="View and camera" title="View &amp; camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+ <aside id="viewbar" aria-label="View and camera">
+ <div class="vb-h"><b>View &amp; camera</b><button id="vbT" class="btn icon-btn btn-ghost" aria-label="Close view panel">✕</button></div>
+ <div class="label">Camera</div>
+ <div id="cams" style="display:flex;flex-direction:column;gap:var(--sp-1)"></div>
+</aside>
+ <div id="notes"><div id="preview" role="status" class="hidden"><button id="previewX" class="btn">Exit preview</button><span aria-hidden="true">◇</span><span id="previewT"></span></div>
+ <div id="banner" role="alert" class="hidden"></div></div>
+ <div id="tip" class="hidden"></div>
+ <div id="flow"><button id="flowT" class="btn icon-btn btn-ghost" aria-expanded="true" aria-controls="flowBody" aria-label="Collapse diagram" title="Collapse / expand">▴</button><div id="flowBody"></div></div>
+ <div id="gizmo" role="group" aria-label="Camera angle: click an axis, drag to rotate"><svg viewBox="-48 -48 96 96" aria-hidden="true"><line/><line/><line/></svg>
+  <button data-v="x" style="--ax:var(--axis-x)" aria-label="Right view (+X)" title="Right view">X</button><button data-v="y" style="--ax:var(--axis-y)" aria-label="Back view (+Y)" title="Back view">Y</button><button data-v="top" style="--ax:var(--axis-z)" aria-label="Top view (+Z)" title="Top view">Z</button>
+  <button data-v="-x" class="neg" style="--ax:var(--axis-x)" aria-label="Left view (−X)" title="Left view"></button><button data-v="-y" class="neg" style="--ax:var(--axis-y)" aria-label="Front view (−Y)" title="Front view"></button><button class="neg" style="--ax:var(--axis-z)" disabled aria-hidden="true"></button></div>
+ <button id="isoBtn" class="btn" data-v="iso">Iso</button>
+ <div id="pad" role="group" aria-label="Pan and zoom">
+  <span></span><button class="btn" data-pan="0,1" aria-label="Pan up">▲</button><span></span><button class="btn" data-zoom="0.85" aria-label="Zoom in">+</button>
+  <button class="btn" data-pan="-1,0" aria-label="Pan left">◀</button><button class="btn" data-home="1" aria-label="Reset view">⌂</button><button class="btn" data-pan="1,0" aria-label="Pan right">▶</button><button class="btn" data-zoom="1.18" aria-label="Zoom out">−</button>
+  <span></span><button class="btn" data-pan="0,-1" aria-label="Pan down">▼</button><span></span><span></span></div></div>
+<aside id="panel" aria-label="Inspector"></aside>
+<footer id="foot">
+ <div id="pb">
+  <div class="seg" id="speeds" role="group" aria-label="Simulation speed"></div>
+  <div class="legend" id="legend" aria-label="Legend">
+   <span style="color:var(--src-utility)"><span aria-hidden="true">●</span>Utility</span><span style="color:var(--src-generator)"><span aria-hidden="true">▲</span>Generator</span>
+   <span style="color:var(--src-battery)"><span aria-hidden="true">▮</span>Battery</span><span style="color:var(--state-deenergized-text)"><span aria-hidden="true">○</span>De-energized</span>
+   <span style="color:var(--state-fault-text)"><span aria-hidden="true">✖</span>Tripped</span></div>
+  <span style="margin-left:auto;display:flex;gap:var(--sp-2);align-items:center"><span class="label">Events</span>
+   <select id="sevf" class="input" aria-label="Filter severity"><option value="">all</option><option>crit</option><option>high</option><option>med</option><option>low</option></select>
+   <button class="btn" id="ackall">Ack all</button></span>
+ </div>
+ <div id="log" role="log" aria-live="polite"></div>
+</footer>
+<div id="say" class="sr" aria-live="polite"></div><div id="toasts" aria-live="assertive"></div><div id="modalRoot"></div>
+
+<script src="data/componentKnowledge.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const $=id=>document.getElementById(id);
+/* design tokens -> JS (Three.js / canvas read the same values as CSS). Hex tokens only. */
+const getToken=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tokHex=n=>parseInt(getToken(n).slice(1),16);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   1. CONFIG / TOPOLOGY — the only place components and positions live.
+   One of each component, arranged in the order power flows (a real site repeats these blocks many times).
+   Node: id,type,sub (model/catalogue key),name,p:[x,z] m,lvl (output voltage level HV|MV|LV|DC),load kW,kva,kw (gen kW),batt:{kw,min},hall
+   Edge: id (from-to),from,to,lvl, br ('closed'|'open' = has breaker; omitted = none), alt (second feeder, used if the first is lost),
+         mx / mz (cable elbow), dx (sideways detour), bd (breaker position: 's' source, 'm' middle), bidir (tie), tap (small feed)
+   ===================================================================== */
+const TOPOLOGY=(()=>{
+ const T={zones:[],nodes:[],edges:[]};
+ const nd=(id,type,sub,name,x,z,o={})=>T.nodes.push({id,type,sub,name,p:[x,z],lvl:'LV',...o});
+ const lvlOf=id=>T.nodes.find(n=>n.id===id).lvl;
+ const ed=(from,to,o={})=>{const e={id:from+'-'+to,from,to,lvl:lvlOf(from),br:'closed',...o};if(e.tap)delete e.br;T.edges.push(e)};
+ const zone=(id,name,x0,z0,x1,z1)=>T.zones.push({id,name,rect:[x0,z0,x1,z1]});
+ // --- incoming supply: utility -> substation -> main switchgear
+ zone('UTIL','1 · UTILITY',-94,46,-58,116);
+ for(const [s,x] of [['A',-82],['B',-66]]){
+  nd('U'+s,'util','util','Utility '+s,x,108,{lvl:'HV'});nd('SUB'+s,'xfmr','subtx','Substation transformer '+s,x,91,{lvl:'MV',kva:100000});
+  nd('MVS'+s,'sw','mvs','Main switchgear '+s,x,74,{lvl:'MV',n:3});ed('U'+s,'SUB'+s);ed('SUB'+s,'MVS'+s)}
+ ed('MVSA','MVSB',{id:'TIE',bidir:true,br:'open'});nd('PQM','tap','pqm','Power quality meter',-90,60,{lvl:'MV'});ed('MVSA','PQM',{tap:true});
+ // --- battery UPS opened up: input switchgear -> step-down -> converter -> battery -> converter -> step-up -> output switchgear
+ zone('UPS','2 · BATTERY UPS',-88,-44,-60,42);
+ [['UPSIN','upsin','UPS input switchgear',36,'MV','sw'],['UPSTXD','txdown','Step-down transformer',24,'LV','conv'],['CONVIN','convin','Charging converter',12,'DC','conv'],
+  ['BATT','battery','Battery',0,'DC','ups'],['CONVOUT','convout','Output converter',-12,'LV','conv'],['UPSTXU','txup','Step-up transformer',-24,'MV','conv'],['UPSOUT','upsout','UPS output switchgear',-36,'MV','sw']]
+  .forEach(([id,sub,name,z,lvl,type])=>nd(id,type,sub,name,-74,z,{lvl,n:2,...(id==='BATT'?{batt:{kw:5000,min:8}}:{})}));
+ ed('MVSA','UPSIN',{mz:52,bd:'s'});ed('MVSB','UPSIN',{mz:49,alt:true,bd:'s'});
+ const chain=['UPSIN','UPSTXD','CONVIN','BATT','CONVOUT','UPSTXU','UPSOUT'];chain.slice(1).forEach((id,i)=>ed(chain[i],id));
+ ed('UPSIN','UPSOUT',{br:'open',dx:8,bd:'m'});   // bypass: feeds the loads without battery protection
+ // --- the three kinds of power block: ring main unit -> transformer -> switchboard, with a generator behind its own breaker
+ const block=(k,z,what,sub,gz)=>{nd('RMU'+k,'sw','rmu',what+' ring main unit',-34,z,{lvl:'MV',n:2});nd('TX'+k,'xfmr','xfmr',what+' transformer',-22,z,{kva:2500});
+  nd('SWB'+k,'sw',sub,what+' switchboard',-8,z,{n:3});nd('GEN'+k,'gen','gen',what+' generator',-8,z+gz,{kw:2500});
+  ed('UPSOUT','RMU'+k,{mx:-42});ed('RMU'+k,'TX'+k);ed('TX'+k,'SWB'+k);ed('GEN'+k,'SWB'+k,{br:'open'})};
+ // data hall block
+ zone('IT','3 · DATA HALL',-42,34,38,76);
+ block('I',50,'Data hall','swbit',17);
+ nd('BUSW','conv','busway','Busway',8,50);nd('HALL','it','hall','Data hall (IT racks)',26,50,{load:1500,hall:'A'});ed('SWBI','BUSW');ed('BUSW','HALL');
+ // cooling plant block
+ zone('MECH','4 · COOLING PLANT',-42,-30,46,30);
+ block('M',0,'Cooling','swbcool',18);
+ const m=(id,type,sub,name,x,z,from,o={},eo={})=>{nd(id,type,sub,name,x,z,o);ed(from,id,eo)};
+ m('SPD','tap','spd','Surge protection',-18,-13,'SWBM',{},{tap:true,mx:-8});m('AHF','tap','ahf','Harmonic filter',-8,-20,'SWBM',{},{tap:true});
+ m('CH','mech','acch','Chillers',10,18,'SWBM',{load:400},{mx:0});m('CP','cab','cp','Cooling panel',10,2,'SWBM',{},{mx:0});
+ m('CHWP','mech','chwp','Primary pumps',26,16,'CP',{load:50},{mx:18});m('AHU','mech','ahuA','Air handlers',26,6,'CP',{load:40},{mx:18});m('PH','mech','pumphouse','Pump house',26,-4,'CP',{load:30},{mx:18});
+ m('UPSM','ups','upscool','Cooling UPS',10,-16,'SWBM',{batt:{kw:400,min:8}},{mx:0});m('UPSBD','cab','upsbd','Cooling UPS board',24,-16,'UPSM');
+ m('SECP','mech','secp','Secondary pumps',40,-12,'UPSBD',{load:120},{mx:32});m('EF','mech','ef','Exhaust fans',40,-23,'UPSBD',{load:5},{mx:32});
+ // building services block
+ zone('SVC','5 · BUILDING SERVICES',-42,-134,66,-34);
+ block('B',-60,'Services','swbsvc',17);
+ m('CHS','mech','chiller','Services chiller',10,-44,'SWBB',{load:120},{mx:0});m('CPS','cab','cpsvc','Services cooling panel',10,-58,'SWBB',{},{mx:0});
+ m('UPSS','ups','upssvc','Services UPS',10,-74,'SWBB',{batt:{kw:1000,min:8}},{mx:0});m('DP','cab','dp','Distribution panel',10,-92,'SWBB',{},{mx:0});
+ m('DOAS','mech','doas','Outdoor air unit',26,-50,'CPS',{load:60},{mx:18});m('RTU','mech','rtu','Rooftop unit',26,-64,'CPS',{load:25},{mx:18});
+ m('UPSBDS','cab','upsbds','Services UPS board',24,-74,'UPSS');m('AUX','mech','aux','Battery UPS auxiliaries',40,-66,'UPSBDS',{load:80},{mx:32});
+ m('CTRL','mech','ctrl','BMS and EPMS controls',40,-78,'UPSBDS',{load:30},{mx:32});m('WSS','mech','wss','Weather station',56,-78,'CTRL',{load:.2},{tap:true});
+ m('RP','cab','rp','Receptacle panel',26,-92,'DP');m('HTRACE','mech','htrace','Heat trace',40,-92,'RP',{load:20});
+ [['VAV','vav','VAV boxes',30],['FCU','fcu','Fan coil units',15],['DSS','dss','Split systems',9],['WSHP','wshp','Heat pumps',12],['FIRE','fire','Fire alarm',1]]
+  .forEach(([id,sub,name,load],i)=>m(id,'mech',sub,name,26,-100-7*i,'DP',{load},{mx:18}));
+ // water side and sensors: no modelled power, shown in BMS mode only
+ zone('WATER','WATER AND TENANT COOLING',48,-26,86,76);
+ [['CDU','cdu','Coolant distribution units',56,66],['CAHU','cahu','Room air handlers',56,52],['FWU','fwu','Fan walls',56,38],
+  ['TES','tes','Thermal storage',60,-8],['BT','buf','Buffer tank',76,30],['AS','airsep','Air separator',76,18],['ET','exptank','Expansion tank',76,6],
+  ['MUW','makeup','Make-up water',76,-6],['CHEM','chem','Water treatment',76,-18],['CHM','chm','Chiller manager',62,18],
+  ['LDS','lds','Leak detection',30,66],['ENV','env','Room sensors',30,38]]
+  .forEach(([id,sub,name,x,z])=>nd(id,'bmsonly',sub,name,x,z));
+ return T})();
+const NODE=Object.fromEntries(TOPOLOGY.nodes.map(n=>[n.id,n]));
+const EDGE=Object.fromEntries(TOPOLOGY.edges.map(e=>[e.id,e]));
+const COL={U:tokHex('--src-utility'),G:tokHex('--src-generator'),B:tokHex('--src-battery'),dead:tokHex('--state-deenergized'),trip:tokHex('--state-fault')};
+const TAGNAME={U:'Utility',G:'Generator',B:'Battery'};
+const css=c=>'#'+c.toString(16).padStart(6,'0');
+const tcss=t=>t?css(COL[t]):getToken('--state-deenergized-text');   // AA-safe text colour for a source tag
+// water side: who sends water to whom
+const WATER=[['CHWP','CH'],['CH','SECP'],['SECP','TES'],['TES','CDU'],['TES','CAHU'],['TES','FWU'],['TES','AHU'],['CDU','HALL'],['CAHU','HALL'],['FWU','HALL'],['HALL','BT'],['AHU','BT'],['BT','AS'],['ET','AS'],['MUW','AS'],['CHEM','AS'],['AS','CHWP']];
+const TOUR={power:['UA','SUBA','MVSA','UPSIN','UPSTXD','CONVIN','BATT','CONVOUT','UPSTXU','UPSOUT',
+  'RMUI','TXI','SWBI','GENI','BUSW','HALL',
+  'RMUM','TXM','SWBM','GENM','SPD','AHF','CH','CP','CHWP','AHU','PH','UPSM','UPSBD','SECP','EF',
+  'RMUB','TXB','SWBB','GENB','CHS','CPS','DOAS','RTU','UPSS','UPSBDS','AUX','CTRL','WSS','DP','RP','HTRACE','VAV','FCU','DSS','WSHP','FIRE','PQM','UB','SUBB','MVSB'],
+ water:['CH','SECP','TES','CDU','CAHU','FWU','HALL','AHU','BT','AS','ET','MUW','CHEM','CHWP','CHM','LDS','ENV']};
+
+/* =====================================================================
+   2. SIMULATION ENGINE (1 Hz logic ticks)
+   DataProvider: to use a real feed, replace DataProvider.update(S,dt) so it fills
+   S.tag[nodeId] ('U'|'G'|'B'|undefined), S.ed[edgeId] ({dir,tag,kw}), S.cwA and S.m[nodeId]
+   ({kw}) (and S.hall for BMS tiles) from WebSocket / REST / MQTT messages.
+   For the incident report it also calls record(id,kind,on) for each change.
+   ===================================================================== */
+const S={};
+// cooling water: `spare` = chiller capacity over design load; drain / fill = storage change, % per minute per unit of shortfall / surplus
+const CW={spare:1.2,drain:20,fill:40};
+const brOk=e=>!e.br||S.br[e.id]==='closed';
+let evId=0;
+function log(msg,sev='low'){if(S.dry)return;const u=msg.match(/utility ([AB])/i),ids=[...(msg.match(/[A-Z][A-Z0-9-]*/g)||[]),...(u?['U'+u[1].toUpperCase()]:[])].filter(k=>NODE[k]||EDGE[k]);
+ S.events.unshift({id:++evId,t:S.t,msg,sev,ack:sev==='low',src:ids[0],ids});S.events.length=Math.min(S.events.length,200);if(sev==='crit'||sev==='high')toast(msg,sev)}
+// what the cooling controller reports: nothing here changes while its data link is lost
+const COOLING=new Set(['machine_fail','tes_discharge','tes_empty','no_flow','hall_hot','hall_critical','leak']);
+/* level-triggered alarm: logs once on rising edge, clears on falling edge */
+function alarm(key,cond,msg,sev,id,kind){if(S.fault.CHM&&COOLING.has(kind))return;   // data link lost: these states freeze
+ if(id)record(id,kind,cond);if(cond&&!S.act[key]){S.act[key]=msg;log('ALARM '+msg,sev)}else if(!cond&&S.act[key]){log('CLEARED '+S.act[key],'low');delete S.act[key]}}   // clears quote the raised message
+/* The common event record, and the only thing the incident report reads: time, component, kind, on (started | ended).
+   Level-triggered: call it as often as you like, it appends only when the state changes. Any data source can feed it. */
+function record(id,kind,on=true,note){const k=id+'|'+kind;if(S.dry||!!S.recOn[k]===!!on)return;if(on)S.recOn[k]=true;else delete S.recOn[k];
+ S.rec.push({t:S.t,id,kind,on:!!on,note});if(S.rec.length>1000)S.rec.shift()}   // ponytail: oldest dropped past 1000; keep per incident if real feeds are noisier
+// the state of a breaker after a trip or an operator action; the automatic changeover is recorded separately
+function noteBreaker(id){const st=S.br[id],e=EDGE[id],why=S.brAt[id]?.cause,hot=why==='transformer over-temperature';
+ record(id,'breaker_trip',st==='tripped'&&!hot,why);record(id,'overtemp_trip',st==='tripped'&&hot);
+ record(id,'breaker_open',st==='open'&&e.br==='closed');record(id,'standby_closed',st==='closed'&&e.br==='open')}
+function resetState(){
+ Object.assign(S,{t:0,speed:1,auto:true,util:{UA:true,UB:true},br:{},gen:{},soc:{},walk:{},ovl:1,act:{},xf:{},hall:{},leak:{},cwA:{cap:1,sup:14,tes:100,mode:'NORMAL',share:.83,chillers:true,pumps:true},oat:15,tag:{},uTag:{},ed:{},m:{},demand:{},fault:{},events:[],rec:[],recOn:{},brAt:{},lost:{},since:{}});
+ TOPOLOGY.edges.forEach(e=>{if(e.br)S.br[e.id]=e.br});
+ TOPOLOGY.nodes.forEach(n=>{S.walk[n.id]=0;
+  if(n.type==='xfmr')S.xf[n.id]={wt:45,ot:40,tap:0,load:0};
+  if(n.type==='gen')S.gen[n.id]={st:'STOPPED',timer:0,rpm:0,fuel:92,oil:0,cool:25,hours:0,force:false,inhibit:false};
+  if(n.type==='it')S.hall[n.hall]={t:22,rh:45};
+  if(n.type==='ups')S.soc[n.id]=100});
+ log('Simulation reset: all sources healthy, tie open.');solve();simulate(S,0);
+}
+const loadKw=n=>{if(n.type==='mech'&&S.fault[n.id])return 0;let k=S.ovl*n.load*(1+.05*Math.sin(S.t/37+n.p[0])+S.walk[n.id]);
+ if(n.sub==='acch')k*=(.3+.7*S.cwA.share)*(.85+.015*(S.oat-10));return k};
+
+/* Topological power flow: flood from sources through closed breakers.
+   Pass order = priority: utility > generator > UPS battery. Gives each node a source tag and a
+   spanning-tree parent edge, from which per-edge direction and kW are derived. */
+function solve(){
+ const adj={},tag={},tree={};
+ for(const e of TOPOLOGY.edges){if(!brOk(e)||e.from===S.gone||e.to===S.gone)continue;   // S.gone: see impact()
+  (adj[e.from]??=[]).push({e,to:e.to,dir:1});if(e.bidir)(adj[e.to]??=[]).push({e,to:e.from,dir:-1})}
+ const flood=(roots,t)=>{const q=roots.filter(id=>!tag[id]&&id!==S.gone),later=[];q.forEach(id=>tag[id]=t);
+  const visit=a=>{if(!tag[a.to]){tag[a.to]=t;tree[a.to]={e:a.e,dir:a.dir};q.push(a.to)}};
+  for(let i=0;;i++){while(i>=q.length&&later.length)visit(later.shift());if(i>=q.length)break;
+   for(const a of adj[q[i]]||[])a.e.alt?later.push(a):visit(a)}};
+ const ids=t=>TOPOLOGY.nodes.filter(n=>n.type===t).map(n=>n.id);
+ flood(ids('util').filter(i=>S.util[i]),'U');S.uTag={...tag};
+ flood(ids('gen').filter(i=>['RUNNING','COOLDOWN'].includes(S.gen[i].st)),'G');
+ S.bRoot={};   // battery roots: main battery first so it carries downstream UPSs (they stay on utility-side charge)
+ for(const n of byType('ups').sort((a,b)=>(b.sub==='battery')-(a.sub==='battery')))if(S.soc[n.id]>0&&!tag[n.id]&&n.id!==S.gone){flood([n.id],'B');S.bRoot[n.id]=true}
+ const out={};
+ for(const e of TOPOLOGY.edges){let dir=0;const a=tree[e.to],b=tree[e.from];
+  if(a&&a.e===e&&a.dir===1)dir=1;else if(b&&b.e===e&&b.dir===-1)dir=-1;
+  S.ed[e.id]={dir,tag:dir?tag[dir>0?e.from:e.to]:null,kw:0};
+  if(dir){const f=dir>0?e.from:e.to;(out[f]??=[]).push(e)}}
+ const memo={};
+ const dem=id=>{if(id in memo)return memo[id];memo[id]=0;const n=NODE[id];let d=n.load&&tag[id]?loadKw(n):0;
+  for(const e of out[id]||[]){const k=dem(S.ed[e.id].dir>0?e.to:e.from);S.ed[e.id].kw=k;d+=k}
+  return memo[id]=d};
+ TOPOLOGY.nodes.forEach(n=>dem(n.id));
+ S.tag=tag;S.demand=memo;
+ for(const n of TOPOLOGY.nodes)S.m[n.id]={kw:tag[n.id]?memo[n.id]:0};   // per-node power readings
+ stamp();
+}
+const byType=t=>TOPOLOGY.nodes.filter(n=>n.type===t);
+function simulate(S,dt){
+ S.t+=dt;S.oat=15+8*Math.sin(S.t/900);
+ alarm('comm',!!S.fault.CHM,'CHM cooling data link lost','high','CHM','comm_lost');   // first: it hides the rest of the cooling side
+ for(const n of TOPOLOGY.nodes)if(n.load)S.walk[n.id]=Math.max(-.05,Math.min(.05,S.walk[n.id]+(Math.random()-.5)*.01));
+ // generators: start when the switchboard's normal supply is gone (3 s crank, 3 s warm-up), then take over through their own breaker
+ for(const n of byType('gen')){const g=S.gen[n.id],own=TOPOLOGY.edges.find(e=>e.from===n.id),pm=own.to,main=TOPOLOGY.edges.find(e=>e.to===pm&&e.from!==n.id),
+  need=g.force||(!S.uTag[main.from]&&S.auto&&!g.inhibit)||(S.fault[own.id]&&S.br[own.id]==='closed'),run=g.st==='RUNNING'||g.st==='COOLDOWN';
+  if(g.st==='FAILED'){if(!S.fault[n.id])g.st='STOPPED'}
+  else if(g.st==='STOPPED'&&need){g.st='CRANKING';g.timer=0;log(n.id+' start: '+(g.force?'manual':'normal supply lost'),'high')}
+  else if(g.st==='CRANKING'){g.timer+=dt;g.rpm=S.fault[n.id]?150:1800*Math.min(1,g.timer/3);
+   if(S.fault[n.id]){if(g.timer>=10){g.st='FAILED';g.rpm=0}}else if(g.timer>=3){g.st='WARMUP';g.timer=0}}
+  else if(g.st==='WARMUP'){g.timer+=dt;if(g.timer>=3){g.st='RUNNING';log(n.id+' at rated speed','med')}}
+  else if(g.st==='RUNNING'&&!need){g.st='COOLDOWN';g.timer=0;log(n.id+' cooldown','low')}
+  else if(g.st==='COOLDOWN'){if(need)g.st='RUNNING';else{g.timer+=dt;if(g.timer>=5){g.st='STOPPED';g.rpm=0;log(n.id+' stopped','low')}}}
+  const idle=g.st==='STOPPED'||g.st==='FAILED';
+  record(n.id,'gen_start',!idle);alarm('gf'+n.id,g.st==='FAILED',n.id+' failed to start','crit',n.id,'gen_fail_start');
+  // changeover on the switchboard: utility and generator breakers are never closed together
+  const take=g.st==='RUNNING'&&!S.uTag[main.from]&&S.br[main.id]==='closed'&&S.br[own.id]==='open',
+   back=S.br[own.id]==='closed'&&S.br[main.id]==='open'&&(S.uTag[main.from]||g.st==='STOPPED'),stuck=!!S.fault[own.id];
+  alarm('fail'+own.id,stuck&&(take||back||!!S.act['fail'+own.id]),`breaker ${own.id} failed to operate`,'crit',own.id,'breaker_fail');
+  if(take&&!stuck){S.br[main.id]='open';S.br[own.id]='closed';log(`${pm} changed over to ${n.id}`,'high')}
+  else if(back&&!stuck){S.br[own.id]='open';S.br[main.id]='closed';log(`${pm} back on its normal supply`,'med')}
+  record(pm,'changeover',S.br[own.id]==='closed');
+  if(g.st==='RUNNING')g.rpm=1800+(Math.random()-.5)*6;
+  const tgt=run||g.st==='WARMUP'?[58,82]:[0,25];g.oil+=((idle?0:tgt[0])-g.oil)*.3;g.cool+=(tgt[1]-g.cool)*.05;
+  if(!idle){g.hours+=dt/3600;g.fuel=Math.max(0,g.fuel-S.demand[n.id]/n.kw*dt*.004)}
+  alarm('fuel'+n.id,g.fuel<20,n.id+' low fuel '+g.fuel.toFixed(0)+'%','med',n.id,'low_fuel')}
+ solve();
+ // transformers (first, so an overload is recorded before what it causes): temperatures lag toward a load-dependent target; trip upstream feeder at 150 C
+ for(const n of byType('xfmr')){const x=S.xf[n.id],ld=S.demand[n.id]/.95/n.kva,on=!!S.tag[n.id];
+  x.load=ld*100;const tw=on?55+95*ld*ld:30,to=on?45+60*ld*ld:30;
+  x.wt+=(tw-x.wt)*(1-Math.exp(-dt/60));x.ot+=(to-x.ot)*(1-Math.exp(-dt/90));
+  const blind=!!S.fault[n.id];   // a failed sensor hides the temperature: no warning and no trip
+  alarm('xs'+n.id,blind,n.id+' temperature sensor failed','med',n.id,'sensor_bad');
+  alarm('xl'+n.id,ld>1,n.id+' overload '+x.load.toFixed(0)+'%','high',n.id,'overload');alarm('xt'+n.id,!blind&&x.wt>130,n.id+' winding temp high','high',n.id,'winding_high');
+  if(!blind&&x.wt>150){const e=TOPOLOGY.edges.find(e=>e.to===n.id);if(S.br[e.id]==='closed'){S.br[e.id]='tripped';S.brAt[e.id]={t:S.t,cause:'transformer over-temperature'};log(`Breaker ${e.id} TRIPPED (transformer over-temperature)`,'crit');noteBreaker(e.id);solve()}}}
+ // cooling water: chillers (with primary pumps) -> secondary pumps -> thermal storage -> data hall
+ for(const id of['CH','CHWP','SECP'])alarm('mf'+id,!!S.fault[id]&&(!!S.tag[id]||!!S.act['mf'+id]),id+' stopped by a fault','high',id,'machine_fail');
+ const A=S.cwA,up=id=>!!S.tag[id]&&!S.fault[id],need=(S.demand.HALL||0)/NODE.HALL.load,have=up('CH')&&up('CHWP')?CW.spare:0,spare=have-need,flow=up('SECP')?1:0;
+ A.chillers=have>0;A.pumps=!!flow;A.share=have?Math.min(1,need/have):0;
+ if(flow)A.tes=Math.max(0,Math.min(100,A.tes+spare*(spare<0?CW.drain:CW.fill)*dt/60));
+ A.mode=!flow?'NO FLOW':spare<0?(A.tes>0?'DISCHARGE':'ISOLATED'):A.tes<100?'RECHARGE':'NORMAL';
+ A.cap=Math.min(flow,A.tes>0?1:have);A.sup+=((14+(1-A.cap)*14)-A.sup)*(1-Math.exp(-dt/30));
+ alarm('tesA',A.mode==='DISCHARGE','TES thermal storage discharging: chillers short','high','TES','tes_discharge');
+ alarm('tesX',A.mode==='ISOLATED','TES thermal storage exhausted, tank isolated','crit','TES','tes_empty');
+ alarm('flow',!flow,'SECP secondary pumps stopped: no water to the data hall','crit','SECP','no_flow');
+ const hs=S.hall.A,qit=S.demand.HALL||0,qc=NODE.HALL.load*1.4*A.cap,tgt=Math.min(60,21+Math.max(0,qit/Math.max(qc,1)-.72)*45);
+ hs.t+=(tgt-hs.t)*(1-Math.exp(-dt/90));hs.rh+=(45-hs.rh)*(1-Math.exp(-dt/120));
+ alarm('hth',hs.t>27,`HALL high temperature ${hs.t.toFixed(1)}°C`,'high','HALL','hall_hot');alarm('htc',hs.t>32,'HALL critical temperature','crit','HALL','hall_critical');
+ alarm('leak',!!S.leak.A,'LDS leak detected in the data hall','crit','LDS','leak');
+ // batteries: runtime per node (batt.min at batt.kw), recharges when input is present
+ for(const n of byType('ups')){const b=n.batt;
+  if(S.bRoot[n.id]){const was=S.soc[n.id]>0;S.soc[n.id]=Math.max(0,S.soc[n.id]-S.demand[n.id]/b.kw*dt*100/(b.min*60));
+   if(was&&!S.soc[n.id])log(n.id+' battery EMPTY','crit')}
+  else if(S.tag[n.id])S.soc[n.id]=Math.min(100,S.soc[n.id]+.1*dt);
+  alarm('bat'+n.id,!!S.bRoot[n.id]&&S.demand[n.id]>1,n.id+' on battery','high',n.id,'on_battery');alarm('lowb'+n.id,S.soc[n.id]<25,n.id+' battery low','crit',n.id,'battery_low');
+  record(n.id,'battery_empty',!S.soc[n.id])}
+ for(const n of byType('it'))record(n.id,'power_lost',!S.tag[n.id]);
+ for(const k in S.br)alarm('br'+k,S.br[k]==='tripped','breaker '+k+' tripped','crit');
+ stamp();
+}
+const DataProvider={update:simulate};   // <-- swap for a real feed (see comment above)
+
+/* Inspector helpers (read-only views of TOPOLOGY, S and KNOWLEDGE) */
+// text for one component (or breaker): generic < type < this instance; empty fields fall through
+function know(id){const n=NODE[id],K=globalThis.KNOWLEDGE,pick=o=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v&&v.length));
+ return{...K.generic,...pick(K.types[n?n.sub||n.type:'breaker']),...pick(K.instances[id])}}
+// one connection, seen as power travelling from -> to: active (carrying) | tripped | standby (alternate, not in use) | open | dead (nothing to give)
+function link(e,from,to){const st=S.br[e.id],spare=e.alt||e.bidir||e.br==='open';
+ return{id:e.id,from,to,state:S.ed[e.id].dir===(e.from===from?1:-1)?'active':st==='tripped'?'tripped':spare?'standby':st==='open'?'open':!S.tag[from]?'dead':'standby'}}
+// the tie works both ways: listed as a feed of either side, and as an output only while it carries power that way
+function feeds(id){const T=TOPOLOGY.edges;return{
+ in:T.flatMap(e=>e.to===id?[link(e,e.from,id)]:e.bidir&&e.from===id?[link(e,e.to,id)]:[]),
+ out:T.flatMap(e=>e.from===id?[link(e,id,e.to)]:e.bidir&&e.to===id?[link(e,id,e.from)]:[]).filter(l=>!EDGE[l.id].bidir||l.state==='active')}}
+// steps from the utility along the normal path (no alternates, no normally-open breakers); undefined = not fed that way
+const LEVEL=(()=>{const d={},q=TOPOLOGY.nodes.filter(n=>n.type==='util').map(n=>(d[n.id]=0,n.id));
+ for(const id of q)for(const e of TOPOLOGY.edges)if(e.from===id&&!e.alt&&!e.bidir&&e.br!=='open'&&!(e.to in d)){d[e.to]=d[id]+1;q.push(e.to)}return d})();
+
+/* Scenarios */
+// equipment faults, one per component: set one and it shows when the equipment is next asked to work; again = repair
+function scenFault(id){S.fault[id]=!S.fault[id];if(!S.fault[id]&&S.gen[id]?.st==='FAILED')S.gen[id].st='STOPPED';
+ log(S.fault[id]?`Scenario: fault set on ${id}`:`${id} repaired`,S.fault[id]?'med':'low');solve()}
+// a fault that shows on a component or breaker: [short label, sentence]
+function faultOf(id){
+ if(S.gen[id]?.st==='FAILED')return['FAILED TO START',`Failed to start. ${NODE[BLOCK[id].pm].name} gets no generator power until it is repaired.`];
+ if(S.fault[id]&&S.act['fail'+id])return['FAILED TO OPERATE','Failed to operate: the breaker is stuck.'];
+ if(S.fault[id]&&NODE[id]?.type==='mech')return['FAULT','Has a fault and cannot run, even with power.'];
+ if(S.fault[id]&&id==='CHM')return['NO DATA LINK','Data link lost: cooling alarms are frozen at their last state.']}
+function toggleUtil(id){S.util[id]=!S.util[id];if(!S.util[id])S.lost[id]=S.t;record(id,'supply_lost',!S.util[id]);log(S.util[id]?`Utility ${id[1]} restored`:`UTILITY ${id[1]} LOSS`,S.util[id]?'low':'crit');solve()}
+function tripBreaker(id,cause='overcurrent'){S.br[id]='tripped';S.brAt[id]={t:S.t,cause};log(`Breaker ${id} TRIPPED (${cause})`,'crit');noteBreaker(id);solve()}
+function scenBoth(){const on=S.util.UA||S.util.UB;for(const id of['UA','UB'])if(S.util[id]===on)toggleUtil(id)}
+/* three steps: converter output fails -> close the bypass -> repair */
+const BOUTIN='UPSTXU-UPSOUT',BYPASS='UPSIN-UPSOUT',MECHIN='TXM-SWBM',CHFEED='SWBM-CH';
+function scenBess(){if(S.br[BOUTIN]!=='tripped')return tripBreaker(BOUTIN,'Battery UPS conversion fault');
+ if(S.br[BYPASS]==='open'){S.br[BYPASS]='closed';log(BYPASS+' bypass closed: loads fed without battery protection','med')}
+ else{S.br[BOUTIN]='closed';S.br[BYPASS]='open';log(BOUTIN+' repaired, bypass opened','low');noteBreaker(BOUTIN)}noteBreaker(BYPASS);solve()}
+function flipTrip(id,cause){if(S.br[id]==='closed')return tripBreaker(id,cause);S.br[id]='closed';log(id+' restored','low');noteBreaker(id);solve()}
+function scenOverload(){S.ovl=S.ovl>1?1:2.2;log(S.ovl>1?'Scenario: load surge x2.2 (transformer overload)':'Load back to normal','med')}
+function scenLeak(){S.leak.A=!S.leak.A;log(S.leak.A?'Scenario: leak in the data hall':'Leak cleared','med')}
+async function genCmd(id,c){const g=S.gen[id];if(!await ask(c+' '+id+'?','Operator control action on a generator.',c==='Stop'))return;
+ if(c==='Start'){g.force=true;g.inhibit=false}else{g.force=false;g.inhibit=true;if(g.st==='RUNNING'){g.st='COOLDOWN';g.timer=0}}log(`${id} ${c.toUpperCase()} command (manual)`,'med');record(id,'gen_manual',g.force);record(id,'gen_inhibit',g.inhibit);refresh()}
+async function toggleBreaker(id){const st=S.br[id];if(!await ask((st==='closed'?'Open ':'Close ')+id+'?','Operator control action: this changes the topology and the power flow.',st==='closed'))return;
+ if(S.fault[id]){alarm('fail'+id,true,`breaker ${id} failed to operate`,'crit',id,'breaker_fail');return refresh()}
+ S.br[id]=st==='closed'?'open':'closed';S.brAt[id]={t:S.t};log(`Breaker ${id} ${S.br[id].toUpperCase()} (manual)`,'med');noteBreaker(id);solve();refresh()}
+/* "Now": one sentence about a component or breaker, from the live state. First match wins:
+   fault > transferring > on backup > on battery > warning > no power > normal */
+const WARN=85;   // % of rating
+const clockAt=t=>new Date(Date.UTC(2026,0,1,8)+t*1000).toISOString().slice(11,19);
+const ago=t=>{const s=Math.max(0,Math.round(S.t-t));return s<60?s+' s':Math.round(s/60)+' min'};
+const cap1=t=>t[0].toUpperCase()+t.slice(1);
+// kW rating where the model has one (transformer, generator, battery); undefined elsewhere
+const ratingOf=n=>n.kva?n.kva*.95:n.kw||n.batt?.kw;
+// what each generator can supply: its switchboard and everything below it
+const BLOCK=Object.fromEntries(byType('gen').map(g=>{const own=TOPOLOGY.edges.find(e=>e.from===g.id),pm=own.to,main=TOPOLOGY.edges.find(e=>e.to===pm&&e.from!==g.id),set=[pm];
+ for(const x of set)for(const e of TOPOLOGY.edges)if(e.from===x&&!set.includes(e.to))set.push(e.to);
+ return[g.id,{pm,own:own.id,main:main.id,from:main.from,set:new Set([g.id,...set])}]}));
+const blockOf=id=>Object.entries(BLOCK).find(([,b])=>b.set.has(id));
+// why a component is without its utility supply: follow the normal path up to the first break
+function why(id){if(!S.util.UA&&!S.util.UB)return{t:Math.max(S.lost.UA,S.lost.UB),text:'both utilities were lost'};
+ for(let x=id;;){if(NODE[x].type==='util')return S.util[x]?null:{t:S.lost[x],text:NODE[x].name+' was lost'};
+  const e=TOPOLOGY.edges.find(e=>e.to===x&&!e.alt&&!e.bidir&&e.br!=='open');if(!e)return null;
+  const changeover=Object.values(BLOCK).some(b=>b.main===e.id&&S.br[b.own]==='closed');
+  if(!brOk(e)&&!changeover)return{t:S.brAt[e.id]?.t,text:`the breaker from ${NODE[e.from].name} to ${NODE[x].name} ${S.br[e.id]==='tripped'?'tripped':'was opened'}`};
+  x=e.from}}
+// the live route back to the source: [component, breaker/edge, component, ..., source]
+function pathTo(id){const p=[id];let x=id,l;while((l=feeds(x).in.find(l=>l.state==='active')))p.push(l.id,x=l.from);return p}
+const sourceOf=id=>pathTo(id).at(-1);
+// a generator taking over: which one, from what, seconds left; undefined unless the component is in that block
+function transfer(id){const[gen,b]=blockOf(id)||[],g=gen&&S.gen[gen];
+ if(g&&['CRANKING','WARMUP'].includes(g.st)&&!(g.st==='CRANKING'&&g.timer>3)&&!S.uTag[b.from])return{gen,from:b.from,pm:b.pm,left:Math.max(0,Math.ceil((g.st==='CRANKING'?6:3)-g.timer))}}
+const tripText=id=>{const a=S.brAt[id];return a?`${ago(a.t)} ago (${a.cause})`:'just now'};
+function now(id){const say=(kind,text)=>({kind,text}),e=EDGE[id],nm=i=>NODE[i].name,failed=faultOf(id);
+ if(failed)return say('fault',failed[1]);
+ if(e){const st=S.br[id],to=nm(e.to),ed=S.ed[id];
+  if(st==='tripped')return say('fault',`Tripped ${tripText(id)}. ${S.tag[e.to]?to+' is fed by another path.':to+' is without power.'}`);
+  if(st==='open'){if(Object.values(BLOCK).some(b=>b.main===id&&S.br[b.own]==='closed'))return say('ok',`Open: the changeover has moved ${to} to its generator.`);
+   if(e.br==='open'||e.bidir)return say('ok','Open, as normal: this is a standby path.');
+   return S.tag[e.to]?say('warn',`Open. ${to} is fed by another path.`):say('dead',`Open. ${to} is without power.`)}
+  if(!ed.dir)return S.tag[e.from]?say('ok','Closed, carrying no power.'):say('dead','Closed, but there is no power to pass on.');
+  return say(ed.tag==='G'?'backup':ed.tag==='B'?'battery':'ok',`Closed and carrying ${ed.kw.toFixed(0)} kW from ${TAGNAME[ed.tag].toLowerCase()} power.`)}
+ const n=NODE[id],tag=S.tag[id],kw=S.demand[id]||0,H=S.hall.A,A=S.cwA;
+ if((n.sub==='env'||n.type==='it')&&H.t>32)return say('fault',`Hall temperature is ${H.t.toFixed(1)} °C, above the 32 °C critical limit.`);
+ if(n.type==='bmsonly'){const sensor=['lds','env','chm'].includes(n.sub);
+  if(n.sub==='lds'&&S.leak.A)return say('fault','Water leak detected in the data hall.');
+  if(n.sub==='tes'&&A.mode==='ISOLATED')return say('fault','Stored cold water is used up and the tank is isolated.');
+  if(n.sub==='env'&&H.t>27)return say('warn',`Hall temperature is ${H.t.toFixed(1)} °C, above the 27 °C limit.`);
+  if(!sensor&&!A.pumps)return say('dead','No water flow: the secondary pumps are off.');
+  if(n.sub==='tes'&&A.mode==='DISCHARGE')return say('warn',`Covering a chiller shortfall: ${A.tes.toFixed(0)}% of stored cold water left.`);
+  return say('ok',sensor?'Monitoring normally.':n.sub==='tes'&&A.mode==='RECHARGE'?`Recharging: ${A.tes.toFixed(0)}% charged.`:'In service on the water loop.')}
+ const r=ratingOf(n),pct=r?kw/r*100:0,trip=TOPOLOGY.edges.find(e=>e.to===id&&S.br[e.id]==='tripped'),[gid,b]=blockOf(id)||[];
+ if(trip)return say('fault',`Feed breaker from ${nm(trip.from)} tripped ${tripText(trip.id)}. ${tag?'Now fed by another path.':'This component is without power.'}`);
+ const g=gid&&S.gen[gid],tr=transfer(id);
+ if(tr)return say('transfer',`Transferring from ${S.tag[tr.pm]==='B'?'battery':nm(tr.from)} to ${nm(tr.gen)}, ${tr.left} s remaining.${tag?'':' No power until then.'}`);
+ if(tag==='G'){const w=b&&why(b.from),because=w?` because ${w.text}${w.t===undefined?'':' at '+clockAt(w.t)}`:'';
+  if(n.type!=='gen')return say('backup',`Running on generator${because}.`);
+  if(S.br[b.own]==='closed')return say('backup',`Supplying ${nm(b.pm)}${because}.`);
+  return say('ok',g.st==='COOLDOWN'?'Cooling down: the normal supply is back.':'Running, not connected: the normal supply is healthy.')}
+ if(tag==='B'){const src=sourceOf(id),load=S.demand[src];
+  if(kw<1)return say('battery',id===src?`Holding on battery with no load: ${Object.values(S.gen).some(g=>g.st==='RUNNING')?'the generators are carrying the blocks':'nothing is drawing from it'}.`:'Energized from battery, carrying no load.');
+  const u=NODE[src].batt,min=(S.soc[src]/100*u.min*u.kw/load).toFixed(1);
+  return say('battery',id===src?`Carrying load from battery, ${min} min remaining.`:`Running on battery from ${nm(src)}, ${min} min remaining.`)}
+ // warnings
+ if(n.type==='xfmr'&&S.fault[id])return say('warn','Temperature sensor failed: overheating would not be detected.');
+ if(tag&&pct>WARN)return say('warn',`Loading at ${pct.toFixed(0)}% of rating, above the ${WARN}% warning limit.`);
+ if(n.type==='xfmr'&&S.xf[id].wt>130)return say('warn',`Winding temperature is ${S.xf[id].wt.toFixed(0)} °C, above its 130 °C alarm limit.`);
+ if(n.type==='ups'&&tag&&S.soc[id]<25)return say('warn',`Battery at ${S.soc[id].toFixed(0)}% charge, below 25%.`);
+ if(n.type==='gen'){const x=S.gen[id];if(x.inhibit)return say('warn','Automatic start is disabled after a manual stop.');
+  if(x.fuel<20)return say('warn',`Fuel at ${x.fuel.toFixed(0)}%, below 20%.`)}
+ if(n.type==='it'&&H.t>27)return say('warn',`Hall temperature is ${H.t.toFixed(1)} °C, above the 27 °C limit.`);
+ const out=tag&&TOPOLOGY.edges.find(e=>e.from===id&&S.br[e.id]==='tripped');
+ if(out)return say('warn',`Outgoing breaker to ${nm(out.to)} is tripped.`);
+ if(!tag){if(n.type==='gen')return say('ok',`Standing by. It starts if the normal supply to ${nm(b.pm)} is lost.`);
+  if(n.type==='ups'&&!S.soc[id])return say('dead','No power. The battery is empty.');
+  const w=why(id);return say('dead',w?`No power. ${cap1(w.text)}.`:'No power from any source.')}
+ if(kw<1)return say('ok',`Energized from ${TAGNAME[tag].toLowerCase()} power, carrying no load.`);
+ return say('ok',`Running normally on ${TAGNAME[tag].toLowerCase()} at ${kw.toFixed(0)} kW${r?` (${pct.toFixed(0)}% of rating)`:''}.`)}
+// remember when each component and breaker entered its present state (fresh = it changed, rather than started so)
+const STATEFUL=[...TOPOLOGY.nodes,...TOPOLOGY.edges.filter(e=>e.br)].map(x=>x.id);
+function stamp(){if(S.dry)return;for(const id of STATEFUL){const k=now(id).kind+(S.br[id]||S.tag[id]||''),o=S.since[id];if(!o||o.k!==k)S.since[id]={k,t:S.t,fresh:!!o}}}
+// events about a component include those of its breakers
+function eventsFor(id){const ids=new Set([id,...TOPOLOGY.edges.filter(e=>e.from===id||e.to===id).map(e=>e.id)]);return S.events.filter(x=>x.ids.some(i=>ids.has(i)))}
+/* Readings tab: tiles in groups, the most relevant group first. A bar appears only where the model has a limit. */
+const LVL={HV:'High',MV:'Medium',LV:'Low',DC:'DC'};
+const tile=(k,l,v,u='',bar)=>({k,l,v:String(v),u,bar});
+const upTo=(v,max,warn,t)=>({pct:v/max*100,c:v>=max?'--state-fault':v>warn?'--sev-medium':'--accent',t});   // upper limit
+const share=(pct,ok,t,c='--sev-medium')=>({pct,c:ok?'--accent':c,t});                                        // level out of 100
+// cooling water, room conditions and building services, derived from S.cwA / S.hall / S.oat
+function bmsTiles(n){const on=!!S.tag[n.id]&&!S.fault[n.id],A=S.cwA,H=S.hall.A,ret=A.sup+6*A.share,d=v=>v.toFixed(1),
+ st=tile('bs','State',on?'RUNNING':'OFF'),f=(k,l,v,u)=>tile(k,l,on?v:'—',u),avail=k=>tile(k,'Cooling available',(A.cap*100).toFixed(0),'%',share(A.cap*100,A.cap>=1,'of design need'));
+ switch(n.sub){
+  case'acch':{const run=on&&!!S.tag.CHWP&&!S.fault.CHWP,p=run?A.share*100:0;return[tile('bs','State',run?'RUNNING':'OFF'),tile('cl','Load',p.toFixed(0),'%',share(p,true,'of chiller capacity')),f('chs','Leaving water',d(A.sup),'°C'),f('chr','Entering water',d(ret),'°C')]}
+  case'secp':return[st,f('sp','Drive speed',(60+30*A.share).toFixed(0),'%')];
+  case'ahuA':return[st,f('sa','Supply air',d(18+A.sup-14),'°C'),tile('ew','Entering water',d(A.sup),'°C')];
+  case'tes':return[tile('soc','Cold charge',A.tes.toFixed(0),'%',share(A.tes,A.mode!=='DISCHARGE'&&A.mode!=='ISOLATED','full at 100%',A.mode==='ISOLATED'?'--state-fault':'--sev-medium')),tile('md','Mode',A.mode)];
+  case'buf':case'airsep':return[tile('bt','Water temp',d(ret),'°C')];
+  case'chm':return[tile('ru','Chillers',A.chillers?'RUNNING':'OFF'),avail('cp')];
+  case'cdu':case'cahu':case'fwu':return[tile('fw','Water supply',d(A.sup),'°C'),avail('fc')];
+  case'lds':return[tile('ls','Status',S.leak.A?'LEAK':'NORMAL')];
+  case'env':case'hall':return[tile('ht','Hall temp',d(H.t),'°C',upTo(H.t,32,27,'warns above 27 °C, critical at 32 °C')),tile('hr','Hall humidity',H.rh.toFixed(0),'%RH')];
+  case'wss':return[tile('ot','Outside temp',d(S.oat),'°C')];
+  case'chwp':case'chiller':case'doas':case'rtu':case'vav':case'fcu':case'dss':case'wshp':case'ef':case'htrace':case'fire':case'aux':case'ctrl':case'pumphouse':return[st]}
+ return[]}
+// -> [[group name, tiles]]
+function readings(id){const e=EDGE[id],groups=a=>a.filter(g=>g[1].length);
+ if(e)return[['Breaker',[tile('st','Breaker',S.br[id].toUpperCase())]],['Load',[tile('kw','Power',S.ed[id].dir?S.ed[id].kw.toFixed(0):'0','kW')]],['Supply',[tile('lv','Voltage level',LVL[e.lvl])]]];
+ const n=NODE[id],bt=bmsTiles(n);
+ if(n.type==='bmsonly')return groups([[n.sub==='env'?'Room conditions':n.sub==='tes'?'Storage':n.sub==='lds'?'Detection':'Water',bt]]);
+ const kw=S.m[id].kw,r=ratingOf(n),pct=r?kw/r*100:0,
+  load=['Load',[tile('kw','Power',kw.toFixed(1),'kW'),...(r?[tile('ld','Loading',pct.toFixed(0),'%',upTo(pct,100,WARN,`of rating: warns above ${WARN}%`))]:[])]],
+  supply=['Supply',[...(n.type==='util'?[tile('us','Status',S.util[id]?'ONLINE':'LOST')]:[]),tile('lv','Voltage level',LVL[n.lvl])]];
+ if(n.type==='gen'){const g=S.gen[id];return[['Engine',[tile('gs','State',g.st),tile('fuel','Fuel',g.fuel.toFixed(1),'%',share(g.fuel,g.fuel>=20,'low below 20%')),tile('cool','Coolant',g.cool.toFixed(0),'°C'),tile('rpm','RPM',g.rpm.toFixed(0))]],load,supply]}
+ if(n.type==='xfmr'){const x=S.xf[id];return[['Temperature',[S.fault[id]?tile('wt','Winding temp','—','sensor failed'):tile('wt','Winding temp',x.wt.toFixed(0),'°C',upTo(x.wt,150,130,'alarm at 130 °C, trips at 150 °C')),tile('ot','Oil temp',x.ot.toFixed(0),'°C')]],load,supply]}
+ if(n.type==='ups'){const soc=S.soc[id],b=n.batt;return[['Battery',[tile('soc','Battery charge',soc.toFixed(1),'%',share(soc,soc>=25,'low below 25%','--state-fault')),
+  tile('rt','Runtime left',kw>1?(soc/100*b.min*b.kw/kw).toFixed(1):'—','min'),tile('um','Mode',S.bRoot[id]?'ON BATTERY':S.tag[id]?'ONLINE':soc>0?'OFF':'EMPTY')]],load,supply]}
+ if(n.type==='it')return[['Room conditions',bmsTiles({...n,sub:'hall'})],load,supply];
+ if(n.type==='util')return[supply,load];
+ return groups([['Operation',bt],load,supply])}
+// "likely cause": the failure mode the knowledge file ties to this kind of event, if any
+function hint(x){if(x.msg.startsWith('CLEARED'))return;
+ for(const id of x.ids){const k=know(id),m=(k.alarmHints||[]).find(([re])=>new RegExp(re,'i').test(x.msg));if(m)return k.failureModes[m[1]]}}
+/* Mini-map: the neighbourhood of a component, two steps each way, in columns from source (-2) to load (+2).
+   Water-side components use the WATER links. The topology is static, so each layout is computed once. */
+const HOOD=new Map();
+function hood(id,cap=4){const key=id+':'+cap;if(HOOD.has(key))return HOOD.get(key);
+ const water=NODE[id].type==='bmsonly',E=water?WATER.map(([a,b])=>({a,b,id:a+'~'+b})):TOPOLOGY.edges.map(e=>({a:e.from,b:e.to,id:e.id,bidir:e.bidir}));
+ const col={[id]:0},step=(from,c)=>from.flatMap(x=>E.flatMap(l=>{const o=c<0?(l.b===x?l.a:l.bidir&&l.a===x?l.b:null):l.a===x&&!l.bidir?l.b:null;if(o===null||o in col)return[];col[o]=c;return[o]}));
+ const near={'-1':step([id],-1),1:step([id],1)},cols={0:[id]},nodes=[],links=[];
+ const far={'-2':step(near[-1],-2),2:step(near[1],2)};
+ const linked=(x,list)=>list.findIndex(y=>E.some(l=>(l.a===x&&l.b===y)||(l.b===x&&l.a===y)));
+ for(const c of[-1,1,-2,2]){const inner=cols[c-Math.sign(c)],all=Math.abs(c)===1?near[c]:far[c].filter(x=>linked(x,inner)>=0).sort((a,b)=>linked(a,inner)-linked(b,inner));
+  cols[c]=all.slice(0,cap);const hidden=all.slice(cap),k=cols[c].length+(hidden.length?1:0);
+  cols[c].forEach((x,i)=>nodes.push({id:x,col:c,i,k}));
+  if(hidden.length){const more='more'+c;nodes.push({id:more,more:hidden.length,hidden,col:c,i:k-1,k});
+   for(const y of inner)if(hidden.some(x=>linked(x,[y])>=0))links.push(c<0?{id:more,a:more,b:y}:{id:more,a:y,b:more})}}
+ nodes.push({id,col:0,i:0,k:1});
+ const shown=new Set(Object.values(cols).flat());
+ for(const l of E){if(!shown.has(l.a)||!shown.has(l.b))continue;
+  if(col[l.a]<col[l.b])links.push({id:l.id,a:l.a,b:l.b});else if(l.bidir&&col[l.a]>col[l.b])links.push({id:l.id,a:l.b,b:l.a})}
+ const h={nodes,links,water};HOOD.set(key,h);return h}
+
+/* "If it is lost": the same power engine, run on a copy of the present state with the component removed (a breaker: tripped) */
+// run fn on a copy of the state; the real objects are put back untouched
+function dryRun(fn){const real={...S};Object.assign(S,structuredClone({...real,events:[],rec:[]}),{dry:true});
+ try{return fn()}finally{for(const k in S)if(!(k in real))delete S[k];Object.assign(S,real)}}
+const SETTLE=30;   // s: long enough for a generator start and changeover
+let lastImpact={};
+// ponytail: one 30-tick dry run per redraw (about 10 ms), cached within a tick; throttle if high speeds ever stutter
+function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)return lastImpact.v;
+ const e=EDGE[id],on=n=>!!S.tag[n.id],mine=Object.fromEntries(TOPOLOGY.nodes.map(n=>[n.id,on(n)&&n.load?loadKw(n):0])),
+  powered=TOPOLOGY.nodes.filter(on).map(n=>n.id),itAll=byType('it').reduce((a,n)=>a+mine[n.id],0),
+  down=powered.filter(x=>x!==id&&pathTo(x).includes(id)),was=new Set(TOPOLOGY.edges.filter(x=>S.ed[x.id].dir).map(x=>x.id)),
+  carrying=e?!!S.ed[id].dir:!!S.tag[id],water=!e&&NODE[id].type==='bmsonly',{pumps,chillers}=S.cwA;
+ const v=dryRun(()=>{
+  if(e)S.br[id]='tripped';else{S.gone=id;if(S.gen[id])Object.assign(S.gen[id],{st:'STOPPED',inhibit:true,force:false})}
+  const look=()=>{const dark=powered.filter(x=>!S.tag[x]),kw=dark.reduce((a,x)=>a+mine[x],0),it=dark.reduce((a,x)=>a+(NODE[x].type==='it'?mine[x]:0),0);
+   return{lost:dark.filter(x=>x!==id),kw,it:itAll?Math.round(it/itAll*100):0}};
+  solve();const immediate=look();for(let i=0;i<SETTLE;i++)simulate(S,1);const after=look(),by=new Set();
+  for(const x of down){if(!S.tag[x])continue;const p=pathTo(x),src=p.at(-1);
+   if(S.tag[x]==='B'&&S.demand[src]>=1){const b=NODE[src].batt;by.add(`${src==='BATT'?'main':NODE[src].name} battery (${Math.round(S.soc[src]/100*b.min*b.kw/S.demand[src])} min)`)}
+   p.forEach((part,i)=>{const a=EDGE[part];if(a&&(a.alt||a.bidir||a.br==='open')&&!was.has(part))by.add(NODE[p[i+1]].name)})}
+  const A=S.cwA,need=(S.demand.HALL||0)/NODE.HALL.load,
+   cooling=need<.01?'':pumps&&!A.pumps?'The secondary pumps stop: no water reaches the data hall, so it starts heating.'
+    :chillers&&!A.chillers?(A.tes>0?`The chillers stop: thermal storage covers the data hall for about ${Math.max(1,Math.round(A.tes/(CW.drain*need)))} min.`:'The chillers stop and thermal storage is already used up.'):'';
+  return{immediate,after,by:[...by],cooling,view:{tag:S.tag,ed:S.ed,demand:S.demand,m:S.m,br:S.br}}});   // view = the copy as it ended up, for the preview
+ const dark=down.filter(x=>v.after.lost.includes(x)),names=v.by.join(', ');
+ v.backup=!carrying?'It carries no power now, so nothing further would be lost.'
+  :!down.length?(v.after.kw?'No backup: its own load is lost.':'Nothing is fed through it, so no backup is needed.')
+  :!dark.length?(names?`Backed up by ${names}${v.immediate.lost.length?', after a short interruption':''}.`:'Everything stays powered.')
+  :names?`Partly backed up by ${names}; the rest loses power.`:'No backup: load is lost.';
+ // alternates it provides but is not using now
+ v.spare=e?[]:TOPOLOGY.edges.filter(x=>(x.alt||x.bidir||x.br==='open')&&!was.has(x.id)&&(x.from===id||(x.bidir&&x.to===id))).map(x=>NODE[x.from===id?x.to:x.from].name);
+ v.water=water?WATER.filter(w=>w[0]===id).map(w=>NODE[w[1]].name):null;
+ // Critical follows the state after backups act; any immediate interruption is at least Partial
+ v.severity=water?'water':v.after.it||v.cooling?'critical':[v.immediate,v.after].some(r=>r.lost.length||r.kw)?'partial':'none';
+ lastImpact={key,v};return v}
+/* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
+   own state or what a scenario injected, only what a monitoring system would have seen. */
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','sensor_bad','comm_lost']);
+// what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
+const blockFaults=g=>[g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
+const QUIET=60;   // s: an event this long after everything has ended starts a new incident
+const CUTS=['breaker_trip','breaker_open','overtemp_trip'];
+// the events cutting every normal supply path to a component; null if one path is intact (so power cannot explain it)
+function blocked(id,on,seen=new Set()){
+ if(on.has(id+'|supply_lost'))return[id+'|supply_lost'];
+ if(on.has(id+'|changeover'))return null;   // a switchboard on its generator is supplied
+ seen.add(id);
+ const into=TOPOLOGY.edges.filter(e=>(e.to===id||(e.bidir&&e.from===id))&&NODE[e.from].type!=='gen'&&(e.br!=='open'||on.has(e.id+'|standby_closed')));
+ const all=[];
+ for(const e of into){const got=via(e,e.to===id?e.from:e.to,on,seen);if(!got)return null;all.push(...got)}
+ return into.length?all:null}
+function via(e,from,on,seen=new Set()){const cut=CUTS.map(k=>e.id+'|'+k).find(k=>on.has(k));return cut?[cut]:seen.has(from)?[]:blocked(from,on,seen)}
+// the root causes of one effect, as cause keys (empty = not identified); `why` holds the causes of earlier effects
+function explain(r,on,causes,why){
+ const roots=keys=>new Set((keys||[]).flatMap(k=>causes.has(k)?[k]:[...why.get(k)||[]]));
+ const cut=id=>{const lost=blocked(id,on),g=blockOf(id)?.[0];return lost&&g?[...lost,...blockFaults(g).filter(k=>on.has(k))]:lost||[]},
+  broke=ids=>ids.map(i=>i+'|machine_fail').filter(k=>on.has(k));
+ switch(r.kind){
+  case'overtemp_trip':return roots([EDGE[r.id].to+'|overload']);
+  case'winding_high':return roots([r.id+'|overload']);
+  case'gen_start':{if(on.has(r.id+'|gen_manual'))return roots([r.id+'|gen_manual']);const b=BLOCK[r.id];return roots(via(EDGE[b.main],b.from,on))}
+  case'changeover':{const[gen,b]=Object.entries(BLOCK).find(([,b])=>b.pm===r.id);
+   return roots(on.has(gen+'|gen_manual')?[gen+'|gen_manual']:via(EDGE[b.main],b.from,on))}
+  // chillers short: they lost power or failed, or else the data hall is drawing more than they can remove
+  case'tes_discharge':case'tes_empty':{const lost=[...['CH','CHWP'].flatMap(cut),...broke(['CH','CHWP'])];if(lost.length)return roots(lost);
+   const b=BLOCK[blockOf('HALL')[0]],surge=b.from+'|overload';
+   return roots(on.has(surge)?[surge]:(via(EDGE[b.main],b.from,on)||[]).filter(k=>k.endsWith('|overtemp_trip')))}
+  case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
+  case'stopped':return roots([...cut(r.id),...broke([r.id])]);
+  case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
+   return roots(now.length?now:water)}
+  default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
+// -> {records (latest incident), groups: [{causes, effects}] by first cause, unknown: effects with no cause found}
+// causes that explain the same effect form one group (a joint cause); otherwise they are separate problems
+function diagnose(rec){
+ const key=r=>r.id+'|'+r.kind,open=new Set();let from=0;
+ rec.forEach((r,i)=>{if(r.on&&i&&!open.size&&r.t-rec[i-1].t>QUIET)from=i;open[r.on?'add':'delete'](key(r))});
+ const records=rec.slice(from),on=new Map(),causes=new Map(),why=new Map(),effects=[],unknown=[];
+ for(const r of records){const k=key(r);if(!r.on){on.delete(k);continue}
+  on.set(k,r);
+  if(CAUSES.has(r.kind)){if(!causes.has(k))causes.set(k,r);
+   // a generator or its breaker failing while its block is already without power: that is why the power stays off
+   for(const[other,x]of on){const g=x.kind==='power_lost'&&blockOf(x.id)?.[0];if(g&&blockFaults(g).includes(k))why.get(other)?.add(k)}
+   continue}
+  if(r.kind==='standby_closed')continue;   // an action: it appears in the timeline only
+  const c=explain(r,on,causes,why);
+  if(c.size){why.set(k,c);effects.push({r,c})}else unknown.push(r)}
+ let groups=[...causes.keys()].map(k=>({keys:new Set([k]),effects:[]}));
+ for(const{r,c}of effects){const hit=groups.filter(g=>[...c].some(k=>g.keys.has(k))),g=hit[0];
+  for(const other of hit.slice(1)){other.keys.forEach(k=>g.keys.add(k));g.effects.push(...other.effects)}
+  groups=groups.filter(x=>!hit.slice(1).includes(x));g.effects.push(r)}
+ const order=r=>records.indexOf(r);
+ return{records,unknown,groups:groups.map(g=>({causes:[...g.keys].map(k=>causes.get(k)).sort((a,b)=>order(a)-order(b)),effects:g.effects.sort((a,b)=>order(a)-order(b))}))
+  .sort((a,b)=>order(a.causes[0])-order(b.causes[0]))}}
+const thing=id=>NODE[id]?.name||`Breaker ${NODE[EDGE[id].from].name} → ${NODE[EDGE[id].to].name}`;
+// the diagnosis in words; null when nothing has been recorded
+function report(rec){const d=diagnose(rec),K=globalThis.KNOWLEDGE;if(!d.records.length)return null;
+ const label=r=>`${thing(r.id)}: ${K.events[r.kind].label}${r.note?` (${r.note})`:''}`,line=r=>({t:clockAt(r.t),text:label(r)+(r.on?'':' ended'),id:r.id});
+ const open=new Set();for(const r of d.records)open[r.on?'add':'delete'](r.id+'|'+r.kind);
+ const live=r=>open.has(r.id+'|'+r.kind);
+ const groups=d.groups.map(g=>({t:clockAt(g.causes[0].t),title:g.causes.map(label).join(' and '),active:[...g.causes,...g.effects].some(live),
+  causes:g.causes.map(r=>({...line(r),...K.causes[r.kind],active:live(r)})),effects:g.effects.map(line)}));
+ const plain=[...d.groups.flatMap(g=>[`At ${clockAt(g.causes[0].t)}: ${[...new Set(g.causes.map(r=>K.causes[r.kind].plain))].join(' ')}`,
+   ...new Set(g.effects.map(r=>K.events[r.kind].plain))]),
+  d.records.some(r=>r.kind==='power_lost')?d.records.some(r=>r.kind==='power_lost'&&live(r))?'The computers still have no power.':'':'No loss of computer power was recorded.',
+  d.unknown.length?`The cause of ${d.groups.length?'some events':'these events'} was not identified.`:'',
+  d.records.some(r=>r.kind==='comm_lost')?'Some events may be missing or late, because a data link was lost.':'',
+  open.size?'The site is not yet back to normal.':'Every recorded event has ended.'].filter(Boolean);
+ return{plain,groups,unknown:d.unknown.map(line),timeline:d.records.map(line)}}
+/* =====================================================================
+   3. 3D SCENE BUILDER — PBR look: environment lighting, soft shadows, tone mapping.
+   Each model is a list of primitive parts merged per material (few draw calls for ~130 components).
+   ===================================================================== */
+const view=$('view'),renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.NoToneMapping;view.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(tokHex('--bg-app'));scene.fog=new THREE.Fog(tokHex('--bg-app'),500,1300);
+const camera=new THREE.PerspectiveCamera(45,1,1,2500),controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.ROTATE,RIGHT:THREE.MOUSE.ROTATE};controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};controls.screenSpacePanning=false;controls.zoomToCursor=true;controls.minDistance=6;controls.maxPolarAngle=Math.PI/2.05;controls.maxDistance=900;
+scene.add(new THREE.AmbientLight(0xffffff,1.1));   // ambient + one key light (design rule)
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-40,260,120);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-420,right:420,top:300,bottom:-300,near:10,far:800});sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;
+sun.target.position.set(-30,0,0);scene.add(sun,sun.target);
+
+const REG=[];   // [material|line, token] pairs re-coloured by retheme()
+const M=(c,o={})=>{const m=new THREE.MeshStandardMaterial({color:typeof c==='string'?tokHex(c):c,roughness:.85,metalness:.1,...o});if(typeof c==='string')REG.push([m,c]);return m};
+// matte slate bodies: colour is reserved for state (rings, cables, meters), never decoration
+const SL={bg:'--model-1',hover:'--model-2',strong:'--model-3',open:'--model-4',sec:'--model-5',pri:'--model-6',mut:'--model-7'};
+const MAT={dark:M(SL.bg),grey:M(SL.open),steel:M(SL.sec,{metalness:.35,roughness:.6}),white:M(SL.pri,{roughness:.9}),
+ red:M(SL.mut),blue:M(SL.strong),green:M(SL.open),yellow:M(SL.sec),orange:M(SL.open),brown:M(SL.strong),
+ glass:M(SL.sec,{transparent:true,opacity:.18,roughness:.2}),led:(m=>{REG.push([m,SL.sec]);return m})(new THREE.MeshBasicMaterial({color:tokHex(SL.sec)}))};
+const BODYDEF=SL.strong,BODYBIG=SL.open;
+const BODY={battery:BODYBIG,xfmr:BODYBIG,subtx:BODYBIG,gen:BODYBIG,chiller:BODYBIG,acch:BODYBIG,tes:BODYBIG,hall:SL.hover};
+// part DSL: ['b',w,h,d,x,y,z,mat] box · ['c',r,h,x,y,z,mat,axis] cylinder · ['k',r,h,x,y,z,mat] cone. mat 'B' = node body (status-tinted).
+const bx=(w,h,d,x,y,z,k='B')=>['b',w,h,d,x,y,z,k],cy=(r,h,x,y,z,k='B',ax)=>['c',r,h,x,y,z,k,ax],cn=(r,h,x,y,z,k='B')=>['k',r,h,x,y,z,k];
+// structural helpers: rep(n,i=>part) · 4 corner posts · 2 base rails
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sides=[-1,1];
+const ladder=(z,h)=>[...sides.map(i=>bx(.08,h,.08,i*.35,0,z,'steel')),...rep(Math.floor(h/.45),i=>bx(.7,.06,.06,0,.35+i*.45,z,'steel'))];
+const posts=(w,h,d,y=0,t=.14,k='steel')=>sides.flatMap(i=>sides.map(j=>bx(t,h,t,i*w/2,y,j*d/2,k)));
+const skid=(w,d)=>sides.map(j=>bx(w,.25,.3,0,0,j*d/2,'dark'));
+// switchgear line-up: plinth, then per section 3 compartment doors with handles and vents; busbar duct along the top
+const cabs=(k,w,h,d,gap)=>{const W=(k-1)*gap+w,f=d/2,a=[bx(W+.2,.25,d+.2,0,0,0,'dark'),bx(W-.3,.35,d*.45,0,h+.14,-d*.15,'grey')];
+ for(let i=0;i<k;i++){const x=(i-(k-1)/2)*gap;a.push(bx(w,h-.25,d,x,.25,0),bx(w+.04,.14,d+.1,x,h,0,'steel'),
+  ...[[.08,.26],[.37,.35],[.75,.2]].flatMap(([y,t])=>[bx(w*.84,h*t,.05,x,h*y+.1,f+.02,'dark'),bx(.08,h*t*.45,.07,x+w*.32,h*(y+t*.28)+.1,f+.07,'steel')]),
+  ...rep(3,j=>bx(w*.5,.05,.04,x-w*.08,.5+j*.16,f+.06,'grey')),bx(w*.3,.3,.04,x-w*.15,h*.55,f+.06,'steel'),bx(.18,.18,.05,x-w*.25,h*.87,f+.07,'led'))}
+ return a};
+const MODELS={
+ util:()=>[bx(6,.3,4,0,0,0,'grey'),...posts(4,9.4,1.6,.3,.28),...[2,4.2,6.4].flatMap(y=>[...sides.map(j=>bx(4,.14,.14,0,y,j*.8,'steel')),...sides.map(i=>bx(.14,.14,1.6,i*2,y,0,'steel'))]),
+  ...[7.5,9.5].flatMap(y=>[...sides.map(j=>bx(6.4,.25,.25,0,y,j*.8,'dark')),...[-2.8,0,2.8].flatMap(x=>[cy(.1,.9,x,y-.9,.8,'white'),...rep(3,i=>cy(.22,.08,x,y-.8+i*.25,.8,'white'))])])],
+ rmu:()=>[bx(5.2,.25,1.8,0,0,0,'dark'),...[-1,0,1].flatMap(i=>{const x=i*1.65;return[bx(1.55,2,1.4,x,.25,0),bx(1.25,.8,.05,x,1.2,.72,'dark'),bx(1.25,.75,.12,x,.35,.74,'grey'),
+  cy(.18,.08,x-.3,1.35,.76,'steel','z'),bx(.1,.5,.08,x+.4,1.35,.77,'steel'),bx(.16,.16,.05,x+.35,1.97,.73,'led')]}),bx(5,.15,1.6,0,2.25,0,'steel'),bx(4.6,.25,.5,0,2.4,-.3,'grey')],
+ mvs:()=>cabs(3,2.1,4,2.4,2.2),swb:n=>cabs(n.n||3,2.1,4,2.4,2.2),
+ xfmr:()=>[...skid(5,2.2),bx(4.2,2.6,2.4,0,.25,0),bx(4.5,.18,2.7,0,2.85,0,'steel'),
+  ...sides.flatMap(j=>[...rep(9,i=>bx(.12,2,.75,-1.8+i*.45,.55,j*1.65,'grey')),...[.65,2.3].map(y=>cy(.12,4,0,y,j*1.65,'steel','x'))]),
+  ...[-1.2,1.2].map(x=>bx(.15,.9,.15,x,3,-.8,'steel')),cy(.45,3.4,0,3.8,-.8,'steel','x'),cy(.1,.9,1.5,3,-.8,'dark'),
+  ...[-1.2,0,1.2].flatMap(x=>[cy(.13,1.2,x,3,.6,'brown'),...rep(3,i=>cy(.27,.09,x,3.25+i*.28,.6,'white')),cy(.07,.25,x,4.2,.6,'steel')]),
+  bx(.4,1.2,1,2.3,.8,0,'dark'),bx(.06,.3,.4,2.52,1.5,0,'led')],
+ gen:()=>[...skid(9.4,2.8),bx(9,.45,3,0,.2,0,'dark'),bx(8.6,3,3,0,.65,0),bx(8.9,.2,3.3,0,3.65,0,'steel'),...posts(8.6,3,3,.65,.16),
+  ...[-2.7,-.6,1.5].flatMap(x=>[bx(1.9,2.5,.05,x,.9,1.52,'grey'),bx(.1,.5,.08,x+.7,1.9,1.58,'steel')]),...rep(7,i=>bx(.12,.1,2.5,4.36,1+i*.35,0,'dark')),...rep(7,i=>bx(.12,.1,2.5,-4.36,1+i*.35,0,'dark')),
+  ...[-2.4,-.6].map(x=>bx(.2,.35,1,x,3.85,0,'grey')),cy(.45,3,-1.5,3.85,0,'steel','x'),cy(.2,1.6,-3.2,4.3,0,'dark'),cn(.38,.3,-3.2,5.9,0,'grey'),
+  bx(.9,1.3,.1,3.3,1.2,1.56,'white'),bx(.4,.3,.05,3.3,1.9,1.63,'led')],
+ panel:()=>cabs(2,1.3,2.8,1.2,1.4),
+ battery:()=>[bx(12.4,.35,3.3,0,0,0,'dark'),bx(12,2.8,3,0,.35,0),...posts(12.1,3,3.1,.2,.3),bx(12.2,.2,3.2,0,3.15,0,'steel'),
+  ...rep(6,i=>{const x=-4.9+i*1.96;return[bx(1.7,2.4,.08,x,.55,1.53,'grey'),bx(.12,.8,.1,x+.6,1.4,1.6,'steel'),...rep(3,j=>bx(1,.12,.08,x-.15,.8+j*.3,1.6,'dark'))]}).flat(),
+  ...[.8,-.8].map(z=>bx(.12,2.4,1.4,6.04,.55,z,'dark')),...[-3.5,0,3.5].flatMap(x=>[bx(2,.7,1.8,x,3.35,0,'grey'),cy(.6,.15,x,4.05,0,'dark'),bx(1.2,.1,.12,x,4.2,0,'steel')]),bx(.5,.5,.1,5.4,2.4,1.62,'led')],
+ hall:()=>{const a=[bx(11.8,.2,10.8,0,0,0,'grey'),...posts(11.4,3.4,8.6,.2,.2)];for(let r=0;r<3;r++){const z=(r-1)*3.2;for(let i=0;i<9;i++){const x=i*1.15-4.6;
+  a.push(bx(.9,2.3,1.1,x,.2,z,'dark'),...posts(.9,2.4,1.1,.2,.08),...rep(5,j=>bx(.66,.2,.05,x-.03,.45+j*.38,z+.57,'grey')),bx(.05,1.7,.04,x+.33,.5,z+.58,'led'))}
+  a.push(bx(10.6,.1,1.2,0,2.6,z,'steel'))}
+  a.push(...sides.map(i=>bx(.2,.2,8.8,i*5.7,3.5,0,'steel')),...[-1.6,1.6].map(z=>bx(10.6,.06,1.7,0,2.85,z,'glass')));return a},
+ chiller:()=>[...skid(12,4),...[-3.5,3.5].map(x=>bx(.6,.8,4,x,.2,0,'dark')),cy(1.15,10,0,1,-.9,'steel','x'),cy(.95,10,0,.8,1.1,'steel','x'),
+  ...sides.flatMap(i=>[cy(1.3,.35,i*5.1,.85,-.9,'grey','x'),cy(1.1,.35,i*5.1,.65,1.1,'grey','x')]),cy(.75,2.6,-.8,3.1,-.9,'B','x'),cy(.55,1.2,1.2,3.3,-.9,'dark','x'),cy(.25,1.2,2.6,2.4,.1,'steel','z'),
+  bx(1.4,1.9,1.2,6.3,.25,0),cy(.2,3.6,-5.9,.25,1.1,'blue'),cy(.2,3.6,-5.9,.25,-.9,'red'),bx(.9,1,.06,6.3,.9,.63,'white'),bx(.4,.3,.05,6.3,1.4,.68,'led')],
+ chm:()=>[bx(1.2,2.2,.9,0,0,0),bx(.7,.5,.05,0,1.5,.47,'led')],
+ dosing:()=>[cy(.8,1.9,0,0,0),bx(.7,1.1,.4,1.4,0,0,'white'),bx(.3,.2,.05,1.4,.8,.22,'led')],makeup:()=>[cy(.9,2.4,0,0,0,'white'),cy(.35,.8,1.8,0,0,'blue')],
+ cdu:()=>[bx(1.6,2.2,1.2,0,0,0),cy(.12,2.6,-.4,0,.8,'blue'),cy(.12,2.6,.4,0,.8,'red'),bx(.5,.35,.05,0,1.7,.62,'led')],
+ cahu:()=>[bx(3,3.2,2,0,0,0),...[-.9,0,.9].map(x=>cy(.38,.1,x,1.4,1.02,'dark','z')),bx(1,.4,.05,0,2.7,1.02,'led')],
+ fwu:()=>[bx(3.5,3,.8,0,0,0),...[-1.2,0,1.2].flatMap(x=>[cy(.5,.1,x,.4,.45,'dark','z'),cy(.5,.1,x,1.6,.45,'dark','z')])],
+ lds:()=>[bx(.7,.9,.25,0,0,0),bx(.2,.2,.05,0,.6,.14,'led'),bx(3,.05,.05,1.8,.05,.1,'yellow')],
+ env:()=>[cy(.05,2.2,0,0,0,'steel'),bx(.5,.35,.3,0,2.2,0),bx(.12,.12,.05,0,2.4,.17,'led')],
+ ahu:()=>[...skid(6.4,2),bx(6,2.4,2.2,0,.25,0),...rep(5,i=>bx(.12,2.5,2.3,-3+i*1.5,.2,0,'steel')),...rep(4,i=>[bx(1.05,1.8,.05,-2.25+i*1.5,.5,1.13,'grey'),bx(.1,.4,.08,-1.9+i*1.5,1.3,1.18,'steel')]).flat(),
+  ...[-1.5,1.5].flatMap(x=>[cy(.65,.2,x,2.65,0,'dark'),bx(1.2,.06,.1,x,2.85,0,'steel')]),bx(1,.9,3.4,3.5,1.4,0,'steel'),bx(.3,.25,.05,2.6,2.2,1.18,'led')],
+ doas:()=>[...skid(7.4,2.4),bx(7,2.8,2.6,0,.25,0),...rep(5,i=>bx(.12,2.9,2.7,-3.5+i*1.75,.2,0,'steel')),...rep(6,i=>bx(.12,.12,2.2,3.58,.6+i*.38,0,'dark')),
+  ...[-2.6,-.9,.9].map(x=>bx(1.3,2.2,.05,x,.5,1.33,'grey')),bx(.9,.9,3,-3.8,1.8,0,'steel'),cy(.75,.25,1.8,3.05,0,'dark'),bx(1.5,.08,.12,1.8,3.32,0,'steel'),bx(.3,.25,.05,2.6,2.2,1.38,'led')],
+ rtu:()=>[bx(3.5,1.4,2.2,0,0,0),cy(.7,.2,0,1.4,0,'dark'),bx(3.9,.2,.2,0,0,1.3,'dark')],fcu:()=>[bx(1.6,.5,.8,0,1.6,0),bx(.2,.8,.2,-.6,1.2,0,'steel')],
+ vav:()=>[bx(1.2,.6,.8,0,1.6,0),cy(.3,1.8,1.5,1.6,0,'steel','x')],ef:()=>[bx(1.8,.6,1.8,0,0,0,'grey'),cy(.9,.7,0,.6,0),cn(1.1,.7,0,1.3,0,'steel')],
+ wshp:()=>[bx(1.6,1.8,1,0,0,0),bx(1.2,.1,.05,0,1.2,.52,'dark')],dss:()=>[bx(1.4,1.4,.6,0,0,0),bx(.9,.15,.05,0,1,.32,'led')],
+ wss:()=>[cy(.07,7,0,0,0,'steel'),cy(.45,.06,0,7,0,'white'),bx(1.4,.06,.06,0,7,0,'steel'),bx(.25,.6,.25,0,5.5,.2,'white')],
+ htrace:()=>[bx(1,1.6,.5,0,0,0),cy(.5,.3,1.2,.9,0,'orange','z')],fire:()=>[bx(.9,1.4,.3,0,0,0,'red'),bx(.25,.25,.05,0,1,.17,'led')],
+ distbd:()=>[bx(2.6,.2,1.4,0,0,0,'dark'),...sides.map(i=>bx(.2,.5,1,i,.2,0,'steel')),bx(2.4,2.4,1.2,0,.6,0),bx(2.5,.12,1.3,0,3,0,'steel'),bx(2,2,.05,0,.8,.62,'dark'),
+  ...rep(4,r=>sides.map(i=>bx(.7,.25,.08,i*.45,1+r*.38,.67,'grey'))).flat(),...[-.6,0,.6].map(x=>cy(.12,.6,x,3.1,-.2,'grey')),bx(.35,.25,.05,0,2.55,.68,'led')],
+ ctrl:()=>[bx(1.8,.2,1.1,0,0,0,'dark'),bx(1.6,2.1,.9,0,.2,0),bx(1.7,.12,1,0,2.3,0,'steel'),bx(1.3,1.8,.05,0,.35,.47,'dark'),bx(.9,.5,.05,0,1.4,.52,'led'),...rep(3,i=>bx(.9,.08,.05,0,.6+i*.2,.52,'grey'))],
+ pqm:()=>[cy(.05,1.5,0,0,0,'steel'),bx(.8,.8,.3,0,1.5,0),bx(.5,.3,.05,0,1.8,.17,'led')],spd:()=>[bx(.8,1,.5,0,0,0),bx(.2,.2,.05,0,.7,.28,'led')],
+ ahf:()=>[bx(2,.25,1.4,0,0,0,'dark'),bx(1.8,2.75,1.2,0,.25,0),bx(1.9,.14,1.3,0,3,0,'steel'),bx(1.5,1.4,.05,0,.45,.62,'dark'),...rep(6,i=>bx(.07,1.2,.08,-.6+i*.24,.55,.66,'grey')),bx(.5,.35,.05,0,2.4,.63,'led')]
+};
+const OUTL=new THREE.LineBasicMaterial({color:tokHex('--text-muted'),transparent:true,opacity:.55});REG.push([OUTL,'--text-muted']);
+const groupOf={},edgeMesh={},edgeShow={},brPos=[],pickables=[],nodeMat={},ringOf={},meterOf={},topOf={};
+Object.assign(MODELS,{subtx:MODELS.xfmr,ahuA:MODELS.ahu,cp:MODELS.panel,
+ acch:()=>[...skid(10.4,2.8),bx(9.8,1,2.8,0,.25,0),bx(9.4,1.2,2.4,0,1.25,0,'dark'),...posts(9.8,2.45,2.9,.25,.2),...sides.flatMap(j=>rep(23,i=>bx(.09,1.2,.08,-4.4+i*.4,1.25,j*1.26,'grey'))),
+  bx(10,.25,3,0,2.45,0,'steel'),...[-3.6,-1.2,1.2,3.6].flatMap(x=>[cy(.95,.3,x,2.7,0,'dark'),cy(.22,.2,x,3,0,'grey'),bx(1.9,.05,.08,x,3.05,0,'steel'),bx(.08,.05,1.9,x,3.05,0,'steel')]),
+  bx(.5,1.2,.9,5.2,.4,0,'white'),bx(.06,.3,.3,5.47,1,0,'led')],
+ chwp:()=>[bx(5,.25,2,0,0,0,'dark'),...rep(4,i=>{const x=i*1.2-1.8;return[cy(.4,.25,x,.25,0,'grey'),cy(.35,.8,x,.5,0),cy(.18,.25,x,1.3,0,'dark'),cy(.2,.7,x,.35,.55,'steel','z')]}).flat(),cy(.22,4.6,0,.35,.95,'blue','x')],
+ secp:()=>[bx(4.6,.3,2,0,0,0,'dark'),...[-.65,.55].flatMap(z=>[bx(3.4,.15,.7,0,.3,z,'steel'),cy(.45,1.6,-.7,.45,z,'B','x'),cy(.2,.4,.3,.7,z,'dark','x'),cy(.55,.55,.9,.4,z,'steel','x'),cy(.15,1.2,.9,.9,z,'grey')]),
+  cy(.2,2.2,-1.9,.3,0,'blue'),cy(.18,2,.9,2.05,0,'blue','z')],
+ upscool:()=>[bx(3.2,.25,2,0,0,0,'dark'),bx(3,2.7,1.8,0,.25,0),bx(3.1,.14,1.9,0,2.95,0,'steel'),...sides.flatMap(i=>[bx(1.3,2.3,.05,i*.7,.45,.92,'dark'),bx(.08,.7,.08,i*.15,1.4,.98,'steel'),
+  ...rep(4,j=>bx(.9,.07,.05,i*.75,.65+j*.18,.97,'grey')),cy(.5,.12,i*.7,3.09,0,'dark')]),bx(.7,.4,.05,-.7,2.1,.97,'led')],
+ tes:()=>[cy(2.8,.3,0,0,0,'dark'),cy(2.6,5.4,0,.3,0),...[1.8,3.6,5.6].map(y=>cy(2.68,.16,0,y,0,'steel')),cn(2.6,.7,0,5.75,0,'grey'),cy(.2,4,2.9,0,0,'blue'),...ladder(2.8,6)],
+ buf:()=>[...posts(2.8,.8,2.8,0,.25),cy(2.2,3.4,0,.7,0),...[1.8,3.1].map(y=>cy(2.28,.14,0,y,0,'steel')),cn(2.2,.5,0,4.1,0,'grey'),...ladder(2.4,4.4)],
+ pumphouse:()=>[bx(7,.25,5,0,0,0,'dark'),bx(2.2,2.4,2.4,0,.25,0),bx(2.4,.2,2.6,0,2.65,0,'steel'),bx(.4,.4,.05,0,1.8,1.23,'led')]});
+MODELS.battery=(full=>()=>full().map(([k,...a])=>k==='b'?[k,...a.slice(0,6).map(v=>v*.6),...a.slice(6)]:[k,...a.slice(0,5).map(v=>v*.6),...a.slice(5)]))(MODELS.battery);   // compact battery container
+Object.assign(MODELS,{swbit:MODELS.swb,swbcool:MODELS.swb,swbsvc:MODELS.swb,upsin:MODELS.mvs,upsout:MODELS.mvs,txdown:MODELS.xfmr,txup:MODELS.xfmr,
+ convin:()=>cabs(3,1.6,2.8,2,1.8),convout:()=>cabs(3,1.6,2.8,2,1.8),cpsvc:MODELS.panel,dp:MODELS.distbd,rp:MODELS.distbd,upsbd:MODELS.distbd,upsbds:MODELS.distbd,aux:MODELS.distbd,upssvc:MODELS.upscool,
+ busway:()=>[bx(11,.5,.9,0,2.4,0),...rep(8,i=>bx(.18,.65,1.05,-5.25+i*1.5,2.32,0,'steel')),...[-4.5,0,4.5].flatMap(x=>[...sides.map(j=>bx(.18,3.1,.18,x,0,j*.8,'steel')),bx(.25,.15,1.8,x,3.1,0,'steel'),bx(.8,.9,.6,x,1.35,0,'grey'),cy(.07,.2,x,2.2,0,'dark')])],
+ airsep:()=>[cy(.9,2.8,0,0,0),cy(.2,1,0,2.8,0,'steel')],exptank:()=>[cy(1.3,2,0,.4,0),cy(.4,.4,0,0,0,'dark')],chem:MODELS.dosing});
+function buildNode(n){
+ const key=n.sub||n.type,gs={},add=(k,g,x,y,z)=>{g.translate(x,y,z);(gs[k]??=[]).push(g)};
+ for(const [s,...a] of MODELS[key](n)){
+  if(s==='b'){const [w,h,d,x,y,z,k]=a;add(k,new THREE.BoxGeometry(w,h,d),x,y+h/2,z)}
+  else if(s==='c'){const [r,h,x,y,z,k,ax]=a,g=new THREE.CylinderGeometry(r,r,h,14);
+   if(ax==='x'){g.rotateZ(Math.PI/2);add(k,g,x,y+r,z)}else if(ax==='z'){g.rotateX(Math.PI/2);add(k,g,x,y+r,z)}else add(k,g,x,y+h/2,z)}
+  else{const [r,h,x,y,z,k]=a;add(k,new THREE.ConeGeometry(r,h,14),x,y+h/2,z)}}
+ const g=new THREE.Group();g.position.set(n.p[0],.3,n.p[1]);
+ const foot=new THREE.Box3();for(const gl of Object.values(gs))for(const x of gl){x.computeBoundingBox();foot.union(x.boundingBox)}
+ const sz=foot.getSize(new THREE.Vector3()),mid=foot.getCenter(new THREE.Vector3());add('dark',new THREE.BoxGeometry(sz.x+.3,.14,sz.z+.3),mid.x,.07,mid.z);
+ nodeMat[n.id]=M(BODY[key]||BODYDEF);
+ for(const k in gs){const m=new THREE.Mesh(mergeGeometries(gs[k]),k==='B'?nodeMat[n.id]:MAT[k]);m.castShadow=k!=='glass';m.receiveShadow=true;m.userData={kind:'node',id:n.id};g.add(m);pickables.push(m);if(k!=='led')g.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),OUTL))}
+ const bb=new THREE.Box3().setFromObject(g),r=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2+.6;
+ const ring=new THREE.Mesh(new THREE.RingGeometry(r,r+.35,48),new THREE.MeshBasicMaterial({color:COL.dead,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.18;g.add(ring);ringOf[n.id]=ring;
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:COL.dead,transparent:true,opacity:.12,side:THREE.DoubleSide}));   // state '-bg' fill
+ disc.rotation.x=-Math.PI/2;disc.position.y=.17;g.add(disc);ringOf[n.id+'#']=disc;
+ if(key==='acch')ring.scale.y=disc.scale.y=(bb.max.z-bb.min.z+.7)/2/r;
+ const top=bb.max.y-.3;topOf[n.id]=top;
+ const mm=new THREE.Mesh(new THREE.SphereGeometry(.32,12,12),new THREE.MeshBasicMaterial({color:COL.dead}));mm.position.y=top+.7;g.add(mm);meterOf[n.id]=mm.material;
+ groupOf[n.id]=g;scene.add(g)}
+TOPOLOGY.nodes.forEach(buildNode);
+// ground, zone slabs and outlines
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),M('--bg-app',{roughness:1,metalness:0}));ground.rotation.x=-Math.PI/2;ground.position.set(-30,-.02,0);ground.receiveShadow=true;scene.add(ground);
+/* background: uniform dot pattern (tiled canvas texture on a huge plane, so it has no visible edge); colour = --border-strong, redrawn on theme change */
+const dotCv=document.createElement('canvas');dotCv.width=dotCv.height=64;
+function drawDots(){const c=dotCv.getContext('2d');c.clearRect(0,0,64,64);c.fillStyle=getToken('--border-strong');c.beginPath();c.arc(32,32,5,0,7);c.fill()}
+drawDots();const dotTex=new THREE.CanvasTexture(dotCv);dotTex.wrapS=dotTex.wrapT=THREE.RepeatWrapping;dotTex.repeat.set(400,400);dotTex.anisotropy=renderer.capabilities.getMaxAnisotropy();   // 1 dot / 10 units
+const grid=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshBasicMaterial({map:dotTex,transparent:true,depthWrite:false}));grid.rotation.x=-Math.PI/2;grid.position.set(-30,.01,0);scene.add(grid);
+const zoneEl=[];
+for(const z of TOPOLOGY.zones){const [x0,z0,x1,z1]=z.rect,w=x1-x0,d=z1-z0;
+ const slab=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),M('--bg-panel',{roughness:1,metalness:0}));slab.position.set((x0+x1)/2,.15,(z0+z1)/2);slab.receiveShadow=true;scene.add(slab);
+ const ln=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,.3,d)),(m=>{REG.push([m,'--border-strong']);return m})(new THREE.LineBasicMaterial({color:tokHex('--border-strong')})));ln.position.copy(slab.position);scene.add(ln);
+ const e=document.createElement('div');e.className='zone3d';e.textContent=z.name;$('labels').append(e);zoneEl.push([e,z.rect,z.id,slab,ln,z.name])}
+
+// cables: static boxes along an axis-aligned route (merged per edge) + one InstancedMesh of flow particles
+const PN=12,dummy=new THREE.Object3D(),edgeVis={};
+function route(e){const a=NODE[e.from].p,b=NODE[e.to].p,mx=e.mx??(a[0]+b[0])/2,
+ p=e.mz!=null?[a,[a[0],e.mz],[b[0],e.mz],b]:e.dx?[a,[a[0]+e.dx,a[1]],[b[0]+e.dx,b[1]],b]:(a[1]===b[1]||a[0]===b[0])?[a,b]:[a,[mx,a[1]],[mx,b[1]],b];return p.map(([x,z])=>new THREE.Vector3(x,.7,z))}
+function pointAt(v,d){for(let i=1;i<v.pts.length;i++){const L=v.segs[i-1];if(d<=L||i===v.pts.length-1)return v.pts[i-1].clone().lerp(v.pts[i],L?Math.min(1,d/L):0);d-=L}}
+const brIds=[];
+for(const e of TOPOLOGY.edges){const pts=route(e),segs=[],gl=[],t=e.tap?.1:.2;
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L=a.distanceTo(b);segs.push(L);if(L<.01)continue;
+  const g=new THREE.BoxGeometry(Math.max(t,Math.abs(b.x-a.x)),t,Math.max(t,Math.abs(b.z-a.z)));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);gl.push(g)}
+ const m=new THREE.MeshBasicMaterial({color:COL.dead});
+ if(gl.length){const cm=new THREE.Mesh(mergeGeometries(gl),m);cm.castShadow=true;scene.add(cm);edgeMesh[e.id]=cm}
+ const v=edgeVis[e.id]={pts,segs,len:segs.reduce((a,b)=>a+b,0),m,ph:0,n:0};v.n=e.tap?0:Math.min(PN,Math.max(1,Math.ceil(v.len/4)));
+ if(e.br)brIds.push(e.id)}
+// breakers: one InstancedMesh (per-instance colour, pickable by instanceId)
+const brMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,1.5,1.1),new THREE.MeshBasicMaterial({color:0xffffff}),brIds.length);
+brIds.forEach((id,i)=>{const v=edgeVis[id],bd=EDGE[id].bd,p=pointAt(v,bd==='m'?v.len/2:bd==='s'?Math.min(6,v.len*.3):v.len-Math.min(5,v.len*.3));dummy.position.set(p.x,1.05,p.z);dummy.scale.setScalar(1);brPos[i]=[p.x,p.z];dummy.updateMatrix();brMesh.setMatrixAt(i,dummy.matrix);brMesh.setColorAt(i,new THREE.Color(COL.U))});
+brMesh.castShadow=true;scene.add(brMesh);pickables.push(brMesh);
+const parts=new THREE.InstancedMesh(new THREE.SphereGeometry(.3,8,8),new THREE.MeshBasicMaterial(),TOPOLOGY.edges.length*PN);
+parts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);parts.frustumCulled=false;scene.add(parts);parts.setColorAt(0,new THREE.Color());
+
+/* BMS mode: cooling water loop (supply/return pipes + particles). Powered equipment comes from the EPMS, so power faults show up here. */
+let bms=false;const CP=[],chwG=new THREE.Group(),up=id=>!!S.tag[id]&&!S.fault[id];
+chwG.visible=false;scene.add(chwG);
+let SEVM=tokHex('--sev-medium'),RET=tokHex('--text-secondary'),OKC=tokHex('--state-closed');const V=(x,z)=>new THREE.Vector3(x,.35,z);
+function pipe(kind,pts,gate){const segs=[],gl=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];segs.push(a.distanceTo(b));
+  const g=new THREE.BoxGeometry(Math.max(.5,Math.abs(b.x-a.x)),.5,Math.max(.5,Math.abs(b.z-a.z)));g.translate((a.x+b.x)/2,.35,(a.z+b.z)/2);gl.push(g)}
+ const m=new THREE.MeshBasicMaterial({color:COL.dead}),len=segs.reduce((a,b)=>a+b,0);chwG.add(new THREE.Mesh(mergeGeometries(gl),m));
+ CP.push({kind,pts,segs,len,m,gate,ph:0,n:Math.max(1,Math.ceil(len/6))})}
+/* water loop: chillers -> secondary pumps -> thermal storage -> tenant cooling, air handlers; return -> buffer tank -> air separator -> primary pumps -> chillers */
+{const L=(kind,gate,...p)=>pipe(kind,p.map(([x,z])=>V(x,z)),gate),flow=()=>S.cwA.pumps,ch=()=>S.cwA.chillers&&S.cwA.pumps;
+ L('s',ch,[10,22],[34,22],[34,-12],[40,-12]);L('s',flow,[40,-12],[60,-12],[60,-8]);L('s',flow,[60,-8],[66,-8],[66,66],[56,66]);
+ for(const z of[52,38])L('s',flow,[66,z],[56,z]);L('s',()=>up('AHU')&&flow(),[60,-8],[50,-8],[50,6],[26,6]);
+ for(const z of[66,52,38])L('r',flow,[56,z+3],[82,z+3]);L('r',flow,[82,69],[82,30],[76,30]);L('r',()=>up('AHU')&&flow(),[26,9],[70,9],[70,30],[76,30]);
+ L('r',flow,[76,30],[76,-18]);L('r',()=>up('CHWP')&&flow(),[76,18],[70,18],[70,14],[26,14]);L('r',()=>up('CHWP')&&flow(),[26,16],[10,16])}
+const cparts=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,8,8),new THREE.MeshBasicMaterial(),CP.reduce((a,v)=>a+v.n,0));
+cparts.frustumCulled=false;cparts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);chwG.add(cparts);
+const _c=new THREE.Color();
+function animateChw(dt){if(!chwG.visible)return;let k=0;
+ for(const v of CP){const on=v.gate();if(on&&!REDUCED)v.ph=(v.ph+dt*8*Math.max(.2,S.cwA.cap)/v.len)%1;
+  const col=v.kind==='s'?(S.cwA.cap<1?SEVM:ACC):RET;
+  for(let i=0;i<v.n;i++){const p=pointAt(v,((v.ph+i/v.n)%1)*v.len);dummy.position.set(p.x,.9,p.z);dummy.scale.setScalar(on?1:0);dummy.updateMatrix();cparts.setMatrixAt(k,dummy.matrix);cparts.setColorAt(k++,_c.setHex(col))}}
+ cparts.instanceMatrix.needsUpdate=true;cparts.instanceColor.needsUpdate=true}
+const SENSOR=['lds','env','chm'];
+function bmsCol(n){const A=S.cwA;if(n.type==='it'){const t=S.hall[n.hall].t;return tokHex(t>32?'--state-fault':t>27?'--sev-high':'--state-closed')}
+ if(n.sub==='lds')return S.leak.A?COL.trip:OKC;
+ if(n.type==='bmsonly'){if(SENSOR.includes(n.sub))return OKC;return !A.pumps?COL.dead:n.sub==='tes'&&A.mode==='ISOLATED'?COL.trip:(n.sub==='tes'&&A.mode==='DISCHARGE')||A.cap<1?SEVM:OKC}
+ return up(n.id)&&!(n.sub==='acch'&&!A.chillers)?OKC:COL.dead}   // powered chillers still stop without primary flow
+const LEG0=$('legend').innerHTML,sp=(c,i,t)=>`<span style="color:var(${c})"><span aria-hidden="true">${i}</span>${t}</span>`,
+ LEGB=sp('--state-closed','●','Running')+sp('--state-deenergized-text','○','Off')+sp('--sev-high','▲','Hot (&gt;27 °C)')+sp('--sev-medium','◆','Storage discharging / reduced')+sp('--state-fault-text','✖','Alarm / leak')+sp('--accent','━','Cold water')+sp('--text-secondary','━','Return water');
+
+const hex=c=>new THREE.Color(c);let ACC=tokHex('--accent');
+/* EPMS shows everything with power; BMS shows the cooling and building-service equipment plus the water side */
+const nodeShow={},zoneShow={};
+function applyMode(){
+ for(const n of TOPOLOGY.nodes){nodeShow[n.id]=bms?['mech','it','bmsonly'].includes(n.type):n.type!=='bmsonly';groupOf[n.id].visible=nodeShow[n.id]}
+ for(const e of TOPOLOGY.edges){edgeShow[e.id]=!bms&&nodeShow[e.from]&&nodeShow[e.to];if(edgeMesh[e.id])edgeMesh[e.id].visible=edgeShow[e.id]}
+ brIds.forEach((id,i)=>{dummy.position.set(brPos[i][0],1.05,brPos[i][1]);dummy.scale.setScalar(edgeShow[id]?1:0);dummy.updateMatrix();brMesh.setMatrixAt(i,dummy.matrix)});brMesh.instanceMatrix.needsUpdate=true;
+ for(const [,,id,slab,ln] of zoneEl){zoneShow[id]=bms?['IT','MECH','SVC','WATER'].includes(id):id!=='WATER';slab.visible=ln.visible=zoneShow[id]}
+ chwG.visible=bms;$('flow').style.display='';
+ if(sel&&sel.kind==='node'&&!nodeShow[sel.id])select(null)}
+let hover=null,sel=null;
+/* repaint status colors: called every logic tick and whenever hover/selection changes */
+function paint(){asView(paintView)}
+function paintView(){
+ const hl=(k,id)=>(hover&&hover.kind===k&&hover.id===id)||(sel&&sel.kind===k&&sel.id===id);
+ for(const n of TOPOLOGY.nodes){const t=S.tag[n.id],c=faultOf(n.id)?COL.trip:bms?bmsCol(n):t?COL[t]:COL.dead,h=hl('node',n.id);
+  ringOf[n.id].material.color.setHex(c);ringOf[n.id+'#'].material.color.setHex(c);meterOf[n.id].color.setHex(c);nodeMat[n.id].emissive.setHex(h?ACC:0);nodeMat[n.id].emissiveIntensity=h?.35:0}
+ for(const e of TOPOLOGY.edges){const ed=S.ed[e.id],st=S.br[e.id];
+  edgeVis[e.id].m.color.setHex(st==='tripped'?COL.trip:ed.dir?COL[ed.tag]:COL.dead)}
+ if(bms)for(const v of CP)v.m.color.setHex(v.gate()?(v.kind==='s'?(S.cwA.cap<1?SEVM:ACC):RET):COL.dead);
+ const c=new THREE.Color();
+ brIds.forEach((id,i)=>{const st=S.br[id],ed=S.ed[id];
+  c.setHex(hl('edge',id)?ACC:st==='tripped'||faultOf(id)?COL.trip:st==='open'?tokHex('--state-open'):ed.dir?tokHex('--state-closed'):COL.dead);brMesh.setColorAt(i,c)});
+ brMesh.instanceColor.needsUpdate=true}
+function animateFlow(dt){asView(()=>flowView(dt))}
+function flowView(dt){let k=0;
+ for(const e of TOPOLOGY.edges){const v=edgeVis[e.id],ed=S.ed[e.id],on=ed.dir&&!e.tap&&edgeShow[e.id];
+  if(on&&!REDUCED)v.ph+=ed.dir*(1.5+Math.min(ed.kw,3000)/250)*dt;
+  const col=on?hex(COL[ed.tag]):null;
+  for(let i=0;i<PN;i++,k++){
+   if(!on||i>=v.n){dummy.scale.setScalar(0);dummy.position.set(0,-99,0)}
+   else{const sp=v.len/v.n,d=(((v.ph+i*sp)%v.len)+v.len)%v.len;dummy.position.copy(pointAt(v,d));dummy.scale.setScalar(1.8);parts.setColorAt(k,col)}
+   dummy.updateMatrix();parts.setMatrixAt(k,dummy.matrix)}}
+ parts.instanceMatrix.needsUpdate=true;parts.instanceColor.needsUpdate=true}
+// floating labels (DOM, projected each frame; small components appear when the camera is close)
+const SEVCOL={crit:'var(--sev-critical)',high:'var(--sev-high)',med:'var(--sev-medium)',low:'var(--sev-low)'};
+const labelEl={},MAJOR=new Set(['util','gen','ups','it','xfmr','sw']);
+for(const n of TOPOLOGY.nodes){const d=document.createElement('div');d.className='lbl3d';$('labels').append(d);labelEl[n.id]=d}
+const _v=new THREE.Vector3();
+function updateLabels(){const w=view.clientWidth,h=view.clientHeight,placed=[],hit=(r)=>placed.some(p=>r[0]<p[2]&&r[2]>p[0]&&r[1]<p[3]&&r[3]>p[1]);
+ // 1) zone titles first (anchored to the slab's top-left corner on screen, wrapped to slab width) and reserve their space
+ for(const [e,[x0,z0,x1,z1],zid,,,name] of zoneEl){if(!zoneShow[zid]){e.style.display='none';continue}
+  const P=[[x0,z0],[x0,z1],[x1,z0],[x1,z1]].map(([x,z])=>{_v.set(x,.5,z).project(camera);return{x:(_v.x+1)/2*w,y:(1-_v.y)/2*h,b:_v.z>1}});
+  if(P.some(q=>q.b)){e.style.display='none';continue}
+  const mn=Math.min(...P.map(q=>q.x)),mx=Math.max(...P.map(q=>q.x)),tl=P.filter(q=>q.x-mn<6).sort((a,b)=>a.y-b.y)[0];
+  // wrap to the slab's width, then move up past any title already there, so section names never overlap
+  e.style.display='';e.textContent=name;e.style.maxWidth=Math.max(60,mx-mn-4)+'px';
+  const x=tl.x+2,ew=e.offsetWidth,eh=e.offsetHeight;let y=tl.y-eh-4,o;
+  while(o=placed.find(p=>x<p[2]+6&&x+ew+6>p[0]&&y<p[3]&&y+eh>p[1]))y=o[1]-eh-2;
+  e.style.left=x+'px';e.style.top=y+'px';placed.push([x,y,x+ew,y+eh])}
+ // 2) component labels: selected > major equipment > the rest; a label that would overlap one already placed is hidden until you zoom in
+ const c=[];
+ for(const n of TOPOLOGY.nodes){const d=labelEl[n.id];_v.set(n.p[0],topOf[n.id]+2,n.p[1]);const
+  isSel=sel&&sel.id===n.id,major=MAJOR.has(n.type),show=nodeShow[n.id];
+  _v.project(camera);if(_v.z>1||!show){d.style.display='none';continue}c.push([isSel?0:major?1:2,d,(_v.x+1)/2*w,(1-_v.y)/2*h])}
+ c.sort((a,b)=>a[0]-b[0]);
+ for(const [pr,d,x,y] of c){const hw=Math.max(34,d.firstChild?.textContent.length*3.3||0),r=[x-hw,y-31,x+hw,y+1];if(pr&&hit(r)){d.style.display='none';continue}placed.push(r);d.style.display='';d.style.left=x+'px';d.style.top=y+'px'}}
+const SEVRANK={crit:0,high:1,med:2};
+function labelText(){asView(labelView)}
+function labelView(){const unack={};
+ for(const e of S.events)if(!e.ack&&e.src&&e.sev in SEVRANK&&(!unack[e.src]||SEVRANK[e.sev]<SEVRANK[unack[e.src]]))unack[e.src]=e.sev;
+ for(const n of TOPOLOGY.nodes){const t=S.tag[n.id],u=unack[n.id],el=labelEl[n.id],kw=S.m[n.id].kw,name=PB[n.id]?.[2]||n.name;
+  el.innerHTML=n.type==='bmsonly'?`${n.name}${n.sub==='tes'?`<br><span>${S.cwA.tes.toFixed(0)}%</span>`:''}`:`${name}<br><span style="color:${tcss(t)}">${n.type==='gen'&&!t?S.gen[n.id].st.toLowerCase():faultOf(n.id)?'fault':!t?'no power':kw>=10?Math.round(kw)+' kW':kw<.05?'standby':kw.toFixed(1)+' kW'}</span>`;
+  el.style.borderColor=u?SEVCOL[u]:'var(--border-subtle)';el.style.boxShadow=u?`0 0 6px ${SEVCOL[u]}`:''}}
+// camera presets: Overview + one per zone (generated from TOPOLOGY.zones)
+let fly=null;
+function flyTo(t,c){const t0=controls.target.clone(),t1=new THREE.Vector3(...t),s0=new THREE.Spherical().setFromVector3(camera.position.clone().sub(t0)),s1=new THREE.Spherical().setFromVector3(new THREE.Vector3(...c).sub(t1)),
+ d=s1.theta-s0.theta;fly={t:0,t0,t1,s0,s1,dth:Math.atan2(Math.sin(d),Math.cos(d))}}   // arc round the target, so opposite views don't pass through it
+/* every preset is a TOP view (camera straight above, screen-up = -x); change the angle afterwards Blender-style */
+const topCam=(cx,cz,h)=>({t:[cx,0,cz],c:[cx+h*.012,h,cz]}),CAMS={};
+for(const z of TOPOLOGY.zones){const [x0,z0,x1,z1]=z.rect,cx=(x0+x1)/2,cz=(z0+z1)/2,s=Math.max(x1-x0,z1-z0);CAMS[z.name.split(' —')[0]]=topCam(cx,cz,s*1.25+30)}
+function fitCam(x0,x1,z0,z1){const vh=view.clientHeight||1,free=Math.max(.35,1-($('flow').offsetHeight+16)/vh),
+ h=Math.max((x1-x0)/(.83*free),(z1-z0)/(.83*camera.aspect))*1.04;return topCam((x0+x1)/2-h*.414*(1-free),(z0+z1)/2,h)}
+const homeCam=()=>bms?fitCam(-44,88,-136,78):fitCam(-96,68,-136,118);
+for(const [name,p] of Object.entries(CAMS)){const b=document.createElement('button');b.className='btn';b.textContent=name;b.onclick=()=>flyTo(p.t,p.c);$('cams').append(b)}
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+/* =====================================================================
+   4. UI / SIDE PANEL
+   ===================================================================== */
+function status(sel){   // -> [pill class, icon, text]: every state = colour + icon + text
+ const failed=faultOf(sel.id);if(failed)return['pill-fault','✖',failed[0]];
+ if(sel.kind==='edge'){const st=S.br[sel.id];return st==='tripped'?['pill-fault','✖','TRIPPED']:st==='open'?['pill-open','⊘','OPEN']:S.ed[sel.id].dir?['pill-closed','■','CLOSED · ENERGIZED']:['pill-medium','◆','CLOSED · NO POWER']}
+ const t=S.tag[sel.id],pn=NODE[sel.id];
+ if(pn.type==='gen'&&!t&&S.gen[sel.id].st==='STOPPED')return['pill-open','⊘','STANDBY'];
+ if(pn.type==='bmsonly'){const A=S.cwA;if(SENSOR.includes(pn.sub))return pn.sub==='lds'&&S.leak.A?['pill-fault','✖','LEAK']:['pill-closed','■','MONITORING'];
+  if(!A.pumps)return['pill-dead','○','NO FLOW'];
+  return pn.sub!=='tes'?['pill-closed','■','IN SERVICE']:A.mode==='ISOLATED'?['pill-fault','✖','ISOLATED · EXHAUSTED']:A.mode==='DISCHARGE'?['pill-medium','▼','DISCHARGING']:['pill-closed','■',A.mode]}
+ return t==='U'?['pill-utility','●','ENERGIZED · UTILITY']:t==='G'?['pill-generator','▲','ON GENERATOR']:t==='B'?['pill-battery','▮','ON BATTERY']:['pill-dead','○','DE-ENERGIZED']}
+const prev={};
+let tab='Role',tour=null;   // tour: 'power' | 'water' | null
+const ICON={crit:'⬢',high:'▲',med:'◆',low:'●'},SEVTXT={crit:'CRIT',high:'HIGH',med:'MED',low:'LOW'};
+const evRow=x=>`<div class="alarm-row sev-${x.sev}${x.ack?' acked':''}" data-row="${x.id}"><span class="t">${clockAt(x.t)}</span><span class="s" aria-hidden="true">${ICON[x.sev]}</span><span class="s">${SEVTXT[x.sev]}</span><span class="m">${x.msg}</span>${x.ack?'<span class="label">ack</span>':`<button class="btn btn-ghost" style="min-height:20px;padding:0 6px" data-ack="${x.id}" aria-label="Acknowledge: ${x.msg}">ACK</button>`}</div>`;
+/* Role tab. Every top-level block is always emitted (empty if unused) so the in-place update keeps its position. */
+const SRCV={U:['--src-utility','●','on utility'],G:['--src-generator','▲','on generator'],B:['--src-battery','▮','on battery']};
+const FEEDW={active:'active',standby:'standby',open:'open',tripped:'tripped',dead:'no power'};
+// chip: dot = state of the component it names; filled = carrying power now, dashed = not
+function feedChip(l,other){const[v,i,t]=l.state==='tripped'?['--state-fault','✖','breaker tripped']:SRCV[S.tag[other]]||['--state-deenergized','○','de-energized'];
+ return`<button class="chip feed${l.state==='active'?' on':''}" data-go="${other}" style="--fc:var(${v})" title="${NODE[other].name}: ${t}, feed ${FEEDW[l.state]}"><span class="dot" aria-hidden="true">${i}</span><span class="sr">${t}, </span>${NODE[other].name}<b>${FEEDW[l.state]}</b></button>`}
+// a folding section; the ones the user opens stay open for the next component too
+const openFolds=new Set();
+const fold=(key,title,hint,body,cls='')=>`<details class="fold ${cls}" data-fold="${key}"${openFolds.has(key)?' open':''}><summary><span class="h">${title}</span>${hint}</summary><div class="in">${body}</div></details>`;
+const muted=t=>`<div class="muted">${t}</div>`,hintTxt=t=>`<span class="hint">${t}</span>`;
+// what this thing is, in one line
+function introHtml(sel){const K=know(sel.id);
+ return`<div class="intro"><div>${K.oneLiner}</div>${muted(cap1(K.category)+(K.acronym?` · ${K.acronym} = ${K.fullName}`:''))}</div>`}
+// power and water neighbours, then everything written about the component
+function roleHtml(sel){
+ const e=sel.kind==='edge'?EDGE[sel.id]:null,n=e?null:NODE[sel.id],K=know(sel.id),water=!e&&n.type==='bmsonly',
+  chips=a=>{if(!a.length)return'';const k=a.length>4?3:a.length;
+   return`<div class="chips">${a.slice(0,k).join('')}${k<a.length?`<details class="rest"><summary class="chip">+${a.length-k} more</summary><div class="chips">${a.slice(k).join('')}</div></details>`:''}</div>`},
+  row=(h,body,sub='')=>body?`<div class="lk"><div class="label">${h}${sub?`<small>${sub}</small>`:''}</div><div>${body}</div></div>`:'<div hidden></div>';
+ const f=e?{in:[link(e,e.from,e.to)],out:[link(e,e.from,e.to)]}:feeds(n.id),
+  own=e?'':n.type==='util'?'Nothing upstream: this is where power starts.':n.type==='gen'?'Its own engine, when running.':S.bRoot[n.id]?'Its own battery is supplying it now.':'',
+  gets=chips(f.in.map(l=>feedChip(l,l.from)))+(own?muted(own):''),
+  kw=e?S.ed[e.id].kw:f.out.reduce((a,l)=>a+(l.state==='active'?S.ed[l.id].kw:0),0),
+  out=[...f.out].sort((a,b)=>(b.state==='tripped')-(a.state==='tripped')),   // a tripped feed is never folded away
+  gives=out.length?chips(out.map(l=>feedChip(l,l.to)))
+   :muted(n.type==='it'||n.load?'End of the line: it uses the power itself.':'Feeds no other component.'),
+  wchips=k=>e?'':chips(WATER.filter(w=>w[k]===n.id).map(w=>`<button class="chip" data-go="${w[1-k]}">${NODE[w[1-k]].name}</button>`)),
+  level=id=>id in LEVEL?LEVEL[id]?`${LEVEL[id]} level${LEVEL[id]>1?'s':''} below the utility`:'Where power starts':water?'Cooling water side':'Local source, not fed from the utility',
+  part=(h,t)=>t?`<div><div class="label">${h}</div><div>${t}</div></div>`:'<div hidden></div>',
+  list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`,count=(a,w)=>hintTxt(`${a.length} ${w}${a.length>1?'s':''}`);
+ return`<div class="role"><div class="links">
+  ${water?row('Power',muted('Not modelled: this is on the cooling water side.'))+'<div hidden></div>':row('Fed by',gets)+row('Feeds',gives,f.out.length?`<span class="mono">${kw.toFixed(0)} kW</span>`:'')}
+  ${row('Water from',wchips(1))}${row('Water to',wchips(0))}</div>
+  <div class="folds">
+  ${fold('about','About',hintTxt('what, why, where'),`${part('What it does',K.whatItDoes)}${part('Why it is used',K.whyItIsUsed)}
+   ${part('Where it fits',`${muted(e?'Between the two components above':level(n.id))}${K.roleInSystem}`)}${part('Rating',K.rating)}${part('Note',K.note)}`)}
+  ${impactHtml(sel.id,K.ifLost)}
+  ${fold('faults','Troubleshooting',count(K.failureModes,'common problem'),list(K.failureModes))}
+  ${fold('watch','What to watch',count(K.whatToWatch,'check'),list(K.whatToWatch)+(K.standards?muted('Related standards: '+K.standards.join(', ')):''))}
+  </div></div>`}
+/* "Now" card: the sentence from now(), three micro-facts and the last events. Colour and glow only when abnormal. */
+const NOWK={fault:['--state-fault','✖','Fault'],transfer:['--sev-medium','⇄','Transferring'],backup:['--src-generator','▲','On generator'],battery:['--src-battery','▮','On battery'],
+ warn:['--sev-medium','◆','Warning'],dead:['--state-deenergized','○','No power'],ok:['--border-strong','✔','Normal']};
+function nowHtml(sel){const id=sel.id,n=NODE[id],e=EDGE[id],v=now(id),[c,i,label]=NOWK[v.kind],since=S.since[id],all=eventsFor(id),ev=all[0],
+  tag=e?S.ed[id].tag:S.tag[id],kw=e?S.ed[id].kw:S.tag[id]?S.demand[id]:0,r=n&&ratingOf(n),
+  facts=n?.type==='bmsonly'?[['Water',S.cwA.sup.toFixed(1)+' °C'],['Cooling',(S.cwA.cap*100).toFixed(0)+'%']]
+   :[['Load',`${kw.toFixed(0)} kW${r?` · ${(kw/r*100).toFixed(0)}%`:''}`],['Source',TAGNAME[tag]||'None']];
+ if(since)facts.push(['In state',ago(since.t)]);
+ return`<div class="nowbox"><div class="now ${v.kind}${since?.fresh&&S.t-since.t<10?' changed':''}" data-key="${id}${since?.k}${since?.t}" style="--nc:var(${c})">
+  <div class="label"><span class="i" aria-hidden="true">${i}</span> Now · ${label}</div><div class="t">${v.text}</div>
+  <dl>${facts.map(([k,x])=>`<div><dt>${k}</dt><dd class="mono">${x}</dd></div>`).join('')}</dl></div>
+  <div class="recent">${ev?`<div class="ev sev-${ev.sev}"><span class="s" title="${SEVTXT[ev.sev]}"><span aria-hidden="true">${ICON[ev.sev]}</span><span class="sr">Latest event, ${SEVTXT[ev.sev]}</span></span><span class="mono">${clockAt(ev.t)}</span><span class="m" title="${ev.msg}">${ev.msg}</span><button class="btn btn-ghost" data-act="all">All ${all.length}</button></div>`:''}</div></div>`}
+/* Mini-map: a live one-line of the neighbourhood. Layout from hood(); only colours, widths and flow change per tick. */
+const MM={w:60,h:30,gap:19,row:36,min:90};
+const ICO={util:'M6 0 2 6h3l-1 4 5-6H6z',xfmr:'M4 2a3 3 0 1 0 .1 0M6 4a3 3 0 1 0 .1 0',sw:'M1 1h8v8H1zM3 7 7 3',cab:'M2 1h6v8H2zM5 1v8',conv:'M1 1h8v8H1zM1 9 9 1',
+ ups:'M1 3h7v5H1zM8 4.5h1.5v2H8zM3 4.5v2',gen:'M5 1a4 4 0 1 0 .1 0M6.5 3.8a2 2 0 1 0 .1 2.4H5',it:'M1 2h8M1 5h8M1 8h8',mech:'M5 1a4 4 0 1 0 .1 0M5 5V2M5 5l2.6 1.5M5 5 2.4 6.5',
+ tap:'M5 0v4M5 4a3 3 0 1 0 .1 0',bmsonly:'M5 1C3 4 2 5.5 2 7a3 3 0 0 0 6 0c0-1.5-1-3-3-6z'};
+const miniMap=(sel,full)=>asView(()=>drawMap(sel,full));
+// SVG groups are always emitted in the same order (region, links, breakers, boxes, event overlays) so updates patch in place
+function drawMap(sel,full){
+ const cid=sel.kind==='edge'?EDGE[sel.id].to:sel.id,h=hood(cid,full?99:4),H=Math.max(MM.min,Math.max(...h.nodes.map(n=>n.k))*MM.row+12),W=5*MM.w+4*MM.gap;
+ const pos=Object.fromEntries(h.nodes.map(n=>[n.id,{x:(n.col+2)*(MM.w+MM.gap),y:H/2+(n.i-(n.k-1)/2)*MM.row-MM.h/2}]));
+ const path=new Set(h.water?[cid]:pathTo(cid)),events=!preview&&!h.water,text=(x,y,t,c,anchor='middle')=>`<text class="ov" x="${x}" y="${y}" text-anchor="${anchor}" style="fill:var(${c})">${t}</text>`;
+ const looks=id=>{const k=now(id).kind,t=S.tag[id];
+  if(h.water)return k==='fault'?['--state-fault','✖']:k==='dead'?['--state-deenergized','○']:['--accent','●'];
+  return k==='fault'&&!t&&!preview?['--state-fault','✖']:t?SRCV[t]:['--state-deenergized','○']};
+ // overloaded ratings (shown on the link that carries them)
+ const over=new Map(events?h.nodes.filter(m=>!m.more).flatMap(m=>{const r=ratingOf(NODE[m.id]),p=r&&S.tag[m.id]?S.demand[m.id]/r*100:0;return p>WARN?[[m.id,p]]:[]}):[]),shownOver=new Set();
+ let lines='',marks='',top='';
+ for(const l of h.links){const a=pos[l.a],b=pos[l.b],into=h.links.filter(x=>x.b===l.b),dy=(into.indexOf(l)-(into.length-1)/2)*Math.min(10,22/Math.max(1,into.length-1)),
+   x1=a.x+MM.w,y1=a.y+MM.h/2,x2=b.x,y2=b.y+MM.h/2+(into.length>1?dy:0),d=`M${x1} ${y1}H${x2-MM.gap/2}V${y2}H${x2}`,e=EDGE[l.id];
+  let c='--text-muted',live=false,rev=false,kw=0,spare=false;
+  if(h.water){if(!l.id.startsWith('more')){live=S.cwA.pumps;c=live?'--accent':'--state-deenergized';kw=500}}
+  else if(e){const ed=S.ed[l.id],st=S.br[l.id];live=!!ed.dir;rev=live&&(ed.dir===1)!==(l.a===e.from);kw=ed.kw;spare=!live&&(e.alt||e.bidir||e.br==='open');
+   c=st==='tripped'?'--state-fault':live?SRCV[ed.tag][0]:spare||st==='open'?'--text-muted':'--state-deenergized';
+   const o=live&&(NODE[l.a].type==='gen'&&over.has(l.a)?l.a:NODE[l.b].type!=='gen'&&over.has(l.b)?l.b:null);
+   if(o){c='--sev-medium';if(!shownOver.has(o)){shownOver.add(o);top+=text(x2-MM.gap/2,y2-6,over.get(o).toFixed(0)+'%',c)}}}
+  const on=h.water||path.has(l.id),dim=on||c==='--state-fault'||c==='--sev-medium'?1:.5,dur=kw>1500?'.5s':kw>500?'.8s':kw>100?'1.3s':'2s';
+  lines+=`<path d="${d}" class="${live?'flow':''}${rev?' rev':''}" style="stroke:var(${c});--d:${dur}" stroke-width="${on&&live?2.5:1.5}" ${live?'':spare?'stroke-dasharray="2 3"':''} opacity="${dim}"/>`;
+  marks+=`<path class="arrow" d="${!live?'':rev?`M${x1+8} ${y1-3.5}l-6 3.5 6 3.5z`:`M${x1+2} ${y1-3.5}l6 3.5-6 3.5z`}" style="fill:var(${c})" opacity="${dim}"/>`;
+  if(e?.br){const st=S.br[l.id],bx=x2-5.5,pick=sel.id===l.id,trip=st==='tripped'&&events;
+   marks+=`<g class="br ${st}" opacity="${st==='tripped'||pick?1:dim}"><title>Breaker ${l.id}: ${st}</title><rect x="${bx-3.5}" y="${y2-3.5}" width="7" height="7" style="fill:var(${st==='closed'?c:st==='tripped'?'--state-fault':'--bg-panel'});stroke:var(${pick?'--accent':st==='open'?'--state-open':st==='tripped'?'--state-fault':c})" stroke-width="${pick?2:1}"/>${st==='tripped'?`<path d="M${bx-2} ${y2-2}l4 4m0-4-4 4" style="stroke:var(--bg-panel)"/>`:''}</g>`;
+   if(trip)top+=`<circle class="pulse" cx="${bx}" cy="${y2}" r="7"/>`+text(bx,y2-8,'Tripped','--state-fault-text')}}
+ for(const[id,p]of over)if(!shownOver.has(id))top+=text(pos[id].x+MM.w/2,pos[id].y-2,p.toFixed(0)+'%','--sev-medium');
+ // transfer in progress: amber arc between the failed source and the generator, with the countdown
+ if(events){const seen=new Set();let badge=0;
+  for(const m of h.nodes){const t=!m.more&&transfer(m.id);if(!t||seen.has(t.gen))continue;seen.add(t.gen);const a=pos[t.from],g=pos[t.gen];
+   if(a&&g){const x=Math.min(a.x,g.x),y1=a.y+MM.h/2,y2=g.y+MM.h/2;top+=`<path class="arc" d="M${a.x} ${y1}C${x-22} ${y1} ${x-22} ${y2} ${g.x} ${y2}"/>`+text(x-3,(y1+y2)/2+3,t.left+' s','--sev-medium','end')}
+   else top+=text(2,12+11*badge++,`⇄ ${t.gen} takes over in ${t.left} s`,'--sev-medium','start')}}
+ // de-energized region: one dashed outline around touching dead boxes (a standby generator is not an outage)
+ const dead=i=>NODE[i].type!=='gen'&&!S.tag[i],region=h.water?[]:h.nodes.filter(m=>m.more?m.hidden.some(dead):dead(m.id)).map(m=>`<rect x="${pos[m.id].x-10}" y="${pos[m.id].y-4}" width="${MM.w+20}" height="${MM.h+8}" rx="7"/>`).join('');
+ if(preview)top+=text(2,H-5,'PREVIEW','--accent','start');
+ const boxes=h.nodes.map(m=>{const{x,y}=pos[m.id];
+  if(m.more)return`<g data-act="map" style="cursor:pointer" opacity=".7"><title>${m.hidden.map(i=>NODE[i].name).join(', ')}</title><rect x="${x}" y="${y}" width="${MM.w}" height="${MM.h}" rx="5" style="fill:var(--bg-raised);stroke:var(--border-strong)" stroke-dasharray="3 3"/><text x="${x+MM.w/2}" y="${y+19}" text-anchor="middle">+${m.more} more</text></g>`;
+  const n=NODE[m.id],[c,g]=looks(m.id),me=m.id===cid&&sel.kind==='node',on=h.water||path.has(m.id)||m.id===cid;
+  return`<g data-go="${m.id}" style="cursor:pointer" opacity="${on?1:.5}"><title>${n.name}${n.type==='bmsonly'?'':` · ${(S.tag[m.id]?S.demand[m.id]:0).toFixed(0)} kW`} · ${status({kind:'node',id:m.id})[2]}</title>
+   <rect x="${x}" y="${y}" width="${MM.w}" height="${MM.h}" rx="5" style="fill:var(--bg-raised)"/><rect x="${x}" y="${y}" width="${MM.w}" height="${MM.h}" rx="5" style="fill:color-mix(in srgb,var(${c}) 14%,transparent);stroke:var(${me?'--accent':c})" stroke-width="${me?2.5:1}"/>
+   <path transform="translate(${x+5} ${y+4})" d="${ICO[n.type]}" fill="none" style="stroke:var(--text-secondary)" stroke-width="1.2"/><text x="${x+MM.w-5}" y="${y+12}" text-anchor="end" style="fill:var(${c})">${g}</text>
+   <text x="${x+MM.w/2}" y="${y+25}" text-anchor="middle">${m.id}</text></g>`}).join('');
+ const names=f=>h.nodes.filter(n=>f(n.col)).flatMap(n=>n.more?n.hidden:[n.id]).map(i=>`<li>${NODE[i].name}</li>`).join('')||'<li>None</li>',
+  spares=h.water||sel.kind==='edge'?[]:feeds(cid).in.filter(l=>{const e=EDGE[l.id];return l.state!=='active'&&(e.alt||e.bidir||e.br==='open')}).map(l=>NODE[l.from].name);
+ return`<figure class="mm${S.speed?'':' paused'}${preview?' preview':''}">${full?'':`<div class="flex items-center"><span class="label" style="flex:1">${h.water?'Water neighbourhood':'Neighbourhood'}</span><button class="btn btn-ghost" data-act="map">Expand</button></div>`}
+  <svg viewBox="-12 0 ${W+24} ${H}" width="100%" role="img" aria-label="${preview?'Preview, not a real event. ':''}${now(sel.id).text}"><g class="region"><g class="edge">${region}</g><g class="fill">${region}</g></g><g fill="none">${lines}</g><g>${marks}</g><g>${boxes}</g><g class="events">${top}</g></svg>
+  <div class="sr">Upstream:<ul>${names(c=>c<0)}</ul>Downstream:<ul>${names(c=>c>0)}</ul></div>
+  <div class="spare">${spares.length?'Standby feed: '+spares.join(', '):h.links.length?'':'No power or water connections: it only monitors.'}</div>
+  <div class="legend">${h.water?'<span style="color:var(--accent)">● water flowing</span><span style="color:var(--state-deenergized-text)">○ no flow</span>'
+   :'<span style="color:var(--src-utility)">● utility</span><span style="color:var(--src-generator)">▲ generator</span><span style="color:var(--src-battery)">▮ battery</span><span style="color:var(--state-deenergized-text)">○ dead</span><span>■ closed</span><span style="color:var(--state-open-text)">□ open</span><span style="color:var(--state-fault-text)">✖ tripped</span>'}</div></figure>`}
+// the larger map; renderPanel keeps it live
+function openMap(){const r=$('modalRoot'),close=()=>{removeEventListener('keydown',kd);r.innerHTML=''},kd=e=>{if(e.key==='Escape')close()};
+ r.innerHTML=`<div class="scrim"><div class="modal wide" role="dialog" aria-modal="true" aria-label="Neighbourhood map"><div class="flex items-center"><b style="flex:1">${$('panel').querySelector('[data-title]').textContent}</b><button class="btn icon-btn btn-ghost" data-close aria-label="Close map">✕</button></div><div id="mapBig">${miniMap(sel,true)}</div></div></div>`;
+ addEventListener('keydown',kd);r.querySelector('[data-close]').focus();
+ r.onclick=e=>{const t=e.target.closest('[data-go]');if(t){close();select({kind:'node',id:t.dataset.go})}else if(e.target.closest('[data-close]')||e.target.classList.contains('scrim'))close()}}
+/* Incident report window: a snapshot, so the text holds still while it is read */
+function openReport(){const r=$('modalRoot'),v=report(S.rec),close=()=>{removeEventListener('keydown',kd);r.innerHTML=''},kd=e=>{if(e.key==='Escape')close()};
+ const part=(h,body)=>`<div><div class="label">${h}</div>${body}</div>`,list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`,
+  events=a=>`<ul>${a.map(x=>`<li><span class="mono">${x.t}</span> <button class="chip" data-go="${x.id}">${x.id}</button> ${x.text}</li>`).join('')}</ul>`,
+  cause=c=>`${part('Cause',`${c.cause} ${muted(`Evidence: ${c.t} ${c.text}${c.active?'':' (since cleared)'}`)}`)}${part('Inspect',`<button class="chip" data-go="${c.id}">${thing(c.id)}</button> ${c.check}`)}${part('Fix',list(c.fix))}${part('Prevent',list(c.prevent))}`,
+  group=(g,i)=>`<section class="rep-g"><div class="label">${i?'Separate cause':'First cause'} · ${g.t} · ${g.active?'<span aria-hidden="true">✖</span> active':'<span aria-hidden="true">✔</span> ended'}</div><b>${g.title}</b>
+   ${g.causes.length>1?muted('These act together: the effects below follow from them jointly.'):''}${g.causes.map(cause).join('')}${part('What followed',g.effects.length?events(g.effects):muted('No further effect was recorded.'))}</section>`;
+ const body=!v?muted('No incident: nothing abnormal has been recorded since the last reset.')
+  :`${part('In plain words',list(v.plain))}${v.groups.map(group).join('')}
+   ${v.unknown.length?`<section class="rep-g"><b><span aria-hidden="true">◆</span> Cause not identified</b>${muted('The records do not show why these happened.')}${events(v.unknown)}</section>`:''}
+   ${fold('timeline','Timeline',hintTxt(v.timeline.length+' records'),events(v.timeline))}`;
+ r.innerHTML=`<div class="scrim"><div class="modal wide report" role="dialog" aria-modal="true" aria-labelledby="repT"><div class="flex items-center"><b style="flex:1" id="repT">Incident report · at ${clockAt(S.t)}</b><button class="btn icon-btn btn-ghost" data-close aria-label="Close report">✕</button></div>${body}
+  ${muted('Fixed rules over recorded events. Advice only: an engineer confirms and acts.')}</div></div>`;
+ addEventListener('keydown',kd);r.querySelector('[data-close]').focus();
+ r.querySelector('[data-fold]')?.addEventListener('toggle',e=>openFolds[e.target.open?'add':'delete']('timeline'));
+ r.onclick=e=>{const t=e.target.closest('[data-go]');if(t){close();select({kind:EDGE[t.dataset.go]?'edge':'node',id:t.dataset.go})}else if(e.target.closest('[data-close]')||e.target.classList.contains('scrim'))close()}}
+/* "If it is lost": the written consequence, then what the dry run of the present state says */
+const SEVIMP={none:['pill-ok','✔','No impact'],partial:['pill-medium','◆','Partial'],critical:['pill-critical','⬢','Critical'],water:['pill-dead','○','No power impact']},
+ GROUPS={it:'IT load',mech:'Mechanical',ups:'Battery backup',cab:'Panels and boards',sw:'Switchgear',xfmr:'Transformers',conv:'Conversion',tap:'Meters and taps',gen:'Generators',util:'Utility'};
+function lostList(ids){const order=Object.keys(GROUPS),a=[...ids].sort((x,y)=>order.indexOf(NODE[x].type)-order.indexOf(NODE[y].type)),shown=a.slice(0,5);
+ return order.map(t=>{const g=shown.filter(x=>NODE[x].type===t);return g.length?`<div><span class="g">${GROUPS[t]}</span>${g.map(x=>`<button class="chip" data-go="${x}">${NODE[x].name}</button>`).join('')}</div>`:''}).join('')+(a.length>5?`<div class="g">+${a.length-5} more</div>`:'')}
+function impactHtml(id,text){const v=impact(id),[pc,pi,pt]=SEVIMP[v.severity],on=preview?.id===id,two=[v.immediate,v.after],
+  list=v.after.lost.length?['Stays without power',v.after.lost]:v.immediate.lost.length?['Briefly without power',v.immediate.lost]:null,
+  line=t=>`<div>${t||''}</div>`,
+  tr=(h,f)=>`<tr><th scope="row">${h}</th>${two.map(r=>`<td class="mono">${f(r)}</td>`).join('')}</tr>`;
+ return fold('impact','If it is lost',`<span class="pill ${pc}"><span aria-hidden="true">${pi}</span>${pt}</span>`,`<div>${text}</div>
+  ${v.water?line('This is on the water side, which has no modelled power.')+line(v.water.length?'Supplies water to: '+v.water.join(', ')+'.':'It supplies no water to another component.')
+   :`<div class="primary">${v.backup}</div>
+  <table><thead><tr><td></td><th scope="col">At once</th><th scope="col">After backups</th></tr></thead><tbody>
+   ${tr('Others without power',r=>r.lost.length)}${tr('Power at risk',r=>r.kw.toFixed(0)+' kW')}${tr('IT load lost',r=>r.it+'%')}</tbody></table>
+  <div class="lost">${list?`<div class="g">${list[0]}</div>${lostList(list[1])}`:''}</div>${line(v.cooling)}${line(v.spare.length?`${v.spare.join(' and ')} would lose a standby feed.`:'')}
+  <div><button class="btn" data-act="preview" aria-pressed="${on}">${on?'Exit preview':'Preview in map'}</button></div>
+  <div class="g">Dry run only: the simulation is not changed. One data hall block is shown, so its IT load is all or nothing.</div>`}`,'impact')}
+/* preview: redraws the scene, labels and mini-map as if the component were lost; S itself is never changed */
+let preview=null;   // {id,view}
+function asView(fn){if(!preview)return fn();const{tag,ed,demand,m,br}=S;Object.assign(S,preview.view);try{return fn()}finally{Object.assign(S,{tag,ed,demand,m,br})}}
+function setPreview(id){preview=id?{id,view:impact(id).view}:null;const b=$('preview');b.classList.toggle('hidden',!preview);
+ if(preview){const t=EDGE[id]?'breaker '+id+' tripped':NODE[id].name+' lost';$('previewT').textContent=`Preview: not a real event · ${t} · after backups act`}}
+let hist=[];   // earlier selections (last 5), for the back button
+/* patch the inspector in place, so hover, focus and opened sections survive the 1 s refresh; flashing tiles are replaced to replay */
+function morph(a,b){
+ if(a.nodeName!==b.nodeName||a.dataset?.key!==b.dataset?.key||a.dataset?.row!==b.dataset?.row||(b.classList?.contains('flash')&&!a.isEqualNode(b)))return a.replaceWith(b);
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ for(const x of[...a.attributes])if(x.name!=='open'&&!b.hasAttribute(x.name))a.removeAttribute(x.name);
+ for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+ morphKids(a,b)}
+// a new event row (data-row) is inserted rather than patched over its neighbour, so focus and screen readers follow the right one
+function morphKids(a,b){const B=[...b.childNodes];B.forEach((c,i)=>{const x=a.childNodes[i],r=c.dataset?.row;
+  if(!x)a.append(c);else if(r&&x.dataset?.row!==r&&!a.querySelector(`:scope>[data-row="${r}"]`))a.insertBefore(c,x);else morph(x,c)});
+ while(a.childNodes.length>B.length)a.lastChild.remove()}
+// write markup only when it differs, patching in place: live regions are not re-read every tick
+function setHtml(el,html){if(el._h===html)return;el._h=html;const t=document.createElement('div');t.innerHTML=html;morphKids(el,t)}
+// readings tile: value, unit, trend arrow (against the previous tick) and a bar against its limit
+function tileHtml(id,{k,l,v,u,bar}){const h=prev[id+k]??={t:S.t,v,was:v};if(h.t!==S.t){h.was=Math.abs(S.t-h.t)>1.5?v:h.v;h.t=S.t}   // not shown last tick: no trendh.v=v;
+ const d=v===h.was?0:Math.sign(v-h.was)||0,w=bar&&Math.max(0,Math.min(100,bar.pct));
+ return`<div class="tile ${v!==h.was?'flash '+(d>0?'flash-up':'flash-dn'):''}"><div class="label">${l}</div><div class="v">${v}<span class="u"> ${u}</span>${d?`<span class="tr"><span aria-hidden="true">${d>0?' ▲':' ▼'}</span><span class="sr">${d>0?'rising':'falling'}</span></span>`:''}</div>${bar?`<div class="bar" role="progressbar" aria-label="${l}" aria-valuenow="${Math.round(w)}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${v} ${u}, ${bar.t}"><i style="width:${w.toFixed(1)}%;--bar-c:var(${bar.c})"></i></div><div class="lim">${bar.t}</div>`:''}</div>`}
+// screen readers hear the selected component's sentence when its state changes, not on every tick
+let said='';
+function announce(){const k=sel?sel.id+S.since[sel.id]?.k:'';if(k===said)return;said=k;
+ $('say').textContent=sel?`${NODE[sel.id]?.name||'Breaker '+sel.id}: ${now(sel.id).text}`:''}
+function renderPanel(){
+ const p=$('panel');$('flow').style.right=sel?'calc(var(--inspector-w) + var(--sp-6))':'var(--sp-3)';$('flow').style.maxWidth=sel?'calc(100% - var(--inspector-w) - var(--sp-6) - var(--sp-3))':'';
+ for(const[id,k]of[['bTourP','power'],['bTourW','water']])$(id).setAttribute('aria-pressed',!!sel&&tour===k&&TOUR[k].includes(sel.id));
+ if(!sel&&p.contains(document.activeElement))$('bSearch').focus();
+ p.classList.toggle('open',!!sel);setInert();if(!sel)return announce();
+ const e=sel.kind==='edge'?EDGE[sel.id]:null,n=e?null:NODE[sel.id],[pc,pi,pt]=status(sel),title=e?`Breaker: ${NODE[e.from].name} → ${NODE[e.to].name}`:n.name;
+ const ctl=n&&n.type==='gen'?`<div class="flex gap-2"><button class="btn btn-primary" data-act="gs">Start</button><button class="btn btn-danger" data-act="gx">Stop</button></div>`
+  :e&&e.br?`<button class="btn ${S.br[sel.id]==='closed'?'btn-danger':'btn-primary'}" data-act="br">${S.br[sel.id]==='closed'?'Open':'Close'} breaker</button>`:'';
+ const tabs=['Role','Readings','Alarms',...(ctl?['Control']:[])];if(!tabs.includes(tab))tab='Role';
+ const open=eventsFor(sel.id).filter(x=>!x.ack&&x.sev!=='low'),   // unacknowledged, shown on the Alarms tab
+  badge=t=>t==='Alarms'&&open.length?`<span class="count${open.some(x=>x.sev==='crit')?' crit':''}">${open.length}<span class="sr"> unacknowledged</span></span>`:'',
+  back=hist.at(-1),backTo=back&&(NODE[back.id]?.name||'breaker '+back.id);
+ const none=t=>`<div style="color:var(--text-muted)">${t}</div>`,
+  tiles=()=>{const g=readings(sel.id);return g.length?`<div class="readings">${g.map(([name,list])=>`<div class="label">${name}</div><div class="grid grid-cols-2 gap-2">${list.map(x=>tileHtml(sel.id,x)).join('')}</div>`).join('')}</div>`:none('No readings are modelled for this component.')},
+  alarms=()=>{const rows=eventsFor(sel.id).map(x=>{const h=hint(x);return`<div data-row="${x.id}">${evRow(x)}${h?`<div class="cause">Likely cause: ${h}</div>`:''}</div>`}).join('');return rows?`<div>${rows}</div>`:none('No events for this component.')};
+ const at=n&&tour?TOUR[tour].indexOf(n.id):-1,
+  nav=at<0?'':`<div class="flex items-center gap-2"><button class="btn" data-act="prev">← Back</button><span class="label" style="flex:1;text-align:center">${tour==='water'?'Water':'Power'} step ${at+1} of ${TOUR[tour].length}</span><button class="btn btn-primary" data-act="next">Next →</button></div>`;
+ const body=tab==='Role'?introHtml(sel)+nowHtml(sel)+miniMap(sel)+roleHtml(sel):tab==='Readings'?tiles():tab==='Alarms'?alarms():ctl;
+ const html=`<header class="ih"><div class="ih-t"><svg class="ico" viewBox="-1 -1 12 12" aria-hidden="true"><path d="${ICO[e?'sw':n.type]}"/></svg>
+  <div data-title role="heading" aria-level="2" tabindex="-1">${title}</div><button class="btn icon-btn btn-ghost" data-act="x" aria-label="Close inspector">✕</button></div>
+  <div class="ih-s"><span class="pill ${pc}"><span aria-hidden="true">${pi}</span>${pt}</span><span class="grow"></span>
+  ${back?`<button class="btn" data-act="hist" aria-label="Back to ${backTo}" title="Back to ${backTo}">‹ ${back.id}</button>`:''}${n?'<button class="btn" data-act="loc">Locate</button>':''}</div>${nav}
+  <div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" id="tab-${t}" aria-controls="tabbody" aria-selected="${t===tab}" tabindex="${t===tab?0:-1}" data-tab="${t}">${t}${badge(t)}</button>`).join('')}</div></header>
+  <div role="tabpanel" id="tabbody" aria-labelledby="tab-${tab}">${body}</div>`;
+ if(p.dataset.id===sel.id+tab){const t=document.createElement('div');t.innerHTML=html;morphKids(p,t)}
+ else{const had=p.contains(document.activeElement),same=p.dataset.sel===sel.id;p.innerHTML=html;p.dataset.id=sel.id+tab;p.dataset.sel=sel.id;p.scrollTop=0;
+  // keyboard users stay in the inspector: on the chosen tab, or at the new component's name
+  if(had)p.querySelector(same?'[aria-selected="true"]':'[data-title]').focus({preventScroll:true})}
+ announce();
+ const big=$('mapBig');if(big){const t=document.createElement('div');t.innerHTML=miniMap(sel,true);morphKids(big,t)}}
+function focusOn(id){const n=NODE[id],low=innerWidth<1024,p=$('panel'),cam=camera.clone(),d=new THREE.Vector3(.7,.75,.7).setLength(110),
+ // iso view, centred in the area left free: beside the inspector and below the diagram, or above the bottom sheet on small screens
+ at=new THREE.Vector2(low?0:-p.offsetWidth/view.clientWidth,(low?p.offsetHeight:-$('flow').offsetHeight-16)/view.clientHeight);
+ // find the ground point that lands on that spot when the camera aims at the origin, then aim that far the other side of the node
+ cam.position.copy(d);cam.lookAt(0,0,0);cam.updateMatrixWorld();ray.setFromCamera(at,cam);
+ const t=new THREE.Vector3(n.p[0],0,n.p[1]).sub(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0)),new THREE.Vector3()));
+ flyTo(t.toArray(),d.add(t).toArray())}
+function select(s,back){const from=sel,old=hist;
+ if(preview&&s?.id!==preview.id)setPreview(null);
+ if(s&&s.kind==='node'&&!nodeShow[s.id])setMode(NODE[s.id].type==='bmsonly'?'bms':'epms');
+ hist=!s?[]:back?old:from&&from.id!==s.id?[...old,from].slice(-5):old;   // closing the inspector clears the history
+ sel=s;renderPanel();paint();updateSel();drawStrip();setFlowMin(s?.kind==='node'||flowPref);if(s&&s.kind==='node')focusOn(s.id)}
+function startTour(k){setMode(k==='water'?'bms':'epms');tour=k;tab='Role';select({kind:'node',id:TOUR[k][0]})}
+function step(d){const a=TOUR[tour];select({kind:'node',id:a[(a.indexOf(sel.id)+d+a.length)%a.length]})}
+/* selection = 2 px-style outline in --accent (same token as the SVG/CSS focus ring) */
+let selBox=[];
+function updateSel(){selBox.forEach(h=>{scene.remove(h);h.dispose()});selBox=[];if(!sel)return;
+ const box=new THREE.Box3();if(sel.kind==='node')box.setFromObject(groupOf[sel.id]);else{const i=brIds.indexOf(sel.id);box.setFromCenterAndSize(new THREE.Vector3(brPos[i][0],1.05,brPos[i][1]),new THREE.Vector3(1.1,1.5,1.1))}
+ for(const g of[.1,.3]){const h=new THREE.Box3Helper(box.clone().expandByScalar(g),ACC);scene.add(h);selBox.push(h)}}
+const ackById=id=>{const x=S.events.find(x=>x.id===id);if(x)x.ack=true;refresh()};
+/* retractable panels: scenarios sidebar (slides out, view widens) and the View & camera card; choices are remembered */
+const keep=(k,v)=>{try{localStorage.setItem(k,v?'1':'0')}catch(e){}};
+function setSideMin(m){document.documentElement.classList.toggle('side-min',m);const b=$('sideT');b.textContent=m?'▸':'◂';b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'Expand scenarios sidebar':'Collapse scenarios sidebar');keep('sideMin',m)}
+function setVb(o){$('viewbar').classList.toggle('open',o);$('camBtn').setAttribute('aria-expanded',o)}   // camera icon opens the View & camera pop-up
+$('sideT').onclick=()=>setSideMin(!document.documentElement.classList.contains('side-min'));
+$('camBtn').onclick=()=>setVb(!$('viewbar').classList.contains('open'));$('vbT').onclick=()=>setVb(false);
+addEventListener('pointerdown',e=>{if(!e.target.closest('#viewbar,#camBtn'))setVb(false)});addEventListener('keydown',e=>{if(e.key==='Escape')setVb(false)});
+try{if(localStorage.getItem('sideMin')==='1')setSideMin(true);}catch(e){}
+new ResizeObserver(()=>resize()).observe(view);
+function setFlowMin(m){$('flow').classList.toggle('min',m);const b=$('flowT');b.textContent=m?'▾':'▴';b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'Expand diagram':'Collapse diagram')}
+// the diagram collapses while a component is selected; the remembered choice is the one made with nothing selected
+let flowPref=false;
+$('flowT').onclick=()=>{const m=!$('flow').classList.contains('min');setFlowMin(m);if(sel?.kind!=='node'){flowPref=m;keep('flowMin',m)}};
+try{if(localStorage.getItem('flowMin')==='1')setFlowMin(flowPref=true)}catch(e){}
+$('flow').onclick=ev=>{const t=ev.target.closest('[data-go]');if(t){ev.preventDefault();select({kind:'node',id:t.dataset.go})}};
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-ack]');if(a){ev.preventDefault();ackById(+a.dataset.ack)}});
+$('ackall').onclick=()=>{S.events.forEach(x=>x.ack=true);refresh()};$('sevf').onchange=refresh;
+$('panel').onclick=ev=>{const tb=ev.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;return renderPanel()}
+ const t=ev.target.closest('[data-act],[data-go]');if(!t)return;ev.preventDefault();
+ if(t.dataset.go)return select({kind:'node',id:t.dataset.go});
+ const a=t.dataset.act;if(a==='x')select(null);else if(a==='br')toggleBreaker(sel.id);else if(a==='gs')genCmd(sel.id,'Start');else if(a==='gx')genCmd(sel.id,'Stop');
+
+ else if(a==='loc')focusOn(sel.id);else if(a==='preview')setPreview(preview?null:sel.id);else if(a==='hist')return select(hist.pop(),true);else if(a==='map')return openMap();else if(a==='all'){tab='Alarms';return renderPanel()}else if(a==='prev')return step(-1);else if(a==='next')return step(1);
+ refresh()};
+addEventListener('keydown',e=>{if(e.key!=='Escape'||$('modalRoot').innerHTML)return;if(preview){setPreview(null);refresh()}else select(null)});
+$('panel').addEventListener('toggle',e=>{const k=e.target.dataset.fold;if(k)openFolds[e.target.open?'add':'delete'](k)},true);
+// arrow keys move along the inspector tabs
+$('panel').addEventListener('keydown',e=>{const t=e.target.closest('[role="tab"]'),d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!t||!d)return;e.preventDefault();e.stopPropagation();   // the tab is redrawn, so the camera handler could not tell where the key came from
+ const a=[...$('panel').querySelectorAll('[role="tab"]')];a[(a.indexOf(t)+d+a.length)%a.length].click()});
+// while a modal is open the rest of the page is inert; closing it returns focus to where it was
+let lastFocus;addEventListener('focusin',e=>{if(!e.target.closest('#modalRoot'))lastFocus=e.target});
+function setInert(){const m=!!$('modalRoot').childElementCount;for(const x of document.querySelectorAll('#top,#side,#sideT,#view,#foot'))x.inert=m;$('panel').inert=m||!sel}
+new MutationObserver(()=>{setInert();if(!$('modalRoot').childElementCount&&document.activeElement===document.body)(lastFocus?.isConnected?lastFocus:$('panel').querySelector('[data-title]'))?.focus()})
+ .observe($('modalRoot'),{childList:true});
+$('previewX').onclick=()=>{setPreview(null);refresh()};
+// picking (hover raycast throttled to once per frame)
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null,ptr=null;
+function aim(ev){const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,camera)}
+function pick(ev){aim(ev);const h=ray.intersectObjects(pickables,false).find(h=>h.object===brMesh?edgeShow[brIds[h.instanceId]]:nodeShow[h.object.userData.id]);if(!h)return null;
+ return h.object===brMesh?{kind:'edge',id:brIds[h.instanceId]}:h.object.userData}
+renderer.domElement.onpointerdown=e=>down=[e.clientX,e.clientY];
+renderer.domElement.onpointerup=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<4)select(pick(e)||null);down=null};
+renderer.domElement.onpointermove=e=>{ptr=e};
+function hoverStep(){if(!ptr||down)return;const e=ptr;ptr=null;
+ const h=pick(e),k=h?h.kind+h.id:null;
+ if((hover?hover.kind+hover.id:null)!==k){hover=h||null;paint()}
+ const t=$('tip');renderer.domElement.style.cursor=h?'pointer':'';
+ if(h){t.classList.remove('hidden');t.style.left=e.offsetX+12+'px';t.style.top=e.offsetY+12+'px';t.textContent=h.kind==='node'?`${h.id} — ${NODE[h.id].name}`:`${h.id} breaker`}else t.classList.add('hidden')}
+// buttons
+$('bUA').onclick=()=>{toggleUtil('UA');refresh()};$('bUB').onclick=()=>{toggleUtil('UB');refresh()};$('bBoth').onclick=()=>{scenBoth();refresh()};
+$('bBess').onclick=()=>{scenBess();refresh()};$('bMech').onclick=()=>{flipTrip(MECHIN,'switchboard fault');refresh()};$('bCH').onclick=()=>{flipTrip(CHFEED,'chiller feeder fault');refresh()};
+$('bOvl').onclick=()=>{scenOverload();solve();refresh()};$('bLeak').onclick=()=>{scenLeak();refresh()};
+// equipment faults: button -> the component or breaker it breaks (data hall block where it has one)
+const FBTN={bGen:'GENI',bStuck:'GENI-SWBI',bPump:'CHWP',bSensor:'TXI',bComm:'CHM'};
+for(const[b,id]of Object.entries(FBTN))$(b).onclick=()=>{scenFault(id);refresh()};
+// the same icons as the mini-map, so a scenario points at the kind of thing it breaks
+for(const[id,k]of Object.entries({bUA:'util',bUB:'util',bBoth:'util',bBess:'ups',bOvl:'xfmr',bMech:'sw',bCH:'mech',bLeak:'bmsonly',bGen:'gen',bStuck:'sw',bPump:'mech',bSensor:'xfmr',bComm:'tap'}))
+ $(id).insertAdjacentHTML('afterbegin',`<svg class="ico" viewBox="-1 -1 12 12" aria-hidden="true"><path d="${ICO[k]}"/></svg>`);
+$('bTourP').onclick=()=>startTour('power');$('bTourW').onclick=()=>startTour('water');
+$('bReport').onclick=openReport;
+$('bReset').onclick=()=>{setPreview(null);resetState();refresh()};
+[0,1,5,20].forEach(v=>{const b=document.createElement('button');b.textContent=v?v+'x':'❚❚';b.dataset.s=v;b.setAttribute('aria-label',v?v+'x speed':'Pause');b.onclick=()=>{S.speed=v;refresh()};$('speeds').append(b)});
+/* pan / zoom pad (also: left-drag pans, right-drag rotates, wheel zooms to cursor, WASD/arrows pan, +/- zoom) */
+function panBy(sx,sz){const d=camera.position.distanceTo(controls.target)*.025,f=new THREE.Vector3().subVectors(controls.target,camera.position).setY(0).normalize(),
+ o=new THREE.Vector3().crossVectors(f,camera.up).multiplyScalar(sx*d).add(f.multiplyScalar(sz*d));camera.position.add(o);controls.target.add(o);fly=null}
+/* Blender-style view control: 7 top · 0 iso · 4/6/8/2 orbit 15° · . frame selected · Home reset */
+function viewTo(v){const t=controls.target.clone(),d=camera.position.distanceTo(t),dir={top:[.012,1,0],iso:[.7,.75,.7],x:[0,0,-1],'-x':[0,0,1],y:[-1,0,0],'-y':[1,0,0]}[v];
+ flyTo(t.toArray(),new THREE.Vector3(...dir).setLength(d).add(t).toArray())}
+function orbitStep(dth,dph){const t=controls.target,sp=new THREE.Spherical().setFromVector3(camera.position.clone().sub(t));
+ sp.theta+=dth;sp.phi=Math.max(.001,Math.min(Math.PI/2.05,sp.phi+dph));flyTo(t.toArray(),new THREE.Vector3().setFromSpherical(sp).add(t).toArray())}
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$('modalRoot').innerHTML||e.altKey||e.metaKey)return;
+ const c=e.code.replace(/^(Digit|Numpad)/,''),V={'7':'top','0':'iso'}[c];
+ if(V)viewTo(V);else if(c==='4')orbitStep(-.26,0);else if(c==='6')orbitStep(.26,0);else if(c==='8')orbitStep(0,-.26);else if(c==='2')orbitStep(0,.26);
+ else if(c==='Home'){const h=homeCam();flyTo(h.t,h.c)}
+ else if((c==='Decimal'||e.key==='.')&&sel&&sel.kind==='node'){const n=NODE[sel.id],o=camera.position.clone().sub(controls.target).setLength(90);flyTo([n.p[0],0,n.p[1]],[n.p[0]+o.x,o.y,n.p[1]+o.z])}
+ else return;e.preventDefault()});
+function zoomBy(k){const o=camera.position.clone().sub(controls.target);camera.position.copy(controls.target).add(o.setLength(Math.max(6,Math.min(900,o.length()*k))));fly=null}
+let rep_=null;const stopRep=()=>{clearInterval(rep_);rep_=null};
+$('pad').addEventListener('pointerdown',ev=>{const b=ev.target.closest('button');if(!b)return;
+ const go=b.dataset.home?()=>{const c=homeCam();flyTo(c.t,c.c)}:b.dataset.pan?(([x,z])=>()=>panBy(+x,+z))(b.dataset.pan.split(',')):(k=>()=>zoomBy(k))(+b.dataset.zoom);
+ go();if(!b.dataset.home){stopRep();rep_=setInterval(go,40)}});
+addEventListener('pointerup',stopRep);$('pad').addEventListener('pointerleave',stopRep);
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||$('modalRoot').innerHTML||(e.key.startsWith('Arrow')&&e.target.closest?.('#panel')))return;const k=e.key.toLowerCase(),m={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,1],w:[0,1],arrowdown:[0,-1],s:[0,-1]}[k];
+ if(m){panBy(...m);e.preventDefault()}else if(k==='+'||k==='=')zoomBy(.85);else if(k==='-')zoomBy(1.18)});
+$('gizmo').onclick=$('isoBtn').onclick=e=>{const b=e.target.closest('[data-v]');if(b)viewTo(b.dataset.v)};
+/* 3-axis gizmo, labelled like Blender (Z up): in top view X points right, Y up. World directions of +X, +Y, +Z: */
+const AXES=[[0,0,-1],[-1,0,0],[0,1,0]],gzBtn=[...$('gizmo').querySelectorAll('button')],gzLine=$('gizmo').querySelectorAll('line'),gzQ=new THREE.Quaternion(0,0,0,0);
+function updateGizmo(){if(gzQ.equals(camera.quaternion))return;gzQ.copy(camera.quaternion);const inv=gzQ.clone().invert();
+ gzBtn.forEach((b,i)=>{const v=new THREE.Vector3(...AXES[i%3]).multiplyScalar(i<3?1:-1).applyQuaternion(inv),x=v.x*36,y=-v.y*36;
+  b.style.transform=`translate(${x}px,${y}px)`;b.style.zIndex=Math.round(v.z*100)+101;
+  if(i<3){gzLine[i].setAttribute('x2',x);gzLine[i].setAttribute('y2',y);gzLine[i].style.stroke=b.style.getPropertyValue('--ax')}})}
+// drag = orbit; the pointer is captured only once it moves, so a plain click still reaches the axis button
+let gzDrag=null;$('gizmo').onpointerdown=e=>gzDrag=[e.clientX,e.clientY,false];
+$('gizmo').onpointermove=e=>{if(!gzDrag||!e.buttons)return;const dx=e.clientX-gzDrag[0],dy=e.clientY-gzDrag[1];if(!gzDrag[2]&&Math.hypot(dx,dy)<4)return;
+ gzDrag=[e.clientX,e.clientY,true];$('gizmo').setPointerCapture(e.pointerId);fly=null;
+ const t=controls.target,sp=new THREE.Spherical().setFromVector3(camera.position.clone().sub(t));sp.theta-=dx*.012;sp.phi=Math.max(.001,Math.min(controls.maxPolarAngle,sp.phi-dy*.012));camera.position.setFromSpherical(sp).add(t)};
+$('modeSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
+/* Flow diagrams (SVG) under one renderer: boxes = components, lines = how power or water gets from one to the next. Click a box. */
+function boxSvg(id,x,y,w,h,title,value,edge,tcol){const c=css(edge),on=sel&&sel.id===id;
+ return`<g data-go="${id}" style="cursor:pointer"><title>${NODE[id].name}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:var(--bg-raised)"/>
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" fill-opacity="${on?.3:.13}" stroke="${on?'var(--text-primary)':c}" stroke-opacity="${on?1:.7}" stroke-width="${on?2.5:1.5}"/>
+ <text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" font-size="9" font-weight="600" style="fill:var(--text-primary)">${title}</text>
+ <text x="${x+w/2}" y="${y+h/2+10}" text-anchor="middle" font-size="9" font-family="var(--font-mono)" style="fill:${tcol}">${value}</text></g>`}
+const path=(d,c,live,faint)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${live?2.5:1.5}" stroke-linejoin="round" ${live?'':'stroke-dasharray="4 3"'} opacity="${live?1:faint}"/>`;
+const cap=(x,y,t)=>`<text x="${x}" y="${y}" font-size="8.5" letter-spacing=".6" style="fill:var(--text-muted)">${t}</text>`;
+const drawStrip=()=>{$('flowBody').innerHTML=bms?bmsStrip():flowStrip()};
+const stripHead=(title,right,color)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);margin-bottom:var(--sp-1)"><b style="font-size:var(--fs-13,13px);color:var(--text-primary)">${title}</b><span style="color:${color}"><b>${right}</b></span></div>`;
+/* power: [column, row, short label] */
+const PB={UA:[0,0,'Utility A'],SUBA:[1,0,'Substation A'],MVSA:[2,0,'Switchgear A'],UB:[0,1,'Utility B'],SUBB:[1,1,'Substation B'],MVSB:[2,1,'Switchgear B'],
+ UPSIN:[3,0,'UPS input'],UPSTXD:[4,0,'Step-down'],CONVIN:[5,0,'Converter in'],BATT:[6,0,'Battery'],CONVOUT:[7,0,'Converter out'],UPSTXU:[8,0,'Step-up'],UPSOUT:[9,0,'UPS output'],
+ RMUI:[0,2,'Ring unit'],TXI:[1,2,'Transformer'],SWBI:[2,2,'Switchboard'],BUSW:[3,2,'Busway'],HALL:[4,2,'Data hall'],GENI:[1,3,'Generator'],
+ RMUB:[5,2,'Ring unit'],TXB:[6,2,'Transformer'],SWBB:[7,2,'Switchboard'],DP:[8,2,'Dist. panel'],GENB:[6,3,'Generator'],UPSS:[8,3,'Services UPS'],UPSBDS:[9,3,'UPS board'],
+ RMUM:[0,4,'Ring unit'],TXM:[1,4,'Transformer'],SWBM:[2,4,'Switchboard'],CH:[3,4,'Chillers'],GENM:[1,5,'Generator'],CP:[3,5,'Cooling panel'],CHWP:[4,5,'Primary pumps'],AHU:[5,5,'Air handlers'],
+ UPSM:[3,6,'Cooling UPS'],UPSBD:[4,6,'UPS board'],SECP:[5,6,'Second. pumps']};
+function flowStrip(){
+ const W=68,H=28,X=c=>12+c*82,Y=r=>24+r*42+(r>=2?20:0)+(r>=4?14:0),kw=k=>k<1?'standby':k>=1000?(k/1000).toFixed(1)+' MW':Math.round(k)+' kW';
+ let lines='',boxes='';
+ for(const e of TOPOLOGY.edges){const a=PB[e.from],b=PB[e.to];if(!a||!b)continue;
+  const ed=S.ed[e.id],st=S.br[e.id],live=!!ed.dir,tag=live?ed.tag:S.tag[e.from],c=css(st==='tripped'?COL.trip:st==='open'||!tag?COL.dead:COL[tag]),
+   x1=X(a[0]),x2=X(b[0]),y1=Y(a[1])+H/2,y2=Y(b[1])+H/2;
+  const d=e.id===BYPASS?`M${x1+W/2},${Y(0)}V${Y(0)-8}H${x2+W/2}V${Y(0)}`
+   :e.from==='UPSOUT'?`M${x1+W/2},${Y(0)+H}V${Y(1)+H+8}H${x2-7}V${y2}H${x2}`
+   :e.from==='CP'&&e.to==='AHU'?`M${x1+W/2},${Y(a[1])+H}v7H${x2+W/2}v-7`
+   :a[0]===b[0]?`M${x1+W/2},${y1<y2?y1+H/2:y1-H/2}V${y1<y2?y2-H/2:y2+H/2}`
+   :y1===y2?`M${x1+W},${y1}H${x2}`
+   :y2<y1?`M${x1+W},${y1}H${x2+W/2}V${y2+H/2}`:`M${x1+W},${y1}H${x2-7}V${y2}H${x2}`;
+  lines+=path(d,c,live,st==='open'?.5:.7)+(st==='tripped'?`<text x="${x1+W+1}" y="${y1-3}" fill="${c}" font-size="11">✖</text>`:'')}
+ for(const [id,[col,r,label]] of Object.entries(PB)){const t=S.tag[id],g=S.gen[id];
+  const val=!g&&faultOf(id)?'fault':id==='UA'||id==='UB'?(S.util[id]?'online':'LOST'):g?(g.st==='RUNNING'&&t?kw(S.m[id].kw):g.st.toLowerCase()):id==='BATT'?(S.bRoot.BATT&&S.demand.BATT>1?'IN USE ':'')+S.soc.BATT.toFixed(0)+'%':id==='HALL'&&t?S.hall.A.t.toFixed(1)+' °C':t?kw(S.m[id].kw):'no power';
+  boxes+=boxSvg(id,X(col),Y(r),W,H,label,val,t?COL[t]:COL.dead,tcss(t))}
+ const t=S.tag.HALL,tok=!t?'--state-fault-text':t==='U'?'--text-secondary':'--sev-medium';
+ return stripHead('How power flows',!t?'⬢ Data hall has NO POWER':'Data hall on '+TAGNAME[t].toLowerCase(),`var(${tok})`)+
+  `<svg viewBox="0 0 ${X(9)+W+12} ${Y(6)+H+4}" width="100%" role="img" aria-label="Power flow diagram" style="display:block;font-family:var(--font-ui)">${cap(X(3)+W+12,Y(0)-11,'BATTERY UPS: normal path through the units, bypass over the top')}${cap(X(0),Y(2)-5,'DATA HALL BLOCK')}${cap(X(5),Y(2)-5,'BUILDING SERVICES BLOCK')}${cap(X(0),Y(4)-5,'COOLING PLANT BLOCK')}${lines}${boxes}</svg>
+  <div class="legend" style="gap:var(--sp-4)"><span style="color:var(--src-utility)">━ utility</span><span style="color:var(--src-battery)">━ battery</span><span style="color:var(--src-generator)">━ generator</span><span style="color:var(--text-secondary)">╍ open / standby</span><span style="color:var(--text-muted);margin-left:auto">click a box: role, reason, where its power goes</span></div>`}
+/* cooling water: [column, row, label] and the pipes between them */
+const WB={CH:[0,0,'Chillers'],SECP:[1,0,'Secondary pumps'],TES:[2,0,'Thermal storage'],CDU:[3,0,'Rack cooling units'],HALL:[4,0,'Data hall'],CHWP:[0,1,'Primary pumps'],AS:[1,1,'Air separator'],BT:[2,1,'Buffer tank'],AHU:[3,1,'Air handlers']};
+function bmsStrip(){
+ const A=S.cwA,H=S.hall.A,W=118,h=34,X=c=>6+c*158,Y=r=>8+r*62,sup=css(A.cap<1?SEVM:ACC),ret=css(RET),dead=css(COL.dead),
+  f=A.pumps,mid=r=>Y(r)+h/2;
+ const link=(d,live,c)=>path(d,live?c:dead,live,.8),right=c=>X(c)+W;
+ const lines=link(`M${right(0)},${mid(0)}H${X(1)}`,f&&A.chillers,sup)+link(`M${right(1)},${mid(0)}H${X(2)}`,f,sup)+link(`M${right(2)},${mid(0)}H${X(3)}`,f,sup)+link(`M${right(3)},${mid(0)}H${X(4)}`,f,sup)
+  +link(`M${X(2)+W-20},${Y(0)+h}V${Y(0)+h+14}H${X(3)+W/2}V${Y(1)}`,f&&up('AHU'),sup)
+  +link(`M${X(4)+W/2},${Y(0)+h}V${Y(1)+h+10}H${X(2)+W/2}V${Y(1)+h}`,f,ret)+link(`M${X(3)},${mid(1)}H${right(2)}`,f&&up('AHU'),ret)
+  +link(`M${X(2)},${mid(1)}H${right(1)}`,f,ret)+link(`M${X(1)},${mid(1)}H${right(0)}`,f&&up('CHWP'),ret)+link(`M${X(0)+W/2},${Y(1)}V${Y(0)+h}`,f&&up('CHWP'),ret);
+ const val={CH:A.chillers?A.sup.toFixed(1)+' °C out':'OFF',SECP:f?'running':'OFF',TES:`${A.tes.toFixed(0)}% · ${A.mode.toLowerCase()}`,CDU:f?'tenant scope':'no water',HALL:H.t.toFixed(1)+' °C',CHWP:up('CHWP')?'running':'OFF',AS:'return water',BT:'return water',AHU:up('AHU')?'support rooms':'OFF'};
+ const boxes=Object.entries(WB).map(([id,[c,r,l]])=>boxSvg(id,X(c),Y(r),W,h,l,val[id],bmsCol(NODE[id]),'var(--text-secondary)')).join('');
+ const msg=!f?'No water flow: secondary pumps are off':H.t>27?'The data hall is overheating':A.mode==='ISOLATED'?'Thermal storage used up':A.mode==='DISCHARGE'?'Chillers off: stored cold water is cooling the hall':A.mode==='RECHARGE'?'Chillers back: recharging storage':'Cooling normal',bad=!f||H.t>27||!A.chillers;
+ return stripHead('How cooling water flows',(bad?'▲ ':'')+msg,bad?'var(--sev-high)':'var(--text-secondary)')+
+  `<svg viewBox="0 0 770 118" width="100%" role="img" aria-label="Cooling water flow diagram" style="display:block;font-family:var(--font-ui)">${lines}${boxes}</svg>
+  <div style="color:var(--text-muted);line-height:1.5">① Chillers cool the water. ② Secondary pumps push it through thermal storage to the cooling units. ③ Units pick up the heat; the warm water returns. ④ Buffer tank and air separator condition it before it goes back to the chillers.</div>`}
+
+const GENS=byType('gen').map(g=>g.id);
+function refresh(){
+ if(preview)setPreview(preview.id);   // follow the live state
+ paint();labelText();renderPanel();drawStrip();
+ $('legend').innerHTML=bms?LEGB:LEG0;$('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(bms?'bms':'epms')));
+ const halls=byType('it'),tags=[...new Set(halls.map(h=>S.tag[h.id]||'-'))],bad=Object.keys(S.act).length>0||!S.util.UA||!S.util.UB;
+ const it=halls.reduce((a,h)=>a+(S.demand[h.id]||0),0),tot=(S.demand.UA||0)+(S.demand.UB||0)+GENS.reduce((a,g)=>a+(S.demand[g]||0),0);
+ $('clock').textContent='2026-01-01 '+clockAt(S.t);
+ $('status').className='pill '+(bad?'pill-critical':'pill-ok');setHtml($('status'),bad?'<span aria-hidden="true">⬢</span>ALARM':'<span aria-hidden="true">✔</span>NORMAL');
+ $('itkw').textContent=it.toFixed(0);$('pue').textContent=it>50&&tot>=it?(tot/it).toFixed(2):'—';$('oat').textContent=S.oat.toFixed(1)+' °C';
+ $('srcind').textContent=tags.map(t=>TAGNAME[t]||'None').join(' / ');
+ // scenarios keep their name; while one is active it says so, and what the next click does
+ for(const[id,on,next]of[['bUA',!S.util.UA,'restore'],['bUB',!S.util.UB,'restore'],['bBoth',!S.util.UA&&!S.util.UB,'restore both'],
+  ['bBess',S.br[BOUTIN]==='tripped',S.br[BYPASS]==='open'?'close the bypass':'repair'],['bOvl',S.ovl>1,'end'],
+  ['bMech',S.br[MECHIN]!=='closed','restore'],['bCH',S.br[CHFEED]!=='closed','restore'],['bLeak',!!S.leak.A,'clear'],...Object.entries(FBTN).map(([b,id])=>[b,!!S.fault[id],'repair'])]){
+  $(id).setAttribute('aria-pressed',on);setHtml($(id).querySelector('small'),on?`<span aria-hidden="true">${id==='bOvl'?'◆':'✖'}</span> Active · click to ${next}`:'')}
+ $('speeds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.speed));
+ const f=$('sevf').value;setHtml($('log'),S.events.filter(e=>!f||e.sev===f).map(evRow).join(''));
+ const un=S.events.filter(e=>!e.ack&&['crit','high'].includes(e.sev)),bn=$('banner');bn.classList.toggle('hidden',!un.length);bn.classList.toggle('pulse',un.some(e=>e.sev==='crit'));
+ if(un.length)setHtml(bn,`<span aria-hidden="true">⬢</span> ${un.length} unacknowledged · ${un[0].msg} <button class="btn btn-ghost" style="min-height:20px" data-ack="${un[0].id}">ACK</button>`)}
+/* ---- modal (confirm control actions), toast, command palette, responsive menu ---- */
+function ask(title,body,danger){return new Promise(res=>{const r=$('modalRoot');
+ r.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div id="mt" style="font:var(--fw-semibold) var(--fs-16)/var(--lh-16) var(--font-ui)">${title}</div><div style="color:var(--text-secondary);margin:var(--sp-2) 0 var(--sp-4)">${body}</div><div class="flex gap-2" style="justify-content:flex-end"><button class="btn" data-c="0">Cancel</button><button class="btn ${danger?'btn-danger':'btn-primary'}" data-c="1">Confirm</button></div></div></div>`;
+ const kd=e=>{if(e.key==='Escape')done(false)},done=v=>{removeEventListener('keydown',kd);r.innerHTML='';res(v)};addEventListener('keydown',kd);
+ r.onclick=e=>{const b=e.target.closest('[data-c]');if(b)done(b.dataset.c==='1');else if(e.target.classList.contains('scrim'))done(false)};r.querySelector('[data-c="1"]').focus()})}
+function toast(msg,sev){const t=document.createElement('div');t.className='toast sev-'+sev;t.setAttribute('role','alert');t.innerHTML=`<b class="s" style="color:var(--sev-t)">${ICON[sev]} ${SEVTXT[sev]}</b> ${msg}`;
+ const root=$('toasts');root.append(t);while(root.children.length>4)root.firstChild.remove();setTimeout(()=>t.remove(),6000)}
+function palette(){const r=$('modalRoot');let items=[],i=0;
+ r.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="Search components"><input id="pq" class="input" placeholder="Search components and breakers (id, name, type)…" aria-label="Search components and breakers" autocomplete="off"><div class="palette-list" id="pl" role="listbox"></div></div></div>`;
+ const draw=()=>{const q=$('pq').value.toLowerCase();items=[...TOPOLOGY.nodes,...TOPOLOGY.edges.filter(e=>e.br).map(e=>({id:e.id,type:'breaker',name:`Breaker: ${NODE[e.from].name} → ${NODE[e.to].name}`}))].filter(n=>(n.id+' '+n.name+' '+(n.sub||n.type)).toLowerCase().includes(q)).slice(0,40);i=Math.min(i,Math.max(0,items.length-1));
+  $('pl').innerHTML=items.map((n,k)=>`<div class="palette-item" role="option" aria-selected="${k===i}" data-id="${n.id}"><span>${n.name}</span><span class="mono" style="color:var(--text-muted)">${n.id}</span></div>`).join('')||'<div style="color:var(--text-muted);padding:var(--sp-2)">No match</div>'};
+ const close=()=>{removeEventListener('keydown',kd);r.innerHTML=''},go=id=>{close();select({kind:EDGE[id]?'edge':'node',id});$('panel').querySelector('[data-title]').focus({preventScroll:true})};
+ const kd=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowDown'){i=Math.min(i+1,items.length-1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){i=Math.max(i-1,0);draw();e.preventDefault()}else if(e.key==='Enter'&&items[i])go(items[i].id)};
+ addEventListener('keydown',kd);r.onclick=e=>{const it=e.target.closest('[data-id]');if(it)go(it.dataset.id);else if(e.target.classList.contains('scrim'))close()};
+ $('pq').oninput=()=>{i=0;draw()};draw();$('pq').focus()}
+/* light/dark: tokens drive CSS; this re-reads them for everything Three.js cached */
+function setTheme(light){document.documentElement.dataset.theme=light?'light':'';try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}
+ Object.assign(COL,{U:tokHex('--src-utility'),G:tokHex('--src-generator'),B:tokHex('--src-battery'),dead:tokHex('--state-deenergized'),trip:tokHex('--state-fault')});
+ ACC=tokHex('--accent');SEVM=tokHex('--sev-medium');RET=tokHex('--text-secondary');OKC=tokHex('--state-closed');
+ for(const [m,t] of REG)m.color.setHex(tokHex(t));
+ scene.background.setHex(tokHex('--bg-app'));scene.fog.color.setHex(tokHex('--bg-app'));
+ drawDots();dotTex.needsUpdate=true;
+ $('bTheme').setAttribute('aria-pressed',light);refresh()}
+$('bTheme').onclick=()=>setTheme(document.documentElement.dataset.theme!=='light');
+$('bSearch').onclick=palette;$('menuBtn').onclick=()=>$('side').classList.toggle('open');
+$('side').addEventListener('click',e=>{if(e.target.closest('button'))$('side').classList.remove('open')});   // small screens: get the overlay out of the way
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}});
+addEventListener('pagehide',()=>{scene.traverse(o=>{o.geometry?.dispose();[].concat(o.material||[]).forEach(m=>m.dispose())});renderer.dispose()});
+
+function setMode(m){
+ select(null);   // closes the inspector
+ bms=m==='bms';$('tip').classList.add('hidden');applyMode();
+ refresh();const c=homeCam();flyTo(c.t,c.c)}
+
+/* =====================================================================
+   5. MAIN LOOP — 1 Hz logic ticks (scaled by speed), 60 fps rendering
+   ===================================================================== */
+applyMode();resetState();refresh();resize();{const h=homeCam();camera.position.set(...h.c);controls.target.set(...h.t)}
+let acc=0,last=performance.now();
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;
+ acc+=dt*S.speed;let k=0;while(acc>=1&&k++<20){acc-=1;DataProvider.update(S,1);refresh()}
+ if(fly){fly.t+=dt/.9;const k=Math.min(1,fly.t),e=k*k*(3-2*k);const{s0,s1}=fly,mix=THREE.MathUtils.lerp;controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.setFromSphericalCoords(mix(s0.radius,s1.radius,e),mix(s0.phi,s1.phi,e),s0.theta+fly.dth*e).add(controls.target);if(k>=1)fly=null}
+ hoverStep();animateFlow(dt*S.speed);animateChw(dt*S.speed);controls.update();updateGizmo();updateLabels();renderer.render(scene,camera)})(performance.now());
+</script></body></html>

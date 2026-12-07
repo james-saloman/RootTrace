@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_BATT_Soc_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_BATT_Soc_Raw",
+  "documentation": "Main battery charge, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "BATT_SocPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BATT_SocPct",
+  "documentation": "Main battery charge, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_BATT_OnBattery",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_BATT_OnBattery",
+  "documentation": "Main battery discharging",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

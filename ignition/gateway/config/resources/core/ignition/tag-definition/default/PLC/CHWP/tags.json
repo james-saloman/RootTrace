@@ -1,0 +1,38 @@
+[
+ {
+  "name": "I_CHWP_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_CHWP_Running",
+  "documentation": "Primary pumps running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_CHWP_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_CHWP_Fault",
+  "documentation": "Primary pumps fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_CHWP_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_CHWP_Run",
+  "documentation": "Primary pumps run output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

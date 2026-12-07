@@ -1,0 +1,102 @@
+code,tag,component,class,priority,meaning
+1,AL_COMM_Power_Lost.Active,,cause,2,Power relay gateway communication lost
+2,AL_COMM_Cooling_Lost.Active,,cause,2,Cooling controller gateway communication lost
+3,AL_COMM_UPS_Lost.Active,,cause,2,UPS gateway communication lost
+4,AL_UA_Lost.Active,UA,cause,1,Utility A lost
+5,AL_UB_Lost.Active,UB,cause,1,Utility B lost
+6,AL_UPSTXU_UPSOUT_Trip.Active,UPSTXU-UPSOUT,cause,1,Battery UPS output breaker tripped
+7,AL_UPSTXU_UPSOUT_Fail.Active,UPSTXU-UPSOUT,cause,1,Battery UPS output breaker failed to operate
+8,AL_UPSIN_UPSOUT_Trip.Active,UPSIN-UPSOUT,cause,1,Battery UPS bypass breaker tripped
+9,AL_UPSIN_UPSOUT_Fail.Active,UPSIN-UPSOUT,cause,1,Battery UPS bypass breaker failed to operate
+10,AL_RMUI_TXI_Trip.Active,RMUI-TXI,symptom,1,Data hall transformer feeder breaker tripped
+11,AL_RMUI_TXI_Fail.Active,RMUI-TXI,cause,1,Data hall transformer feeder breaker failed to operate
+12,AL_TXI_SWBI_Trip.Active,TXI-SWBI,cause,1,Data hall incomer breaker tripped
+13,AL_TXI_SWBI_Fail.Active,TXI-SWBI,cause,1,Data hall incomer breaker failed to operate
+14,AL_GENI_SWBI_Trip.Active,GENI-SWBI,cause,1,Data hall generator breaker breaker tripped
+15,AL_GENI_SWBI_Fail.Active,GENI-SWBI,cause,1,Data hall generator breaker breaker failed to operate
+16,AL_RMUM_TXM_Trip.Active,RMUM-TXM,symptom,1,Cooling plant transformer feeder breaker tripped
+17,AL_RMUM_TXM_Fail.Active,RMUM-TXM,cause,1,Cooling plant transformer feeder breaker failed to operate
+18,AL_TXM_SWBM_Trip.Active,TXM-SWBM,cause,1,Cooling plant incomer breaker tripped
+19,AL_TXM_SWBM_Fail.Active,TXM-SWBM,cause,1,Cooling plant incomer breaker failed to operate
+20,AL_GENM_SWBM_Trip.Active,GENM-SWBM,cause,1,Cooling plant generator breaker breaker tripped
+21,AL_GENM_SWBM_Fail.Active,GENM-SWBM,cause,1,Cooling plant generator breaker breaker failed to operate
+22,AL_RMUB_TXB_Trip.Active,RMUB-TXB,symptom,1,Building services transformer feeder breaker tripped
+23,AL_RMUB_TXB_Fail.Active,RMUB-TXB,cause,1,Building services transformer feeder breaker failed to operate
+24,AL_TXB_SWBB_Trip.Active,TXB-SWBB,cause,1,Building services incomer breaker tripped
+25,AL_TXB_SWBB_Fail.Active,TXB-SWBB,cause,1,Building services incomer breaker failed to operate
+26,AL_GENB_SWBB_Trip.Active,GENB-SWBB,cause,1,Building services generator breaker breaker tripped
+27,AL_GENB_SWBB_Fail.Active,GENB-SWBB,cause,1,Building services generator breaker breaker failed to operate
+28,AL_SWBM_CH_Trip.Active,SWBM-CH,cause,1,Chiller feeder breaker tripped
+29,AL_SWBM_CH_Fail.Active,SWBM-CH,cause,1,Chiller feeder breaker failed to operate
+30,AL_TXI_Overload.Active,TXI,cause,2,Data hall transformer overload
+31,AL_TXM_Overload.Active,TXM,cause,2,Cooling plant transformer overload
+32,AL_TXB_Overload.Active,TXB,cause,2,Building services transformer overload
+33,AL_LDS_Leak.Active,LDS,cause,1,Leak detected in the data hall
+34,AL_GENI_EStop.Active,GENI,cause,1,Data hall generator emergency stop
+35,AL_GENI_FailStart.Active,GENI,cause,1,Data hall generator failed to start
+36,AL_GENI_FailRun.Active,GENI,cause,1,Data hall generator stopped unexpectedly
+37,AL_GENI_Inhibit.Active,GENI,cause,3,Data hall generator out of service
+38,AL_GENI_LowFuel.Active,GENI,cause,2,Data hall generator fuel low
+39,AL_GENM_EStop.Active,GENM,cause,1,Cooling plant generator emergency stop
+40,AL_GENM_FailStart.Active,GENM,cause,1,Cooling plant generator failed to start
+41,AL_GENM_FailRun.Active,GENM,cause,1,Cooling plant generator stopped unexpectedly
+42,AL_GENM_Inhibit.Active,GENM,cause,3,Cooling plant generator out of service
+43,AL_GENM_LowFuel.Active,GENM,cause,2,Cooling plant generator fuel low
+44,AL_GENB_EStop.Active,GENB,cause,1,Building services generator emergency stop
+45,AL_GENB_FailStart.Active,GENB,cause,1,Building services generator failed to start
+46,AL_GENB_FailRun.Active,GENB,cause,1,Building services generator stopped unexpectedly
+47,AL_GENB_Inhibit.Active,GENB,cause,3,Building services generator out of service
+48,AL_GENB_LowFuel.Active,GENB,cause,2,Building services generator fuel low
+49,AL_CHWP_Fault.Active,CHWP,cause,1,Primary pumps fault contact
+50,AL_CHWP_FailStart.Active,CHWP,cause,1,Primary pumps failed to start
+51,AL_CHWP_FailRun.Active,CHWP,cause,1,Primary pumps stopped unexpectedly
+52,AL_CH_Fault.Active,CH,cause,1,Chillers fault contact
+53,AL_CH_FailStart.Active,CH,cause,1,Chillers failed to start
+54,AL_CH_FailRun.Active,CH,cause,1,Chillers stopped unexpectedly
+55,AL_SECP_Fault.Active,SECP,cause,1,Secondary pumps fault contact
+56,AL_SECP_FailStart.Active,SECP,cause,1,Secondary pumps failed to start
+57,AL_SECP_FailRun.Active,SECP,cause,1,Secondary pumps stopped unexpectedly
+58,AL_UA_Volt_Sensor.Active,UA,cause,3,"Utility voltage, percent: sensor failed"
+59,AL_UB_Volt_Sensor.Active,UB,cause,3,"Utility voltage, percent: sensor failed"
+60,AL_TXI_Load_Sensor.Active,TXI,cause,3,"Data hall transformer load, percent: sensor failed"
+61,AL_TXI_Wind_Sensor.Active,TXI,cause,3,"Data hall transformer winding temperature, degrees C: sensor failed"
+62,AL_GENI_Fuel_Sensor.Active,GENI,cause,3,"Data hall generator fuel, percent: sensor failed"
+63,AL_TXM_Load_Sensor.Active,TXM,cause,3,"Cooling plant transformer load, percent: sensor failed"
+64,AL_TXM_Wind_Sensor.Active,TXM,cause,3,"Cooling plant transformer winding temperature, degrees C: sensor failed"
+65,AL_GENM_Fuel_Sensor.Active,GENM,cause,3,"Cooling plant generator fuel, percent: sensor failed"
+66,AL_TXB_Load_Sensor.Active,TXB,cause,3,"Building services transformer load, percent: sensor failed"
+67,AL_TXB_Wind_Sensor.Active,TXB,cause,3,"Building services transformer winding temperature, degrees C: sensor failed"
+68,AL_GENB_Fuel_Sensor.Active,GENB,cause,3,"Building services generator fuel, percent: sensor failed"
+69,AL_BATT_Soc_Sensor.Active,BATT,cause,3,"Main battery charge, percent: sensor failed"
+70,AL_UPSM_Soc_Sensor.Active,UPSM,cause,3,"Cooling UPS charge, percent: sensor failed"
+71,AL_UPSS_Soc_Sensor.Active,UPSS,cause,3,"Services UPS charge, percent: sensor failed"
+72,AL_TES_Level_Sensor.Active,TES,cause,3,"Thermal storage charge, percent: sensor failed"
+73,AL_HALL_TempA_Sensor.Active,HALL,cause,3,"Data hall temperature sensor A, degrees C: sensor failed"
+74,AL_HALL_TempB_Sensor.Active,HALL,cause,3,"Data hall temperature sensor B, degrees C: sensor failed"
+75,AL_HALL_Load_Sensor.Active,HALL,cause,3,"Data hall cooling demand, percent of design: sensor failed"
+76,AL_HALL_TempDiff.Active,HALL,cause,3,Data hall sensors disagree
+77,AL_TXI_WindingHigh.Active,TXI,symptom,2,Data hall transformer winding hot
+78,AL_SWBI_Dead.Active,SWBI,symptom,1,Data hall switchboard has no voltage
+79,AL_SWBI_Transfer.Active,SWBI,symptom,1,Data hall changeover failed
+80,AL_SWBI_Interlock.Active,SWBI,symptom,1,Data hall utility and generator breakers closed together
+81,AL_TXM_WindingHigh.Active,TXM,symptom,2,Cooling plant transformer winding hot
+82,AL_SWBM_Dead.Active,SWBM,symptom,1,Cooling plant switchboard has no voltage
+83,AL_SWBM_Transfer.Active,SWBM,symptom,1,Cooling plant changeover failed
+84,AL_SWBM_Interlock.Active,SWBM,symptom,1,Cooling plant utility and generator breakers closed together
+85,AL_TXB_WindingHigh.Active,TXB,symptom,2,Building services transformer winding hot
+86,AL_SWBB_Dead.Active,SWBB,symptom,1,Building services switchboard has no voltage
+87,AL_SWBB_Transfer.Active,SWBB,symptom,1,Building services changeover failed
+88,AL_SWBB_Interlock.Active,SWBB,symptom,1,Building services utility and generator breakers closed together
+89,AL_BATT_OnBattery.Active,BATT,symptom,2,Main battery on battery
+90,AL_BATT_Low.Active,BATT,symptom,1,Main battery charge low
+91,AL_UPSM_OnBattery.Active,UPSM,symptom,2,Cooling UPS on battery
+92,AL_UPSM_Low.Active,UPSM,symptom,1,Cooling UPS charge low
+93,AL_UPSS_OnBattery.Active,UPSS,symptom,2,Services UPS on battery
+94,AL_UPSS_Low.Active,UPSS,symptom,1,Services UPS charge low
+95,AL_CHWP_Stopped.Active,CHWP,symptom,2,Primary pumps not running
+96,AL_CH_Stopped.Active,CH,symptom,2,Chillers not running
+97,AL_SECP_Stopped.Active,SECP,symptom,2,Secondary pumps not running
+98,AL_TES_Discharging.Active,TES,symptom,2,Thermal storage discharging
+99,AL_TES_Empty.Active,TES,symptom,1,Thermal storage used up
+100,AL_HALL_TempHigh.Active,HALL,symptom,2,Data hall above 27 degrees C
+101,AL_HALL_TempCrit.Active,HALL,symptom,1,Data hall above 32 degrees C

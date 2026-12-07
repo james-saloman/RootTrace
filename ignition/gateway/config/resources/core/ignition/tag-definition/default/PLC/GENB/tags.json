@@ -1,0 +1,86 @@
+[
+ {
+  "name": "I_GENB_Fuel_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENB_Fuel_Raw",
+  "documentation": "Building services generator fuel, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "GENB_FuelPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]GENB_FuelPct",
+  "documentation": "Building services generator fuel, percent",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_GENB_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENB_Running",
+  "documentation": "Building services generator running",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "I_GENB_EStop",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_GENB_EStop",
+  "documentation": "Building services generator emergency stop",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "O_GENB_Start",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_GENB_Start",
+  "documentation": "Building services generator start output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Op_GENB_ManualStart",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_GENB_ManualStart",
+  "documentation": "Building services generator manual start",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Op_GENB_Inhibit",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_GENB_Inhibit",
+  "documentation": "Building services generator taken out of service",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

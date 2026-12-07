@@ -1,0 +1,20 @@
+{
+ "profile": {
+  "type": "LogixDriver"
+ },
+ "settings": {
+  "connectivity": {
+   "hostname": "__PLC_ADDRESS__",
+   "port": 44818,
+   "timeout": 2000
+  },
+  "advanced": {
+   "slotNumber": "__PLC_SLOT__",
+   "automaticRebrowseEnabled": true,
+   "identityRequestFrequency": 5000,
+   "cipConnectionSize": 500,
+   "cipConnectionTimeout": 16000,
+   "concurrentRequests": 2
+  }
+ }
+}

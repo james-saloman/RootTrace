@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datacenter Simulator design system</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css"><link rel="stylesheet" href="../styles/ui.css">
+<style>html,body{overflow:auto}main{max-width:1100px;margin:0 auto;padding:var(--sp-6)}h1{font:var(--fw-semibold) var(--fs-28)/var(--lh-28) var(--font-ui)}h2{font:var(--fw-semibold) var(--fs-16)/var(--lh-16) var(--font-ui);margin:var(--sp-8) 0 var(--sp-3);border-bottom:1px solid var(--border-subtle);padding-bottom:var(--sp-2)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-2)}.sw div{border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;font:var(--fs-11)/var(--lh-11) var(--font-mono)}.sw i{display:block;height:36px}.sw span{display:block;padding:var(--sp-1) var(--sp-2);background:var(--bg-panel)}
+.row{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin-bottom:var(--sp-2)}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2);max-width:640px}</style></head>
+<body><main>
+<h1>Datacenter Simulator — design system</h1><p style="color:var(--text-secondary)">Live from <code>styles/tokens.css</code> + <code>styles/ui.css</code>. Rules and contrast table: <code>DESIGN.md</code>. <button class="btn" id="th">Toggle light theme</button></p>
+<h2>Colour tokens</h2><div class="sw" id="sw"></div>
+<h2>Typography</h2>
+<div class="label">Label</div><div>Body 13/20 Inter — <span class="mono">Mono 12px 1,234.5 kW tabular</span></div><div class="tile" style="display:inline-block;margin-top:8px"><div class="label">Power</div><div class="v">1,225.8<span class="u"> kW</span></div></div>
+<h2>Buttons, segmented, input, kbd</h2>
+<div class="row"><button class="btn btn-primary">Primary</button><button class="btn">Secondary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-danger">Danger</button><button class="btn" disabled>Disabled</button><button class="btn icon-btn" aria-label="Menu">☰</button>
+<div class="seg"><button aria-pressed="true">1x</button><button aria-pressed="false">5x</button><button aria-pressed="false">20x</button></div><span class="kbd">Ctrl K</span></div>
+<div class="row" style="max-width:420px"><input class="input" placeholder="Search components…"></div>
+<h2>Status pills (colour + icon + text)</h2>
+<div class="row"><span class="pill pill-ok">✔ Normal</span><span class="pill pill-critical">⬢ Alarm</span><span class="pill pill-utility">● Energized · Utility</span><span class="pill pill-generator">▲ On generator</span><span class="pill pill-battery">▮ On battery</span><span class="pill pill-dead">○ De-energized</span><span class="pill pill-open">⊘ Open</span><span class="pill pill-closed">■ Closed</span><span class="pill pill-fault">✖ Tripped</span><span class="pill pill-high">▲ High</span><span class="pill pill-medium">◆ Medium</span><span class="pill pill-low">● Low</span></div>
+<h2>Tabs</h2><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Electrical</button><button class="tab" role="tab" aria-selected="false">Trends</button></div>
+<h2>Readout tiles + bars</h2><div class="grid4"><div class="tile"><div class="label">Battery SOC</div><div class="v">82.0<span class="u"> %</span></div><div class="bar"><i style="width:82%"></i></div></div><div class="tile"><div class="label">Loading</div><div class="v">104<span class="u"> %</span></div><div class="bar"><i style="width:100%;--bar-c:var(--state-fault)"></i></div></div><div class="tile flash"><div class="label">Power</div><div class="v">1,229<span class="u"> kW</span><span class="tr"> ▲</span></div></div></div>
+<h2>Table</h2><table class="tbl" style="max-width:480px"><thead><tr><th>Ph</th><th>V L-N</th><th>I (A)</th><th>kW</th></tr></thead><tbody><tr><td>A</td><td>277</td><td>521</td><td>410.2</td></tr><tr><td>B</td><td>276</td><td>517</td><td>407.9</td></tr></tbody></table>
+<h2>Alarm rows (ISA-18.2)</h2>
+<div class="alarm-row sev-crit"><span class="t">  12s</span><span class="s">⬢</span><span class="s">CRIT</span><span class="m">UTILITY A LOSS</span><button class="btn btn-ghost" style="min-height:20px;padding:0 6px">ACK</button></div>
+<div class="alarm-row sev-high"><span class="t">  14s</span><span class="s">▲</span><span class="s">HIGH</span><span class="m">GENA start: SDCAA has no utility</span><button class="btn btn-ghost" style="min-height:20px;padding:0 6px">ACK</button></div>
+<div class="alarm-row sev-med"><span class="t">  30s</span><span class="s">◆</span><span class="s">MED</span><span class="m">GENA low fuel 19%</span><button class="btn btn-ghost" style="min-height:20px;padding:0 6px">ACK</button></div>
+<div class="alarm-row sev-low acked"><span class="t">  41s</span><span class="s">●</span><span class="s">LOW</span><span class="m">CLEARED UPSA battery low</span><span class="label">ack</span></div>
+<h2>Chips, legend, toast, tooltip</h2>
+<div class="row"><a class="chip" style="color:var(--src-utility)">UA <b>5614kW</b></a><a class="chip" style="color:var(--src-generator)">GENA <b>1226kW</b></a><a class="chip" style="color:var(--state-deenergized-text)">SDCAB <b>0kW</b></a></div>
+<div class="legend" style="margin-bottom:8px"><span style="color:var(--src-utility)">● Utility</span><span style="color:var(--src-generator)">▲ Generator</span><span style="color:var(--src-battery)">▮ Battery</span><span style="color:var(--state-deenergized-text)">○ De-energized</span><span style="color:var(--state-fault-text)">✖ Tripped</span></div>
+<div class="toast sev-crit" style="animation:none"><b class="s" style="color:var(--sev-t)">⬢ CRIT</b> Breaker MDCA-TXAA TRIPPED (overcurrent)</div>
+<div id="tip" style="position:static;display:inline-block;margin-top:8px">GENA — Generator A</div>
+<h2>Motion / layout</h2><p style="color:var(--text-secondary)">fast 120ms · base 200ms · slow 350ms · ease cubic-bezier(.2,.8,.2,1). Panel slide-in 24px + fade. Fault pulse 1s (alarm only). Reduced motion: flow dots frozen, flash/pulse off. Sidebar 280 · inspector 400 (340–520) · top bar 48 · playback 56.</p>
+</main>
+<script>
+const T=[['Surfaces','--bg-app --bg-panel --bg-raised --bg-hover --border-subtle --border-strong'],['Text','--text-primary --text-secondary --text-muted'],['Brand','--accent --accent-strong'],
+['Source / state','--src-utility --src-generator --src-battery --state-deenergized --state-fault --state-open --state-closed'],['Camera axes (gizmo only)','--axis-x --axis-y --axis-z'],['Severity','--sev-critical --sev-high --sev-medium --sev-low --sev-ok'],['AA text variants','--state-deenergized-text --state-fault-text --sev-low-text']];
+sw.innerHTML=T.flatMap(([g,l])=>l.split(' ').map(t=>`<div><i style="background:var(${t})"></i><span>${t}<br>${getComputedStyle(document.documentElement).getPropertyValue(t).trim()}</span></div>`)).join('');
+th.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'':'light'};
+</script></body></html>

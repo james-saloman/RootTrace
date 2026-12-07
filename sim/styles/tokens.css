@@ -1,0 +1,64 @@
+/* Datacenter Simulator — design tokens. Dark theme default; light via <html data-theme="light">.
+   Never hardcode hex in components: use these variables (CSS), the Tailwind theme (maps to them) or getToken() (JS/Three.js).
+   Colours that Three.js reads via getToken() must stay 6-digit hex. */
+:root{
+ color-scheme:dark;
+ /* surfaces (cool slate, layered by elevation) */
+ --bg-app:#0B0F17;--bg-panel:#111826;--bg-raised:#172033;--bg-hover:#1E2A42;
+ --border-subtle:#243049;--border-strong:#33425F;
+ /* text. --text-muted deviates from the brief (#66738F = 3.7:1 on panel, fails AA) */
+ --text-primary:#E6EBF5;--text-secondary:#9AA7C0;--text-muted:#8593AE;
+ /* brand / interaction */
+ --accent:#38BDF8;--accent-strong:#0EA5E9;
+ /* power-source + state semantics (the diagram language) */
+ --src-utility:#22D3EE;--src-generator:#F59E0B;--src-battery:#A78BFA;
+ /* camera gizmo axes only (orientation, not state) */
+ --axis-x:#FF4D63;--axis-y:#8BDC00;--axis-z:#3D9BFF;
+ --state-deenergized:#475569;--state-fault:#EF4444;--state-open:#64748B;--state-closed:#34D399;
+ /* severity, ISA-18.2 */
+ --sev-critical:#EF4444;--sev-high:#F97316;--sev-medium:#EAB308;--sev-low:#3B82F6;--sev-ok:#22C55E;
+ /* AA-safe text variants for colours whose base value is below 4.5:1 as text (base stays for fills/strokes/stripes) */
+ --state-deenergized-text:#94A3B8;--state-open-text:#94A3B8;--state-fault-text:#F87171;--sev-critical-text:#F87171;--sev-low-text:#60A5FA;
+ /* -bg (12%), -border (35%), -glow variants */
+ --accent-bg:color-mix(in srgb,var(--accent) 12%,transparent);--accent-border:color-mix(in srgb,var(--accent) 35%,transparent);--accent-glow:0 0 12px color-mix(in srgb,var(--accent) 40%,transparent);
+ --src-utility-bg:color-mix(in srgb,var(--src-utility) 12%,transparent);--src-utility-border:color-mix(in srgb,var(--src-utility) 35%,transparent);--src-utility-glow:0 0 12px color-mix(in srgb,var(--src-utility) 40%,transparent);
+ --src-generator-bg:color-mix(in srgb,var(--src-generator) 12%,transparent);--src-generator-border:color-mix(in srgb,var(--src-generator) 35%,transparent);--src-generator-glow:0 0 12px color-mix(in srgb,var(--src-generator) 40%,transparent);
+ --src-battery-bg:color-mix(in srgb,var(--src-battery) 12%,transparent);--src-battery-border:color-mix(in srgb,var(--src-battery) 35%,transparent);--src-battery-glow:0 0 12px color-mix(in srgb,var(--src-battery) 40%,transparent);
+ --state-deenergized-bg:color-mix(in srgb,var(--state-deenergized) 12%,transparent);--state-deenergized-border:color-mix(in srgb,var(--state-deenergized) 35%,transparent);--state-deenergized-glow:0 0 12px color-mix(in srgb,var(--state-deenergized) 40%,transparent);
+ --state-fault-bg:color-mix(in srgb,var(--state-fault) 12%,transparent);--state-fault-border:color-mix(in srgb,var(--state-fault) 35%,transparent);--state-fault-glow:0 0 12px color-mix(in srgb,var(--state-fault) 40%,transparent);
+ --state-open-bg:color-mix(in srgb,var(--state-open) 12%,transparent);--state-open-border:color-mix(in srgb,var(--state-open) 35%,transparent);--state-open-glow:0 0 12px color-mix(in srgb,var(--state-open) 40%,transparent);
+ --state-closed-bg:color-mix(in srgb,var(--state-closed) 12%,transparent);--state-closed-border:color-mix(in srgb,var(--state-closed) 35%,transparent);--state-closed-glow:0 0 12px color-mix(in srgb,var(--state-closed) 40%,transparent);
+ --sev-critical-bg:color-mix(in srgb,var(--sev-critical) 12%,transparent);--sev-critical-border:color-mix(in srgb,var(--sev-critical) 35%,transparent);--sev-critical-glow:0 0 12px color-mix(in srgb,var(--sev-critical) 40%,transparent);
+ --sev-high-bg:color-mix(in srgb,var(--sev-high) 12%,transparent);--sev-high-border:color-mix(in srgb,var(--sev-high) 35%,transparent);--sev-high-glow:0 0 12px color-mix(in srgb,var(--sev-high) 40%,transparent);
+ --sev-medium-bg:color-mix(in srgb,var(--sev-medium) 12%,transparent);--sev-medium-border:color-mix(in srgb,var(--sev-medium) 35%,transparent);--sev-medium-glow:0 0 12px color-mix(in srgb,var(--sev-medium) 40%,transparent);
+ --sev-low-bg:color-mix(in srgb,var(--sev-low) 12%,transparent);--sev-low-border:color-mix(in srgb,var(--sev-low) 35%,transparent);--sev-low-glow:0 0 12px color-mix(in srgb,var(--sev-low) 40%,transparent);
+ --sev-ok-bg:color-mix(in srgb,var(--sev-ok) 12%,transparent);--sev-ok-border:color-mix(in srgb,var(--sev-ok) 35%,transparent);--sev-ok-glow:0 0 12px color-mix(in srgb,var(--sev-ok) 40%,transparent);
+
+ /* 3D model bodies (matte slate; separate from UI surfaces so light theme can darken them against the pale ground) */
+ --model-1:#172033;--model-2:#1E2A42;--model-3:#33425F;--model-4:#64748B;--model-5:#9AA7C0;--model-6:#E6EBF5;--model-7:#8593AE;
+
+ /* typography */
+ --font-ui:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+ --fs-11:11px;--lh-11:16px;--fs-12:12px;--lh-12:16px;--fs-13:13px;--lh-13:20px;--fs-14:14px;--lh-14:20px;--fs-16:16px;--lh-16:24px;--fs-20:20px;--lh-20:28px;--fs-28:28px;--lh-28:34px;
+ --fw-regular:400;--fw-medium:500;--fw-semibold:600;
+ /* spacing (4 px grid), radius, elevation */
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--sp-8:32px;
+ --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-pill:999px;
+ --shadow-panel:-8px 0 24px rgb(0 0 0/.35);--shadow-popover:0 8px 24px rgb(0 0 0/.45);
+ /* layout constants */
+ --sidebar-w:280px;--inspector-w:400px;--inspector-min:340px;--inspector-max:520px;--topbar-h:48px;--playback-h:56px;--log-h:80px;
+ /* motion */
+ --dur-fast:120ms;--dur-base:200ms;--dur-slow:350ms;--ease:cubic-bezier(.2,.8,.2,1);
+ /* z-index */
+ --z-base:0;--z-overlay:5;--z-sidebar:10;--z-topbar:20;--z-panel:30;--z-modal:40;--z-toast:50;--z-tooltip:60;
+}
+:root[data-theme="light"]{
+ --bg-app:#F3F6FB;--bg-panel:#FFFFFF;--bg-raised:#EEF2F8;--bg-hover:#E2E8F2;--border-subtle:#D5DDEA;--border-strong:#B6C2D6;
+ --text-primary:#0F172A;--text-secondary:#475569;--text-muted:#56637A;--accent:#0369A1;--accent-strong:#075985;
+ --axis-x:#C81E3A;--axis-y:#3F7A00;--axis-z:#1D63C4;--src-utility:#0E7490;--src-generator:#B45309;--src-battery:#6D28D9;--state-deenergized:#94A3B8;--state-fault:#B91C1C;--state-open:#64748B;--state-closed:#047857;
+ --sev-critical:#B91C1C;--sev-high:#C2410C;--sev-medium:#A16207;--sev-low:#1D4ED8;--sev-ok:#15803D;
+ --state-deenergized-text:#475569;--state-open-text:#475569;--state-fault-text:#B91C1C;--sev-critical-text:#B91C1C;--sev-low-text:#1D4ED8;
+ --model-1:#64748B;--model-2:#7C8BA3;--model-3:#94A3B8;--model-4:#A9B6C9;--model-5:#CBD5E1;--model-6:#E2E8F0;--model-7:#8593AE;color-scheme:light;
+ --shadow-panel:-8px 0 24px rgb(15 23 42/.12);--shadow-popover:0 8px 24px rgb(15 23 42/.18);
+}
+@media (prefers-reduced-motion:reduce){:root{--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms}}

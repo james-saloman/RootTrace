@@ -1,0 +1,32 @@
+// The tags the SCADA system may see, as an Ignition tag tree.
+// Fault injection (Sim_), plant simulation (P_) and internal tags are deliberately left out.
+import {DEMO,ALARMS} from '../plc/src/demo.mjs';
+
+const aoiOf=Object.fromEntries(DEMO.aois.map(a=>[a.name,a]));
+export const folderName=comp=>comp.replace('-','_')||'Site';
+const POINTS=DEMO.tags.flatMap(t=>{
+ if(!['input','output','command','value','device'].includes(t.kind))return[];
+ const base={tag:t.name,comp:folderName(t.comp)};
+ if(t.kind==='device')return aoiOf[t.type].params.filter(p=>p[2]==='out')
+  .map(([member,type,,desc])=>({...base,member,type,doc:`${t.desc}: ${desc}`}));
+ return[{...base,type:t.type,doc:t.desc}];
+}).filter(p=>['BOOL','DINT','REAL'].includes(p.type)&&!p.tag.startsWith('SOE'))
+ .map(p=>({...p,path:p.member?`${p.tag}.${p.member}`:p.tag,alarm:p.member==='Active'?ALARMS.find(a=>a.tag===p.tag):undefined}));
+
+const PRIORITY={1:'Critical',2:'High',3:'Medium',4:'Low'};
+const DATATYPE={BOOL:'Boolean',DINT:'Int4',REAL:'Float4'};
+const atomic=p=>({name:p.member||p.tag,tagType:'AtomicTag',valueSource:'opc',dataType:DATATYPE[p.type],tagGroup:'plc',
+ // the device in Ignition is named plc
+ opcServer:'Ignition OPC UA Server',opcItemPath:`ns=1;s=[plc]${p.path}`,documentation:p.doc,
+ ...(p.tag.endsWith('_Beat')?{}:{historyEnabled:true,historyProvider:'history'}),
+ ...(p.alarm?{alarms:[{name:p.alarm.id,label:p.alarm.desc,mode:'Equality',setpointA:1,priority:PRIORITY[p.alarm.pri]}]}:{})});
+
+// folders: PLC / component / tag, or PLC / component / device / member
+export const TREE={};
+for(const p of POINTS){
+ const path=['PLC',p.comp,...(p.member?[p.tag]:[])];
+ let node=TREE;for(const name of path)node=(node[name]??={});
+ (node._tags??=[]).push(atomic(p));
+}
+// path used by screens, for example PLC/UA/UA_VoltPct
+export const TAG_PATHS=new Set(POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')));

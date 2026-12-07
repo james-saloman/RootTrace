@@ -1,0 +1,98 @@
+[
+ {
+  "name": "CloseOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.CloseOut",
+  "documentation": "Battery UPS bypass breaker: Close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsClosed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.IsClosed",
+  "documentation": "Battery UPS bypass breaker: Proven closed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.IsOpen",
+  "documentation": "Battery UPS bypass breaker: Proven open",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Tripped",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.Tripped",
+  "documentation": "Battery UPS bypass breaker: Tripped, until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailClose",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.FailClose",
+  "documentation": "Battery UPS bypass breaker: Did not close in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.FailOpen",
+  "documentation": "Battery UPS bypass breaker: Did not open in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Discrepancy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.Discrepancy",
+  "documentation": "Battery UPS bypass breaker: Both contacts agree: impossible",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Healthy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_UPSIN_UPSOUT.Healthy",
+  "documentation": "Battery UPS bypass breaker: No fault",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

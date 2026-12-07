@@ -1,0 +1,98 @@
+[
+ {
+  "name": "CloseOut",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.CloseOut",
+  "documentation": "Building services incomer breaker: Close output",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsClosed",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.IsClosed",
+  "documentation": "Building services incomer breaker: Proven closed",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "IsOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.IsOpen",
+  "documentation": "Building services incomer breaker: Proven open",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Tripped",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.Tripped",
+  "documentation": "Building services incomer breaker: Tripped, until reset",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailClose",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.FailClose",
+  "documentation": "Building services incomer breaker: Did not close in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "FailOpen",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.FailOpen",
+  "documentation": "Building services incomer breaker: Did not open in time",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Discrepancy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.Discrepancy",
+  "documentation": "Building services incomer breaker: Both contacts agree: impossible",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ },
+ {
+  "name": "Healthy",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]BKR_TXB_SWBB.Healthy",
+  "documentation": "Building services incomer breaker: No fault",
+  "historyEnabled": true,
+  "historyProvider": "history"
+ }
+]

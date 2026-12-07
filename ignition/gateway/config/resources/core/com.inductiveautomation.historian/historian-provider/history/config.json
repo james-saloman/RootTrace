@@ -1,0 +1,20 @@
+{
+ "profile": {
+  "type": "SqlHistorian"
+ },
+ "settings": {
+  "database": "db",
+  "partition": {
+   "enabled": true,
+   "size": 1,
+   "sizeUnits": "MONTH"
+  },
+  "pruning": {
+   "enabled": false,
+   "age": 1,
+   "ageUnits": "YEAR"
+  },
+  "trackSce": true,
+  "staleMultiplier": 2
+ }
+}
