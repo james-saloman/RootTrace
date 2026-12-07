@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c12"
+     "name": "c4"
     },
     "props": {
      "direction": "row",
@@ -41,7 +41,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c9"
+       "name": "c1"
       },
       "props": {
        "text": "",
@@ -75,7 +75,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c10"
+       "name": "c2"
       },
       "props": {
        "text": "First cause:",
@@ -90,7 +90,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c11"
+       "name": "c3"
       },
       "props": {
        "text": "",
@@ -537,7 +537,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c86"
+     "name": "c78"
     },
     "props": {
      "direction": "row",
@@ -554,7 +554,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c26"
+       "name": "c18"
       },
       "props": {
        "direction": "column",
@@ -572,7 +572,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c25"
+         "name": "c17"
         },
         "props": {
          "text": "Utility and battery",
@@ -587,7 +587,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c16"
+         "name": "c8"
         },
         "props": {
          "direction": "row",
@@ -601,26 +601,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c15"
+           "name": "c7"
           },
           "props": {
            "text": "Utility A",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/UA",
+              "viewParams": {},
+              "title": "Utility A",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c13"
+           "name": "c5"
           },
           "props": {
            "text": "",
@@ -646,7 +668,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c14"
+           "name": "c6"
           },
           "props": {
            "text": "",
@@ -682,7 +704,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c20"
+         "name": "c12"
         },
         "props": {
          "direction": "row",
@@ -696,26 +718,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c19"
+           "name": "c11"
           },
           "props": {
            "text": "Utility B",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/UB",
+              "viewParams": {},
+              "title": "Utility B",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c17"
+           "name": "c9"
           },
           "props": {
            "text": "",
@@ -741,7 +785,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c18"
+           "name": "c10"
           },
           "props": {
            "text": "",
@@ -777,7 +821,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c24"
+         "name": "c16"
         },
         "props": {
          "direction": "row",
@@ -791,26 +835,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c23"
+           "name": "c15"
           },
           "props": {
            "text": "Main battery",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/BATT",
+              "viewParams": {},
+              "title": "Main battery",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c21"
+           "name": "c13"
           },
           "props": {
            "text": "",
@@ -836,7 +902,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c22"
+           "name": "c14"
           },
           "props": {
            "text": "",
@@ -874,7 +940,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c37"
+       "name": "c29"
       },
       "props": {
        "direction": "column",
@@ -892,7 +958,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c36"
+         "name": "c28"
         },
         "props": {
          "text": "Switchboards",
@@ -907,7 +973,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c29"
+         "name": "c21"
         },
         "props": {
          "direction": "row",
@@ -921,26 +987,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c28"
+           "name": "c20"
           },
           "props": {
            "text": "Data hall",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/SWBI",
+              "viewParams": {},
+              "title": "Data hall switchboard",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c27"
+           "name": "c19"
           },
           "props": {
            "text": "",
@@ -976,7 +1064,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c32"
+         "name": "c24"
         },
         "props": {
          "direction": "row",
@@ -990,26 +1078,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c31"
+           "name": "c23"
           },
           "props": {
            "text": "Cooling plant",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/SWBM",
+              "viewParams": {},
+              "title": "Cooling plant switchboard",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c30"
+           "name": "c22"
           },
           "props": {
            "text": "",
@@ -1045,7 +1155,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c35"
+         "name": "c27"
         },
         "props": {
          "direction": "row",
@@ -1059,26 +1169,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c34"
+           "name": "c26"
           },
           "props": {
            "text": "Building services",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/SWBB",
+              "viewParams": {},
+              "title": "Building services switchboard",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c33"
+           "name": "c25"
           },
           "props": {
            "text": "",
@@ -1116,7 +1248,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c60"
+       "name": "c52"
       },
       "props": {
        "direction": "column",
@@ -1126,7 +1258,7 @@
        }
       },
       "position": {
-       "basis": "360px",
+       "basis": "400px",
        "grow": 1,
        "shrink": 0
       },
@@ -1134,7 +1266,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c59"
+         "name": "c51"
         },
         "props": {
          "text": "Generators",
@@ -1149,7 +1281,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c41"
+         "name": "c33"
         },
         "props": {
          "direction": "row",
@@ -1163,26 +1295,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c40"
+           "name": "c32"
           },
           "props": {
-           "text": "Data hall generator",
+           "text": "Data hall",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/GENI",
+              "viewParams": {},
+              "title": "Data hall generator",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c38"
+           "name": "c30"
           },
           "props": {
            "text": "",
@@ -1192,7 +1346,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "200px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -1247,7 +1401,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c39"
+           "name": "c31"
           },
           "props": {
            "text": "",
@@ -1283,7 +1437,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c44"
+         "name": "c36"
         },
         "props": {
          "direction": "row",
@@ -1299,7 +1453,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c43"
+           "name": "c35"
           },
           "props": {
            "text": "Fuel",
@@ -1316,7 +1470,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c42"
+           "name": "c34"
           },
           "props": {
            "text": "",
@@ -1344,7 +1498,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c48"
+         "name": "c40"
         },
         "props": {
          "direction": "row",
@@ -1358,26 +1512,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c47"
+           "name": "c39"
           },
           "props": {
-           "text": "Cooling plant generator",
+           "text": "Cooling plant",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/GENM",
+              "viewParams": {},
+              "title": "Cooling plant generator",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c45"
+           "name": "c37"
           },
           "props": {
            "text": "",
@@ -1387,7 +1563,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "200px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -1442,7 +1618,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c46"
+           "name": "c38"
           },
           "props": {
            "text": "",
@@ -1478,7 +1654,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c51"
+         "name": "c43"
         },
         "props": {
          "direction": "row",
@@ -1494,7 +1670,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c50"
+           "name": "c42"
           },
           "props": {
            "text": "Fuel",
@@ -1511,7 +1687,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c49"
+           "name": "c41"
           },
           "props": {
            "text": "",
@@ -1539,7 +1715,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c55"
+         "name": "c47"
         },
         "props": {
          "direction": "row",
@@ -1553,26 +1729,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c54"
+           "name": "c46"
           },
           "props": {
-           "text": "Building services generator",
+           "text": "Building services",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/GENB",
+              "viewParams": {},
+              "title": "Building services generator",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c52"
+           "name": "c44"
           },
           "props": {
            "text": "",
@@ -1582,7 +1780,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "200px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -1637,7 +1835,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c53"
+           "name": "c45"
           },
           "props": {
            "text": "",
@@ -1673,7 +1871,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c58"
+         "name": "c50"
         },
         "props": {
          "direction": "row",
@@ -1689,7 +1887,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c57"
+           "name": "c49"
           },
           "props": {
            "text": "Fuel",
@@ -1706,7 +1904,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c56"
+           "name": "c48"
           },
           "props": {
            "text": "",
@@ -1736,7 +1934,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c74"
+       "name": "c66"
       },
       "props": {
        "direction": "column",
@@ -1754,7 +1952,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c73"
+         "name": "c65"
         },
         "props": {
          "text": "Cooling",
@@ -1769,7 +1967,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c63"
+         "name": "c55"
         },
         "props": {
          "direction": "row",
@@ -1783,26 +1981,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c62"
+           "name": "c54"
           },
           "props": {
            "text": "Primary pumps",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/CHWP",
+              "viewParams": {},
+              "title": "Primary pumps",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c61"
+           "name": "c53"
           },
           "props": {
            "text": "",
@@ -1838,7 +2058,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c66"
+         "name": "c58"
         },
         "props": {
          "direction": "row",
@@ -1852,26 +2072,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c65"
+           "name": "c57"
           },
           "props": {
            "text": "Chillers",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/CH",
+              "viewParams": {},
+              "title": "Chillers",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c64"
+           "name": "c56"
           },
           "props": {
            "text": "",
@@ -1907,7 +2149,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c69"
+         "name": "c61"
         },
         "props": {
          "direction": "row",
@@ -1921,26 +2163,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c68"
+           "name": "c60"
           },
           "props": {
            "text": "Secondary pumps",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/SECP",
+              "viewParams": {},
+              "title": "Secondary pumps",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c67"
+           "name": "c59"
           },
           "props": {
            "text": "",
@@ -1976,7 +2240,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c72"
+         "name": "c64"
         },
         "props": {
          "direction": "row",
@@ -1990,26 +2254,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c71"
+           "name": "c63"
           },
           "props": {
            "text": "Thermal storage",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/TES",
+              "viewParams": {},
+              "title": "Thermal storage",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c70"
+           "name": "c62"
           },
           "props": {
            "text": "",
@@ -2039,7 +2325,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c85"
+       "name": "c77"
       },
       "props": {
        "direction": "column",
@@ -2057,7 +2343,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c84"
+         "name": "c76"
         },
         "props": {
          "text": "Data hall",
@@ -2072,7 +2358,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c77"
+         "name": "c69"
         },
         "props": {
          "direction": "row",
@@ -2086,26 +2372,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c76"
+           "name": "c68"
           },
           "props": {
            "text": "Temperature",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/HALL",
+              "viewParams": {},
+              "title": "Data hall",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c75"
+           "name": "c67"
           },
           "props": {
            "text": "",
@@ -2133,7 +2441,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c80"
+         "name": "c72"
         },
         "props": {
          "direction": "row",
@@ -2147,26 +2455,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c79"
+           "name": "c71"
           },
           "props": {
            "text": "Cooling demand",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/HALL",
+              "viewParams": {},
+              "title": "Data hall",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c78"
+           "name": "c70"
           },
           "props": {
            "text": "",
@@ -2194,7 +2524,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c83"
+         "name": "c75"
         },
         "props": {
          "direction": "row",
@@ -2208,26 +2538,48 @@
         },
         "children": [
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c82"
+           "name": "c74"
           },
           "props": {
            "text": "Leak sensor",
+           "justify": "start",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "140px"
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/LDS",
+              "viewParams": {},
+              "title": "Leak sensor",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c81"
+           "name": "c73"
           },
           "props": {
            "text": "",
@@ -2267,7 +2619,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c87"
+     "name": "c79"
     },
     "props": {
      "text": "Active alarms",
@@ -2282,7 +2634,7 @@
    {
     "type": "ia.display.alarmstatustable",
     "meta": {
-     "name": "c88"
+     "name": "c80"
     },
     "props": {
      "refreshRate": 1000,

@@ -57,6 +57,8 @@ Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the dat
 
 The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, History and Trends.
 
+Click an underlined equipment name for its popup: status, signals, alarms and a 30 minute trend. It is read only.
+
 ## 4. Check the values
 `PLC/UA/UA_VoltPct` must show about 100.
 

@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c309"
+     "name": "c322"
     },
     "props": {
      "direction": "row",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c296"
+       "name": "c292"
       },
       "props": {
        "direction": "column",
@@ -59,7 +59,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c294"
+         "name": "c290"
         },
         "props": {
          "text": "Data hall temperature, °C",
@@ -72,9 +72,72 @@
         }
        },
        {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c289"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         },
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c286"
+          },
+          "props": {
+           "text": "Used",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c287"
+          },
+          "props": {
+           "text": "Sensor A",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c288"
+          },
+          "props": {
+           "text": "Sensor B",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         }
+        ]
+       },
+       {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c295"
+         "name": "c291"
         },
         "props": {
          "series": [
@@ -191,6 +254,69 @@
         }
        },
        {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c296"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         },
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c293"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c294"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c295"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         }
+        ]
+       },
+       {
         "type": "ia.chart.timeseries",
         "meta": {
          "name": "c298"
@@ -279,7 +405,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c302"
+       "name": "c306"
       },
       "props": {
        "direction": "column",
@@ -297,7 +423,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c300"
+         "name": "c304"
         },
         "props": {
          "text": "Transformer winding, °C",
@@ -310,9 +436,72 @@
         }
        },
        {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c303"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         },
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c300"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c301"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c302"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         }
+        ]
+       },
+       {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c301"
+         "name": "c305"
         },
         "props": {
          "series": [
@@ -398,7 +587,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c305"
+       "name": "c313"
       },
       "props": {
        "direction": "column",
@@ -416,7 +605,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c303"
+         "name": "c311"
         },
         "props": {
          "text": "Battery charge, %",
@@ -429,9 +618,72 @@
         }
        },
        {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c310"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         },
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c307"
+          },
+          "props": {
+           "text": "Main battery",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c308"
+          },
+          "props": {
+           "text": "Cooling UPS",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c309"
+          },
+          "props": {
+           "text": "Services UPS",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         }
+        ]
+       },
+       {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c304"
+         "name": "c312"
         },
         "props": {
          "series": [
@@ -517,7 +769,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c308"
+       "name": "c321"
       },
       "props": {
        "direction": "column",
@@ -535,7 +787,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c306"
+         "name": "c319"
         },
         "props": {
          "text": "Storage and fuel, %",
@@ -548,9 +800,87 @@
         }
        },
        {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c318"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px"
+         },
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c314"
+          },
+          "props": {
+           "text": "Thermal storage",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c315"
+          },
+          "props": {
+           "text": "Data hall fuel",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c316"
+          },
+          "props": {
+           "text": "Cooling plant fuel",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c317"
+          },
+          "props": {
+           "text": "Building services fuel",
+           "style": {
+            "classes": "key-4"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         }
+        ]
+       },
+       {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c307"
+         "name": "c320"
         },
         "props": {
          "series": [

@@ -1,6 +1,7 @@
 // Operator screens (Perspective views). Read only: no screen writes to the controller.
 // Every state is shown as a word as well as a colour.
 import {ALARMS} from '../plc/src/demo.mjs';
+import {TREE} from './tags.mjs';
 
 import {PENS} from './theme.mjs';
 // status kind -> [style class, shape before the word]. Normal is grey; shapes and words carry state too (docs/DESIGN.md 4)
@@ -27,7 +28,16 @@ function badge(paths,cases,fallback){
 }
 const number=(path,format,unit)=>label('',{classes:'value'},{shrink:0,basis:'90px'},
  {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});
-const row=(name,...items)=>flex('row',[label(name,{},{grow:1,shrink:1,basis:'140px'}),...items],{alignItems:'center'},{position:{shrink:0}});
+const NAME={grow:1,shrink:1,basis:'140px'};
+const line=(first,items)=>flex('row',[first,...items],{alignItems:'center'},{position:{shrink:0}});
+const row=(name,...items)=>line(label(name,{},NAME),items);
+// equipment rows: of(component, popup title, label inside the popup, items). link=false for a second row of the same equipment
+const DETAILS=new Map();   // component -> {title, status: label -> items}
+const of=(comp,title,as,items,name,link=true)=>{
+ const d=DETAILS.get(comp)??{title,status:new Map()};DETAILS.set(comp,d);d.status.set(as,items);
+ if(!link)return row(name,...items);
+ return line(node('ia.input.button',{text:name,justify:'start',style:{classes:'link'}},{position:NAME,events:{component:{onActionPerformed:{type:'popup',scope:'C',
+  config:{type:'open',id:'detail',viewPath:`Detail/${comp}`,viewParams:{},title:d.title,modal:true,overlayDismiss:true,showCloseIcon:true,draggable:true,resizable:true,viewportBound:true}}}}}),items)};
 const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
  {classes:'card'},{position:{basis,grow:1,shrink:0}});
 const page=children=>flex('column',children,{classes:'page',overflow:'auto'});
@@ -35,29 +45,36 @@ const cards=items=>flex('row',items,{alignItems:'stretch'},{wrap:true,position:{
 
 /* ---------- equipment rows ---------- */
 const breaker=(name,comp)=>{const t=`PLC/${comp}/BKR_${comp}`,p=m=>`${t}/${m}`,has=m=>`${ref(p(m))}`;
- return row(name,badge(['Tripped','FailClose','FailOpen','Discrepancy','IsClosed','IsOpen'].map(p),[
+ const title=ALARMS.find(a=>a.id===`${comp}_Trip`).desc.replace(' tripped','');
+ return of(comp,title,'Position',[badge(['Tripped','FailClose','FailOpen','Discrepancy','IsClosed','IsOpen'].map(p),[
   [has('Tripped'),'TRIPPED','bad'],[`${has('FailClose')} || ${has('FailOpen')} || ${has('Discrepancy')}`,'FAILED','bad'],
-  [has('IsClosed'),'CLOSED','ok'],[has('IsOpen'),'OPEN','off']],['MOVING','warn']))};
+  [has('IsClosed'),'CLOSED','ok'],[has('IsOpen'),'OPEN','off']],['MOVING','warn'])],name)};
 const motor=(name,id)=>{const p=m=>`PLC/${id}/MTR_${id}/${m}`;
- return row(name,badge(['Faulted','Running','Waiting','RunOut'].map(p),[[ref(p('Faulted')),'FAULT','bad'],[ref(p('Running')),'RUNNING','ok'],[ref(p('RunOut')),'STARTING','warn'],[ref(p('Waiting')),'WAITING','warn']],['STOPPED','off']))};
+ return of(id,name,'State',[badge(['Faulted','Running','Waiting','RunOut'].map(p),[[ref(p('Faulted')),'FAULT','bad'],[ref(p('Running')),'RUNNING','ok'],[ref(p('RunOut')),'STARTING','warn'],[ref(p('Waiting')),'WAITING','warn']],['STOPPED','off'])],name)};
 const utility=u=>{const ok=`PLC/${u}/${u}_Ok`,v=`PLC/${u}/${u}_VoltPct`;
- return row(`Utility ${u[1]}`,number(v,'0','%'),badge([ok],[[ref(ok),'HEALTHY','ok']],['LOST','bad']))};
+ return of(u,`Utility ${u[1]}`,'Supply',[number(v,'0','%'),badge([ok],[[ref(ok),'HEALTHY','ok']],['LOST','bad'])],`Utility ${u[1]}`)};
 const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']];
 const board=([k,what])=>{const v=`PLC/SWB${k}/I_SWB${k}_VoltOk`,g=`PLC/GEN${k}_SWB${k}/BKR_GEN${k}_SWB${k}/IsClosed`;
- return row(what,badge([v,g],[[`!${ref(v)}`,'DEAD','bad'],[ref(g),'GENERATOR','warn']],['UTILITY','ok']))};
+ return of(`SWB${k}`,`${what} switchboard`,'Supplied by',[badge([v,g],[[`!${ref(v)}`,'DEAD','bad'],[ref(g),'GENERATOR','warn']],['UTILITY','ok'])],what)};
 const STATES={0:'Stopped',1:'Start delay',2:'Cranking',3:'Resting',4:'Warming up',5:'Ready',6:'Cooling down'};
 const STEPS={0:'On utility',10:'Waiting for generator',20:'Opening incomer',30:'Closing generator breaker',40:'On generator',45:'Dropping generator',50:'Opening generator breaker',60:'Closing incomer',90:'LOCKED OUT'};
 const REASONS={0:'-',1:'Automatic transfer off',2:'Waiting for generator',3:'Incomer tripped',4:'Breaker failed',5:'Generator unavailable'};
-const stateText=(path,map)=>label('',{classes:'value'},{shrink:0,basis:'200px'},{'props.text':mapped(path,map,'-')});
+const stateText=(path,map,basis='200px')=>label('',{classes:'value'},{shrink:0,basis},{'props.text':mapped(path,map,'-')});
 const generator=([k,what])=>{const p=`PLC/GEN${k}/GEN_GEN${k}`;
- return[row(`${what} generator`,stateText(`${p}/State`,STATES),badge([`${p}/FailStart`,`${p}/FailRun`,`${p}/Ready`],
-   [[ref(`${p}/FailStart`),'NO START','bad'],[ref(`${p}/FailRun`),'STOPPED','bad'],[ref(`${p}/Ready`),'READY','ok']],['STANDBY','off'])),
-  row('Fuel',number(`PLC/GEN${k}/GEN${k}_FuelPct`,'0','%'))]};
+ const title=`${what} generator`;
+ return[of(`GEN${k}`,title,'Engine',[stateText(`${p}/State`,STATES,'110px'),badge([`${p}/FailStart`,`${p}/FailRun`,`${p}/Ready`],
+   [[ref(`${p}/FailStart`),'NO START','bad'],[ref(`${p}/FailRun`),'STOPPED','bad'],[ref(`${p}/Ready`),'READY','ok']],['STANDBY','off'])],what),
+  of(`GEN${k}`,title,'Fuel',[number(`PLC/GEN${k}/GEN${k}_FuelPct`,'0','%')],'Fuel',false)]};
 const transfer=([k,what])=>{const p=`PLC/SWB${k}/ATS_SWB${k}`;
- return[row(what,stateText(`${p}/SeqStep`,STEPS)),row('Blocked by',stateText(`${p}/BlockReason`,REASONS))]};
+ const c=`SWB${k}`,title=`${what} switchboard`;
+ return[of(c,title,'Changeover',[stateText(`${p}/SeqStep`,STEPS)],what),of(c,title,'Blocked by',[stateText(`${p}/BlockReason`,REASONS)],'Blocked by',false)]};
 const ups=(name,id)=>{const b=`PLC/${id}/I_${id}_OnBattery`;
- return row(name,number(`PLC/${id}/${id}_SocPct`,'0','%'),badge([b],[[ref(b),'ON BATTERY','warn']],['ON MAINS','ok']))};
-const transformer=([k,what])=>[row(`${what} load`,number(`PLC/TX${k}/TX${k}_LoadPct`,'0','%')),row('Winding temperature',number(`PLC/TX${k}/TX${k}_WindingC`,'0','°C'))];
+ return of(id,name,'Battery',[number(`PLC/${id}/${id}_SocPct`,'0','%'),badge([b],[[ref(b),'ON BATTERY','warn']],['ON MAINS','ok'])],name)};
+const transformer=([k,what])=>{const c=`TX${k}`,title=`${what} transformer`;
+ return[of(c,title,'Load',[number(`PLC/${c}/${c}_LoadPct`,'0','%')],`${what} load`),
+  of(c,title,'Winding temperature',[number(`PLC/${c}/${c}_WindingC`,'0','°C')],'Winding temperature',false)]};
+const storage=()=>of('TES','Thermal storage','Level',[number('PLC/TES/TES_LevelPct','0','%')],'Thermal storage');
+const hall=(name,as,tag,format,unit)=>of('HALL','Data hall',as,[number(`PLC/HALL/${tag}`,format,unit)],name);
 
 /* ---------- pages ---------- */
 const alarmTable=basis=>node('ia.display.alarmstatustable',{refreshRate:1000,style:{}},{position:{basis,grow:1,shrink:0}});
@@ -71,10 +88,10 @@ const banner=()=>{const fo='PLC/Site/FO_Code';
 const overview=()=>page([banner(),cards([
  card('Utility and battery',[utility('UA'),utility('UB'),ups('Main battery','BATT')]),
  card('Switchboards',BLOCKS.map(board)),
- card('Generators',BLOCKS.flatMap(generator)),
- card('Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),row('Thermal storage',number('PLC/TES/TES_LevelPct','0','%'))]),
- card('Data hall',[row('Temperature',number('PLC/HALL/HALL_TempC','0.0','°C')),row('Cooling demand',number('PLC/HALL/HALL_LoadPct','0','%')),
-  (()=>{const l='PLC/LDS/I_LDS_Leak';return row('Leak sensor',badge([l],[[ref(l),'LEAK','bad']],['DRY','ok']))})()])]),
+ card('Generators',BLOCKS.flatMap(generator),'400px'),
+ card('Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage()]),
+ card('Data hall',[hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),
+  (()=>{const l='PLC/LDS/I_LDS_Leak';return of('LDS','Leak sensor','State',[badge([l],[[ref(l),'LEAK','bad']],['DRY','ok'])],'Leak sensor')})()])]),
  label('Active alarms',{classes:'text-heading'}),alarmTable('320px')]);
 
 const power=()=>page([banner(),cards([
@@ -91,31 +108,52 @@ const power=()=>page([banner(),cards([
 const cooling=()=>page([banner(),cards([
  card('Machines',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),breaker('Chiller feeder','SWBM_CH')]),
  card('Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM')]),
- card('Chilled water',[row('Thermal storage',number('PLC/TES/TES_LevelPct','0','%')),
-  (()=>{const s='PLC/CH/CHW_Short';return row('Capacity',badge([s],[[ref(s),'SHORT','bad']],['ENOUGH','ok']))})()]),
- card('Data hall',[row('Temperature used',number('PLC/HALL/HALL_TempC','0.0','°C')),row('Sensor A',number('PLC/HALL/HALL_TempA_C','0.0','°C')),
-  row('Sensor B',number('PLC/HALL/HALL_TempB_C','0.0','°C')),row('Cooling demand',number('PLC/HALL/HALL_LoadPct','0','%'))])])]);
+ card('Chilled water',[storage(),
+  (()=>{const s='PLC/CH/CHW_Short';return of('CH','Chillers','Capacity',[badge([s],[[ref(s),'SHORT','bad']],['ENOUGH','ok'])],'Capacity')})()]),
+ card('Data hall',[hall('Temperature used','Temperature','HALL_TempC','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),
+  hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%')])])]);
 
 const alarms=()=>page([banner(),label('Active alarms',{classes:'text-heading'}),alarmTable('600px')]);
 const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-heading'}),
  node('ia.display.alarmjournaltable',{name:'journal',refreshRate:5000},{position:{basis:'600px',grow:1,shrink:0}})]);
 
 // pens: [alias, tag path]
-const chart=(title,pens)=>{pens.forEach(p=>used.add(p[1]));
- return flex('column',[label(title,{classes:'text-heading'}),node('ia.chart.timeseries',
+const chart=(title,pens,position={basis:'520px',grow:1,shrink:0})=>{pens.forEach(p=>used.add(p[1]));
+ const key=flex('row',pens.map(([alias],i)=>label(alias,{classes:`key-${i+1}`})),{},{wrap:true,position:{shrink:0}});
+ return flex('column',[label(title,{classes:'text-heading'}),key,node('ia.chart.timeseries',
   {series:[{name:'data',data:[]}],
    plots:[{relativeWeight:1,trends:[{visible:true,type:'line',series:'data',interpolation:'curveStepAfter',breakLine:false,
     columns:pens.map(([key],i)=>({key,color:PENS[i%PENS.length]}))}]}]},
   {position:{basis:'280px',grow:1},propConfig:{'props.series[0].data':{binding:{type:'tag-history',config:{
    dateRange:{mostRecent:'30',mostRecentUnits:'MIN'},polling:{enabled:true,rate:'5'},returnFormat:'Wide',valueFormat:'DATASET',aggregate:'LastValue',
    returnSize:{type:'FIXED',numRows:'360'},tags:pens.map(([alias,path])=>({alias,path:`[default]${path}`}))}}}}})],
-  {classes:'card'},{position:{basis:'520px',grow:1,shrink:0}})};
+  {classes:'card'},{position})};
 const trends=()=>page([cards([
  chart('Data hall temperature, °C',[['Used','PLC/HALL/HALL_TempC'],['Sensor A','PLC/HALL/HALL_TempA_C'],['Sensor B','PLC/HALL/HALL_TempB_C']]),
  chart('Transformer load, %',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_LoadPct`])),
  chart('Transformer winding, °C',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_WindingC`])),
  chart('Battery charge, %',[['Main battery','PLC/BATT/BATT_SocPct'],['Cooling UPS','PLC/UPSM/UPSM_SocPct'],['Services UPS','PLC/UPSS/UPSS_SocPct']]),
  chart('Storage and fuel, %',[['Thermal storage','PLC/TES/TES_LevelPct'],...BLOCKS.map(([k,what])=>[`${what} fuel`,`PLC/GEN${k}/GEN${k}_FuelPct`])])])]);
+
+/* ---------- equipment popup (read only) ---------- */
+const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
+ const text=t.dataType==='Boolean'?`if(${ref(path)}, "YES", "NO")`:`numberFormat(${ref(path)}, "0.#")`;
+ return row(t.documentation,label('',{classes:'value'},{shrink:0,basis:'80px'},{'props.text':expr(`if(isGood(${ref(path)}), ${text}, "-")`)}))};
+const alarmRow=a=>{const p=`PLC/${a.comp}/${a.tag}/Active`;return row(a.desc,badge([p],[[ref(p),'ACTIVE','bad']],['NORMAL','ok']))};
+const detail=(comp,{status})=>{
+ const tags=(TREE.PLC[comp]._tags??[]).filter(t=>!t.name.endsWith('_Raw'));
+ // trend the analog values; equipment without any trends its on/off signals
+ const analog=tags.filter(t=>t.dataType==='Float4'),pens=(analog.length?analog:tags.filter(t=>t.historyEnabled)).slice(0,PENS.length);
+ const alarms=ALARMS.filter(a=>a.comp===comp);
+ // two columns, so the popup fits a 1920x1080 browser window without scrolling
+ const column=(children,basis,grow)=>flex('column',children,{},{position:{basis,grow,shrink:0}});
+ const stack=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card'},{position:{shrink:0}});
+ return flex('row',[
+  column([stack('Status',[...status].map(([as,items])=>row(as,...items))),
+   stack('Signals',tags.map(t=>signal(comp,t))),
+   stack('Alarms',alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')])],'600px',0),
+  column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:'300px',shrink:0})],'440px',1)],
+  {classes:'page',overflow:'auto'})};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',power],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/history','History',journal],['/trends','Trends',trends]];
 const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
@@ -124,6 +162,8 @@ const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
   events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
  {classes:'nav',alignItems:'stretch',overflow:'hidden',gap:'0px'});
 
-export const VIEWS=()=>[['Nav',nav(),[1200,56]],...PAGES.map(([,title,build])=>[title,build(),[1200,800]])];
+// pages are built first: building them fills DETAILS
+export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
+ return[['Nav',nav(),[1200,56]],...pages,...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,720]])]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}]}};

@@ -43,6 +43,8 @@ export const CLASSES={
  'card':{backgroundColor:v('bg-panel'),...line('border'),borderRadius:'8px',padding:'12px',color:v('text-primary')},
  'card-title':{color:v('text-primary'),fontWeight:'600',fontSize:'16px',...line('border','solid','Bottom'),paddingBottom:'4px'},
  'banner':{backgroundColor:v('bg-panel'),...line('border'),borderRadius:'8px',padding:'8px 12px',color:v('text-primary')},
+ // equipment name that opens its popup: underlined, so it reads as a link without colour
+ 'link':{backgroundColor:'transparent',color:v('text-primary'),fontSize:'14px',fontWeight:'400',borderStyle:'none',padding:'0',minHeight:'24px',height:'24px',justifyContent:'flex-start',textAlign:'left',textDecoration:'underline',textDecorationColor:v('accent'),textUnderlineOffset:'4px',cursor:'pointer',marginLeft:'-4px'},
  'text-body':{color:v('text-primary'),fontSize:'14px'},
  'text-strong':{color:v('text-primary'),fontSize:'14px',fontWeight:'600'},
  'text-heading':{color:v('text-primary'),fontSize:'16px',fontWeight:'600'},
@@ -61,5 +63,8 @@ export const CLASSES={
  'nav-item-active':{backgroundColor:v('bg-panel'),color:v('text-primary'),fontWeight:'600',borderBottomColor:v('accent')},
  'btn':{backgroundColor:v('bg-panel'),color:v('text-primary'),...line('border'),borderRadius:'4px',padding:'6px 12px'}};
 
+// chart key: a bar in the pen's colour beside the pen's name
+PENS.forEach((_,i)=>CLASSES[`key-${i+1}`]={color:v('text-secondary'),fontSize:'13px',...line(`pen-${i+1}`,'solid','Left'),borderLeftWidth:'12px',paddingLeft:'6px'});
+
 // styles for the hover state of a class
-export const HOVER={'nav-item':{backgroundColor:v('bg-panel'),color:v('text-primary')}};
+export const HOVER={'link':{color:v('accent')},'nav-item':{backgroundColor:v('bg-panel'),color:v('text-primary')}};
