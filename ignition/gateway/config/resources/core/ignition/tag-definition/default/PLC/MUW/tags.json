@@ -1,0 +1,41 @@
+[
+ {
+  "name": "I_MUW_Running",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_MUW_Running",
+  "documentation": "Make-up water pump running feedback",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "I_MUW_Fault",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_MUW_Fault",
+  "documentation": "Make-up water pump fault contact",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "O_MUW_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_MUW_Run",
+  "documentation": "Make-up water pump run output",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

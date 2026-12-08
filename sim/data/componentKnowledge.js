@@ -575,6 +575,10 @@ Object.assign(causes,{
   'Check the room air handler, its drain and humidity controls, and any open doors.',
   ['Correct the source of the moisture.','Watch the humidity until it is back to normal, and check for condensation.'],
   ['Compare the humidity sensor with a second instrument on a regular schedule.','Keep doors and wall openings sealed.']),
+ water_quality:c('The cooling water is no longer being treated properly.','The conductivity of the chilled water went above its limit.',
+  'Check the dosing pump, the chemical supply, the filter and a water sample.',
+  ['Restore dosing and replace the filter if it is blocked.','Test the water until it is back to normal.'],
+  ['Test the water on a regular schedule.','Refill the chemical supply before it runs out.']),
  sensor_bad:c('A sensor failed, so that value is not known.','A measuring sensor failed. Warnings and trips that use it cannot act.',
   'Check the sensor, its cable and its terminals.',
   ['Replace the sensor and compare its reading with a second instrument.','Keep the load low and check the temperature by hand until then.'],
@@ -586,7 +590,9 @@ Object.assign(causes,{
 const ev=(label,plain)=>({label,plain});
 const events={
  gen_fail_start:ev('failed to start'),breaker_fail:ev('failed to operate'),machine_fail:ev('stopped by a fault'),gen_fail_run:ev('stopped unexpectedly'),sensor_bad:ev('sensor failed'),comm_lost:ev('data link lost'),
- supply_lost:ev('supply lost'),humidity_high:ev('humidity high'),breaker_trip:ev('tripped'),breaker_open:ev('opened by hand'),standby_closed:ev('standby breaker closed by hand'),
+ pressure_low:ev('loop pressure low','The cooling water system lost pressure.'),
+ makeup_long:ev('running for a long time','Fresh water had to be added for a long time, which points to a leak.'),
+ supply_lost:ev('supply lost'),humidity_high:ev('humidity high'),water_quality:ev('water quality outside limits'),breaker_trip:ev('tripped'),breaker_open:ev('opened by hand'),standby_closed:ev('standby breaker closed by hand'),
  overload:ev('overload'),leak:ev('leak detected'),low_fuel:ev('fuel low'),gen_inhibit:ev('stopped by hand, automatic start off'),gen_manual:ev('manual start command'),
  overtemp_trip:ev('tripped on transformer temperature','A safety switch cut the power to stop a transformer overheating.'),
  winding_high:ev('winding temperature high','A transformer became too hot.'),

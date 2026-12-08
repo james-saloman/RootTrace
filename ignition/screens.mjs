@@ -74,6 +74,9 @@ const transformer=([k,what])=>{const c=`TX${k}`,title=`${what} transformer`;
  return[of(c,title,'Load',[number(`PLC/${c}/${c}_LoadPct`,'0','%')],`${what} load`),
   of(c,title,'Winding temperature',[number(`PLC/${c}/${c}_WindingC`,'0','°C')],'Winding temperature',false)]};
 const storage=()=>of('TES','Thermal storage','Level',[number('PLC/TES/TES_LevelPct','0','%')],'Thermal storage');
+const pressure=()=>of('ET','Expansion tank','Loop pressure',[number('PLC/ET/CHW_PressPct','0','%')],'Loop pressure');
+const quality=()=>of('CHEM','Water treatment','Conductivity',[number('PLC/CHEM/CHW_CondPct','0','%')],'Conductivity');
+const waterCircuit=()=>[pressure(),motor('Make-up water pump','MUW'),quality()];
 const hall=(name,as,tag,format,unit)=>of('HALL','Data hall',as,[number(`PLC/HALL/${tag}`,format,unit)],name);
 const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Electrical room air handler','AHU']];
 const roomUnits=()=>ROOM.map(([name,id])=>motor(name,id));
@@ -208,6 +211,13 @@ const water=()=>{
  [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Electrical room AHU',430]].forEach(([id,title,y])=>{
   parts.push(...wire([[1080,y],[1190,y]],flow('SECP'),'wire-gen'),arrow(1174,y,'▶'),dot(1080,y,'dot'),
    ...machine(1250,y,120,id,title,'material/toys'),...(id==='AHU'?[]:[...wire([[1310,y],[1560,y]],flow(id),'wire-gen'),arrow(1544,y,'▶')]))});
+ // water circuit equipment, connected to the return pipe
+ const topUp=mtr('MUW','Running');
+ parts.push(
+  ...[360,620,880].flatMap(x=>[...wire([[x,500],[x,540]]),dot(x,540,'dot')]),
+  ...eq(360,430,110,70,'ET','Expansion tank'),...vbox(320,442,'','PLC/ET/CHW_PressPct','0','%'),text(310,476,'pressure','text-centre',100),
+  ...eq(620,430,120,70,'MUW','Make-up water'),...ring(620,455,[mtr('MUW','Faulted'),topUp],ref(mtr('MUW','Faulted')),ref(topUp),'material/toys'),state(620,480,'MUW'),
+  ...eq(880,430,110,70,'CHEM','Water treatment'),...vbox(840,442,'','PLC/CHEM/CHW_CondPct','0','%'),text(830,476,'conductivity','text-centre',100));
  parts.push(
   label('',{classes:'eq'},at(1560,40,280,380)),popup(1665,18,90,'HALL','Data hall'),
   ...[['Temperature','HALL_TempC','0.0','°C'],['Sensor A','HALL_TempA_C','0.0','°C'],['Sensor B','HALL_TempB_C','0.0','°C'],['Cooling demand','HALL_LoadPct','0','%'],['Humidity','HALL_RhPct','0','%']]
@@ -223,7 +233,7 @@ const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups(
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),
  ...BLOCKS.flatMap(transformer),...BLOCKS.flatMap(transfer),...BLOCKS.flatMap(generator),
- motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage(),...roomUnits(),
+ motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage(),...roomUnits(),...waterCircuit(),
  hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),
  hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%'),
  (()=>{const l='PLC/LDS/I_LDS_Leak';return of('LDS','Leak sensor','State',[badge([l],[[ref(l),'Leak','bad']],['Dry','ok'])],'Leak sensor')})(),
@@ -240,6 +250,7 @@ const powerPage=()=>{equipment();return page([power(),panel([supplies(),
 const cooling=()=>{equipment();return page([water(),panel([
  ['Chilled water',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage()]],
  ['Room cooling',roomUnits()],
+ ['Water circuit',waterCircuit()],
  ['Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM'),breaker('Chiller feeder','SWBM_CH')]],
  ['Data hall',[hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])])};
 
@@ -275,7 +286,7 @@ const trends=()=>{
    c('Transformer load, %',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_LoadPct`]),'%'),
    c('Transformer winding, °C',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_WindingC`]),'°C')]),
   line3([c('Battery charge, %',[['Main','PLC/BATT/BATT_SocPct'],['Cooling','PLC/UPSM/UPSM_SocPct'],['Services','PLC/UPSS/UPSS_SocPct']],'%'),
-   c('Thermal storage, %',[['Charge','PLC/TES/TES_LevelPct']],'%'),
+   c('Storage and loop pressure, %',[['Storage','PLC/TES/TES_LevelPct'],['Pressure','PLC/ET/CHW_PressPct']],'%'),
    c('Generator fuel, %',BLOCKS.map(([k,what])=>[what,`PLC/GEN${k}/GEN${k}_FuelPct`]),'%')])])};
 
 /* ---------- equipment popup (read only) ---------- */

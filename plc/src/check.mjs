@@ -116,6 +116,10 @@ m=normal();({s,sec}=m);s.Sim_UA_Loss=s.Sim_UB_Loss=1;sec(45);assert.ok(s.MTR_CH.
 for(const f of['Sim_CH_Fail','Sim_SWBM_CH_Trip']){m=normal();({s,sec}=m);s[f]=1;sec(60);assert.ok(!s.MTR_CHWP.Running&&!s.MTR_CHWP.Faulted&&s.AL_TES_Discharging.Active,f);
  reset(m,f);sec(900);reset(m);sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,f+': both restart');recovered(m,f)}
 m=normal();({s,sec}=m);s.Sim_TXI_WindSensor=1;sec(30);assert.ok(!s.O_RMUI_TXI_Trip,'a broken sensor must not trip');
+// water loop: the make-up pump covers a leak; if it fails too, low pressure stops the pumps before they run dry
+m=normal();({s,sec}=m);s.Sim_Leak=1;sec(100);assert.ok(s.AL_MUW_LongRun.Active&&s.CHW_PressPct>70&&!s.AL_CHW_PressLow.Active&&s.MTR_SECP.Running,'make-up covers the leak');
+s.Sim_MUW_Fail=1;sec(300);assert.ok(s.AL_CHW_PressLow.Active&&!s.MTR_CHWP.Running&&!s.MTR_SECP.Running&&!s.MTR_SECP.Faulted,'low pressure stops the pumps');assert.ok(s.AL_HALL_TempHigh.Active);
+s.Sim_Leak=s.Sim_MUW_Fail=0;reset(m);sec(900);reset(m);sec(60);recovered(m,'water loop');
 m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_TempC>18&&s.HALL_TempC<24);
 
 // event ring wraps
@@ -123,12 +127,12 @@ m=normal();({s,sec}=m);for(let i=0;i<60;i++){s.Sim_Leak=1;sec(2);s.Sim_Leak=0;se
 
 // every injected fault, done exactly as the test sheet says to do it by hand, raises its own cause alarm
 const sheet=SIMS.map(f=>{m=normal();({s,sec}=m);const outage=f.outage&&!f.late,loss=()=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1},wait=outage?40:10;
- if(f.late){loss();sec(30);s[f.name]=1}else{s[f.name]=1;if(outage){sec(3);loss()}}
- sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:a.code;
+ if(f.after){s[f.after]=1;sec(60);s[f.name]=1}else if(f.late){loss();sec(30);s[f.name]=1}else{s[f.name]=1;if(outage){sec(3);loss()}}
+ sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:f.after?ALARMS.find(x=>x.id===SIMS.find(y=>y.name===f.after).expect).code:a.code;
  assert.ok(s[a.tag].Active,`${f.name}: ${f.expect} is not active after ${wait} s, got ${active(s)}`);
  assert.equal(s.FO_Code,fo,`${f.name}: first-out was ${first(s)}`);
  const both='set Sim_UA_Loss then Sim_UB_Loss';
- return[f.name,f.late?`${both}; wait 30 s; set ${f.name}`:outage?`set ${f.name}; ${both}`:`set ${f.name}`,wait,a.tag+'.Active',fo,'','','']});
+ return[f.name,f.after?`set ${f.after}; wait 60 s; set ${f.name}`:f.late?`${both}; wait 30 s; set ${f.name}`:outage?`set ${f.name}; ${both}`:`set ${f.name}`,wait,a.tag+'.Active',fo,'','','']});
 // quick faults first; those that disturb the cooling plant last
 const rank=([n])=>/COMM|Sensor|Drift|Leak|U[AB]_Loss/.test(n)?0:/GEN._(EStop|LowFuel)/.test(n)?1:/FailStart|FailRun|Stuck/.test(n)?2:3;
 writeFileSync(new URL('../out/test_sheet.csv',import.meta.url),[['fault_tag','what_to_do','then_wait_seconds','alarm_that_must_be_on','FO_Code_expected','FO_Code_seen','pass_or_fail','notes'],

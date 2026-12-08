@@ -523,7 +523,7 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','sensor_bad','comm_lost']);
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
 const blockFaults=g=>[g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
 const QUIET=60;   // s: an event this long after everything has ended starts a new incident
@@ -558,9 +558,14 @@ function explain(r,on,causes,why){
    const b=BLOCK[blockOf('HALL')[0]],surge=b.from+'|overload';
    return roots(on.has(surge)?[surge]:(via(EDGE[b.main],b.from,on)||[]).filter(k=>k.endsWith('|overtemp_trip')))}
   case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
+  // water loop: only a leak lowers its pressure, and the make-up pump (on the cooling switchboard) should cover it
+  case'makeup_long':return roots(['LDS|leak'].filter(k=>on.has(k)));
+  case'pressure_low':return roots([...['LDS|leak'].filter(k=>on.has(k)),...broke(['MUW']),...cut('SWBM')]);
   case'transfer_failed':case'interlock':{const[gen,b]=Object.entries(BLOCK).find(([,b])=>b.pm===r.id),stuck=[b.main,b.own].map(e=>e+'|breaker_fail');
    return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
-  case'stopped':{const needs=['CH','CHWP'].includes(r.id)?['CH','CHWP']:[r.id];return roots([...needs.flatMap(cut),...broke(needs)])}   // chillers and primary pumps stop together
+  case'stopped':{const needs=['CH','CHWP'].includes(r.id)?['CH','CHWP']:[r.id];// very low loop pressure stops the pumps, and the chillers with them
+   const dry=['CH','CHWP','SECP'].includes(r.id)&&on.has('ET|pressure_low')?['ET|pressure_low']:[];
+   return roots([...needs.flatMap(cut),...broke(needs),...dry])}   // chillers and primary pumps stop together
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    const found=[...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU'])];if(found.length)return roots(found);   // failed secondary pumps or data hall units
    // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading

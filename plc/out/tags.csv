@@ -109,6 +109,12 @@ UPSS_SocPct,REAL,value,UPSS,"Services UPS charge, percent"
 I_TES_Level_Raw,REAL,input,TES,"Thermal storage charge, percent, 4-20 mA"
 AI_TES_Level,A_Analog,device,TES,"Thermal storage charge, percent"
 TES_LevelPct,REAL,value,TES,"Thermal storage charge, percent"
+I_CHW_Press_Raw,REAL,input,ET,"Chilled water loop pressure, percent of fill pressure, 4-20 mA"
+AI_CHW_Press,A_Analog,device,ET,"Chilled water loop pressure, percent of fill pressure"
+CHW_PressPct,REAL,value,ET,"Chilled water loop pressure, percent of fill pressure"
+I_CHW_Cond_Raw,REAL,input,CHEM,"Chilled water conductivity, percent of limit, 4-20 mA"
+AI_CHW_Cond,A_Analog,device,CHEM,"Chilled water conductivity, percent of limit"
+CHW_CondPct,REAL,value,CHEM,"Chilled water conductivity, percent of limit"
 I_HALL_TempA_Raw,REAL,input,HALL,"Data hall temperature sensor A, degrees C, 4-20 mA"
 AI_HALL_TempA,A_Analog,device,HALL,"Data hall temperature sensor A, degrees C"
 HALL_TempA_C,REAL,value,HALL,"Data hall temperature sensor A, degrees C"
@@ -182,6 +188,10 @@ I_AHU_Running,BOOL,input,AHU,Electrical room air handler running feedback
 I_AHU_Fault,BOOL,input,AHU,Electrical room air handler fault contact
 O_AHU_Run,BOOL,output,AHU,Electrical room air handler run output
 MTR_AHU,A_Motor,device,AHU,Electrical room air handler
+I_MUW_Running,BOOL,input,MUW,Make-up water pump running feedback
+I_MUW_Fault,BOOL,input,MUW,Make-up water pump fault contact
+O_MUW_Run,BOOL,output,MUW,Make-up water pump run output
+MTR_MUW,A_Motor,device,MUW,Make-up water pump
 I_BATT_OnBattery,BOOL,input,BATT,Main battery discharging
 I_UPSM_OnBattery,BOOL,input,UPSM,Cooling UPS discharging
 I_UPSS_OnBattery,BOOL,input,UPSS,Services UPS discharging
@@ -264,6 +274,9 @@ AL_FWU_FailRun,A_Alarm,device,FWU,Fan wall stopped unexpectedly
 AL_AHU_Fault,A_Alarm,device,AHU,Electrical room air handler fault contact
 AL_AHU_FailStart,A_Alarm,device,AHU,Electrical room air handler failed to start
 AL_AHU_FailRun,A_Alarm,device,AHU,Electrical room air handler stopped unexpectedly
+AL_MUW_Fault,A_Alarm,device,MUW,Make-up water pump fault contact
+AL_MUW_FailStart,A_Alarm,device,MUW,Make-up water pump failed to start
+AL_MUW_FailRun,A_Alarm,device,MUW,Make-up water pump stopped unexpectedly
 AL_UA_Volt_Sensor,A_Alarm,device,UA,"Utility voltage, percent: sensor failed"
 AL_UB_Volt_Sensor,A_Alarm,device,UB,"Utility voltage, percent: sensor failed"
 AL_TXI_Load_Sensor,A_Alarm,device,TXI,"Data hall transformer load, percent: sensor failed"
@@ -279,12 +292,15 @@ AL_BATT_Soc_Sensor,A_Alarm,device,BATT,"Main battery charge, percent: sensor fai
 AL_UPSM_Soc_Sensor,A_Alarm,device,UPSM,"Cooling UPS charge, percent: sensor failed"
 AL_UPSS_Soc_Sensor,A_Alarm,device,UPSS,"Services UPS charge, percent: sensor failed"
 AL_TES_Level_Sensor,A_Alarm,device,TES,"Thermal storage charge, percent: sensor failed"
+AL_CHW_Press_Sensor,A_Alarm,device,ET,"Chilled water loop pressure, percent of fill pressure: sensor failed"
+AL_CHW_Cond_Sensor,A_Alarm,device,CHEM,"Chilled water conductivity, percent of limit: sensor failed"
 AL_HALL_TempA_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor A, degrees C: sensor failed"
 AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degrees C: sensor failed"
 AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
 AL_HALL_Rh_Sensor,A_Alarm,device,HALL,"Data hall relative humidity, percent: sensor failed"
 AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree
 AL_HALL_RhHigh,A_Alarm,device,HALL,Data hall humidity above 60 percent
+AL_CHEM_Quality,A_Alarm,device,CHEM,Chilled water quality outside limits
 AL_TXI_WindingHigh,A_Alarm,device,TXI,Data hall transformer winding hot
 AL_SWBI_Dead,A_Alarm,device,SWBI,Data hall switchboard has no voltage
 AL_SWBI_Transfer,A_Alarm,device,SWBI,Data hall changeover failed
@@ -310,6 +326,8 @@ AL_CDU_Stopped,A_Alarm,device,CDU,Coolant distribution unit not running
 AL_CAHU_Stopped,A_Alarm,device,CAHU,Room air handler not running
 AL_FWU_Stopped,A_Alarm,device,FWU,Fan wall not running
 AL_AHU_Stopped,A_Alarm,device,AHU,Electrical room air handler not running
+AL_CHW_PressLow,A_Alarm,device,ET,Chilled water loop pressure low
+AL_MUW_LongRun,A_Alarm,device,MUW,Make-up water pump running for a long time
 AL_TES_Discharging,A_Alarm,device,TES,Thermal storage discharging
 AL_TES_Empty,A_Alarm,device,TES,Thermal storage used up
 AL_HALL_TempHigh,A_Alarm,device,HALL,Data hall above 27 degrees C

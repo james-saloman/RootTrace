@@ -1252,6 +1252,24 @@
 <Tag Name="TES_LevelPct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Thermal storage charge, percent]]></Description>
 </Tag>
+<Tag Name="I_CHW_Press_Raw" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water loop pressure, percent of fill pressure, 4-20 mA]]></Description>
+</Tag>
+<Tag Name="AI_CHW_Press" TagType="Base" DataType="A_Analog" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water loop pressure, percent of fill pressure]]></Description>
+</Tag>
+<Tag Name="CHW_PressPct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water loop pressure, percent of fill pressure]]></Description>
+</Tag>
+<Tag Name="I_CHW_Cond_Raw" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water conductivity, percent of limit, 4-20 mA]]></Description>
+</Tag>
+<Tag Name="AI_CHW_Cond" TagType="Base" DataType="A_Analog" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water conductivity, percent of limit]]></Description>
+</Tag>
+<Tag Name="CHW_CondPct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water conductivity, percent of limit]]></Description>
+</Tag>
 <Tag Name="I_HALL_TempA_Raw" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Data hall temperature sensor A, degrees C, 4-20 mA]]></Description>
 </Tag>
@@ -1537,9 +1555,27 @@
 <Tag Name="Perm_AHU" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
+<Tag Name="I_MUW_Running" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump running feedback]]></Description>
+</Tag>
+<Tag Name="I_MUW_Fault" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump fault contact]]></Description>
+</Tag>
+<Tag Name="O_MUW_Run" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump run output]]></Description>
+</Tag>
+<Tag Name="MTR_MUW" TagType="Base" DataType="A_Motor" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump]]></Description>
+</Tag>
+<Tag Name="Perm_MUW" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
 <Tag Name="CHW_FlowTmr" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Timer]]></Description>
 <Data Format="Decorated"><Structure DataType="TIMER"><DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="10000"/><DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/><DataValueMember Name="EN" DataType="BOOL" Value="0"/><DataValueMember Name="TT" DataType="BOOL" Value="0"/><DataValueMember Name="DN" DataType="BOOL" Value="0"/></Structure></Data>
+</Tag>
+<Tag Name="MUW_Call" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
 </Tag>
 <Tag Name="I_BATT_OnBattery" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Main battery discharging]]></Description>
@@ -1700,6 +1736,12 @@
 <Tag Name="Sim_AHU_Overload" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[FAULT INJECTION: Electrical room air handler report a fault]]></Description>
 </Tag>
+<Tag Name="Sim_MUW_Fail" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[FAULT INJECTION: Make-up water pump stop or do not start]]></Description>
+</Tag>
+<Tag Name="Sim_MUW_Overload" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[FAULT INJECTION: Make-up water pump report a fault]]></Description>
+</Tag>
 <Tag Name="Sim_TXI_WindSensor" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[FAULT INJECTION: data hall transformer temperature sensor broken]]></Description>
 </Tag>
@@ -1723,6 +1765,9 @@
 </Tag>
 <Tag Name="Sim_HALL_Humid" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[FAULT INJECTION: data hall air becomes too damp]]></Description>
+</Tag>
+<Tag Name="Sim_CHEM_Fail" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[FAULT INJECTION: water treatment stops dosing]]></Description>
 </Tag>
 <Tag Name="Sim_Enable" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Run the plant simulation]]></Description>
@@ -2142,6 +2187,24 @@
 <Tag Name="Cond_AHU_FailRun" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
+<Tag Name="AL_MUW_Fault" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump fault contact]]></Description>
+</Tag>
+<Tag Name="Cond_MUW_Fault" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_MUW_FailStart" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump failed to start]]></Description>
+</Tag>
+<Tag Name="Cond_MUW_FailStart" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_MUW_FailRun" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump stopped unexpectedly]]></Description>
+</Tag>
+<Tag Name="Cond_MUW_FailRun" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
 <Tag Name="AL_UA_Volt_Sensor" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Utility voltage, percent: sensor failed]]></Description>
 </Tag>
@@ -2232,6 +2295,18 @@
 <Tag Name="Cond_TES_Level_Sensor" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
+<Tag Name="AL_CHW_Press_Sensor" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water loop pressure, percent of fill pressure: sensor failed]]></Description>
+</Tag>
+<Tag Name="Cond_CHW_Press_Sensor" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_CHW_Cond_Sensor" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water conductivity, percent of limit: sensor failed]]></Description>
+</Tag>
+<Tag Name="Cond_CHW_Cond_Sensor" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
 <Tag Name="AL_HALL_TempA_Sensor" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Data hall temperature sensor A, degrees C: sensor failed]]></Description>
 </Tag>
@@ -2266,6 +2341,12 @@
 <Description><![CDATA[Data hall humidity above 60 percent]]></Description>
 </Tag>
 <Tag Name="Cond_HALL_RhHigh" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_CHEM_Quality" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water quality outside limits]]></Description>
+</Tag>
+<Tag Name="Cond_CHEM_Quality" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
 <Tag Name="AL_TXI_WindingHigh" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
@@ -2416,6 +2497,18 @@
 <Description><![CDATA[Electrical room air handler not running]]></Description>
 </Tag>
 <Tag Name="Cond_AHU_Stopped" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_CHW_PressLow" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Chilled water loop pressure low]]></Description>
+</Tag>
+<Tag Name="Cond_CHW_PressLow" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="AL_MUW_LongRun" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Make-up water pump running for a long time]]></Description>
+</Tag>
+<Tag Name="Cond_MUW_LongRun" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
 <Tag Name="AL_TES_Discharging" TagType="Base" DataType="A_Alarm" Constant="false" ExternalAccess="Read/Write">
@@ -2646,6 +2739,12 @@
 <Tag Name="P_AHU_Power" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 </Tag>
+<Tag Name="P_MUW_Run" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
+<Tag Name="P_MUW_Power" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+</Tag>
 <Tag Name="P_BATT_Soc" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 <Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="100.0"/></Data>
@@ -2698,6 +2797,10 @@
 <Tag Name="P_Air" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 <Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="1.0"/></Data>
+</Tag>
+<Tag Name="P_Press" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+<Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="100.0"/></Data>
 </Tag>
 </Tags>
 <Programs>
@@ -2870,69 +2973,82 @@
 <Line Number="161"><![CDATA[P_CAHU_Power := 1;]]></Line>
 <Line Number="162"><![CDATA[P_FWU_Power := 1;]]></Line>
 <Line Number="163"><![CDATA[P_AHU_Power := I_SWBM_VoltOk;]]></Line>
-<Line Number="164"><![CDATA[IF O_CHWP_Run AND P_CHWP_Power AND NOT Sim_CHWP_Fail AND NOT Sim_CHWP_Overload THEN]]></Line>
-<Line Number="165"><![CDATA[IF P_CHWP_Run < 20 THEN P_CHWP_Run := P_CHWP_Run + 1; END_IF;]]></Line>
-<Line Number="166"><![CDATA[ELSE P_CHWP_Run := 0; END_IF;]]></Line>
-<Line Number="167"><![CDATA[IF O_CH_Run AND P_CH_Power AND NOT Sim_CH_Fail AND NOT Sim_CH_Overload THEN]]></Line>
-<Line Number="168"><![CDATA[IF P_CH_Run < 20 THEN P_CH_Run := P_CH_Run + 1; END_IF;]]></Line>
-<Line Number="169"><![CDATA[ELSE P_CH_Run := 0; END_IF;]]></Line>
-<Line Number="170"><![CDATA[IF O_SECP_Run AND P_SECP_Power AND NOT Sim_SECP_Fail AND NOT Sim_SECP_Overload THEN]]></Line>
-<Line Number="171"><![CDATA[IF P_SECP_Run < 20 THEN P_SECP_Run := P_SECP_Run + 1; END_IF;]]></Line>
-<Line Number="172"><![CDATA[ELSE P_SECP_Run := 0; END_IF;]]></Line>
-<Line Number="173"><![CDATA[IF O_CDU_Run AND P_CDU_Power AND NOT Sim_CDU_Fail AND NOT Sim_CDU_Overload THEN]]></Line>
-<Line Number="174"><![CDATA[IF P_CDU_Run < 20 THEN P_CDU_Run := P_CDU_Run + 1; END_IF;]]></Line>
-<Line Number="175"><![CDATA[ELSE P_CDU_Run := 0; END_IF;]]></Line>
-<Line Number="176"><![CDATA[IF O_CAHU_Run AND P_CAHU_Power AND NOT Sim_CAHU_Fail AND NOT Sim_CAHU_Overload THEN]]></Line>
-<Line Number="177"><![CDATA[IF P_CAHU_Run < 20 THEN P_CAHU_Run := P_CAHU_Run + 1; END_IF;]]></Line>
-<Line Number="178"><![CDATA[ELSE P_CAHU_Run := 0; END_IF;]]></Line>
-<Line Number="179"><![CDATA[IF O_FWU_Run AND P_FWU_Power AND NOT Sim_FWU_Fail AND NOT Sim_FWU_Overload THEN]]></Line>
-<Line Number="180"><![CDATA[IF P_FWU_Run < 20 THEN P_FWU_Run := P_FWU_Run + 1; END_IF;]]></Line>
-<Line Number="181"><![CDATA[ELSE P_FWU_Run := 0; END_IF;]]></Line>
-<Line Number="182"><![CDATA[IF O_AHU_Run AND P_AHU_Power AND NOT Sim_AHU_Fail AND NOT Sim_AHU_Overload THEN]]></Line>
-<Line Number="183"><![CDATA[IF P_AHU_Run < 20 THEN P_AHU_Run := P_AHU_Run + 1; END_IF;]]></Line>
-<Line Number="184"><![CDATA[ELSE P_AHU_Run := 0; END_IF;]]></Line>
-<Line Number="185"><![CDATA[// cooling water and data hall]]></Line>
-<Line Number="186"><![CDATA[IF I_SWBI_VoltOk THEN P_HallLoad := 100.0 * P_Factor; ELSE P_HallLoad := 0.0; END_IF;]]></Line>
-<Line Number="187"><![CDATA[IF (P_CH_Run >= 20) AND (P_CHWP_Run >= 20) THEN P_Spare := 1.2 - P_HallLoad / 100.0; ELSE P_Spare := 0.0 - P_HallLoad / 100.0; END_IF;]]></Line>
-<Line Number="188"><![CDATA[IF (P_SECP_Run >= 20) AND (P_Spare < 0.0) THEN P_Level := P_Level + P_Spare * 20.0 * 0.1 / 60.0;]]></Line>
-<Line Number="189"><![CDATA[ELSIF P_SECP_Run >= 20 THEN P_Level := P_Level + P_Spare * 40.0 * 0.1 / 60.0; END_IF;]]></Line>
-<Line Number="190"><![CDATA[IF P_Level > 100.0 THEN P_Level := 100.0; END_IF;]]></Line>
-<Line Number="191"><![CDATA[IF P_Level < 0.0 THEN P_Level := 0.0; END_IF;]]></Line>
-<Line Number="192"><![CDATA[IF (P_SECP_Run >= 20) AND ((P_Level > 0.0) OR ((P_CH_Run >= 20) AND (P_CHWP_Run >= 20))) THEN P_Cool := 1.0; ELSE P_Cool := 0.0; END_IF;]]></Line>
-<Line Number="193"><![CDATA[// each data hall unit carries a share of the heat: losing any one overheats the hall]]></Line>
-<Line Number="194"><![CDATA[P_Air := 0.0;]]></Line>
-<Line Number="195"><![CDATA[IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;]]></Line>
-<Line Number="196"><![CDATA[IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
-<Line Number="197"><![CDATA[IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
-<Line Number="198"><![CDATA[IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;]]></Line>
-<Line Number="199"><![CDATA[IF P_Target > 60.0 THEN P_Target := 60.0; END_IF;]]></Line>
-<Line Number="200"><![CDATA[IF P_Target < 21.0 THEN P_Target := 21.0; END_IF;]]></Line>
-<Line Number="201"><![CDATA[P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;]]></Line>
-<Line Number="202"><![CDATA[// Cooling signals freeze when communication is lost]]></Line>
-<Line Number="203"><![CDATA[IF NOT Sim_COMM_Cooling THEN]]></Line>
-<Line Number="204"><![CDATA[I_COMM_Cooling_Beat := I_COMM_Cooling_Beat + 1;]]></Line>
-<Line Number="205"><![CDATA[I_CHWP_Running := P_CHWP_Run >= 20;]]></Line>
-<Line Number="206"><![CDATA[I_CHWP_Fault := Sim_CHWP_Overload;]]></Line>
-<Line Number="207"><![CDATA[I_CH_Running := P_CH_Run >= 20;]]></Line>
-<Line Number="208"><![CDATA[I_CH_Fault := Sim_CH_Overload;]]></Line>
-<Line Number="209"><![CDATA[I_SECP_Running := P_SECP_Run >= 20;]]></Line>
-<Line Number="210"><![CDATA[I_SECP_Fault := Sim_SECP_Overload;]]></Line>
-<Line Number="211"><![CDATA[I_CDU_Running := P_CDU_Run >= 20;]]></Line>
-<Line Number="212"><![CDATA[I_CDU_Fault := Sim_CDU_Overload;]]></Line>
-<Line Number="213"><![CDATA[I_CAHU_Running := P_CAHU_Run >= 20;]]></Line>
-<Line Number="214"><![CDATA[I_CAHU_Fault := Sim_CAHU_Overload;]]></Line>
-<Line Number="215"><![CDATA[I_FWU_Running := P_FWU_Run >= 20;]]></Line>
-<Line Number="216"><![CDATA[I_FWU_Fault := Sim_FWU_Overload;]]></Line>
-<Line Number="217"><![CDATA[I_AHU_Running := P_AHU_Run >= 20;]]></Line>
-<Line Number="218"><![CDATA[I_AHU_Fault := Sim_AHU_Overload;]]></Line>
-<Line Number="219"><![CDATA[I_TES_Level_Raw := 4.0 + (P_Level - 0.0) / 100.0 * 16.0;]]></Line>
-<Line Number="220"><![CDATA[IF Sim_HALL_SensorA THEN I_HALL_TempA_Raw := 0.0; ELSE I_HALL_TempA_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
-<Line Number="221"><![CDATA[IF Sim_HALL_DriftB THEN I_HALL_TempB_Raw := 4.0 + ((P_Temp + 8.0) - 0.0) / 60.0 * 16.0; ELSE I_HALL_TempB_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
-<Line Number="222"><![CDATA[I_HALL_Load_Raw := 4.0 + (P_HallLoad - 0.0) / 300.0 * 16.0;]]></Line>
-<Line Number="223"><![CDATA[IF Sim_HALL_Humid THEN I_HALL_Rh_Raw := 4.0 + (75.0 - 0.0) / 100.0 * 16.0; ELSE I_HALL_Rh_Raw := 4.0 + (45.0 - 0.0) / 100.0 * 16.0; END_IF;]]></Line>
-<Line Number="224"><![CDATA[I_LDS_Leak := Sim_Leak;]]></Line>
-<Line Number="225"><![CDATA[END_IF;]]></Line>
-<Line Number="226"><![CDATA[END_IF;]]></Line>
+<Line Number="164"><![CDATA[P_MUW_Power := I_SWBM_VoltOk;]]></Line>
+<Line Number="165"><![CDATA[IF O_CHWP_Run AND P_CHWP_Power AND NOT Sim_CHWP_Fail AND NOT Sim_CHWP_Overload THEN]]></Line>
+<Line Number="166"><![CDATA[IF P_CHWP_Run < 20 THEN P_CHWP_Run := P_CHWP_Run + 1; END_IF;]]></Line>
+<Line Number="167"><![CDATA[ELSE P_CHWP_Run := 0; END_IF;]]></Line>
+<Line Number="168"><![CDATA[IF O_CH_Run AND P_CH_Power AND NOT Sim_CH_Fail AND NOT Sim_CH_Overload THEN]]></Line>
+<Line Number="169"><![CDATA[IF P_CH_Run < 20 THEN P_CH_Run := P_CH_Run + 1; END_IF;]]></Line>
+<Line Number="170"><![CDATA[ELSE P_CH_Run := 0; END_IF;]]></Line>
+<Line Number="171"><![CDATA[IF O_SECP_Run AND P_SECP_Power AND NOT Sim_SECP_Fail AND NOT Sim_SECP_Overload THEN]]></Line>
+<Line Number="172"><![CDATA[IF P_SECP_Run < 20 THEN P_SECP_Run := P_SECP_Run + 1; END_IF;]]></Line>
+<Line Number="173"><![CDATA[ELSE P_SECP_Run := 0; END_IF;]]></Line>
+<Line Number="174"><![CDATA[IF O_CDU_Run AND P_CDU_Power AND NOT Sim_CDU_Fail AND NOT Sim_CDU_Overload THEN]]></Line>
+<Line Number="175"><![CDATA[IF P_CDU_Run < 20 THEN P_CDU_Run := P_CDU_Run + 1; END_IF;]]></Line>
+<Line Number="176"><![CDATA[ELSE P_CDU_Run := 0; END_IF;]]></Line>
+<Line Number="177"><![CDATA[IF O_CAHU_Run AND P_CAHU_Power AND NOT Sim_CAHU_Fail AND NOT Sim_CAHU_Overload THEN]]></Line>
+<Line Number="178"><![CDATA[IF P_CAHU_Run < 20 THEN P_CAHU_Run := P_CAHU_Run + 1; END_IF;]]></Line>
+<Line Number="179"><![CDATA[ELSE P_CAHU_Run := 0; END_IF;]]></Line>
+<Line Number="180"><![CDATA[IF O_FWU_Run AND P_FWU_Power AND NOT Sim_FWU_Fail AND NOT Sim_FWU_Overload THEN]]></Line>
+<Line Number="181"><![CDATA[IF P_FWU_Run < 20 THEN P_FWU_Run := P_FWU_Run + 1; END_IF;]]></Line>
+<Line Number="182"><![CDATA[ELSE P_FWU_Run := 0; END_IF;]]></Line>
+<Line Number="183"><![CDATA[IF O_AHU_Run AND P_AHU_Power AND NOT Sim_AHU_Fail AND NOT Sim_AHU_Overload THEN]]></Line>
+<Line Number="184"><![CDATA[IF P_AHU_Run < 20 THEN P_AHU_Run := P_AHU_Run + 1; END_IF;]]></Line>
+<Line Number="185"><![CDATA[ELSE P_AHU_Run := 0; END_IF;]]></Line>
+<Line Number="186"><![CDATA[IF O_MUW_Run AND P_MUW_Power AND NOT Sim_MUW_Fail AND NOT Sim_MUW_Overload THEN]]></Line>
+<Line Number="187"><![CDATA[IF P_MUW_Run < 20 THEN P_MUW_Run := P_MUW_Run + 1; END_IF;]]></Line>
+<Line Number="188"><![CDATA[ELSE P_MUW_Run := 0; END_IF;]]></Line>
+<Line Number="189"><![CDATA[// cooling water and data hall]]></Line>
+<Line Number="190"><![CDATA[IF I_SWBI_VoltOk THEN P_HallLoad := 100.0 * P_Factor; ELSE P_HallLoad := 0.0; END_IF;]]></Line>
+<Line Number="191"><![CDATA[IF (P_CH_Run >= 20) AND (P_CHWP_Run >= 20) THEN P_Spare := 1.2 - P_HallLoad / 100.0; ELSE P_Spare := 0.0 - P_HallLoad / 100.0; END_IF;]]></Line>
+<Line Number="192"><![CDATA[IF (P_SECP_Run >= 20) AND (P_Spare < 0.0) THEN P_Level := P_Level + P_Spare * 20.0 * 0.1 / 60.0;]]></Line>
+<Line Number="193"><![CDATA[ELSIF P_SECP_Run >= 20 THEN P_Level := P_Level + P_Spare * 40.0 * 0.1 / 60.0; END_IF;]]></Line>
+<Line Number="194"><![CDATA[IF P_Level > 100.0 THEN P_Level := 100.0; END_IF;]]></Line>
+<Line Number="195"><![CDATA[IF P_Level < 0.0 THEN P_Level := 0.0; END_IF;]]></Line>
+<Line Number="196"><![CDATA[IF (P_SECP_Run >= 20) AND ((P_Level > 0.0) OR ((P_CH_Run >= 20) AND (P_CHWP_Run >= 20))) THEN P_Cool := 1.0; ELSE P_Cool := 0.0; END_IF;]]></Line>
+<Line Number="197"><![CDATA[// water loop pressure: a leak drains it, the make-up pump refills it a little faster]]></Line>
+<Line Number="198"><![CDATA[IF Sim_Leak THEN P_Press := P_Press - 0.4 * 0.1; END_IF;]]></Line>
+<Line Number="199"><![CDATA[IF P_MUW_Run >= 20 THEN P_Press := P_Press + 0.5 * 0.1; END_IF;]]></Line>
+<Line Number="200"><![CDATA[IF P_Press > 100.0 THEN P_Press := 100.0; END_IF;]]></Line>
+<Line Number="201"><![CDATA[IF P_Press < 0.0 THEN P_Press := 0.0; END_IF;]]></Line>
+<Line Number="202"><![CDATA[// each data hall unit carries a share of the heat: losing any one overheats the hall]]></Line>
+<Line Number="203"><![CDATA[P_Air := 0.0;]]></Line>
+<Line Number="204"><![CDATA[IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;]]></Line>
+<Line Number="205"><![CDATA[IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
+<Line Number="206"><![CDATA[IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
+<Line Number="207"><![CDATA[IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;]]></Line>
+<Line Number="208"><![CDATA[IF P_Target > 60.0 THEN P_Target := 60.0; END_IF;]]></Line>
+<Line Number="209"><![CDATA[IF P_Target < 21.0 THEN P_Target := 21.0; END_IF;]]></Line>
+<Line Number="210"><![CDATA[P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;]]></Line>
+<Line Number="211"><![CDATA[// Cooling signals freeze when communication is lost]]></Line>
+<Line Number="212"><![CDATA[IF NOT Sim_COMM_Cooling THEN]]></Line>
+<Line Number="213"><![CDATA[I_COMM_Cooling_Beat := I_COMM_Cooling_Beat + 1;]]></Line>
+<Line Number="214"><![CDATA[I_CHWP_Running := P_CHWP_Run >= 20;]]></Line>
+<Line Number="215"><![CDATA[I_CHWP_Fault := Sim_CHWP_Overload;]]></Line>
+<Line Number="216"><![CDATA[I_CH_Running := P_CH_Run >= 20;]]></Line>
+<Line Number="217"><![CDATA[I_CH_Fault := Sim_CH_Overload;]]></Line>
+<Line Number="218"><![CDATA[I_SECP_Running := P_SECP_Run >= 20;]]></Line>
+<Line Number="219"><![CDATA[I_SECP_Fault := Sim_SECP_Overload;]]></Line>
+<Line Number="220"><![CDATA[I_CDU_Running := P_CDU_Run >= 20;]]></Line>
+<Line Number="221"><![CDATA[I_CDU_Fault := Sim_CDU_Overload;]]></Line>
+<Line Number="222"><![CDATA[I_CAHU_Running := P_CAHU_Run >= 20;]]></Line>
+<Line Number="223"><![CDATA[I_CAHU_Fault := Sim_CAHU_Overload;]]></Line>
+<Line Number="224"><![CDATA[I_FWU_Running := P_FWU_Run >= 20;]]></Line>
+<Line Number="225"><![CDATA[I_FWU_Fault := Sim_FWU_Overload;]]></Line>
+<Line Number="226"><![CDATA[I_AHU_Running := P_AHU_Run >= 20;]]></Line>
+<Line Number="227"><![CDATA[I_AHU_Fault := Sim_AHU_Overload;]]></Line>
+<Line Number="228"><![CDATA[I_MUW_Running := P_MUW_Run >= 20;]]></Line>
+<Line Number="229"><![CDATA[I_MUW_Fault := Sim_MUW_Overload;]]></Line>
+<Line Number="230"><![CDATA[I_TES_Level_Raw := 4.0 + (P_Level - 0.0) / 100.0 * 16.0;]]></Line>
+<Line Number="231"><![CDATA[I_CHW_Press_Raw := 4.0 + (P_Press - 0.0) / 150.0 * 16.0;]]></Line>
+<Line Number="232"><![CDATA[IF Sim_CHEM_Fail THEN I_CHW_Cond_Raw := 4.0 + (150.0 - 0.0) / 200.0 * 16.0; ELSE I_CHW_Cond_Raw := 4.0 + (40.0 - 0.0) / 200.0 * 16.0; END_IF;]]></Line>
+<Line Number="233"><![CDATA[IF Sim_HALL_SensorA THEN I_HALL_TempA_Raw := 0.0; ELSE I_HALL_TempA_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
+<Line Number="234"><![CDATA[IF Sim_HALL_DriftB THEN I_HALL_TempB_Raw := 4.0 + ((P_Temp + 8.0) - 0.0) / 60.0 * 16.0; ELSE I_HALL_TempB_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
+<Line Number="235"><![CDATA[I_HALL_Load_Raw := 4.0 + (P_HallLoad - 0.0) / 300.0 * 16.0;]]></Line>
+<Line Number="236"><![CDATA[IF Sim_HALL_Humid THEN I_HALL_Rh_Raw := 4.0 + (75.0 - 0.0) / 100.0 * 16.0; ELSE I_HALL_Rh_Raw := 4.0 + (45.0 - 0.0) / 100.0 * 16.0; END_IF;]]></Line>
+<Line Number="237"><![CDATA[I_LDS_Leak := Sim_Leak;]]></Line>
+<Line Number="238"><![CDATA[END_IF;]]></Line>
+<Line Number="239"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
 </Routines>
@@ -3107,562 +3223,606 @@
 <Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_TES_Level.ScaleLo)MOV(100.0,AI_TES_Level.ScaleHi)MOV(100000.0,AI_TES_Level.LimHH)MOV(100000.0,AI_TES_Level.LimH)MOV(25.0,AI_TES_Level.LimL)MOV(1.0,AI_TES_Level.LimLL)MOV(1.0,AI_TES_Level.Deadband);]]></Text>
 </Rung>
 <Rung Number="31" Type="N">
+<Comment><![CDATA[Settings: Chilled water loop pressure, percent of fill pressure]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_CHW_Press.ScaleLo)MOV(150.0,AI_CHW_Press.ScaleHi)MOV(100000.0,AI_CHW_Press.LimHH)MOV(100000.0,AI_CHW_Press.LimH)MOV(70.0,AI_CHW_Press.LimL)MOV(40.0,AI_CHW_Press.LimLL)MOV(1.0,AI_CHW_Press.Deadband);]]></Text>
+</Rung>
+<Rung Number="32" Type="N">
+<Comment><![CDATA[Settings: Chilled water conductivity, percent of limit]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_CHW_Cond.ScaleLo)MOV(200.0,AI_CHW_Cond.ScaleHi)MOV(100000.0,AI_CHW_Cond.LimHH)MOV(100.0,AI_CHW_Cond.LimH)MOV(-100000.0,AI_CHW_Cond.LimL)MOV(-100000.0,AI_CHW_Cond.LimLL)MOV(1.0,AI_CHW_Cond.Deadband);]]></Text>
+</Rung>
+<Rung Number="33" Type="N">
 <Comment><![CDATA[Settings: Data hall temperature sensor A, degrees C]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_HALL_TempA.ScaleLo)MOV(60.0,AI_HALL_TempA.ScaleHi)MOV(100000.0,AI_HALL_TempA.LimHH)MOV(100000.0,AI_HALL_TempA.LimH)MOV(-100000.0,AI_HALL_TempA.LimL)MOV(-100000.0,AI_HALL_TempA.LimLL)MOV(1.0,AI_HALL_TempA.Deadband);]]></Text>
 </Rung>
-<Rung Number="32" Type="N">
+<Rung Number="34" Type="N">
 <Comment><![CDATA[Settings: Data hall temperature sensor B, degrees C]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_HALL_TempB.ScaleLo)MOV(60.0,AI_HALL_TempB.ScaleHi)MOV(100000.0,AI_HALL_TempB.LimHH)MOV(100000.0,AI_HALL_TempB.LimH)MOV(-100000.0,AI_HALL_TempB.LimL)MOV(-100000.0,AI_HALL_TempB.LimLL)MOV(1.0,AI_HALL_TempB.Deadband);]]></Text>
 </Rung>
-<Rung Number="33" Type="N">
+<Rung Number="35" Type="N">
 <Comment><![CDATA[Settings: Data hall cooling demand, percent of design]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_HALL_Load.ScaleLo)MOV(300.0,AI_HALL_Load.ScaleHi)MOV(100000.0,AI_HALL_Load.LimHH)MOV(100000.0,AI_HALL_Load.LimH)MOV(-100000.0,AI_HALL_Load.LimL)MOV(-100000.0,AI_HALL_Load.LimLL)MOV(1.0,AI_HALL_Load.Deadband);]]></Text>
 </Rung>
-<Rung Number="34" Type="N">
+<Rung Number="36" Type="N">
 <Comment><![CDATA[Settings: Data hall relative humidity, percent]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0.0,AI_HALL_Rh.ScaleLo)MOV(100.0,AI_HALL_Rh.ScaleHi)MOV(100000.0,AI_HALL_Rh.LimHH)MOV(60.0,AI_HALL_Rh.LimH)MOV(-100000.0,AI_HALL_Rh.LimL)MOV(-100000.0,AI_HALL_Rh.LimLL)MOV(1.0,AI_HALL_Rh.Deadband);]]></Text>
 </Rung>
-<Rung Number="35" Type="N">
+<Rung Number="37" Type="N">
 <Comment><![CDATA[Settings: Data hall generator sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,GEN_GENI.DelayMs)MOV(5000,GEN_GENI.CrankMs)MOV(5000,GEN_GENI.RestMs)MOV(5000,GEN_GENI.WarmMs)MOV(30000,GEN_GENI.CoolMs)MOV(500,GEN_GENI.LossMs)MOV(3,GEN_GENI.MaxTries);]]></Text>
 </Rung>
-<Rung Number="36" Type="N">
+<Rung Number="38" Type="N">
 <Comment><![CDATA[Settings: Data hall changeover sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,ATS_SWBI.LossMs)MOV(30000,ATS_SWBI.ReturnMs)MOV(5000,ATS_SWBI.StepMs)MOV(60000,ATS_SWBI.WaitMs);]]></Text>
 </Rung>
-<Rung Number="37" Type="N">
+<Rung Number="39" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,GEN_GENM.DelayMs)MOV(5000,GEN_GENM.CrankMs)MOV(5000,GEN_GENM.RestMs)MOV(5000,GEN_GENM.WarmMs)MOV(30000,GEN_GENM.CoolMs)MOV(500,GEN_GENM.LossMs)MOV(3,GEN_GENM.MaxTries);]]></Text>
 </Rung>
-<Rung Number="38" Type="N">
+<Rung Number="40" Type="N">
 <Comment><![CDATA[Settings: Cooling plant changeover sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,ATS_SWBM.LossMs)MOV(30000,ATS_SWBM.ReturnMs)MOV(5000,ATS_SWBM.StepMs)MOV(60000,ATS_SWBM.WaitMs);]]></Text>
 </Rung>
-<Rung Number="39" Type="N">
+<Rung Number="41" Type="N">
 <Comment><![CDATA[Settings: Building services generator sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,GEN_GENB.DelayMs)MOV(5000,GEN_GENB.CrankMs)MOV(5000,GEN_GENB.RestMs)MOV(5000,GEN_GENB.WarmMs)MOV(30000,GEN_GENB.CoolMs)MOV(500,GEN_GENB.LossMs)MOV(3,GEN_GENB.MaxTries);]]></Text>
 </Rung>
-<Rung Number="40" Type="N">
+<Rung Number="42" Type="N">
 <Comment><![CDATA[Settings: Building services changeover sequence]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,ATS_SWBB.LossMs)MOV(30000,ATS_SWBB.ReturnMs)MOV(5000,ATS_SWBB.StepMs)MOV(60000,ATS_SWBB.WaitMs);]]></Text>
 </Rung>
-<Rung Number="41" Type="N">
+<Rung Number="43" Type="N">
 <Comment><![CDATA[Settings: Primary pumps]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_CHWP.ProveMs)MOV(500,MTR_CHWP.LossMs)MOV(10000,MTR_CHWP.RestartMs);]]></Text>
 </Rung>
-<Rung Number="42" Type="N">
+<Rung Number="44" Type="N">
 <Comment><![CDATA[Settings: Chillers]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_CH.ProveMs)MOV(500,MTR_CH.LossMs)MOV(60000,MTR_CH.RestartMs);]]></Text>
 </Rung>
-<Rung Number="43" Type="N">
+<Rung Number="45" Type="N">
 <Comment><![CDATA[Settings: Secondary pumps]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_SECP.ProveMs)MOV(500,MTR_SECP.LossMs)MOV(10000,MTR_SECP.RestartMs);]]></Text>
 </Rung>
-<Rung Number="44" Type="N">
+<Rung Number="46" Type="N">
 <Comment><![CDATA[Settings: Coolant distribution unit]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_CDU.ProveMs)MOV(500,MTR_CDU.LossMs)MOV(10000,MTR_CDU.RestartMs);]]></Text>
 </Rung>
-<Rung Number="45" Type="N">
+<Rung Number="47" Type="N">
 <Comment><![CDATA[Settings: Room air handler]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_CAHU.ProveMs)MOV(500,MTR_CAHU.LossMs)MOV(10000,MTR_CAHU.RestartMs);]]></Text>
 </Rung>
-<Rung Number="46" Type="N">
+<Rung Number="48" Type="N">
 <Comment><![CDATA[Settings: Fan wall]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_FWU.ProveMs)MOV(500,MTR_FWU.LossMs)MOV(10000,MTR_FWU.RestartMs);]]></Text>
 </Rung>
-<Rung Number="47" Type="N">
+<Rung Number="49" Type="N">
 <Comment><![CDATA[Settings: Electrical room air handler]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_AHU.ProveMs)MOV(500,MTR_AHU.LossMs)MOV(10000,MTR_AHU.RestartMs);]]></Text>
 </Rung>
-<Rung Number="48" Type="N">
+<Rung Number="50" Type="N">
+<Comment><![CDATA[Settings: Make-up water pump]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(5000,MTR_MUW.ProveMs)MOV(500,MTR_MUW.LossMs)MOV(10000,MTR_MUW.RestartMs);]]></Text>
+</Rung>
+<Rung Number="51" Type="N">
 <Comment><![CDATA[Settings: Power relay gateway communication check]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,WD_Power.TimeoutMs);]]></Text>
 </Rung>
-<Rung Number="49" Type="N">
+<Rung Number="52" Type="N">
 <Comment><![CDATA[Settings: Cooling controller gateway communication check]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,WD_Cooling.TimeoutMs);]]></Text>
 </Rung>
-<Rung Number="50" Type="N">
+<Rung Number="53" Type="N">
 <Comment><![CDATA[Settings: UPS gateway communication check]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(3000,WD_UPS.TimeoutMs);]]></Text>
 </Rung>
-<Rung Number="51" Type="N">
+<Rung Number="54" Type="N">
 <Comment><![CDATA[Settings: Power relay gateway communication lost]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_COMM_Power_Lost.DelayMs);]]></Text>
 </Rung>
-<Rung Number="52" Type="N">
+<Rung Number="55" Type="N">
 <Comment><![CDATA[Settings: Cooling controller gateway communication lost]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_COMM_Cooling_Lost.DelayMs);]]></Text>
 </Rung>
-<Rung Number="53" Type="N">
+<Rung Number="56" Type="N">
 <Comment><![CDATA[Settings: UPS gateway communication lost]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_COMM_UPS_Lost.DelayMs);]]></Text>
 </Rung>
-<Rung Number="54" Type="N">
+<Rung Number="57" Type="N">
 <Comment><![CDATA[Settings: Utility A lost]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_UA_Lost.DelayMs);]]></Text>
 </Rung>
-<Rung Number="55" Type="N">
+<Rung Number="58" Type="N">
 <Comment><![CDATA[Settings: Utility B lost]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_UB_Lost.DelayMs);]]></Text>
 </Rung>
-<Rung Number="56" Type="N">
+<Rung Number="59" Type="N">
 <Comment><![CDATA[Settings: Battery UPS output breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_UPSTXU_UPSOUT_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="57" Type="N">
+<Rung Number="60" Type="N">
 <Comment><![CDATA[Settings: Battery UPS output breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_UPSTXU_UPSOUT_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="58" Type="N">
+<Rung Number="61" Type="N">
 <Comment><![CDATA[Settings: Battery UPS bypass breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_UPSIN_UPSOUT_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="59" Type="N">
+<Rung Number="62" Type="N">
 <Comment><![CDATA[Settings: Battery UPS bypass breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_UPSIN_UPSOUT_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="60" Type="N">
+<Rung Number="63" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_RMUI_TXI_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="61" Type="N">
+<Rung Number="64" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_RMUI_TXI_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="62" Type="N">
+<Rung Number="65" Type="N">
 <Comment><![CDATA[Settings: Data hall incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_TXI_SWBI_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="63" Type="N">
+<Rung Number="66" Type="N">
 <Comment><![CDATA[Settings: Data hall incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_TXI_SWBI_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="64" Type="N">
+<Rung Number="67" Type="N">
 <Comment><![CDATA[Settings: Data hall generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENI_SWBI_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="65" Type="N">
+<Rung Number="68" Type="N">
 <Comment><![CDATA[Settings: Data hall generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_GENI_SWBI_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="66" Type="N">
+<Rung Number="69" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_RMUM_TXM_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="67" Type="N">
+<Rung Number="70" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_RMUM_TXM_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="68" Type="N">
+<Rung Number="71" Type="N">
 <Comment><![CDATA[Settings: Cooling plant incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_TXM_SWBM_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="69" Type="N">
+<Rung Number="72" Type="N">
 <Comment><![CDATA[Settings: Cooling plant incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_TXM_SWBM_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="70" Type="N">
+<Rung Number="73" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENM_SWBM_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="71" Type="N">
+<Rung Number="74" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_GENM_SWBM_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="72" Type="N">
+<Rung Number="75" Type="N">
 <Comment><![CDATA[Settings: Building services transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_RMUB_TXB_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="73" Type="N">
+<Rung Number="76" Type="N">
 <Comment><![CDATA[Settings: Building services transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_RMUB_TXB_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="74" Type="N">
+<Rung Number="77" Type="N">
 <Comment><![CDATA[Settings: Building services incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_TXB_SWBB_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="75" Type="N">
+<Rung Number="78" Type="N">
 <Comment><![CDATA[Settings: Building services incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_TXB_SWBB_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="76" Type="N">
+<Rung Number="79" Type="N">
 <Comment><![CDATA[Settings: Building services generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENB_SWBB_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="77" Type="N">
+<Rung Number="80" Type="N">
 <Comment><![CDATA[Settings: Building services generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_GENB_SWBB_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="78" Type="N">
+<Rung Number="81" Type="N">
 <Comment><![CDATA[Settings: Chiller feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_SWBM_CH_Trip.DelayMs);]]></Text>
 </Rung>
-<Rung Number="79" Type="N">
+<Rung Number="82" Type="N">
 <Comment><![CDATA[Settings: Chiller feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_SWBM_CH_Fail.DelayMs);]]></Text>
 </Rung>
-<Rung Number="80" Type="N">
+<Rung Number="83" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer overload]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXI_Overload.DelayMs);]]></Text>
 </Rung>
-<Rung Number="81" Type="N">
+<Rung Number="84" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer overload]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXM_Overload.DelayMs);]]></Text>
 </Rung>
-<Rung Number="82" Type="N">
+<Rung Number="85" Type="N">
 <Comment><![CDATA[Settings: Building services transformer overload]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXB_Overload.DelayMs);]]></Text>
 </Rung>
-<Rung Number="83" Type="N">
+<Rung Number="86" Type="N">
 <Comment><![CDATA[Settings: Leak detected in the data hall]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_LDS_Leak.DelayMs);]]></Text>
 </Rung>
-<Rung Number="84" Type="N">
+<Rung Number="87" Type="N">
 <Comment><![CDATA[Settings: Data hall generator emergency stop]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENI_EStop.DelayMs);]]></Text>
 </Rung>
-<Rung Number="85" Type="N">
+<Rung Number="88" Type="N">
 <Comment><![CDATA[Settings: Data hall generator failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENI_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="86" Type="N">
+<Rung Number="89" Type="N">
 <Comment><![CDATA[Settings: Data hall generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENI_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="87" Type="N">
+<Rung Number="90" Type="N">
 <Comment><![CDATA[Settings: Data hall generator out of service]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENI_Inhibit.DelayMs);]]></Text>
 </Rung>
-<Rung Number="88" Type="N">
+<Rung Number="91" Type="N">
 <Comment><![CDATA[Settings: Data hall generator fuel low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_GENI_LowFuel.DelayMs);]]></Text>
 </Rung>
-<Rung Number="89" Type="N">
+<Rung Number="92" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator emergency stop]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENM_EStop.DelayMs);]]></Text>
 </Rung>
-<Rung Number="90" Type="N">
+<Rung Number="93" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENM_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="91" Type="N">
+<Rung Number="94" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENM_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="92" Type="N">
+<Rung Number="95" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator out of service]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENM_Inhibit.DelayMs);]]></Text>
 </Rung>
-<Rung Number="93" Type="N">
+<Rung Number="96" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator fuel low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_GENM_LowFuel.DelayMs);]]></Text>
 </Rung>
-<Rung Number="94" Type="N">
+<Rung Number="97" Type="N">
 <Comment><![CDATA[Settings: Building services generator emergency stop]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENB_EStop.DelayMs);]]></Text>
 </Rung>
-<Rung Number="95" Type="N">
+<Rung Number="98" Type="N">
 <Comment><![CDATA[Settings: Building services generator failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENB_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="96" Type="N">
+<Rung Number="99" Type="N">
 <Comment><![CDATA[Settings: Building services generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_GENB_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="97" Type="N">
+<Rung Number="100" Type="N">
 <Comment><![CDATA[Settings: Building services generator out of service]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(500,AL_GENB_Inhibit.DelayMs);]]></Text>
 </Rung>
-<Rung Number="98" Type="N">
+<Rung Number="101" Type="N">
 <Comment><![CDATA[Settings: Building services generator fuel low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_GENB_LowFuel.DelayMs);]]></Text>
 </Rung>
-<Rung Number="99" Type="N">
+<Rung Number="102" Type="N">
 <Comment><![CDATA[Settings: Primary pumps fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_CHWP_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="100" Type="N">
+<Rung Number="103" Type="N">
 <Comment><![CDATA[Settings: Primary pumps failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CHWP_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="101" Type="N">
+<Rung Number="104" Type="N">
 <Comment><![CDATA[Settings: Primary pumps stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CHWP_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="102" Type="N">
+<Rung Number="105" Type="N">
 <Comment><![CDATA[Settings: Chillers fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_CH_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="103" Type="N">
+<Rung Number="106" Type="N">
 <Comment><![CDATA[Settings: Chillers failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CH_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="104" Type="N">
+<Rung Number="107" Type="N">
 <Comment><![CDATA[Settings: Chillers stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CH_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="105" Type="N">
+<Rung Number="108" Type="N">
 <Comment><![CDATA[Settings: Secondary pumps fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_SECP_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="106" Type="N">
+<Rung Number="109" Type="N">
 <Comment><![CDATA[Settings: Secondary pumps failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_SECP_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="107" Type="N">
+<Rung Number="110" Type="N">
 <Comment><![CDATA[Settings: Secondary pumps stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_SECP_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="108" Type="N">
+<Rung Number="111" Type="N">
 <Comment><![CDATA[Settings: Coolant distribution unit fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_CDU_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="109" Type="N">
+<Rung Number="112" Type="N">
 <Comment><![CDATA[Settings: Coolant distribution unit failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CDU_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="110" Type="N">
+<Rung Number="113" Type="N">
 <Comment><![CDATA[Settings: Coolant distribution unit stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CDU_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="111" Type="N">
+<Rung Number="114" Type="N">
 <Comment><![CDATA[Settings: Room air handler fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_CAHU_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="112" Type="N">
+<Rung Number="115" Type="N">
 <Comment><![CDATA[Settings: Room air handler failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CAHU_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="113" Type="N">
+<Rung Number="116" Type="N">
 <Comment><![CDATA[Settings: Room air handler stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_CAHU_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="114" Type="N">
+<Rung Number="117" Type="N">
 <Comment><![CDATA[Settings: Fan wall fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_FWU_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="115" Type="N">
+<Rung Number="118" Type="N">
 <Comment><![CDATA[Settings: Fan wall failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_FWU_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="116" Type="N">
+<Rung Number="119" Type="N">
 <Comment><![CDATA[Settings: Fan wall stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_FWU_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="117" Type="N">
+<Rung Number="120" Type="N">
 <Comment><![CDATA[Settings: Electrical room air handler fault contact]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_AHU_Fault.DelayMs);]]></Text>
 </Rung>
-<Rung Number="118" Type="N">
+<Rung Number="121" Type="N">
 <Comment><![CDATA[Settings: Electrical room air handler failed to start]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_AHU_FailStart.DelayMs);]]></Text>
 </Rung>
-<Rung Number="119" Type="N">
+<Rung Number="122" Type="N">
 <Comment><![CDATA[Settings: Electrical room air handler stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_AHU_FailRun.DelayMs);]]></Text>
 </Rung>
-<Rung Number="120" Type="N">
+<Rung Number="123" Type="N">
+<Comment><![CDATA[Settings: Make-up water pump fault contact]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_MUW_Fault.DelayMs);]]></Text>
+</Rung>
+<Rung Number="124" Type="N">
+<Comment><![CDATA[Settings: Make-up water pump failed to start]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_MUW_FailStart.DelayMs);]]></Text>
+</Rung>
+<Rung Number="125" Type="N">
+<Comment><![CDATA[Settings: Make-up water pump stopped unexpectedly]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_MUW_FailRun.DelayMs);]]></Text>
+</Rung>
+<Rung Number="126" Type="N">
 <Comment><![CDATA[Settings: Utility voltage, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UA_Volt_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="121" Type="N">
+<Rung Number="127" Type="N">
 <Comment><![CDATA[Settings: Utility voltage, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UB_Volt_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="122" Type="N">
+<Rung Number="128" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer load, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXI_Load_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="123" Type="N">
+<Rung Number="129" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer winding temperature, degrees C: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXI_Wind_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="124" Type="N">
+<Rung Number="130" Type="N">
 <Comment><![CDATA[Settings: Data hall generator fuel, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_GENI_Fuel_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="125" Type="N">
+<Rung Number="131" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer load, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXM_Load_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="126" Type="N">
+<Rung Number="132" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer winding temperature, degrees C: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXM_Wind_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="127" Type="N">
+<Rung Number="133" Type="N">
 <Comment><![CDATA[Settings: Cooling plant generator fuel, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_GENM_Fuel_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="128" Type="N">
+<Rung Number="134" Type="N">
 <Comment><![CDATA[Settings: Building services transformer load, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXB_Load_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="129" Type="N">
+<Rung Number="135" Type="N">
 <Comment><![CDATA[Settings: Building services transformer winding temperature, degrees C: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TXB_Wind_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="130" Type="N">
+<Rung Number="136" Type="N">
 <Comment><![CDATA[Settings: Building services generator fuel, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_GENB_Fuel_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="131" Type="N">
+<Rung Number="137" Type="N">
 <Comment><![CDATA[Settings: Main battery charge, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_BATT_Soc_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="132" Type="N">
+<Rung Number="138" Type="N">
 <Comment><![CDATA[Settings: Cooling UPS charge, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSM_Soc_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="133" Type="N">
+<Rung Number="139" Type="N">
 <Comment><![CDATA[Settings: Services UPS charge, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSS_Soc_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="134" Type="N">
+<Rung Number="140" Type="N">
 <Comment><![CDATA[Settings: Thermal storage charge, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TES_Level_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="135" Type="N">
+<Rung Number="141" Type="N">
+<Comment><![CDATA[Settings: Chilled water loop pressure, percent of fill pressure: sensor failed]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_CHW_Press_Sensor.DelayMs);]]></Text>
+</Rung>
+<Rung Number="142" Type="N">
+<Comment><![CDATA[Settings: Chilled water conductivity, percent of limit: sensor failed]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_CHW_Cond_Sensor.DelayMs);]]></Text>
+</Rung>
+<Rung Number="143" Type="N">
 <Comment><![CDATA[Settings: Data hall temperature sensor A, degrees C: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_HALL_TempA_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="136" Type="N">
+<Rung Number="144" Type="N">
 <Comment><![CDATA[Settings: Data hall temperature sensor B, degrees C: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_HALL_TempB_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="137" Type="N">
+<Rung Number="145" Type="N">
 <Comment><![CDATA[Settings: Data hall cooling demand, percent of design: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_HALL_Load_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="138" Type="N">
+<Rung Number="146" Type="N">
 <Comment><![CDATA[Settings: Data hall relative humidity, percent: sensor failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_HALL_Rh_Sensor.DelayMs);]]></Text>
 </Rung>
-<Rung Number="139" Type="N">
+<Rung Number="147" Type="N">
 <Comment><![CDATA[Settings: Data hall sensors disagree]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_HALL_TempDiff.DelayMs);]]></Text>
 </Rung>
-<Rung Number="140" Type="N">
+<Rung Number="148" Type="N">
 <Comment><![CDATA[Settings: Data hall humidity above 60 percent]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_HALL_RhHigh.DelayMs);]]></Text>
 </Rung>
-<Rung Number="141" Type="N">
+<Rung Number="149" Type="N">
+<Comment><![CDATA[Settings: Chilled water quality outside limits]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_CHEM_Quality.DelayMs);]]></Text>
+</Rung>
+<Rung Number="150" Type="N">
 <Comment><![CDATA[Settings: Data hall transformer winding hot]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXI_WindingHigh.DelayMs);]]></Text>
 </Rung>
-<Rung Number="142" Type="N">
+<Rung Number="151" Type="N">
 <Comment><![CDATA[Settings: Data hall switchboard has no voltage]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_SWBI_Dead.DelayMs);]]></Text>
 </Rung>
-<Rung Number="143" Type="N">
+<Rung Number="152" Type="N">
 <Comment><![CDATA[Settings: Data hall changeover failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_SWBI_Transfer.DelayMs);]]></Text>
 </Rung>
-<Rung Number="144" Type="N">
+<Rung Number="153" Type="N">
 <Comment><![CDATA[Settings: Data hall utility and generator breakers closed together]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_SWBI_Interlock.DelayMs);]]></Text>
 </Rung>
-<Rung Number="145" Type="N">
+<Rung Number="154" Type="N">
 <Comment><![CDATA[Settings: Cooling plant transformer winding hot]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXM_WindingHigh.DelayMs);]]></Text>
 </Rung>
-<Rung Number="146" Type="N">
+<Rung Number="155" Type="N">
 <Comment><![CDATA[Settings: Cooling plant switchboard has no voltage]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_SWBM_Dead.DelayMs);]]></Text>
 </Rung>
-<Rung Number="147" Type="N">
+<Rung Number="156" Type="N">
 <Comment><![CDATA[Settings: Cooling plant changeover failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_SWBM_Transfer.DelayMs);]]></Text>
 </Rung>
-<Rung Number="148" Type="N">
+<Rung Number="157" Type="N">
 <Comment><![CDATA[Settings: Cooling plant utility and generator breakers closed together]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_SWBM_Interlock.DelayMs);]]></Text>
 </Rung>
-<Rung Number="149" Type="N">
+<Rung Number="158" Type="N">
 <Comment><![CDATA[Settings: Building services transformer winding hot]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_TXB_WindingHigh.DelayMs);]]></Text>
 </Rung>
-<Rung Number="150" Type="N">
+<Rung Number="159" Type="N">
 <Comment><![CDATA[Settings: Building services switchboard has no voltage]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(2000,AL_SWBB_Dead.DelayMs);]]></Text>
 </Rung>
-<Rung Number="151" Type="N">
+<Rung Number="160" Type="N">
 <Comment><![CDATA[Settings: Building services changeover failed]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(0,AL_SWBB_Transfer.DelayMs);]]></Text>
 </Rung>
-<Rung Number="152" Type="N">
+<Rung Number="161" Type="N">
 <Comment><![CDATA[Settings: Building services utility and generator breakers closed together]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(100,AL_SWBB_Interlock.DelayMs);]]></Text>
 </Rung>
-<Rung Number="153" Type="N">
+<Rung Number="162" Type="N">
 <Comment><![CDATA[Settings: Main battery on battery]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_BATT_OnBattery.DelayMs);]]></Text>
 </Rung>
-<Rung Number="154" Type="N">
+<Rung Number="163" Type="N">
 <Comment><![CDATA[Settings: Main battery charge low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_BATT_Low.DelayMs);]]></Text>
 </Rung>
-<Rung Number="155" Type="N">
+<Rung Number="164" Type="N">
 <Comment><![CDATA[Settings: Cooling UPS on battery]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSM_OnBattery.DelayMs);]]></Text>
 </Rung>
-<Rung Number="156" Type="N">
+<Rung Number="165" Type="N">
 <Comment><![CDATA[Settings: Cooling UPS charge low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSM_Low.DelayMs);]]></Text>
 </Rung>
-<Rung Number="157" Type="N">
+<Rung Number="166" Type="N">
 <Comment><![CDATA[Settings: Services UPS on battery]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSS_OnBattery.DelayMs);]]></Text>
 </Rung>
-<Rung Number="158" Type="N">
+<Rung Number="167" Type="N">
 <Comment><![CDATA[Settings: Services UPS charge low]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_UPSS_Low.DelayMs);]]></Text>
 </Rung>
-<Rung Number="159" Type="N">
+<Rung Number="168" Type="N">
 <Comment><![CDATA[Settings: Primary pumps not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_CHWP_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="160" Type="N">
+<Rung Number="169" Type="N">
 <Comment><![CDATA[Settings: Chillers not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_CH_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="161" Type="N">
+<Rung Number="170" Type="N">
 <Comment><![CDATA[Settings: Secondary pumps not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_SECP_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="162" Type="N">
+<Rung Number="171" Type="N">
 <Comment><![CDATA[Settings: Coolant distribution unit not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_CDU_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="163" Type="N">
+<Rung Number="172" Type="N">
 <Comment><![CDATA[Settings: Room air handler not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_CAHU_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="164" Type="N">
+<Rung Number="173" Type="N">
 <Comment><![CDATA[Settings: Fan wall not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_FWU_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="165" Type="N">
+<Rung Number="174" Type="N">
 <Comment><![CDATA[Settings: Electrical room air handler not running]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_AHU_Stopped.DelayMs);]]></Text>
 </Rung>
-<Rung Number="166" Type="N">
+<Rung Number="175" Type="N">
+<Comment><![CDATA[Settings: Chilled water loop pressure low]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_CHW_PressLow.DelayMs);]]></Text>
+</Rung>
+<Rung Number="176" Type="N">
+<Comment><![CDATA[Settings: Make-up water pump running for a long time]]></Comment>
+<Text><![CDATA[XIO(SYS_Configured)MOV(60000,AL_MUW_LongRun.DelayMs);]]></Text>
+</Rung>
+<Rung Number="177" Type="N">
 <Comment><![CDATA[Settings: Thermal storage discharging]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_TES_Discharging.DelayMs);]]></Text>
 </Rung>
-<Rung Number="167" Type="N">
+<Rung Number="178" Type="N">
 <Comment><![CDATA[Settings: Thermal storage used up]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(1000,AL_TES_Empty.DelayMs);]]></Text>
 </Rung>
-<Rung Number="168" Type="N">
+<Rung Number="179" Type="N">
 <Comment><![CDATA[Settings: Data hall above 27 degrees C]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_HALL_TempHigh.DelayMs);]]></Text>
 </Rung>
-<Rung Number="169" Type="N">
+<Rung Number="180" Type="N">
 <Comment><![CDATA[Settings: Data hall above 32 degrees C]]></Comment>
 <Text><![CDATA[XIO(SYS_Configured)MOV(5000,AL_HALL_TempCrit.DelayMs);]]></Text>
 </Rung>
-<Rung Number="170" Type="N">
+<Rung Number="181" Type="N">
 <Comment><![CDATA[Settings are written]]></Comment>
 <Text><![CDATA[OTL(SYS_Configured);]]></Text>
 </Rung>
@@ -3731,54 +3891,62 @@
 <Text><![CDATA[A_Analog(AI_TES_Level,I_TES_Level_Raw,TES_LevelPct);]]></Text>
 </Rung>
 <Rung Number="15" Type="N">
+<Comment><![CDATA[Chilled water loop pressure, percent of fill pressure]]></Comment>
+<Text><![CDATA[A_Analog(AI_CHW_Press,I_CHW_Press_Raw,CHW_PressPct);]]></Text>
+</Rung>
+<Rung Number="16" Type="N">
+<Comment><![CDATA[Chilled water conductivity, percent of limit]]></Comment>
+<Text><![CDATA[A_Analog(AI_CHW_Cond,I_CHW_Cond_Raw,CHW_CondPct);]]></Text>
+</Rung>
+<Rung Number="17" Type="N">
 <Comment><![CDATA[Data hall temperature sensor A, degrees C]]></Comment>
 <Text><![CDATA[A_Analog(AI_HALL_TempA,I_HALL_TempA_Raw,HALL_TempA_C);]]></Text>
 </Rung>
-<Rung Number="16" Type="N">
+<Rung Number="18" Type="N">
 <Comment><![CDATA[Data hall temperature sensor B, degrees C]]></Comment>
 <Text><![CDATA[A_Analog(AI_HALL_TempB,I_HALL_TempB_Raw,HALL_TempB_C);]]></Text>
 </Rung>
-<Rung Number="17" Type="N">
+<Rung Number="19" Type="N">
 <Comment><![CDATA[Data hall cooling demand, percent of design]]></Comment>
 <Text><![CDATA[A_Analog(AI_HALL_Load,I_HALL_Load_Raw,HALL_LoadPct);]]></Text>
 </Rung>
-<Rung Number="18" Type="N">
+<Rung Number="20" Type="N">
 <Comment><![CDATA[Data hall relative humidity, percent]]></Comment>
 <Text><![CDATA[A_Analog(AI_HALL_Rh,I_HALL_Rh_Raw,HALL_RhPct);]]></Text>
 </Rung>
-<Rung Number="19" Type="N">
+<Rung Number="21" Type="N">
 <Comment><![CDATA[Power relay gateway]]></Comment>
 <Text><![CDATA[A_Watchdog(WD_Power,I_COMM_Power_Beat);]]></Text>
 </Rung>
-<Rung Number="20" Type="N">
+<Rung Number="22" Type="N">
 <Comment><![CDATA[Cooling controller gateway]]></Comment>
 <Text><![CDATA[A_Watchdog(WD_Cooling,I_COMM_Cooling_Beat);]]></Text>
 </Rung>
-<Rung Number="21" Type="N">
+<Rung Number="23" Type="N">
 <Comment><![CDATA[UPS gateway]]></Comment>
 <Text><![CDATA[A_Watchdog(WD_UPS,I_COMM_UPS_Beat);]]></Text>
 </Rung>
-<Rung Number="22" Type="N">
+<Rung Number="24" Type="N">
 <Comment><![CDATA[UA healthy: voltage in limits and sensor good]]></Comment>
 <Text><![CDATA[XIO(AI_UA_Volt.AlmL)XIO(AI_UA_Volt.AlmH)XIO(AI_UA_Volt.SensorBad)OTE(UA_Ok);]]></Text>
 </Rung>
-<Rung Number="23" Type="N">
+<Rung Number="25" Type="N">
 <Comment><![CDATA[UB healthy: voltage in limits and sensor good]]></Comment>
 <Text><![CDATA[XIO(AI_UB_Volt.AlmL)XIO(AI_UB_Volt.AlmH)XIO(AI_UB_Volt.SensorBad)OTE(UB_Ok);]]></Text>
 </Rung>
-<Rung Number="24" Type="N">
+<Rung Number="26" Type="N">
 <Comment><![CDATA[Battery UPS input available]]></Comment>
 <Text><![CDATA[[XIC(UA_Ok),XIC(UB_Ok)]OTE(UPSIN_Ok);]]></Text>
 </Rung>
-<Rung Number="25" Type="N">
+<Rung Number="27" Type="N">
 <Comment><![CDATA[Data hall utility supply reaches the transformer]]></Comment>
 <Text><![CDATA[XIC(UPSIN_Ok)[XIC(BKR_UPSTXU_UPSOUT.IsClosed),XIC(BKR_UPSIN_UPSOUT.IsClosed)]XIC(BKR_RMUI_TXI.IsClosed)OTE(TXI_GridOk);]]></Text>
 </Rung>
-<Rung Number="26" Type="N">
+<Rung Number="28" Type="N">
 <Comment><![CDATA[Cooling plant utility supply reaches the transformer]]></Comment>
 <Text><![CDATA[XIC(UPSIN_Ok)[XIC(BKR_UPSTXU_UPSOUT.IsClosed),XIC(BKR_UPSIN_UPSOUT.IsClosed)]XIC(BKR_RMUM_TXM.IsClosed)OTE(TXM_GridOk);]]></Text>
 </Rung>
-<Rung Number="27" Type="N">
+<Rung Number="29" Type="N">
 <Comment><![CDATA[Building services utility supply reaches the transformer]]></Comment>
 <Text><![CDATA[XIC(UPSIN_Ok)[XIC(BKR_UPSTXU_UPSOUT.IsClosed),XIC(BKR_UPSIN_UPSOUT.IsClosed)]XIC(BKR_RMUB_TXB.IsClosed)OTE(TXB_GridOk);]]></Text>
 </Rung>
@@ -4003,8 +4171,8 @@
 <Routine Name="Cooling" Type="RLL">
 <RLLContent>
 <Rung Number="0" Type="N">
-<Comment><![CDATA[Primary pumps need the cooling switchboard and a usable chiller: without one, they would push warm water past the storage tank. Stopped pumps also wait out the chiller restart delay]]></Comment>
-<Text><![CDATA[XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIO(MTR_CH.Faulted)[XIC(MTR_CHWP.RunOut),XIO(MTR_CH.Waiting)]OTE(Perm_CHWP);]]></Text>
+<Comment><![CDATA[Primary pumps need the cooling switchboard and a usable chiller: without one, they would push warm water past the storage tank. Stopped pumps also wait out the chiller restart delay. Very low loop pressure stops them, so they never run dry]]></Comment>
+<Text><![CDATA[XIO(AI_CHW_Press.AlmLL)XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIO(MTR_CH.Faulted)[XIC(MTR_CHWP.RunOut),XIO(MTR_CH.Waiting)]OTE(Perm_CHWP);]]></Text>
 </Rung>
 <Rung Number="1" Type="N">
 <Comment><![CDATA[CHWP control]]></Comment>
@@ -4023,58 +4191,70 @@
 <Text><![CDATA[A_Motor(MTR_CH,Perm_CH,Perm_CH,I_CH_Running,I_CH_Fault,Op_Reset,O_CH_Run);]]></Text>
 </Rung>
 <Rung Number="5" Type="N">
-<Comment><![CDATA[Secondary pumps are fed by the cooling UPS]]></Comment>
-<Text><![CDATA[XIC(I_UPSM_OutputOk)OTE(Perm_SECP);]]></Text>
+<Comment><![CDATA[Secondary pumps are fed by the cooling UPS, and never run dry]]></Comment>
+<Text><![CDATA[XIC(I_UPSM_OutputOk)XIO(AI_CHW_Press.AlmLL)OTE(Perm_SECP);]]></Text>
 </Rung>
 <Rung Number="6" Type="N">
 <Comment><![CDATA[SECP control]]></Comment>
 <Text><![CDATA[A_Motor(MTR_SECP,Perm_SECP,Perm_SECP,I_SECP_Running,I_SECP_Fault,Op_Reset,O_SECP_Run);]]></Text>
 </Rung>
 <Rung Number="7" Type="N">
+<Comment><![CDATA[Top up the water loop: start below 90 percent pressure, stop at 99. A broken sensor never starts it]]></Comment>
+<Text><![CDATA[[LES(CHW_PressPct,90.0),XIC(MUW_Call)LES(CHW_PressPct,99.0)]XIO(AI_CHW_Press.SensorBad)OTE(MUW_Call);]]></Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment><![CDATA[The make-up pump needs the cooling switchboard]]></Comment>
+<Text><![CDATA[XIC(I_SWBM_VoltOk)OTE(Perm_MUW);]]></Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment><![CDATA[MUW control]]></Comment>
+<Text><![CDATA[A_Motor(MTR_MUW,MUW_Call,Perm_MUW,I_MUW_Running,I_MUW_Fault,Op_Reset,O_MUW_Run);]]></Text>
+</Rung>
+<Rung Number="10" Type="N">
 <Comment><![CDATA[The data hall units have no modelled power supply, so they are always permitted]]></Comment>
 <Text><![CDATA[OTE(Perm_CDU)OTE(Perm_CAHU)OTE(Perm_FWU);]]></Text>
 </Rung>
-<Rung Number="8" Type="N">
+<Rung Number="11" Type="N">
 <Comment><![CDATA[CDU control]]></Comment>
 <Text><![CDATA[A_Motor(MTR_CDU,Perm_CDU,Perm_CDU,I_CDU_Running,I_CDU_Fault,Op_Reset,O_CDU_Run);]]></Text>
 </Rung>
-<Rung Number="9" Type="N">
+<Rung Number="12" Type="N">
 <Comment><![CDATA[CAHU control]]></Comment>
 <Text><![CDATA[A_Motor(MTR_CAHU,Perm_CAHU,Perm_CAHU,I_CAHU_Running,I_CAHU_Fault,Op_Reset,O_CAHU_Run);]]></Text>
 </Rung>
-<Rung Number="10" Type="N">
+<Rung Number="13" Type="N">
 <Comment><![CDATA[FWU control]]></Comment>
 <Text><![CDATA[A_Motor(MTR_FWU,Perm_FWU,Perm_FWU,I_FWU_Running,I_FWU_Fault,Op_Reset,O_FWU_Run);]]></Text>
 </Rung>
-<Rung Number="11" Type="N">
+<Rung Number="14" Type="N">
 <Comment><![CDATA[The electrical room air handler needs the cooling switchboard]]></Comment>
 <Text><![CDATA[XIC(I_SWBM_VoltOk)OTE(Perm_AHU);]]></Text>
 </Rung>
-<Rung Number="12" Type="N">
+<Rung Number="15" Type="N">
 <Comment><![CDATA[AHU control]]></Comment>
 <Text><![CDATA[A_Motor(MTR_AHU,Perm_AHU,Perm_AHU,I_AHU_Running,I_AHU_Fault,Op_Reset,O_AHU_Run);]]></Text>
 </Rung>
-<Rung Number="13" Type="N">
+<Rung Number="16" Type="N">
 <Comment><![CDATA[Short of cooling]]></Comment>
 <Text><![CDATA[[XIO(MTR_CH.Running),XIO(MTR_CHWP.Running),GRT(HALL_LoadPct,120.0)]OTE(CHW_Short);]]></Text>
 </Rung>
-<Rung Number="14" Type="N">
+<Rung Number="17" Type="N">
 <Comment><![CDATA[Use sensor A]]></Comment>
 <Text><![CDATA[XIO(AI_HALL_TempA.SensorBad)MOV(HALL_TempA_C,HALL_TempC);]]></Text>
 </Rung>
-<Rung Number="15" Type="N">
+<Rung Number="18" Type="N">
 <Comment><![CDATA[Use sensor B if A has failed]]></Comment>
 <Text><![CDATA[XIC(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)MOV(HALL_TempB_C,HALL_TempC);]]></Text>
 </Rung>
-<Rung Number="16" Type="N">
+<Rung Number="19" Type="N">
 <Comment><![CDATA[Take the higher of two good sensors]]></Comment>
 <Text><![CDATA[XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_TempB_C,HALL_TempC)MOV(HALL_TempB_C,HALL_TempC);]]></Text>
 </Rung>
-<Rung Number="17" Type="N">
+<Rung Number="20" Type="N">
 <Comment><![CDATA[Difference between the sensors]]></Comment>
 <Text><![CDATA[SUB(HALL_TempA_C,HALL_TempB_C,HALL_Dev)ABS(HALL_Dev,HALL_Dev);]]></Text>
 </Rung>
-<Rung Number="18" Type="N">
+<Rung Number="21" Type="N">
 <Comment><![CDATA[Sensors disagree]]></Comment>
 <Text><![CDATA[XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);]]></Text>
 </Rung>
@@ -4635,402 +4815,466 @@
 <Text><![CDATA[A_Alarm(AL_AHU_FailRun,Cond_AHU_FailRun,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="138" Type="N">
-<Comment><![CDATA[70 Utility voltage, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_UA_Volt.SensorBad)OTE(Cond_UA_Volt_Sensor);]]></Text>
+<Comment><![CDATA[70 Make-up water pump fault contact]]></Comment>
+<Text><![CDATA[XIC(I_MUW_Fault)OTE(Cond_MUW_Fault);]]></Text>
 </Rung>
 <Rung Number="139" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UA_Volt_Sensor,Cond_UA_Volt_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_MUW_Fault,Cond_MUW_Fault,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="140" Type="N">
-<Comment><![CDATA[71 Utility voltage, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_UB_Volt.SensorBad)OTE(Cond_UB_Volt_Sensor);]]></Text>
+<Comment><![CDATA[71 Make-up water pump failed to start]]></Comment>
+<Text><![CDATA[XIC(MTR_MUW.FailStart)OTE(Cond_MUW_FailStart);]]></Text>
 </Rung>
 <Rung Number="141" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UB_Volt_Sensor,Cond_UB_Volt_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_MUW_FailStart,Cond_MUW_FailStart,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="142" Type="N">
-<Comment><![CDATA[72 Data hall transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXI_Load.SensorBad)OTE(Cond_TXI_Load_Sensor);]]></Text>
+<Comment><![CDATA[72 Make-up water pump stopped unexpectedly]]></Comment>
+<Text><![CDATA[XIC(MTR_MUW.FailRun)OTE(Cond_MUW_FailRun);]]></Text>
 </Rung>
 <Rung Number="143" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXI_Load_Sensor,Cond_TXI_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_MUW_FailRun,Cond_MUW_FailRun,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="144" Type="N">
-<Comment><![CDATA[73 Data hall transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXI_Wind.SensorBad)OTE(Cond_TXI_Wind_Sensor);]]></Text>
+<Comment><![CDATA[73 Utility voltage, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_UA_Volt.SensorBad)OTE(Cond_UA_Volt_Sensor);]]></Text>
 </Rung>
 <Rung Number="145" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXI_Wind_Sensor,Cond_TXI_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UA_Volt_Sensor,Cond_UA_Volt_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="146" Type="N">
-<Comment><![CDATA[74 Data hall generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_GENI_Fuel.SensorBad)OTE(Cond_GENI_Fuel_Sensor);]]></Text>
+<Comment><![CDATA[74 Utility voltage, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_UB_Volt.SensorBad)OTE(Cond_UB_Volt_Sensor);]]></Text>
 </Rung>
 <Rung Number="147" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_GENI_Fuel_Sensor,Cond_GENI_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UB_Volt_Sensor,Cond_UB_Volt_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="148" Type="N">
-<Comment><![CDATA[75 Cooling plant transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXM_Load.SensorBad)OTE(Cond_TXM_Load_Sensor);]]></Text>
+<Comment><![CDATA[75 Data hall transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXI_Load.SensorBad)OTE(Cond_TXI_Load_Sensor);]]></Text>
 </Rung>
 <Rung Number="149" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXM_Load_Sensor,Cond_TXM_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXI_Load_Sensor,Cond_TXI_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="150" Type="N">
-<Comment><![CDATA[76 Cooling plant transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXM_Wind.SensorBad)OTE(Cond_TXM_Wind_Sensor);]]></Text>
+<Comment><![CDATA[76 Data hall transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXI_Wind.SensorBad)OTE(Cond_TXI_Wind_Sensor);]]></Text>
 </Rung>
 <Rung Number="151" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXM_Wind_Sensor,Cond_TXM_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXI_Wind_Sensor,Cond_TXI_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="152" Type="N">
-<Comment><![CDATA[77 Cooling plant generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_GENM_Fuel.SensorBad)OTE(Cond_GENM_Fuel_Sensor);]]></Text>
+<Comment><![CDATA[77 Data hall generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_GENI_Fuel.SensorBad)OTE(Cond_GENI_Fuel_Sensor);]]></Text>
 </Rung>
 <Rung Number="153" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_GENM_Fuel_Sensor,Cond_GENM_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_GENI_Fuel_Sensor,Cond_GENI_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="154" Type="N">
-<Comment><![CDATA[78 Building services transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXB_Load.SensorBad)OTE(Cond_TXB_Load_Sensor);]]></Text>
+<Comment><![CDATA[78 Cooling plant transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXM_Load.SensorBad)OTE(Cond_TXM_Load_Sensor);]]></Text>
 </Rung>
 <Rung Number="155" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXB_Load_Sensor,Cond_TXB_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXM_Load_Sensor,Cond_TXM_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="156" Type="N">
-<Comment><![CDATA[79 Building services transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TXB_Wind.SensorBad)OTE(Cond_TXB_Wind_Sensor);]]></Text>
+<Comment><![CDATA[79 Cooling plant transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXM_Wind.SensorBad)OTE(Cond_TXM_Wind_Sensor);]]></Text>
 </Rung>
 <Rung Number="157" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXB_Wind_Sensor,Cond_TXB_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXM_Wind_Sensor,Cond_TXM_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="158" Type="N">
-<Comment><![CDATA[80 Building services generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_GENB_Fuel.SensorBad)OTE(Cond_GENB_Fuel_Sensor);]]></Text>
+<Comment><![CDATA[80 Cooling plant generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_GENM_Fuel.SensorBad)OTE(Cond_GENM_Fuel_Sensor);]]></Text>
 </Rung>
 <Rung Number="159" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_GENB_Fuel_Sensor,Cond_GENB_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_GENM_Fuel_Sensor,Cond_GENM_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="160" Type="N">
-<Comment><![CDATA[81 Main battery charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_BATT_Soc.SensorBad)OTE(Cond_BATT_Soc_Sensor);]]></Text>
+<Comment><![CDATA[81 Building services transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXB_Load.SensorBad)OTE(Cond_TXB_Load_Sensor);]]></Text>
 </Rung>
 <Rung Number="161" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_BATT_Soc_Sensor,Cond_BATT_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXB_Load_Sensor,Cond_TXB_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="162" Type="N">
-<Comment><![CDATA[82 Cooling UPS charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_UPSM_Soc.SensorBad)OTE(Cond_UPSM_Soc_Sensor);]]></Text>
+<Comment><![CDATA[82 Building services transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TXB_Wind.SensorBad)OTE(Cond_TXB_Wind_Sensor);]]></Text>
 </Rung>
 <Rung Number="163" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSM_Soc_Sensor,Cond_UPSM_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXB_Wind_Sensor,Cond_TXB_Wind_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="164" Type="N">
-<Comment><![CDATA[83 Services UPS charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_UPSS_Soc.SensorBad)OTE(Cond_UPSS_Soc_Sensor);]]></Text>
+<Comment><![CDATA[83 Building services generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_GENB_Fuel.SensorBad)OTE(Cond_GENB_Fuel_Sensor);]]></Text>
 </Rung>
 <Rung Number="165" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSS_Soc_Sensor,Cond_UPSS_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_GENB_Fuel_Sensor,Cond_GENB_Fuel_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="166" Type="N">
-<Comment><![CDATA[84 Thermal storage charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_TES_Level.SensorBad)OTE(Cond_TES_Level_Sensor);]]></Text>
+<Comment><![CDATA[84 Main battery charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_BATT_Soc.SensorBad)OTE(Cond_BATT_Soc_Sensor);]]></Text>
 </Rung>
 <Rung Number="167" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TES_Level_Sensor,Cond_TES_Level_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_BATT_Soc_Sensor,Cond_BATT_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="168" Type="N">
-<Comment><![CDATA[85 Data hall temperature sensor A, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_HALL_TempA.SensorBad)OTE(Cond_HALL_TempA_Sensor);]]></Text>
+<Comment><![CDATA[85 Cooling UPS charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_UPSM_Soc.SensorBad)OTE(Cond_UPSM_Soc_Sensor);]]></Text>
 </Rung>
 <Rung Number="169" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_TempA_Sensor,Cond_HALL_TempA_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSM_Soc_Sensor,Cond_UPSM_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="170" Type="N">
-<Comment><![CDATA[86 Data hall temperature sensor B, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_HALL_TempB.SensorBad)OTE(Cond_HALL_TempB_Sensor);]]></Text>
+<Comment><![CDATA[86 Services UPS charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_UPSS_Soc.SensorBad)OTE(Cond_UPSS_Soc_Sensor);]]></Text>
 </Rung>
 <Rung Number="171" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_TempB_Sensor,Cond_HALL_TempB_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSS_Soc_Sensor,Cond_UPSS_Soc_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="172" Type="N">
-<Comment><![CDATA[87 Data hall cooling demand, percent of design: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_HALL_Load.SensorBad)OTE(Cond_HALL_Load_Sensor);]]></Text>
+<Comment><![CDATA[87 Thermal storage charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_TES_Level.SensorBad)OTE(Cond_TES_Level_Sensor);]]></Text>
 </Rung>
 <Rung Number="173" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_Load_Sensor,Cond_HALL_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TES_Level_Sensor,Cond_TES_Level_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="174" Type="N">
-<Comment><![CDATA[88 Data hall relative humidity, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AI_HALL_Rh.SensorBad)OTE(Cond_HALL_Rh_Sensor);]]></Text>
+<Comment><![CDATA[88 Chilled water loop pressure, percent of fill pressure: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_CHW_Press.SensorBad)OTE(Cond_CHW_Press_Sensor);]]></Text>
 </Rung>
 <Rung Number="175" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_Rh_Sensor,Cond_HALL_Rh_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CHW_Press_Sensor,Cond_CHW_Press_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="176" Type="N">
-<Comment><![CDATA[89 Data hall sensors disagree]]></Comment>
-<Text><![CDATA[XIC(HALL_DevHigh)OTE(Cond_HALL_TempDiff);]]></Text>
+<Comment><![CDATA[89 Chilled water conductivity, percent of limit: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_CHW_Cond.SensorBad)OTE(Cond_CHW_Cond_Sensor);]]></Text>
 </Rung>
 <Rung Number="177" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_TempDiff,Cond_HALL_TempDiff,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CHW_Cond_Sensor,Cond_CHW_Cond_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="178" Type="N">
-<Comment><![CDATA[90 Data hall humidity above 60 percent]]></Comment>
-<Text><![CDATA[XIC(AI_HALL_Rh.AlmH)OTE(Cond_HALL_RhHigh);]]></Text>
+<Comment><![CDATA[90 Data hall temperature sensor A, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_HALL_TempA.SensorBad)OTE(Cond_HALL_TempA_Sensor);]]></Text>
 </Rung>
 <Rung Number="179" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_RhHigh,Cond_HALL_RhHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_TempA_Sensor,Cond_HALL_TempA_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="180" Type="N">
-<Comment><![CDATA[91 Data hall transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AI_TXI_Wind.AlmH)OTE(Cond_TXI_WindingHigh);]]></Text>
+<Comment><![CDATA[91 Data hall temperature sensor B, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_HALL_TempB.SensorBad)OTE(Cond_HALL_TempB_Sensor);]]></Text>
 </Rung>
 <Rung Number="181" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXI_WindingHigh,Cond_TXI_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_TempB_Sensor,Cond_HALL_TempB_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="182" Type="N">
-<Comment><![CDATA[92 Data hall switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIO(I_SWBI_VoltOk)OTE(Cond_SWBI_Dead);]]></Text>
+<Comment><![CDATA[92 Data hall cooling demand, percent of design: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_HALL_Load.SensorBad)OTE(Cond_HALL_Load_Sensor);]]></Text>
 </Rung>
 <Rung Number="183" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBI_Dead,Cond_SWBI_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_Load_Sensor,Cond_HALL_Load_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="184" Type="N">
-<Comment><![CDATA[93 Data hall changeover failed]]></Comment>
-<Text><![CDATA[[EQU(ATS_SWBI.SeqStep,90),XIC(ATS_SWBI.WaitFail)]OTE(Cond_SWBI_Transfer);]]></Text>
+<Comment><![CDATA[93 Data hall relative humidity, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AI_HALL_Rh.SensorBad)OTE(Cond_HALL_Rh_Sensor);]]></Text>
 </Rung>
 <Rung Number="185" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBI_Transfer,Cond_SWBI_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_Rh_Sensor,Cond_HALL_Rh_Sensor,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="186" Type="N">
-<Comment><![CDATA[94 Data hall utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(BKR_TXI_SWBI.IsClosed)XIC(BKR_GENI_SWBI.IsClosed)OTE(Cond_SWBI_Interlock);]]></Text>
+<Comment><![CDATA[94 Data hall sensors disagree]]></Comment>
+<Text><![CDATA[XIC(HALL_DevHigh)OTE(Cond_HALL_TempDiff);]]></Text>
 </Rung>
 <Rung Number="187" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBI_Interlock,Cond_SWBI_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_TempDiff,Cond_HALL_TempDiff,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="188" Type="N">
-<Comment><![CDATA[95 Cooling plant transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AI_TXM_Wind.AlmH)OTE(Cond_TXM_WindingHigh);]]></Text>
+<Comment><![CDATA[95 Data hall humidity above 60 percent]]></Comment>
+<Text><![CDATA[XIC(AI_HALL_Rh.AlmH)OTE(Cond_HALL_RhHigh);]]></Text>
 </Rung>
 <Rung Number="189" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXM_WindingHigh,Cond_TXM_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_HALL_RhHigh,Cond_HALL_RhHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="190" Type="N">
-<Comment><![CDATA[96 Cooling plant switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIO(I_SWBM_VoltOk)OTE(Cond_SWBM_Dead);]]></Text>
+<Comment><![CDATA[96 Chilled water quality outside limits]]></Comment>
+<Text><![CDATA[XIC(AI_CHW_Cond.AlmH)OTE(Cond_CHEM_Quality);]]></Text>
 </Rung>
 <Rung Number="191" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBM_Dead,Cond_SWBM_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CHEM_Quality,Cond_CHEM_Quality,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="192" Type="N">
-<Comment><![CDATA[97 Cooling plant changeover failed]]></Comment>
-<Text><![CDATA[[EQU(ATS_SWBM.SeqStep,90),XIC(ATS_SWBM.WaitFail)]OTE(Cond_SWBM_Transfer);]]></Text>
+<Comment><![CDATA[97 Data hall transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AI_TXI_Wind.AlmH)OTE(Cond_TXI_WindingHigh);]]></Text>
 </Rung>
 <Rung Number="193" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBM_Transfer,Cond_SWBM_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXI_WindingHigh,Cond_TXI_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="194" Type="N">
-<Comment><![CDATA[98 Cooling plant utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(BKR_TXM_SWBM.IsClosed)XIC(BKR_GENM_SWBM.IsClosed)OTE(Cond_SWBM_Interlock);]]></Text>
+<Comment><![CDATA[98 Data hall switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIO(I_SWBI_VoltOk)OTE(Cond_SWBI_Dead);]]></Text>
 </Rung>
 <Rung Number="195" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBM_Interlock,Cond_SWBM_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBI_Dead,Cond_SWBI_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="196" Type="N">
-<Comment><![CDATA[99 Building services transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AI_TXB_Wind.AlmH)OTE(Cond_TXB_WindingHigh);]]></Text>
+<Comment><![CDATA[99 Data hall changeover failed]]></Comment>
+<Text><![CDATA[[EQU(ATS_SWBI.SeqStep,90),XIC(ATS_SWBI.WaitFail)]OTE(Cond_SWBI_Transfer);]]></Text>
 </Rung>
 <Rung Number="197" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TXB_WindingHigh,Cond_TXB_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBI_Transfer,Cond_SWBI_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="198" Type="N">
-<Comment><![CDATA[100 Building services switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIO(I_SWBB_VoltOk)OTE(Cond_SWBB_Dead);]]></Text>
+<Comment><![CDATA[100 Data hall utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(BKR_TXI_SWBI.IsClosed)XIC(BKR_GENI_SWBI.IsClosed)OTE(Cond_SWBI_Interlock);]]></Text>
 </Rung>
 <Rung Number="199" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBB_Dead,Cond_SWBB_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBI_Interlock,Cond_SWBI_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="200" Type="N">
-<Comment><![CDATA[101 Building services changeover failed]]></Comment>
-<Text><![CDATA[[EQU(ATS_SWBB.SeqStep,90),XIC(ATS_SWBB.WaitFail)]OTE(Cond_SWBB_Transfer);]]></Text>
+<Comment><![CDATA[101 Cooling plant transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AI_TXM_Wind.AlmH)OTE(Cond_TXM_WindingHigh);]]></Text>
 </Rung>
 <Rung Number="201" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBB_Transfer,Cond_SWBB_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXM_WindingHigh,Cond_TXM_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="202" Type="N">
-<Comment><![CDATA[102 Building services utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(BKR_TXB_SWBB.IsClosed)XIC(BKR_GENB_SWBB.IsClosed)OTE(Cond_SWBB_Interlock);]]></Text>
+<Comment><![CDATA[102 Cooling plant switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIO(I_SWBM_VoltOk)OTE(Cond_SWBM_Dead);]]></Text>
 </Rung>
 <Rung Number="203" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SWBB_Interlock,Cond_SWBB_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBM_Dead,Cond_SWBM_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="204" Type="N">
-<Comment><![CDATA[103 Main battery on battery]]></Comment>
-<Text><![CDATA[XIC(I_BATT_OnBattery)OTE(Cond_BATT_OnBattery);]]></Text>
+<Comment><![CDATA[103 Cooling plant changeover failed]]></Comment>
+<Text><![CDATA[[EQU(ATS_SWBM.SeqStep,90),XIC(ATS_SWBM.WaitFail)]OTE(Cond_SWBM_Transfer);]]></Text>
 </Rung>
 <Rung Number="205" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_BATT_OnBattery,Cond_BATT_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBM_Transfer,Cond_SWBM_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="206" Type="N">
-<Comment><![CDATA[104 Main battery charge low]]></Comment>
-<Text><![CDATA[XIC(AI_BATT_Soc.AlmL)OTE(Cond_BATT_Low);]]></Text>
+<Comment><![CDATA[104 Cooling plant utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(BKR_TXM_SWBM.IsClosed)XIC(BKR_GENM_SWBM.IsClosed)OTE(Cond_SWBM_Interlock);]]></Text>
 </Rung>
 <Rung Number="207" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_BATT_Low,Cond_BATT_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBM_Interlock,Cond_SWBM_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="208" Type="N">
-<Comment><![CDATA[105 Cooling UPS on battery]]></Comment>
-<Text><![CDATA[XIC(I_UPSM_OnBattery)OTE(Cond_UPSM_OnBattery);]]></Text>
+<Comment><![CDATA[105 Building services transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AI_TXB_Wind.AlmH)OTE(Cond_TXB_WindingHigh);]]></Text>
 </Rung>
 <Rung Number="209" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSM_OnBattery,Cond_UPSM_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_TXB_WindingHigh,Cond_TXB_WindingHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="210" Type="N">
-<Comment><![CDATA[106 Cooling UPS charge low]]></Comment>
-<Text><![CDATA[XIC(AI_UPSM_Soc.AlmL)OTE(Cond_UPSM_Low);]]></Text>
+<Comment><![CDATA[106 Building services switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIO(I_SWBB_VoltOk)OTE(Cond_SWBB_Dead);]]></Text>
 </Rung>
 <Rung Number="211" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSM_Low,Cond_UPSM_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBB_Dead,Cond_SWBB_Dead,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="212" Type="N">
-<Comment><![CDATA[107 Services UPS on battery]]></Comment>
-<Text><![CDATA[XIC(I_UPSS_OnBattery)OTE(Cond_UPSS_OnBattery);]]></Text>
+<Comment><![CDATA[107 Building services changeover failed]]></Comment>
+<Text><![CDATA[[EQU(ATS_SWBB.SeqStep,90),XIC(ATS_SWBB.WaitFail)]OTE(Cond_SWBB_Transfer);]]></Text>
 </Rung>
 <Rung Number="213" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSS_OnBattery,Cond_UPSS_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBB_Transfer,Cond_SWBB_Transfer,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="214" Type="N">
-<Comment><![CDATA[108 Services UPS charge low]]></Comment>
-<Text><![CDATA[XIC(AI_UPSS_Soc.AlmL)OTE(Cond_UPSS_Low);]]></Text>
+<Comment><![CDATA[108 Building services utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(BKR_TXB_SWBB.IsClosed)XIC(BKR_GENB_SWBB.IsClosed)OTE(Cond_SWBB_Interlock);]]></Text>
 </Rung>
 <Rung Number="215" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_UPSS_Low,Cond_UPSS_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SWBB_Interlock,Cond_SWBB_Interlock,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="216" Type="N">
-<Comment><![CDATA[109 Primary pumps not running]]></Comment>
-<Text><![CDATA[XIO(MTR_CHWP.Running)OTE(Cond_CHWP_Stopped);]]></Text>
+<Comment><![CDATA[109 Main battery on battery]]></Comment>
+<Text><![CDATA[XIC(I_BATT_OnBattery)OTE(Cond_BATT_OnBattery);]]></Text>
 </Rung>
 <Rung Number="217" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_CHWP_Stopped,Cond_CHWP_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_BATT_OnBattery,Cond_BATT_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="218" Type="N">
-<Comment><![CDATA[110 Chillers not running]]></Comment>
-<Text><![CDATA[XIO(MTR_CH.Running)OTE(Cond_CH_Stopped);]]></Text>
+<Comment><![CDATA[110 Main battery charge low]]></Comment>
+<Text><![CDATA[XIC(AI_BATT_Soc.AlmL)OTE(Cond_BATT_Low);]]></Text>
 </Rung>
 <Rung Number="219" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_CH_Stopped,Cond_CH_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_BATT_Low,Cond_BATT_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="220" Type="N">
-<Comment><![CDATA[111 Secondary pumps not running]]></Comment>
-<Text><![CDATA[XIO(MTR_SECP.Running)OTE(Cond_SECP_Stopped);]]></Text>
+<Comment><![CDATA[111 Cooling UPS on battery]]></Comment>
+<Text><![CDATA[XIC(I_UPSM_OnBattery)OTE(Cond_UPSM_OnBattery);]]></Text>
 </Rung>
 <Rung Number="221" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_SECP_Stopped,Cond_SECP_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSM_OnBattery,Cond_UPSM_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="222" Type="N">
-<Comment><![CDATA[112 Coolant distribution unit not running]]></Comment>
-<Text><![CDATA[XIO(MTR_CDU.Running)OTE(Cond_CDU_Stopped);]]></Text>
+<Comment><![CDATA[112 Cooling UPS charge low]]></Comment>
+<Text><![CDATA[XIC(AI_UPSM_Soc.AlmL)OTE(Cond_UPSM_Low);]]></Text>
 </Rung>
 <Rung Number="223" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_CDU_Stopped,Cond_CDU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSM_Low,Cond_UPSM_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="224" Type="N">
-<Comment><![CDATA[113 Room air handler not running]]></Comment>
-<Text><![CDATA[XIO(MTR_CAHU.Running)OTE(Cond_CAHU_Stopped);]]></Text>
+<Comment><![CDATA[113 Services UPS on battery]]></Comment>
+<Text><![CDATA[XIC(I_UPSS_OnBattery)OTE(Cond_UPSS_OnBattery);]]></Text>
 </Rung>
 <Rung Number="225" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_CAHU_Stopped,Cond_CAHU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSS_OnBattery,Cond_UPSS_OnBattery,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="226" Type="N">
-<Comment><![CDATA[114 Fan wall not running]]></Comment>
-<Text><![CDATA[XIO(MTR_FWU.Running)OTE(Cond_FWU_Stopped);]]></Text>
+<Comment><![CDATA[114 Services UPS charge low]]></Comment>
+<Text><![CDATA[XIC(AI_UPSS_Soc.AlmL)OTE(Cond_UPSS_Low);]]></Text>
 </Rung>
 <Rung Number="227" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_FWU_Stopped,Cond_FWU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_UPSS_Low,Cond_UPSS_Low,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="228" Type="N">
-<Comment><![CDATA[115 Electrical room air handler not running]]></Comment>
-<Text><![CDATA[XIO(MTR_AHU.Running)OTE(Cond_AHU_Stopped);]]></Text>
+<Comment><![CDATA[115 Primary pumps not running]]></Comment>
+<Text><![CDATA[XIO(MTR_CHWP.Running)OTE(Cond_CHWP_Stopped);]]></Text>
 </Rung>
 <Rung Number="229" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_AHU_Stopped,Cond_AHU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CHWP_Stopped,Cond_CHWP_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="230" Type="N">
-<Comment><![CDATA[116 Thermal storage discharging]]></Comment>
-<Text><![CDATA[XIC(MTR_SECP.Running)XIC(CHW_Short)XIO(AI_TES_Level.AlmLL)OTE(Cond_TES_Discharging);]]></Text>
+<Comment><![CDATA[116 Chillers not running]]></Comment>
+<Text><![CDATA[XIO(MTR_CH.Running)OTE(Cond_CH_Stopped);]]></Text>
 </Rung>
 <Rung Number="231" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TES_Discharging,Cond_TES_Discharging,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CH_Stopped,Cond_CH_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="232" Type="N">
-<Comment><![CDATA[117 Thermal storage used up]]></Comment>
-<Text><![CDATA[XIC(CHW_Short)XIC(AI_TES_Level.AlmLL)OTE(Cond_TES_Empty);]]></Text>
+<Comment><![CDATA[117 Secondary pumps not running]]></Comment>
+<Text><![CDATA[XIO(MTR_SECP.Running)OTE(Cond_SECP_Stopped);]]></Text>
 </Rung>
 <Rung Number="233" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_TES_Empty,Cond_TES_Empty,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_SECP_Stopped,Cond_SECP_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="234" Type="N">
-<Comment><![CDATA[118 Data hall above 27 degrees C]]></Comment>
-<Text><![CDATA[GRT(HALL_TempC,27.0)OTE(Cond_HALL_TempHigh);]]></Text>
+<Comment><![CDATA[118 Coolant distribution unit not running]]></Comment>
+<Text><![CDATA[XIO(MTR_CDU.Running)OTE(Cond_CDU_Stopped);]]></Text>
 </Rung>
 <Rung Number="235" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
-<Text><![CDATA[A_Alarm(AL_HALL_TempHigh,Cond_HALL_TempHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+<Text><![CDATA[A_Alarm(AL_CDU_Stopped,Cond_CDU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
 <Rung Number="236" Type="N">
-<Comment><![CDATA[119 Data hall above 32 degrees C]]></Comment>
-<Text><![CDATA[GRT(HALL_TempC,32.0)OTE(Cond_HALL_TempCrit);]]></Text>
+<Comment><![CDATA[119 Room air handler not running]]></Comment>
+<Text><![CDATA[XIO(MTR_CAHU.Running)OTE(Cond_CAHU_Stopped);]]></Text>
 </Rung>
 <Rung Number="237" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_CAHU_Stopped,Cond_CAHU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="238" Type="N">
+<Comment><![CDATA[120 Fan wall not running]]></Comment>
+<Text><![CDATA[XIO(MTR_FWU.Running)OTE(Cond_FWU_Stopped);]]></Text>
+</Rung>
+<Rung Number="239" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_FWU_Stopped,Cond_FWU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="240" Type="N">
+<Comment><![CDATA[121 Electrical room air handler not running]]></Comment>
+<Text><![CDATA[XIO(MTR_AHU.Running)OTE(Cond_AHU_Stopped);]]></Text>
+</Rung>
+<Rung Number="241" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_AHU_Stopped,Cond_AHU_Stopped,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="242" Type="N">
+<Comment><![CDATA[122 Chilled water loop pressure low]]></Comment>
+<Text><![CDATA[XIC(AI_CHW_Press.AlmL)OTE(Cond_CHW_PressLow);]]></Text>
+</Rung>
+<Rung Number="243" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_CHW_PressLow,Cond_CHW_PressLow,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="244" Type="N">
+<Comment><![CDATA[123 Make-up water pump running for a long time]]></Comment>
+<Text><![CDATA[XIC(MTR_MUW.Running)OTE(Cond_MUW_LongRun);]]></Text>
+</Rung>
+<Rung Number="245" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_MUW_LongRun,Cond_MUW_LongRun,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="246" Type="N">
+<Comment><![CDATA[124 Thermal storage discharging]]></Comment>
+<Text><![CDATA[XIC(MTR_SECP.Running)XIC(CHW_Short)XIO(AI_TES_Level.AlmLL)OTE(Cond_TES_Discharging);]]></Text>
+</Rung>
+<Rung Number="247" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_TES_Discharging,Cond_TES_Discharging,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="248" Type="N">
+<Comment><![CDATA[125 Thermal storage used up]]></Comment>
+<Text><![CDATA[XIC(CHW_Short)XIC(AI_TES_Level.AlmLL)OTE(Cond_TES_Empty);]]></Text>
+</Rung>
+<Rung Number="249" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_TES_Empty,Cond_TES_Empty,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="250" Type="N">
+<Comment><![CDATA[126 Data hall above 27 degrees C]]></Comment>
+<Text><![CDATA[GRT(HALL_TempC,27.0)OTE(Cond_HALL_TempHigh);]]></Text>
+</Rung>
+<Rung Number="251" Type="N">
+<Comment><![CDATA[Alarm block]]></Comment>
+<Text><![CDATA[A_Alarm(AL_HALL_TempHigh,Cond_HALL_TempHigh,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
+</Rung>
+<Rung Number="252" Type="N">
+<Comment><![CDATA[127 Data hall above 32 degrees C]]></Comment>
+<Text><![CDATA[GRT(HALL_TempC,32.0)OTE(Cond_HALL_TempCrit);]]></Text>
+</Rung>
+<Rung Number="253" Type="N">
 <Comment><![CDATA[Alarm block]]></Comment>
 <Text><![CDATA[A_Alarm(AL_HALL_TempCrit,Cond_HALL_TempCrit,Op_Ack,Op_Reset,SYS_Starting);]]></Text>
 </Rung>
@@ -5312,563 +5556,619 @@
 </Rung>
 <Rung Number="68" Type="N">
 <Comment><![CDATA[First-out 70]]></Comment>
-<Text><![CDATA[XIC(AL_UA_Volt_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(70,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_MUW_Fault.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(70,FO_Code);]]></Text>
 </Rung>
 <Rung Number="69" Type="N">
 <Comment><![CDATA[First-out 71]]></Comment>
-<Text><![CDATA[XIC(AL_UB_Volt_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(71,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_MUW_FailStart.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(71,FO_Code);]]></Text>
 </Rung>
 <Rung Number="70" Type="N">
 <Comment><![CDATA[First-out 72]]></Comment>
-<Text><![CDATA[XIC(AL_TXI_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(72,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_MUW_FailRun.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(72,FO_Code);]]></Text>
 </Rung>
 <Rung Number="71" Type="N">
 <Comment><![CDATA[First-out 73]]></Comment>
-<Text><![CDATA[XIC(AL_TXI_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(73,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_UA_Volt_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(73,FO_Code);]]></Text>
 </Rung>
 <Rung Number="72" Type="N">
 <Comment><![CDATA[First-out 74]]></Comment>
-<Text><![CDATA[XIC(AL_GENI_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(74,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_UB_Volt_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(74,FO_Code);]]></Text>
 </Rung>
 <Rung Number="73" Type="N">
 <Comment><![CDATA[First-out 75]]></Comment>
-<Text><![CDATA[XIC(AL_TXM_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(75,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXI_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(75,FO_Code);]]></Text>
 </Rung>
 <Rung Number="74" Type="N">
 <Comment><![CDATA[First-out 76]]></Comment>
-<Text><![CDATA[XIC(AL_TXM_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(76,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXI_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(76,FO_Code);]]></Text>
 </Rung>
 <Rung Number="75" Type="N">
 <Comment><![CDATA[First-out 77]]></Comment>
-<Text><![CDATA[XIC(AL_GENM_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(77,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_GENI_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(77,FO_Code);]]></Text>
 </Rung>
 <Rung Number="76" Type="N">
 <Comment><![CDATA[First-out 78]]></Comment>
-<Text><![CDATA[XIC(AL_TXB_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(78,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXM_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(78,FO_Code);]]></Text>
 </Rung>
 <Rung Number="77" Type="N">
 <Comment><![CDATA[First-out 79]]></Comment>
-<Text><![CDATA[XIC(AL_TXB_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(79,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXM_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(79,FO_Code);]]></Text>
 </Rung>
 <Rung Number="78" Type="N">
 <Comment><![CDATA[First-out 80]]></Comment>
-<Text><![CDATA[XIC(AL_GENB_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(80,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_GENM_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(80,FO_Code);]]></Text>
 </Rung>
 <Rung Number="79" Type="N">
 <Comment><![CDATA[First-out 81]]></Comment>
-<Text><![CDATA[XIC(AL_BATT_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(81,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXB_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(81,FO_Code);]]></Text>
 </Rung>
 <Rung Number="80" Type="N">
 <Comment><![CDATA[First-out 82]]></Comment>
-<Text><![CDATA[XIC(AL_UPSM_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(82,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TXB_Wind_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(82,FO_Code);]]></Text>
 </Rung>
 <Rung Number="81" Type="N">
 <Comment><![CDATA[First-out 83]]></Comment>
-<Text><![CDATA[XIC(AL_UPSS_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(83,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_GENB_Fuel_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(83,FO_Code);]]></Text>
 </Rung>
 <Rung Number="82" Type="N">
 <Comment><![CDATA[First-out 84]]></Comment>
-<Text><![CDATA[XIC(AL_TES_Level_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(84,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_BATT_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(84,FO_Code);]]></Text>
 </Rung>
 <Rung Number="83" Type="N">
 <Comment><![CDATA[First-out 85]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempA_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(85,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_UPSM_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(85,FO_Code);]]></Text>
 </Rung>
 <Rung Number="84" Type="N">
 <Comment><![CDATA[First-out 86]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempB_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(86,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_UPSS_Soc_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(86,FO_Code);]]></Text>
 </Rung>
 <Rung Number="85" Type="N">
 <Comment><![CDATA[First-out 87]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(87,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_TES_Level_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(87,FO_Code);]]></Text>
 </Rung>
 <Rung Number="86" Type="N">
 <Comment><![CDATA[First-out 88]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_Rh_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(88,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_CHW_Press_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(88,FO_Code);]]></Text>
 </Rung>
 <Rung Number="87" Type="N">
 <Comment><![CDATA[First-out 89]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempDiff.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(89,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_CHW_Cond_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(89,FO_Code);]]></Text>
 </Rung>
 <Rung Number="88" Type="N">
 <Comment><![CDATA[First-out 90]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_RhHigh.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(90,FO_Code);]]></Text>
+<Text><![CDATA[XIC(AL_HALL_TempA_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(90,FO_Code);]]></Text>
 </Rung>
 <Rung Number="89" Type="N">
+<Comment><![CDATA[First-out 91]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempB_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(91,FO_Code);]]></Text>
+</Rung>
+<Rung Number="90" Type="N">
+<Comment><![CDATA[First-out 92]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_Load_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(92,FO_Code);]]></Text>
+</Rung>
+<Rung Number="91" Type="N">
+<Comment><![CDATA[First-out 93]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_Rh_Sensor.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(93,FO_Code);]]></Text>
+</Rung>
+<Rung Number="92" Type="N">
+<Comment><![CDATA[First-out 94]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempDiff.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(94,FO_Code);]]></Text>
+</Rung>
+<Rung Number="93" Type="N">
+<Comment><![CDATA[First-out 95]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_RhHigh.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(95,FO_Code);]]></Text>
+</Rung>
+<Rung Number="94" Type="N">
+<Comment><![CDATA[First-out 96]]></Comment>
+<Text><![CDATA[XIC(AL_CHEM_Quality.NewAlm)EQU(FO_Code,0)COP(Clock_Now,FO_Time,1)MOV(96,FO_Code);]]></Text>
+</Rung>
+<Rung Number="95" Type="N">
 <Comment><![CDATA[Event 1: Power relay gateway communication lost]]></Comment>
 <Text><![CDATA[XIC(AL_COMM_Power_Lost.NewAlm)MOV(1,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="90" Type="N">
+<Rung Number="96" Type="N">
 <Comment><![CDATA[Event 2: Cooling controller gateway communication lost]]></Comment>
 <Text><![CDATA[XIC(AL_COMM_Cooling_Lost.NewAlm)MOV(2,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="91" Type="N">
+<Rung Number="97" Type="N">
 <Comment><![CDATA[Event 3: UPS gateway communication lost]]></Comment>
 <Text><![CDATA[XIC(AL_COMM_UPS_Lost.NewAlm)MOV(3,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="92" Type="N">
+<Rung Number="98" Type="N">
 <Comment><![CDATA[Event 4: Utility A lost]]></Comment>
 <Text><![CDATA[XIC(AL_UA_Lost.NewAlm)MOV(4,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="93" Type="N">
+<Rung Number="99" Type="N">
 <Comment><![CDATA[Event 5: Utility B lost]]></Comment>
 <Text><![CDATA[XIC(AL_UB_Lost.NewAlm)MOV(5,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="94" Type="N">
+<Rung Number="100" Type="N">
 <Comment><![CDATA[Event 6: Battery UPS output breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_UPSTXU_UPSOUT_Trip.NewAlm)MOV(6,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="95" Type="N">
+<Rung Number="101" Type="N">
 <Comment><![CDATA[Event 7: Battery UPS output breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_UPSTXU_UPSOUT_Fail.NewAlm)MOV(7,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="96" Type="N">
+<Rung Number="102" Type="N">
 <Comment><![CDATA[Event 8: Battery UPS bypass breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_UPSIN_UPSOUT_Trip.NewAlm)MOV(8,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="97" Type="N">
+<Rung Number="103" Type="N">
 <Comment><![CDATA[Event 9: Battery UPS bypass breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_UPSIN_UPSOUT_Fail.NewAlm)MOV(9,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="98" Type="N">
+<Rung Number="104" Type="N">
 <Comment><![CDATA[Event 10: Data hall transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_RMUI_TXI_Trip.NewAlm)MOV(10,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="99" Type="N">
+<Rung Number="105" Type="N">
 <Comment><![CDATA[Event 11: Data hall transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_RMUI_TXI_Fail.NewAlm)MOV(11,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="100" Type="N">
+<Rung Number="106" Type="N">
 <Comment><![CDATA[Event 12: Data hall incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_TXI_SWBI_Trip.NewAlm)MOV(12,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="101" Type="N">
+<Rung Number="107" Type="N">
 <Comment><![CDATA[Event 13: Data hall incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_TXI_SWBI_Fail.NewAlm)MOV(13,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="102" Type="N">
+<Rung Number="108" Type="N">
 <Comment><![CDATA[Event 14: Data hall generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_SWBI_Trip.NewAlm)MOV(14,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="103" Type="N">
+<Rung Number="109" Type="N">
 <Comment><![CDATA[Event 15: Data hall generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_SWBI_Fail.NewAlm)MOV(15,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="104" Type="N">
+<Rung Number="110" Type="N">
 <Comment><![CDATA[Event 16: Cooling plant transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_RMUM_TXM_Trip.NewAlm)MOV(16,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="105" Type="N">
+<Rung Number="111" Type="N">
 <Comment><![CDATA[Event 17: Cooling plant transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_RMUM_TXM_Fail.NewAlm)MOV(17,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="106" Type="N">
+<Rung Number="112" Type="N">
 <Comment><![CDATA[Event 18: Cooling plant incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_TXM_SWBM_Trip.NewAlm)MOV(18,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="107" Type="N">
+<Rung Number="113" Type="N">
 <Comment><![CDATA[Event 19: Cooling plant incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_TXM_SWBM_Fail.NewAlm)MOV(19,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="108" Type="N">
+<Rung Number="114" Type="N">
 <Comment><![CDATA[Event 20: Cooling plant generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_SWBM_Trip.NewAlm)MOV(20,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="109" Type="N">
+<Rung Number="115" Type="N">
 <Comment><![CDATA[Event 21: Cooling plant generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_SWBM_Fail.NewAlm)MOV(21,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="110" Type="N">
+<Rung Number="116" Type="N">
 <Comment><![CDATA[Event 22: Building services transformer feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_RMUB_TXB_Trip.NewAlm)MOV(22,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="111" Type="N">
+<Rung Number="117" Type="N">
 <Comment><![CDATA[Event 23: Building services transformer feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_RMUB_TXB_Fail.NewAlm)MOV(23,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="112" Type="N">
+<Rung Number="118" Type="N">
 <Comment><![CDATA[Event 24: Building services incomer breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_TXB_SWBB_Trip.NewAlm)MOV(24,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="113" Type="N">
+<Rung Number="119" Type="N">
 <Comment><![CDATA[Event 25: Building services incomer breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_TXB_SWBB_Fail.NewAlm)MOV(25,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="114" Type="N">
+<Rung Number="120" Type="N">
 <Comment><![CDATA[Event 26: Building services generator breaker breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_SWBB_Trip.NewAlm)MOV(26,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="115" Type="N">
+<Rung Number="121" Type="N">
 <Comment><![CDATA[Event 27: Building services generator breaker breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_SWBB_Fail.NewAlm)MOV(27,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="116" Type="N">
+<Rung Number="122" Type="N">
 <Comment><![CDATA[Event 28: Chiller feeder breaker tripped]]></Comment>
 <Text><![CDATA[XIC(AL_SWBM_CH_Trip.NewAlm)MOV(28,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="117" Type="N">
+<Rung Number="123" Type="N">
 <Comment><![CDATA[Event 29: Chiller feeder breaker failed to operate]]></Comment>
 <Text><![CDATA[XIC(AL_SWBM_CH_Fail.NewAlm)MOV(29,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="118" Type="N">
+<Rung Number="124" Type="N">
 <Comment><![CDATA[Event 30: Data hall transformer overload]]></Comment>
 <Text><![CDATA[XIC(AL_TXI_Overload.NewAlm)MOV(30,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="119" Type="N">
+<Rung Number="125" Type="N">
 <Comment><![CDATA[Event 31: Cooling plant transformer overload]]></Comment>
 <Text><![CDATA[XIC(AL_TXM_Overload.NewAlm)MOV(31,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="120" Type="N">
+<Rung Number="126" Type="N">
 <Comment><![CDATA[Event 32: Building services transformer overload]]></Comment>
 <Text><![CDATA[XIC(AL_TXB_Overload.NewAlm)MOV(32,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="121" Type="N">
+<Rung Number="127" Type="N">
 <Comment><![CDATA[Event 33: Leak detected in the data hall]]></Comment>
 <Text><![CDATA[XIC(AL_LDS_Leak.NewAlm)MOV(33,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="122" Type="N">
+<Rung Number="128" Type="N">
 <Comment><![CDATA[Event 34: Data hall generator emergency stop]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_EStop.NewAlm)MOV(34,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="123" Type="N">
+<Rung Number="129" Type="N">
 <Comment><![CDATA[Event 35: Data hall generator failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_FailStart.NewAlm)MOV(35,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="124" Type="N">
+<Rung Number="130" Type="N">
 <Comment><![CDATA[Event 36: Data hall generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_FailRun.NewAlm)MOV(36,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="125" Type="N">
+<Rung Number="131" Type="N">
 <Comment><![CDATA[Event 37: Data hall generator out of service]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_Inhibit.NewAlm)MOV(37,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="126" Type="N">
+<Rung Number="132" Type="N">
 <Comment><![CDATA[Event 38: Data hall generator fuel low]]></Comment>
 <Text><![CDATA[XIC(AL_GENI_LowFuel.NewAlm)MOV(38,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="127" Type="N">
+<Rung Number="133" Type="N">
 <Comment><![CDATA[Event 39: Cooling plant generator emergency stop]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_EStop.NewAlm)MOV(39,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="128" Type="N">
+<Rung Number="134" Type="N">
 <Comment><![CDATA[Event 40: Cooling plant generator failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_FailStart.NewAlm)MOV(40,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="129" Type="N">
+<Rung Number="135" Type="N">
 <Comment><![CDATA[Event 41: Cooling plant generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_FailRun.NewAlm)MOV(41,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="130" Type="N">
+<Rung Number="136" Type="N">
 <Comment><![CDATA[Event 42: Cooling plant generator out of service]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_Inhibit.NewAlm)MOV(42,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="131" Type="N">
+<Rung Number="137" Type="N">
 <Comment><![CDATA[Event 43: Cooling plant generator fuel low]]></Comment>
 <Text><![CDATA[XIC(AL_GENM_LowFuel.NewAlm)MOV(43,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="132" Type="N">
+<Rung Number="138" Type="N">
 <Comment><![CDATA[Event 44: Building services generator emergency stop]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_EStop.NewAlm)MOV(44,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="133" Type="N">
+<Rung Number="139" Type="N">
 <Comment><![CDATA[Event 45: Building services generator failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_FailStart.NewAlm)MOV(45,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="134" Type="N">
+<Rung Number="140" Type="N">
 <Comment><![CDATA[Event 46: Building services generator stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_FailRun.NewAlm)MOV(46,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="135" Type="N">
+<Rung Number="141" Type="N">
 <Comment><![CDATA[Event 47: Building services generator out of service]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_Inhibit.NewAlm)MOV(47,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="136" Type="N">
+<Rung Number="142" Type="N">
 <Comment><![CDATA[Event 48: Building services generator fuel low]]></Comment>
 <Text><![CDATA[XIC(AL_GENB_LowFuel.NewAlm)MOV(48,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="137" Type="N">
+<Rung Number="143" Type="N">
 <Comment><![CDATA[Event 49: Primary pumps fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_CHWP_Fault.NewAlm)MOV(49,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="138" Type="N">
+<Rung Number="144" Type="N">
 <Comment><![CDATA[Event 50: Primary pumps failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_CHWP_FailStart.NewAlm)MOV(50,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="139" Type="N">
+<Rung Number="145" Type="N">
 <Comment><![CDATA[Event 51: Primary pumps stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_CHWP_FailRun.NewAlm)MOV(51,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="140" Type="N">
+<Rung Number="146" Type="N">
 <Comment><![CDATA[Event 52: Chillers fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_CH_Fault.NewAlm)MOV(52,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="141" Type="N">
+<Rung Number="147" Type="N">
 <Comment><![CDATA[Event 53: Chillers failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_CH_FailStart.NewAlm)MOV(53,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="142" Type="N">
+<Rung Number="148" Type="N">
 <Comment><![CDATA[Event 54: Chillers stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_CH_FailRun.NewAlm)MOV(54,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="143" Type="N">
+<Rung Number="149" Type="N">
 <Comment><![CDATA[Event 55: Secondary pumps fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_SECP_Fault.NewAlm)MOV(55,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="144" Type="N">
+<Rung Number="150" Type="N">
 <Comment><![CDATA[Event 56: Secondary pumps failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_SECP_FailStart.NewAlm)MOV(56,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="145" Type="N">
+<Rung Number="151" Type="N">
 <Comment><![CDATA[Event 57: Secondary pumps stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_SECP_FailRun.NewAlm)MOV(57,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="146" Type="N">
+<Rung Number="152" Type="N">
 <Comment><![CDATA[Event 58: Coolant distribution unit fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_CDU_Fault.NewAlm)MOV(58,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="147" Type="N">
+<Rung Number="153" Type="N">
 <Comment><![CDATA[Event 59: Coolant distribution unit failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_CDU_FailStart.NewAlm)MOV(59,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="148" Type="N">
+<Rung Number="154" Type="N">
 <Comment><![CDATA[Event 60: Coolant distribution unit stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_CDU_FailRun.NewAlm)MOV(60,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="149" Type="N">
+<Rung Number="155" Type="N">
 <Comment><![CDATA[Event 61: Room air handler fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_CAHU_Fault.NewAlm)MOV(61,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="150" Type="N">
+<Rung Number="156" Type="N">
 <Comment><![CDATA[Event 62: Room air handler failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_CAHU_FailStart.NewAlm)MOV(62,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="151" Type="N">
+<Rung Number="157" Type="N">
 <Comment><![CDATA[Event 63: Room air handler stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_CAHU_FailRun.NewAlm)MOV(63,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="152" Type="N">
+<Rung Number="158" Type="N">
 <Comment><![CDATA[Event 64: Fan wall fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_FWU_Fault.NewAlm)MOV(64,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="153" Type="N">
+<Rung Number="159" Type="N">
 <Comment><![CDATA[Event 65: Fan wall failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_FWU_FailStart.NewAlm)MOV(65,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="154" Type="N">
+<Rung Number="160" Type="N">
 <Comment><![CDATA[Event 66: Fan wall stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_FWU_FailRun.NewAlm)MOV(66,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="155" Type="N">
+<Rung Number="161" Type="N">
 <Comment><![CDATA[Event 67: Electrical room air handler fault contact]]></Comment>
 <Text><![CDATA[XIC(AL_AHU_Fault.NewAlm)MOV(67,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="156" Type="N">
+<Rung Number="162" Type="N">
 <Comment><![CDATA[Event 68: Electrical room air handler failed to start]]></Comment>
 <Text><![CDATA[XIC(AL_AHU_FailStart.NewAlm)MOV(68,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="157" Type="N">
+<Rung Number="163" Type="N">
 <Comment><![CDATA[Event 69: Electrical room air handler stopped unexpectedly]]></Comment>
 <Text><![CDATA[XIC(AL_AHU_FailRun.NewAlm)MOV(69,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
-<Rung Number="158" Type="N">
-<Comment><![CDATA[Event 70: Utility voltage, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_UA_Volt_Sensor.NewAlm)MOV(70,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
-<Rung Number="159" Type="N">
-<Comment><![CDATA[Event 71: Utility voltage, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_UB_Volt_Sensor.NewAlm)MOV(71,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
-<Rung Number="160" Type="N">
-<Comment><![CDATA[Event 72: Data hall transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXI_Load_Sensor.NewAlm)MOV(72,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
-<Rung Number="161" Type="N">
-<Comment><![CDATA[Event 73: Data hall transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXI_Wind_Sensor.NewAlm)MOV(73,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
-<Rung Number="162" Type="N">
-<Comment><![CDATA[Event 74: Data hall generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_GENI_Fuel_Sensor.NewAlm)MOV(74,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
-<Rung Number="163" Type="N">
-<Comment><![CDATA[Event 75: Cooling plant transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXM_Load_Sensor.NewAlm)MOV(75,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
-</Rung>
 <Rung Number="164" Type="N">
-<Comment><![CDATA[Event 76: Cooling plant transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXM_Wind_Sensor.NewAlm)MOV(76,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 70: Make-up water pump fault contact]]></Comment>
+<Text><![CDATA[XIC(AL_MUW_Fault.NewAlm)MOV(70,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="165" Type="N">
-<Comment><![CDATA[Event 77: Cooling plant generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_GENM_Fuel_Sensor.NewAlm)MOV(77,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 71: Make-up water pump failed to start]]></Comment>
+<Text><![CDATA[XIC(AL_MUW_FailStart.NewAlm)MOV(71,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="166" Type="N">
-<Comment><![CDATA[Event 78: Building services transformer load, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXB_Load_Sensor.NewAlm)MOV(78,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 72: Make-up water pump stopped unexpectedly]]></Comment>
+<Text><![CDATA[XIC(AL_MUW_FailRun.NewAlm)MOV(72,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="167" Type="N">
-<Comment><![CDATA[Event 79: Building services transformer winding temperature, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TXB_Wind_Sensor.NewAlm)MOV(79,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 73: Utility voltage, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_UA_Volt_Sensor.NewAlm)MOV(73,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="168" Type="N">
-<Comment><![CDATA[Event 80: Building services generator fuel, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_GENB_Fuel_Sensor.NewAlm)MOV(80,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 74: Utility voltage, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_UB_Volt_Sensor.NewAlm)MOV(74,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="169" Type="N">
-<Comment><![CDATA[Event 81: Main battery charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_BATT_Soc_Sensor.NewAlm)MOV(81,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 75: Data hall transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXI_Load_Sensor.NewAlm)MOV(75,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="170" Type="N">
-<Comment><![CDATA[Event 82: Cooling UPS charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_UPSM_Soc_Sensor.NewAlm)MOV(82,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 76: Data hall transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXI_Wind_Sensor.NewAlm)MOV(76,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="171" Type="N">
-<Comment><![CDATA[Event 83: Services UPS charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_UPSS_Soc_Sensor.NewAlm)MOV(83,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 77: Data hall generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_GENI_Fuel_Sensor.NewAlm)MOV(77,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="172" Type="N">
-<Comment><![CDATA[Event 84: Thermal storage charge, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_TES_Level_Sensor.NewAlm)MOV(84,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 78: Cooling plant transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXM_Load_Sensor.NewAlm)MOV(78,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="173" Type="N">
-<Comment><![CDATA[Event 85: Data hall temperature sensor A, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempA_Sensor.NewAlm)MOV(85,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 79: Cooling plant transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXM_Wind_Sensor.NewAlm)MOV(79,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="174" Type="N">
-<Comment><![CDATA[Event 86: Data hall temperature sensor B, degrees C: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempB_Sensor.NewAlm)MOV(86,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 80: Cooling plant generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_GENM_Fuel_Sensor.NewAlm)MOV(80,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="175" Type="N">
-<Comment><![CDATA[Event 87: Data hall cooling demand, percent of design: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_Load_Sensor.NewAlm)MOV(87,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 81: Building services transformer load, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXB_Load_Sensor.NewAlm)MOV(81,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="176" Type="N">
-<Comment><![CDATA[Event 88: Data hall relative humidity, percent: sensor failed]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_Rh_Sensor.NewAlm)MOV(88,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 82: Building services transformer winding temperature, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TXB_Wind_Sensor.NewAlm)MOV(82,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="177" Type="N">
-<Comment><![CDATA[Event 89: Data hall sensors disagree]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempDiff.NewAlm)MOV(89,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 83: Building services generator fuel, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_GENB_Fuel_Sensor.NewAlm)MOV(83,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="178" Type="N">
-<Comment><![CDATA[Event 90: Data hall humidity above 60 percent]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_RhHigh.NewAlm)MOV(90,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 84: Main battery charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_BATT_Soc_Sensor.NewAlm)MOV(84,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="179" Type="N">
-<Comment><![CDATA[Event 91: Data hall transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AL_TXI_WindingHigh.NewAlm)MOV(91,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 85: Cooling UPS charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_UPSM_Soc_Sensor.NewAlm)MOV(85,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="180" Type="N">
-<Comment><![CDATA[Event 92: Data hall switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIC(AL_SWBI_Dead.NewAlm)MOV(92,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 86: Services UPS charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_UPSS_Soc_Sensor.NewAlm)MOV(86,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="181" Type="N">
-<Comment><![CDATA[Event 93: Data hall changeover failed]]></Comment>
-<Text><![CDATA[XIC(AL_SWBI_Transfer.NewAlm)MOV(93,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 87: Thermal storage charge, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_TES_Level_Sensor.NewAlm)MOV(87,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="182" Type="N">
-<Comment><![CDATA[Event 94: Data hall utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(AL_SWBI_Interlock.NewAlm)MOV(94,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 88: Chilled water loop pressure, percent of fill pressure: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_CHW_Press_Sensor.NewAlm)MOV(88,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="183" Type="N">
-<Comment><![CDATA[Event 95: Cooling plant transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AL_TXM_WindingHigh.NewAlm)MOV(95,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 89: Chilled water conductivity, percent of limit: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_CHW_Cond_Sensor.NewAlm)MOV(89,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="184" Type="N">
-<Comment><![CDATA[Event 96: Cooling plant switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIC(AL_SWBM_Dead.NewAlm)MOV(96,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 90: Data hall temperature sensor A, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempA_Sensor.NewAlm)MOV(90,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="185" Type="N">
-<Comment><![CDATA[Event 97: Cooling plant changeover failed]]></Comment>
-<Text><![CDATA[XIC(AL_SWBM_Transfer.NewAlm)MOV(97,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 91: Data hall temperature sensor B, degrees C: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempB_Sensor.NewAlm)MOV(91,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="186" Type="N">
-<Comment><![CDATA[Event 98: Cooling plant utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(AL_SWBM_Interlock.NewAlm)MOV(98,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 92: Data hall cooling demand, percent of design: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_Load_Sensor.NewAlm)MOV(92,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="187" Type="N">
-<Comment><![CDATA[Event 99: Building services transformer winding hot]]></Comment>
-<Text><![CDATA[XIC(AL_TXB_WindingHigh.NewAlm)MOV(99,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 93: Data hall relative humidity, percent: sensor failed]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_Rh_Sensor.NewAlm)MOV(93,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="188" Type="N">
-<Comment><![CDATA[Event 100: Building services switchboard has no voltage]]></Comment>
-<Text><![CDATA[XIC(AL_SWBB_Dead.NewAlm)MOV(100,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 94: Data hall sensors disagree]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempDiff.NewAlm)MOV(94,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="189" Type="N">
-<Comment><![CDATA[Event 101: Building services changeover failed]]></Comment>
-<Text><![CDATA[XIC(AL_SWBB_Transfer.NewAlm)MOV(101,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 95: Data hall humidity above 60 percent]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_RhHigh.NewAlm)MOV(95,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="190" Type="N">
-<Comment><![CDATA[Event 102: Building services utility and generator breakers closed together]]></Comment>
-<Text><![CDATA[XIC(AL_SWBB_Interlock.NewAlm)MOV(102,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 96: Chilled water quality outside limits]]></Comment>
+<Text><![CDATA[XIC(AL_CHEM_Quality.NewAlm)MOV(96,SOE[SOE_Next].Code)MOV(3,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="191" Type="N">
-<Comment><![CDATA[Event 103: Main battery on battery]]></Comment>
-<Text><![CDATA[XIC(AL_BATT_OnBattery.NewAlm)MOV(103,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 97: Data hall transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AL_TXI_WindingHigh.NewAlm)MOV(97,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="192" Type="N">
-<Comment><![CDATA[Event 104: Main battery charge low]]></Comment>
-<Text><![CDATA[XIC(AL_BATT_Low.NewAlm)MOV(104,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 98: Data hall switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIC(AL_SWBI_Dead.NewAlm)MOV(98,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="193" Type="N">
-<Comment><![CDATA[Event 105: Cooling UPS on battery]]></Comment>
-<Text><![CDATA[XIC(AL_UPSM_OnBattery.NewAlm)MOV(105,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 99: Data hall changeover failed]]></Comment>
+<Text><![CDATA[XIC(AL_SWBI_Transfer.NewAlm)MOV(99,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="194" Type="N">
-<Comment><![CDATA[Event 106: Cooling UPS charge low]]></Comment>
-<Text><![CDATA[XIC(AL_UPSM_Low.NewAlm)MOV(106,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 100: Data hall utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(AL_SWBI_Interlock.NewAlm)MOV(100,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="195" Type="N">
-<Comment><![CDATA[Event 107: Services UPS on battery]]></Comment>
-<Text><![CDATA[XIC(AL_UPSS_OnBattery.NewAlm)MOV(107,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 101: Cooling plant transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AL_TXM_WindingHigh.NewAlm)MOV(101,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="196" Type="N">
-<Comment><![CDATA[Event 108: Services UPS charge low]]></Comment>
-<Text><![CDATA[XIC(AL_UPSS_Low.NewAlm)MOV(108,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 102: Cooling plant switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIC(AL_SWBM_Dead.NewAlm)MOV(102,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="197" Type="N">
-<Comment><![CDATA[Event 109: Primary pumps not running]]></Comment>
-<Text><![CDATA[XIC(AL_CHWP_Stopped.NewAlm)MOV(109,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 103: Cooling plant changeover failed]]></Comment>
+<Text><![CDATA[XIC(AL_SWBM_Transfer.NewAlm)MOV(103,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="198" Type="N">
-<Comment><![CDATA[Event 110: Chillers not running]]></Comment>
-<Text><![CDATA[XIC(AL_CH_Stopped.NewAlm)MOV(110,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 104: Cooling plant utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(AL_SWBM_Interlock.NewAlm)MOV(104,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="199" Type="N">
-<Comment><![CDATA[Event 111: Secondary pumps not running]]></Comment>
-<Text><![CDATA[XIC(AL_SECP_Stopped.NewAlm)MOV(111,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 105: Building services transformer winding hot]]></Comment>
+<Text><![CDATA[XIC(AL_TXB_WindingHigh.NewAlm)MOV(105,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="200" Type="N">
-<Comment><![CDATA[Event 112: Coolant distribution unit not running]]></Comment>
-<Text><![CDATA[XIC(AL_CDU_Stopped.NewAlm)MOV(112,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 106: Building services switchboard has no voltage]]></Comment>
+<Text><![CDATA[XIC(AL_SWBB_Dead.NewAlm)MOV(106,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="201" Type="N">
-<Comment><![CDATA[Event 113: Room air handler not running]]></Comment>
-<Text><![CDATA[XIC(AL_CAHU_Stopped.NewAlm)MOV(113,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 107: Building services changeover failed]]></Comment>
+<Text><![CDATA[XIC(AL_SWBB_Transfer.NewAlm)MOV(107,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="202" Type="N">
-<Comment><![CDATA[Event 114: Fan wall not running]]></Comment>
-<Text><![CDATA[XIC(AL_FWU_Stopped.NewAlm)MOV(114,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 108: Building services utility and generator breakers closed together]]></Comment>
+<Text><![CDATA[XIC(AL_SWBB_Interlock.NewAlm)MOV(108,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="203" Type="N">
-<Comment><![CDATA[Event 115: Electrical room air handler not running]]></Comment>
-<Text><![CDATA[XIC(AL_AHU_Stopped.NewAlm)MOV(115,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 109: Main battery on battery]]></Comment>
+<Text><![CDATA[XIC(AL_BATT_OnBattery.NewAlm)MOV(109,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="204" Type="N">
-<Comment><![CDATA[Event 116: Thermal storage discharging]]></Comment>
-<Text><![CDATA[XIC(AL_TES_Discharging.NewAlm)MOV(116,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 110: Main battery charge low]]></Comment>
+<Text><![CDATA[XIC(AL_BATT_Low.NewAlm)MOV(110,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="205" Type="N">
-<Comment><![CDATA[Event 117: Thermal storage used up]]></Comment>
-<Text><![CDATA[XIC(AL_TES_Empty.NewAlm)MOV(117,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 111: Cooling UPS on battery]]></Comment>
+<Text><![CDATA[XIC(AL_UPSM_OnBattery.NewAlm)MOV(111,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="206" Type="N">
-<Comment><![CDATA[Event 118: Data hall above 27 degrees C]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempHigh.NewAlm)MOV(118,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 112: Cooling UPS charge low]]></Comment>
+<Text><![CDATA[XIC(AL_UPSM_Low.NewAlm)MOV(112,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 <Rung Number="207" Type="N">
-<Comment><![CDATA[Event 119: Data hall above 32 degrees C]]></Comment>
-<Text><![CDATA[XIC(AL_HALL_TempCrit.NewAlm)MOV(119,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+<Comment><![CDATA[Event 113: Services UPS on battery]]></Comment>
+<Text><![CDATA[XIC(AL_UPSS_OnBattery.NewAlm)MOV(113,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="208" Type="N">
+<Comment><![CDATA[Event 114: Services UPS charge low]]></Comment>
+<Text><![CDATA[XIC(AL_UPSS_Low.NewAlm)MOV(114,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="209" Type="N">
+<Comment><![CDATA[Event 115: Primary pumps not running]]></Comment>
+<Text><![CDATA[XIC(AL_CHWP_Stopped.NewAlm)MOV(115,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="210" Type="N">
+<Comment><![CDATA[Event 116: Chillers not running]]></Comment>
+<Text><![CDATA[XIC(AL_CH_Stopped.NewAlm)MOV(116,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="211" Type="N">
+<Comment><![CDATA[Event 117: Secondary pumps not running]]></Comment>
+<Text><![CDATA[XIC(AL_SECP_Stopped.NewAlm)MOV(117,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="212" Type="N">
+<Comment><![CDATA[Event 118: Coolant distribution unit not running]]></Comment>
+<Text><![CDATA[XIC(AL_CDU_Stopped.NewAlm)MOV(118,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="213" Type="N">
+<Comment><![CDATA[Event 119: Room air handler not running]]></Comment>
+<Text><![CDATA[XIC(AL_CAHU_Stopped.NewAlm)MOV(119,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="214" Type="N">
+<Comment><![CDATA[Event 120: Fan wall not running]]></Comment>
+<Text><![CDATA[XIC(AL_FWU_Stopped.NewAlm)MOV(120,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="215" Type="N">
+<Comment><![CDATA[Event 121: Electrical room air handler not running]]></Comment>
+<Text><![CDATA[XIC(AL_AHU_Stopped.NewAlm)MOV(121,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="216" Type="N">
+<Comment><![CDATA[Event 122: Chilled water loop pressure low]]></Comment>
+<Text><![CDATA[XIC(AL_CHW_PressLow.NewAlm)MOV(122,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="217" Type="N">
+<Comment><![CDATA[Event 123: Make-up water pump running for a long time]]></Comment>
+<Text><![CDATA[XIC(AL_MUW_LongRun.NewAlm)MOV(123,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="218" Type="N">
+<Comment><![CDATA[Event 124: Thermal storage discharging]]></Comment>
+<Text><![CDATA[XIC(AL_TES_Discharging.NewAlm)MOV(124,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="219" Type="N">
+<Comment><![CDATA[Event 125: Thermal storage used up]]></Comment>
+<Text><![CDATA[XIC(AL_TES_Empty.NewAlm)MOV(125,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="220" Type="N">
+<Comment><![CDATA[Event 126: Data hall above 27 degrees C]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempHigh.NewAlm)MOV(126,SOE[SOE_Next].Code)MOV(2,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
+</Rung>
+<Rung Number="221" Type="N">
+<Comment><![CDATA[Event 127: Data hall above 32 degrees C]]></Comment>
+<Text><![CDATA[XIC(AL_HALL_TempCrit.NewAlm)MOV(127,SOE[SOE_Next].Code)MOV(1,SOE[SOE_Next].Priority)COP(Clock_Now,SOE[SOE_Next].Time,1)ADD(SOE_Total,1,SOE_Total)ADD(SOE_Next,1,SOE_Next)GEQ(SOE_Next,100)CLR(SOE_Next);]]></Text>
 </Rung>
 </RLLContent>
 </Routine>

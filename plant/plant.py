@@ -31,13 +31,14 @@ IT_MW = 1.0                  # data hall load at full design; the injected surge
 SURGE = 2.2
 PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
+LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
 UPS_LOCAL = {'UPSM': (0.03, 0.0075), 'UPSS': (0.01, 0.01)}   # small UPS: (load MW, energy MWh)
 RECHARGE_PCT_S = 100 / (4 * 3600)   # batteries recharge in about 4 hours
 GEN_READY_S = (2.5, 4.0)     # start command to running signal: within the PLC's 5 s crank limit
 GEN_FUEL_L, GEN_L_PER_KWH = 2000, 0.25
 BREAKER_S = 0.08             # closing or opening time
-MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3}   # within the PLC's 5 s run proof
+MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'MUW': 2}   # within the PLC's 5 s run proof
 AIR_SHARE = {'CDU': 0.4, 'CAHU': 0.3, 'FWU': 0.3}   # share of the data hall air each unit moves
 # IEEE C57.91 clause 7, oil-immersed transformer, natural cooling: typical values
 AMBIENT_C, OIL_RISE, HOT_SPOT_GRADIENT, LOSS_RATIO, N, M = 30.0, 55.0, 25.0, 4.87, 0.8, 0.8
@@ -51,7 +52,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
+SCALE = {'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -161,6 +162,7 @@ class Plant:
         back = lambda name, default: (s[f'I_{name}_Raw'] - 4) / 16 * SCALE[name] if f'I_{name}_Raw' in s else default
         self.fuel = {k: back(f'GEN{k}_Fuel', 92.0) for k in BLOCKS}
         self.soc = {u: back(f'{u}_Soc', 100.0) for u in ('BATT', 'UPSM', 'UPSS')}
+        self.press = back('CHW_Press', 100.0)
         self.motor_t = {m: MOTOR_START_S[m] if s.get(f'I_{m}_Running', True) else 0.0 for m in MOTORS}
         self.oil = {k: None for k in BLOCKS}
         self.grad = {k: None for k in BLOCKS}
@@ -219,13 +221,15 @@ class Plant:
             self.soc[u] = max(0.0, min(100.0, self.soc[u] + (-mw / mwh / 3600 * 100 if on else RECHARGE_PCT_S) * dt))
         upsm_ok = p['volt']['M'] or on_batt['UPSM']
         # machines: the supply each needs, as in the PLC's own plant model
-        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M']}
+        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'MUW': p['volt']['M']}
         for m in MOTORS:
             if o[f'O_{m}_Run'] and supply[m] and not sim[f'Sim_{m}_Fail'] and not sim[f'Sim_{m}_Overload']:
                 self.motor_t[m] = min(MOTOR_START_S[m], self.motor_t[m] + dt)
             else:
                 self.motor_t[m] = 0.0
         running = {m: self.motor_t[m] >= MOTOR_START_S[m] for m in MOTORS}
+        # water loop pressure
+        self.press = max(0.0, min(100.0, self.press + (MAKEUP_PCT_S * running['MUW'] - LEAK_PCT_S * sim['Sim_Leak']) * dt))
         # cooling water and data hall air
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
         self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=float(running['SECP']),
@@ -254,6 +258,8 @@ class Plant:
         t = self.c['THall']
         cooling = {f'I_{m}_{x}': v for m in MOTORS for x, v in (('Running', running[m]), ('Fault', sim[f'Sim_{m}_Overload']))}
         cooling |= {'I_TES_Level_Raw': raw('TES_Level', self.c['charge']),
+                    'I_CHW_Press_Raw': raw('CHW_Press', self.press + noise('volt')),
+                    'I_CHW_Cond_Raw': raw('CHW_Cond', 150.0 if sim['Sim_CHEM_Fail'] else 40.0),
                     'I_HALL_TempA_Raw': 0.0 if sim['Sim_HALL_SensorA'] else raw('HALL_TempA', t + noise('temp')),
                     'I_HALL_TempB_Raw': raw('HALL_TempB', t + noise('temp') + (8.0 if sim['Sim_HALL_DriftB'] else 0.0)),
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
@@ -379,6 +385,11 @@ def check():
     assert w['I_TXI_SWBI_Closed'], 'a stuck breaker must not open'
     pl, w = scenario(0.1, {'Sim_SWBM_CH_Trip'})
     assert w['I_SWBM_CH_Trip'] and w['I_SWBM_CH_Open'] and not w['I_CH_Running']
+
+    pl, w = scenario(3, {'Sim_Leak', 'Sim_MUW_Fail'})
+    print(f"leak with the make-up pump failed: loop pressure {val(w, 'CHW_Press'):.0f}% after 3 min")
+    assert not w['I_MUW_Running'] and val(w, 'CHW_Press') < 40
+    assert val(scenario(3, {'Sim_Leak'})[1], 'CHW_Press') > 95, 'the make-up pump must cover a leak'
 
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]
