@@ -33,7 +33,7 @@ While it runs, `Sim_Enable` is off, so the PLC's own model is idle. Stopping put
 - Transformer loading comes from the load flow. Chiller power follows the cooling it delivers, so cooling and power are linked.
 
 ## Found by the models
-- When the chillers stopped, the primary pumps kept running and pushed warm water past the storage tank to the data hall. The PLC's own model hid this. The PLC now stops the primary pumps when no chiller is usable.
+- When the chillers stopped, the primary pumps kept running and pushed warm water past the storage tank to the data hall. The PLC's own model hid this. The PLC now stops the primary pumps when no chiller is usable, and holds them while a chiller waits to restart.
 
 ## Limits
 - Timings are chosen to fit the PLC's limits: running signals within its 5 s proof time. Some real chillers take longer to report running.

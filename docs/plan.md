@@ -114,7 +114,6 @@ It also explains the event in simple words for non-technical people.
 - Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
 - With the plant models, about 4% of exchanges with the emulator take longer than 0.2 s. Cause not yet found.
-- While the chillers restart after a power loss, the primary pumps run before them and warm the data hall for about a minute (27 °C on the emulator).
 - The PLC models 25 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units and humidity. The water circuit (tanks, make-up water, treatment) and control loops are later steps.
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 

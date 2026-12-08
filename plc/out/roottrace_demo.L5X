@@ -4003,8 +4003,8 @@
 <Routine Name="Cooling" Type="RLL">
 <RLLContent>
 <Rung Number="0" Type="N">
-<Comment><![CDATA[Primary pumps need the cooling switchboard and a usable chiller: without one they would push warm water past the storage tank]]></Comment>
-<Text><![CDATA[XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIO(MTR_CH.Faulted)OTE(Perm_CHWP);]]></Text>
+<Comment><![CDATA[Primary pumps need the cooling switchboard and a usable chiller: without one, they would push warm water past the storage tank. Stopped pumps also wait out the chiller restart delay]]></Comment>
+<Text><![CDATA[XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIO(MTR_CH.Faulted)[XIC(MTR_CHWP.RunOut),XIO(MTR_CH.Waiting)]OTE(Perm_CHWP);]]></Text>
 </Rung>
 <Rung Number="1" Type="N">
 <Comment><![CDATA[CHWP control]]></Comment>

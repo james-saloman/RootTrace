@@ -110,6 +110,8 @@ reset(m,'Sim_GENI_SWBI_Stuck','Sim_UA_Loss','Sim_UB_Loss');sec(120);reset(m);sec
 // pump failure and sensor and communication faults
 m=normal();({s,sec}=m);s.Sim_CHWP_Fail=1;sec(30);assert.equal(first(s),'CHWP_FailRun');assert.ok(s.AL_TES_Discharging.Active&&!s.MTR_CH.Running);
 reset(m,'Sim_CHWP_Fail');sec(900);reset(m);sec(60);recovered(m,'pump');
+// after a changeover gap the pumps wait for the chiller's restart delay, then prove flow for it
+m=normal();({s,sec}=m);s.Sim_UA_Loss=s.Sim_UB_Loss=1;sec(45);assert.ok(s.MTR_CH.Waiting&&!s.MTR_CHWP.Running,'pumps wait with the chiller');sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,'both back on the generator');
 // no usable chiller: the primary pumps stop, so the storage tank carries the data hall
 for(const f of['Sim_CH_Fail','Sim_SWBM_CH_Trip']){m=normal();({s,sec}=m);s[f]=1;sec(60);assert.ok(!s.MTR_CHWP.Running&&!s.MTR_CHWP.Faulted&&s.AL_TES_Discharging.Active,f);
  reset(m,f);sec(900);reset(m);sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,f+': both restart');recovered(m,f)}
