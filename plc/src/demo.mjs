@@ -168,7 +168,7 @@ const protection=BLOCKS.map(({what,tx,feed})=>[what+' transformer over-temperatu
 
 const motor=(id,request)=>[id+' control',`A_Motor(MTR_${id},${request},Perm_${id},I_${id}_Running,I_${id}_Fault,Op_Reset,O_${id}_Run);`];
 const cooling=[
- ['Primary pumps need the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_CHWP);'],motor('CHWP','Perm_CHWP'),
+ ['Primary pumps need the cooling switchboard and a usable chiller: without one they would push warm water past the storage tank','XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIO(MTR_CH.Faulted)OTE(Perm_CHWP);'],motor('CHWP','Perm_CHWP'),
  ['Prove primary flow for 10 s before the chillers','XIC(MTR_CHWP.Running)TON(CHW_FlowTmr,?,?);'],
  ['Chillers need power, their feeder and flow','XIC(I_SWBM_VoltOk)XIC(BKR_SWBM_CH.IsClosed)XIC(CHW_FlowTmr.DN)OTE(Perm_CH);'],motor('CH','Perm_CH'),
  ['Secondary pumps are fed by the cooling UPS','XIC(I_UPSM_OutputOk)OTE(Perm_SECP);'],motor('SECP','Perm_SECP'),

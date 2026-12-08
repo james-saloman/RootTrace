@@ -110,6 +110,9 @@ reset(m,'Sim_GENI_SWBI_Stuck','Sim_UA_Loss','Sim_UB_Loss');sec(120);reset(m);sec
 // pump failure and sensor and communication faults
 m=normal();({s,sec}=m);s.Sim_CHWP_Fail=1;sec(30);assert.equal(first(s),'CHWP_FailRun');assert.ok(s.AL_TES_Discharging.Active&&!s.MTR_CH.Running);
 reset(m,'Sim_CHWP_Fail');sec(900);reset(m);sec(60);recovered(m,'pump');
+// no usable chiller: the primary pumps stop, so the storage tank carries the data hall
+for(const f of['Sim_CH_Fail','Sim_SWBM_CH_Trip']){m=normal();({s,sec}=m);s[f]=1;sec(60);assert.ok(!s.MTR_CHWP.Running&&!s.MTR_CHWP.Faulted&&s.AL_TES_Discharging.Active,f);
+ reset(m,f);sec(900);reset(m);sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,f+': both restart');recovered(m,f)}
 m=normal();({s,sec}=m);s.Sim_TXI_WindSensor=1;sec(30);assert.ok(!s.O_RMUI_TXI_Trip,'a broken sensor must not trip');
 m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_TempC>18&&s.HALL_TempC<24);
 

@@ -89,6 +89,7 @@ Work through `out/test_sheet.csv` from top to bottom. The check writes it after 
 | `Sim_GENI_FailStart` with both utilities lost | Three crank attempts, then alarm. That switchboard stays dead |
 | `Sim_TXM_SWBM_Trip` | No transfer onto the tripped incomer. Storage discharges, then the hall overheats |
 | `Sim_CHWP_Fail` | Pumps fail, chillers stop, storage discharges |
+| `Sim_CH_Fail` | Chillers fail, primary pumps stop, storage discharges |
 | `Sim_Overload` | Transformer heats, trips its feeder, generator takes over |
 
 **Reset:** set the `Sim_` tags back to `0`, then set `Op_Reset` to `1` (it clears itself). A tripped transformer resets only once its winding has cooled. Wait for recovery, then reset once more to clear the first-out. **Before the next fault, wait until the generators have stopped** (about a minute after the supply returns). No alarm shows this, and a "does not start" or "stuck breaker" fault cannot appear while a generator is already running.

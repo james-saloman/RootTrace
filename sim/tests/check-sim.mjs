@@ -199,6 +199,7 @@ sim.scenFault('CHM');run(5);d=sim.diagnose(S.rec);expect('data link back',d,['CH
 normal();sim.scenFault('GENI');sim.scenBoth();run(30);cause('GENI',/failed to start/);assert.equal(cause('GENI',/failed to start/),K.types.gen.failureModes[0]);
 // honest: an effect with no cause on record is reported as not identified
 d=sim.diagnose([{t:1,id:'CHWP',kind:'machine_fail',on:true},{t:2,id:'CH',kind:'stopped',on:true}]);assert.deepEqual(d.unknown,[],'failed pumps explain stopped chillers');
+d=sim.diagnose([{t:1,id:'CH',kind:'machine_fail',on:true},{t:6,id:'CHWP',kind:'stopped',on:true}]);assert.deepEqual(d.unknown,[],'a failed chiller explains stopped primary pumps');
 const hot=gap=>sim.diagnose([{t:1,id:'HALL',kind:'sensor_bad',on:true},{t:1+gap,id:'HALL',kind:'hall_hot',on:true}]).unknown.length;
 assert.equal(hot(.1),0,'a sensor reading high explains the hall alarm that comes with it');assert.equal(hot(60),1,'an old sensor fault does not');
 // changeovers leave a short gap: effects just after the planned return are traced to the outage, later ones are not

@@ -560,7 +560,7 @@ function explain(r,on,causes,why){
   case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
   case'transfer_failed':case'interlock':{const[gen,b]=Object.entries(BLOCK).find(([,b])=>b.pm===r.id),stuck=[b.main,b.own].map(e=>e+'|breaker_fail');
    return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
-  case'stopped':{const needs=r.id==='CH'?['CH','CHWP']:[r.id];return roots([...needs.flatMap(cut),...broke(needs)])}   // chillers also need the primary pumps
+  case'stopped':{const needs=['CH','CHWP'].includes(r.id)?['CH','CHWP']:[r.id];return roots([...needs.flatMap(cut),...broke(needs)])}   // chillers and primary pumps stop together
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    const found=[...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU'])];if(found.length)return roots(found);   // failed secondary pumps or data hall units
    // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading
