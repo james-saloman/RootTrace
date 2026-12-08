@@ -72,6 +72,13 @@ export const ROLES={
  'pen-3':'forest',
  'pen-4':'teal',
  'pen-5':'plum'};
+// 3. RADII: corner sizes. 10 to 16 px, never fully round; 6 px only where 10 would make a short box a pill.
+export const RADII={
+ 'radius-lg':'16px',         // popups, cards, tables
+ 'radius-md':'12px',         // equipment boxes, nav tabs
+ 'radius-sm':'10px',         // buttons, diagram value boxes, text fields
+ 'radius-xs':'6px'};         // boxes under about 24 px tall: row values, pills, tags
+
 export const PLANNED=new Set(['battery','sev-low','ai']);
 
 // role -> colour value, for variables.css and for component properties that cannot take a variable
@@ -104,6 +111,7 @@ export const THEME_FILES={
 ${Object.entries(NEUTRAL).map(([n,k])=>`    --neutral-${n}: var(--${k});`).join('\n')}
 ${Object.entries(BUILT_IN).map(([k,name])=>`    --${k}: ${PALETTE[name]};`).join('\n')}
 ${Object.entries(TOKENS).map(([k,v])=>`    --${k}: ${v};`).join('\n')}
+${Object.entries(RADII).map(([k,v])=>`    --${k}: ${v};`).join('\n')}
 }
 `};
 // --neutral-* must be real values (the built-in scale is used before ours loads), so repeat them as hex

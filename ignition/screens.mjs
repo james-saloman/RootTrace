@@ -38,11 +38,13 @@ const line=(first,items)=>flex('row',[first,...items],{alignItems:'center'},{pos
 const row=(name,...items)=>line(label(name,{},NAME),items);
 // equipment rows: of(component, popup title, label inside the popup, items). link=false for a second row of the same equipment
 const DETAILS=new Map();   // component -> {title, status: label -> items}
+// equipment name that opens its popup: a label, underlined on hover (class link)
+const nameLink=(text,comp,position,classes='link')=>node('ia.display.label',{text,style:{classes}},{position,events:{dom:{onClick:{type:'popup',scope:'C',
+ config:{type:'open',id:'detail',viewPath:`Detail/${comp}`,viewParams:{},title:DETAILS.get(comp).title,modal:true,overlayDismiss:true,showCloseIcon:true,draggable:true,resizable:true,viewportBound:true}}}}});
 const of=(comp,title,as,items,name,link=true)=>{
  const d=DETAILS.get(comp)??{title,status:new Map()};DETAILS.set(comp,d);d.status.set(as,items);
  if(!link)return row(name,...items);
- return line(node('ia.input.button',{text:name,justify:'start',style:{classes:'link'}},{position:NAME,events:{component:{onActionPerformed:{type:'popup',scope:'C',
-  config:{type:'open',id:'detail',viewPath:`Detail/${comp}`,viewParams:{},title:d.title,modal:true,overlayDismiss:true,showCloseIcon:true,draggable:true,resizable:true,viewportBound:true}}}}}),items)};
+ return line(nameLink(name,comp,NAME),items)};
 const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
  {classes:'card'},{position:{basis,grow:1,shrink:0}});
 const page=children=>flex('column',children,{classes:'page'});
@@ -91,7 +93,7 @@ const PRIORITIES=['diagnostic','low','medium','high','critical'];
 const rows=cls=>({base:{classes:cls},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:cls}]))});
 const active={base:{classes:'alarm-active'},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:p==='diagnostic'?'':`alarm-${p}`}]))};
 const PAGER={options:[10,20,50],activeOption:20};
-const alarmTable=basis=>node('ia.display.alarmstatustable',{refreshRate:1000,pager:PAGER,
+const alarmTable=basis=>node('ia.display.alarmstatustable',{style:{classes:'table'},refreshRate:1000,pager:PAGER,
  toolbar:{enablePreFilters:false,enableShelvedTab:false,enableConfiguration:false,enableFilter:false},
  columns:{active:{activeTime:col(0,170,'descending'),label:col(1,''),priority:col(2,110),state:col(3,220),displayPath:hidden,source:hidden,name:hidden}},
  filters:{active:{states:{activeUnacked:true,activeAcked:true,clearUnacked:true,clearAcked:false}}},
@@ -122,8 +124,7 @@ const wire=(pts,on,cls='wire',t=2)=>pts.slice(1).map(([x2,y2],i)=>{const [x1,y1]
 const when=(paths,expression,gen)=>({paths,when:expression,gen});
 const dot=(x,y,classes='dot-supply')=>label('',{classes},at(x-4,y-4,8,8));
 const arrow=(x,y,glyph,classes='arrow-return')=>text(x-8,y-9,glyph,classes,16,18);
-const popup=(x,y,w,comp,title)=>node('ia.input.button',{text:title,style:{classes:'link'}},{position:at(x,y,w,20),events:{component:{onActionPerformed:{type:'popup',scope:'C',
- config:{type:'open',id:'detail',viewPath:`Detail/${comp}`,viewParams:{},title:DETAILS.get(comp).title,modal:true,overlayDismiss:true,showCloseIcon:true,draggable:true,resizable:true,viewportBound:true}}}}});
+const popup=(x,y,w,comp,title)=>nameLink(title,comp,at(x,y,w,20),'link link-centre');
 const tag=(x,y,w,paths,cases,fallback)=>{const b=badge(paths,cases,fallback);b.position=at(x,y,w,18);return b};
 // equipment box: its name above (opens the popup)
 const eq=(cx,y,w,h,comp,title)=>[label('',{classes:'eq'},at(cx-w/2,y,w,h)),popup(cx-90,y-22,180,comp,title)];
@@ -250,7 +251,7 @@ const cooling=()=>{equipment();return page([water(),panel([
 
 const alarms=()=>page([label('Active alarms',{classes:'text-heading'}),alarmTable('300px')]);
 const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-heading'}),
- node('ia.display.alarmjournaltable',{name:'journal',refreshRate:5000,pager:PAGER,
+ node('ia.display.alarmjournaltable',{style:{classes:'table'},name:'journal',refreshRate:5000,pager:PAGER,
   toolbar:{enablePreFilters:false,enableConfiguration:false},
   columns:{eventTime:col(0,170,'descending'),displayPath:col(1,''),label:hidden,eventState:col(2,140),priority:col(3,110),eventId:hidden,source:hidden,name:hidden},
   rowStyles:Object.fromEntries(['active','acked','cleared','enabled','disabled','system'].map(k=>[k,rows(k==='active'?'alarm-open':'alarm-past')]))},{position:{basis:'600px',grow:1,shrink:0}})]);
@@ -312,7 +313,7 @@ const reportPage=()=>{
  const scripted=(expression,code)=>({binding:{type:'expr',config:{expression},transforms:[{type:'script',code}]}});
  const box=(title,children,position,extra='')=>flex('column',[...(title?[label(title,{classes:'card-title'})]:[]),...children],{classes:`card card-report ${extra}`.trim()},{position});
  const column=([field,title,width])=>({field,visible:true,sortable:false,header:{title},...(width?{width,strictWidth:true}:{})});
- const table=(name,columns,hidden,rows,position,propConfig,events)=>node('ia.display.table',{columns:[...columns.map(column),{field:hidden,visible:false}],pager:{top:false,bottom:rows>0,initialOption:rows,activeOption:rows,options:[rows]},style:{}},
+ const table=(name,columns,hidden,rows,position,propConfig,events)=>node('ia.display.table',{columns:[...columns.map(column),{field:hidden,visible:false}],pager:{top:false,bottom:rows>0,initialOption:rows,activeOption:rows,options:[rows]},style:{classes:'table'}},
   {name,position,propConfig,events:{component:events}});
  const bare=n=>{n.props.enableHeader=false;return n};
  const script=code=>({type:'script',scope:'G',config:{script:code}});
@@ -364,7 +365,7 @@ const reportPage=()=>{
   propConfig:{'custom.report':expr(field('id')),'custom.headline':expr(field('headline'))},
   events:{component:{onActionPerformed:script(`\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n\ttry:\n\t\tsystem.db.runPrepUpdate("insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)", [self.custom.report, user, "${word}", self.view.custom.note, self.custom.headline], "db")\n\t\tself.view.custom.note = ""\n\t\tself.view.custom.saved = "Saved. Thank you."\n\texcept:\n\t\tself.view.custom.saved = "Failed to save. Try again."`)}}});
  const feedback=flex('row',[label('Was this right?',{classes:'text-strong'}),verdict('Right'),verdict('Partly right'),verdict('Wrong'),
-  node('ia.input.text-field',{placeholder:'Optional note',text:''},{position:{basis:'200px',grow:1},propConfig:{'props.text':{binding:{type:'property',config:{path:'view.custom.note',bidirectional:true}}}}}),
+  node('ia.input.text-field',{placeholder:'Optional note',text:'',style:{classes:'field'}},{position:{basis:'200px',grow:1},propConfig:{'props.text':{binding:{type:'property',config:{path:'view.custom.note',bidirectional:true}}}}}),
   text(`if({view.custom.saved} != "", {view.custom.saved}, if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')}))`,'text-body',{shrink:1,basis:'260px'})],
   {classes:'card',alignItems:'center'},{position:{shrink:0,basis:'58px'}});
 

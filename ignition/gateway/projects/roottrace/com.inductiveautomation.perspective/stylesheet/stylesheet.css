@@ -32,7 +32,7 @@
 .psc-card {
   background-color: var(--bg-panel);
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--radius-lg);
   padding: 6px 12px;
   color: var(--text-primary);
 }
@@ -50,7 +50,7 @@
   color: var(--white);
   font-size: 14px;
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   border-style: none;
   padding: 0;
 }
@@ -70,26 +70,21 @@
 .psc-text-return { color: var(--return); font-size: 13px; font-weight: 700; }
 
 /* ---------- controls ---------- */
-/* equipment name that opens its popup */
+/* equipment name that opens its popup: a label, underlined on hover */
 .psc-link {
-  background-color: transparent;
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 600;
-  border-style: none;
-  padding: 0;
-  min-height: 20px;
-  height: 20px;
-  justify-content: flex-start;
-  text-align: left;
   white-space: nowrap;
   cursor: pointer;
 }
+/* the name above an equipment box on a diagram */
+.psc-link-centre { text-align: center; }
 .psc-link:hover { text-decoration: underline; }
 .psc-btn {
   background-color: var(--bar-btn);
   border: 1px solid var(--bar-btn);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: var(--white);
   padding: 6px 12px;
 }
@@ -97,7 +92,7 @@
 .psc-range {
   background-color: var(--white);
   border: 1px solid var(--frame);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 600;
@@ -105,11 +100,16 @@
 }
 .psc-range-active { background-color: var(--accent); color: var(--white); border-color: var(--accent); }
 
+/* tables: round the corners, and clip the rows to them */
+.psc-table { border-radius: var(--radius-lg); overflow: hidden !important; }
+/* text entry, as the note on the Report screen */
+.psc-field { border-radius: var(--radius-sm); }
+
 /* ---------- values ---------- */
 .psc-value {
   background-color: var(--white);
   border: 1px solid var(--frame);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 700;
@@ -120,7 +120,7 @@
 .psc-vbox-supply {
   background-color: var(--value-bg);
   border: 1px solid var(--frame);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
@@ -135,7 +135,7 @@
   font-weight: 700;
   line-height: 18px;
   text-align: center;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }
 .psc-pill-normal { color: var(--white); background-color: var(--ok); }
 .psc-pill-off { color: var(--white); background-color: var(--bar-btn); }
@@ -154,13 +154,13 @@
 .psc-arrow-return { color: var(--return); font-size: 13px; font-weight: 400; text-align: center; }
 
 /* ---------- diagram symbols ---------- */
-/* breaker: closed = filled, open = hollow, tripped = red */
+/* breaker: closed = filled, open = hollow, tripped = red. Square on purpose: its shape is the symbol */
 .psc-bkr-closed { background-color: var(--live); border: 2px solid var(--live); border-radius: 2px; }
 .psc-bkr-open { background-color: var(--white); border: 2px solid var(--live); border-radius: 2px; }
 .psc-bkr-bad { background-color: var(--sev-critical); border: 2px solid var(--sev-critical); border-radius: 2px; }
 .psc-bkr-comm { background-color: var(--white); border: 2px dashed var(--state-comm); border-radius: 2px; }
 /* equipment box */
-.psc-eq { background-color: var(--white); border: 1px solid var(--frame); border-radius: 4px; }
+.psc-eq { background-color: var(--white); border: 1px solid var(--frame); border-radius: var(--radius-md); }
 /* round machine symbol: a coloured ring round its icon */
 .psc-ring,
 .psc-ring-run,
@@ -205,7 +205,14 @@
 .psc-key-5 { border-left-color: var(--pen-5); }
 
 /* ---------- incident report: stored advice, not live data (docs/DESIGN.md 8.2) ---------- */
-.psc-rca-tag { color: var(--text-primary); font-size: 13px; font-weight: 700; border: 1px solid var(--frame); padding: 1px 6px; }
+.psc-rca-tag { color: var(--text-primary); font-size: 13px; font-weight: 700; border: 1px solid var(--frame); border-radius: var(--radius-xs); padding: 1px 6px; }
 .psc-rca-headline { color: var(--text-primary); font-size: 20px; font-weight: 700; white-space: normal; }
 .psc-rca-sub { color: var(--text-muted); font-size: 13px; font-weight: 400; white-space: normal; }
 .psc-rca-text { color: var(--text-primary); font-size: 13px; font-weight: 400; white-space: pre-wrap; line-height: 1.4; }
+
+/* ---------- popups: Perspective's own theme classes, as views cannot style a popup ---------- */
+/* round the popup, its header's top corners and its body's bottom corners. The popup itself is not
+   clipped, so its resize handles stay usable */
+.ia_popup { border-radius: var(--radius-lg); }
+.ia_popup__header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.ia_popup > .body-wrapper { border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow: hidden; }

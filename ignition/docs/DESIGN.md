@@ -74,7 +74,16 @@ Rules:
 ### 2.3 Spacing and grid
 - Base unit 4 px. Allowed gaps: 4, 8, 12, 16, 24, 32.
 - Page grid: 12 columns, 16 px gutter, 24 px page margin, at 1920x1080.
-- Corner radius: 4 px controls, 8 px cards.
+- Corner radius, never fully round: `RADII` in `ignition/styles/theme.mjs`, used as `var(--radius-*)`.
+
+| Variable | Size | Use |
+|---|---|---|
+| `--radius-lg` | 16 px | Popups, cards, tables |
+| `--radius-md` | 12 px | Equipment boxes, nav tabs |
+| `--radius-sm` | 10 px | Buttons, diagram value boxes, text fields |
+| `--radius-xs` | 6 px | Boxes under about 24 px tall (row values, pills, tags), where 10 px would make a pill |
+
+  Breaker squares and round machine symbols keep their shapes: the shape is the symbol. Popups are rounded through Perspective's own classes (`.ia_popup`), because a popup takes no style class.
 - Touch targets: 40 px minimum on tablets. 32 px minimum with a mouse.
 
 ### 2.4 Icons

@@ -63,7 +63,7 @@ The **Report** screen lists each incident from the last 7 days. It shows the fir
 
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table. It is the only thing a screen writes, and only to the database.
 
-Click an underlined equipment name for its popup: status, signals, alarms and a 30 minute trend. It is read only.
+Click an equipment name (underlined under the pointer) for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 
 ## 4. Check the values
 `PLC/UA/UA_VoltPct` must show about 100.

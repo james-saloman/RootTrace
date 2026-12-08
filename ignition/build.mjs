@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
-import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES} from './styles/theme.mjs';
+import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -89,7 +89,8 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  for(const [d] of css.matchAll(/[a-z-]+:[^;{}]*!important/g))assert.ok(d.startsWith('overflow:'),'styles/styles.css uses !important outside overflow: '+d);
  assert.ok(!/rgba?\(|hsla?\(/.test(css),'styles/styles.css has a colour value: use var(--token) from styles/theme.mjs');
  const vars=new Set([...(css+screens).matchAll(/var\(--([a-z0-9-]+)\)/g)].map(m=>m[1]));
- for(const k of vars)assert.ok(k in TOKENS,'var(--'+k+') is not a role in styles/theme.mjs');
+ for(const k of vars)assert.ok(k in TOKENS||k in RADII,'var(--'+k+') is not a role or radius in styles/theme.mjs');
+ for(const k of Object.keys(RADII))assert.ok(vars.has(k),'a radius nothing uses: '+k);
  // the palette: each colour once, each used by a role; each role used on a screen, unless planned
  const hexes=Object.values(PALETTE);
  assert.ok(hexes.every(h=>/^#[0-9A-F]{6}$/.test(h)),'PALETTE values must be 6-digit upper-case hex');
