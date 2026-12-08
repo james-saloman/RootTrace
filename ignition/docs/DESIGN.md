@@ -36,18 +36,19 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 
 ### 2.1 Colour tokens (light process-diagram style)
 One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two steps:
-1. `PALETTE`: each colour value once, greys from light to dark, then the hues round the colour wheel. No other file holds a colour value.
-2. `ROLES`: what each colour is for, as a palette name. Each role becomes a variable (`--bg-app`), and `styles.css` uses only these. Two roles may share a palette colour (`--frame` and `--return` are both `steel`).
+1. `PALETTE`: each colour value once: black, white and neutral greys from light to dark, then the hues round the colour wheel. No blue: controls, edges and lines that need no state colour are black or grey. No other file holds a colour value.
+2. `ROLES`: what each colour is for, as a palette name. Each role becomes a variable (`--bg-app`), and `styles.css` uses only these. Two roles may share a palette colour (`--frame` and `--return` are both `grey-500`).
+3. `BUILT_IN`: Perspective's own blue variables (`--callToAction…`, `--info…`: checkboxes, toggles, focus, pager, selected rows) mapped to palette greys, as `NEUTRAL` maps its grey scale. Perspective's session-status panel keeps its fixed blue; it is not a theme variable.
 
 | Group | Roles |
 |---|---|
 | Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--value-bg`, `--border`, `--white` |
 | Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
-| Bars and controls | `--bar`, `--bar-btn` (tabs, buttons, stopped or open), `--accent` (current tab, chosen button) |
+| Bars and controls | `--bar` (black), `--bar-btn` (tabs, buttons, stopped or open), `--bar-hover`, `--bar-active` (current tab: white on the black bar), `--accent` (chosen button on a light surface: black) |
 | Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
 | States | `--ok`, `--sev-critical`, `--sev-high`, `--sev-medium`, `--state-comm` (bad data) |
-| Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1), `--ai` (8.2) |
-| Chart pens | `--pen-1` to `--pen-5`, never alarm colours |
+| Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1, grey for now: choose a colour when it is built, since grey means normal), `--ai` (8.2) |
+| Chart pens | `--pen-1` (black) to `--pen-5`, never alarm colours |
 
 `build.mjs` fails if a palette colour appears twice or no role uses it, if a role is not used (unless it is in `PLANNED`), or if a colour value appears in any other source file.
 

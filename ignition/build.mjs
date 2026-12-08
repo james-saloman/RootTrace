@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
-import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,PEN_ROLES} from './styles/theme.mjs';
+import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES} from './styles/theme.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -94,7 +94,8 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  const hexes=Object.values(PALETTE);
  assert.ok(hexes.every(h=>/^#[0-9A-F]{6}$/.test(h)),'PALETTE values must be 6-digit upper-case hex');
  assert.equal(new Set(hexes).size,hexes.length,'PALETTE has the same colour twice: give the role the existing name');
- for(const name of Object.keys(PALETTE))assert.ok(Object.values(ROLES).includes(name),'PALETTE has a colour no role uses: '+name);
+ for(const name of Object.values(BUILT_IN))assert.ok(name in PALETTE,'BUILT_IN names a colour that PALETTE does not have: '+name);
+ for(const name of Object.keys(PALETTE))assert.ok([...Object.values(ROLES),...Object.values(BUILT_IN)].includes(name),'PALETTE has a colour no role uses: '+name);
  const roles=new Set([...vars,...Object.values(NEUTRAL),...PEN_ROLES]);
  for(const role of Object.keys(ROLES))assert.ok(roles.has(role)!==PLANNED.has(role),
   PLANNED.has(role)?'a planned role is now used, take it out of PLANNED: '+role:'a role nothing uses: '+role);
