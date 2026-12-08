@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
-import {THEME_NAME,THEME_FILES,CLASSES,HOVER} from './theme.mjs';
+import {THEME_NAME,THEME_FILES,TOKENS} from './styles/theme.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -66,22 +66,41 @@ for(const [name,root,[width,height]] of views){
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);
 out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
 
-/* ---------- theme and style classes (docs/DESIGN.md 9) ---------- */
+/* ---------- theme and stylesheet (docs/DESIGN.md 9) ---------- */
 {const dir=`config/resources/core/com.inductiveautomation.perspective/themes/${THEME_NAME}/`;
  for(const [file,body] of Object.entries(THEME_FILES)){const url=new URL(dir+file,ROOT);mkdirSync(new URL('./',url),{recursive:true});
   writeFileSync(url,typeof body==='string'?body:JSON.stringify(body,null,1)+'\n')}
  out(dir+'resource.json',meta('G',Object.keys(THEME_FILES),{uuid:uuid('theme/'+THEME_NAME)}))}
-for(const [name,declarations] of Object.entries(CLASSES)){
- out(`${PERSPECTIVE}style-classes/${name}/style.json`,{base:{style:declarations},...(HOVER[name]?{variants:[{pseudo:'hover',style:HOVER[name]}]}:{})});
- out(`${PERSPECTIVE}style-classes/${name}/resource.json`,meta('G',['style.json']))}
+// every style class lives in styles/styles.css, copied as the project stylesheet
+const CSS=readFileSync(new URL('styles/styles.css',import.meta.url),'utf8');
+{const dir=new URL(`${PERSPECTIVE}stylesheet/`,ROOT);mkdirSync(dir,{recursive:true});writeFileSync(new URL('stylesheet.css',dir),CSS)}
+out(`${PERSPECTIVE}stylesheet/resource.json`,meta('G',['stylesheet.css']));
 out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME},custom:{}});
 out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
 
 /* ---------- checks ---------- */
 {const screens=readFileSync(new URL('screens.mjs',import.meta.url),'utf8');
- assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(screens),'screens.mjs has a hex colour: use a style class from theme.mjs');
- const names=new Set([...JSON.stringify(views).matchAll(/classes\\?":\\?"([^"\\]*)|"pill ([a-z-]+)/g)].flatMap(m=>(m[1]??'pill '+m[2]).split(' ')));
- for(const c of names)assert.ok(CLASSES[c],'a screen uses a style class that theme.mjs does not define: '+c)}
+ assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(screens),'screens.mjs has a hex colour: use a style class from styles/styles.css');
+ const css=CSS.replace(/\/\*[\s\S]*?\*\//g,'');
+ assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css),'styles/styles.css has a hex colour: use var(--token) from styles/theme.mjs');
+ // Perspective writes overflow inline on containers, so only overflow may be !important
+ for(const [d] of css.matchAll(/[a-z-]+:[^;{}]*!important/g))assert.ok(d.startsWith('overflow:'),'styles/styles.css uses !important outside overflow: '+d);
+ for(const [,k] of (css+screens).matchAll(/var\(--([a-z0-9-]+)\)/g))assert.ok(k in TOKENS,'var(--'+k+') is not a token in styles/theme.mjs');
+ const defined=new Set([...css.matchAll(/\.psc-([a-z0-9-]+)/g)].map(m=>m[1]));
+ // class names a view sets, fixed or chosen by an expression; and no other inline style
+ const used=new Set(),add=str=>str.split(' ').filter(Boolean).forEach(c=>used.add(c));
+ const walk=x=>{if(!x||typeof x!=='object')return;
+  if(typeof x.classes==='string'){add(x.classes);assert.deepEqual(Object.keys(x),['classes'],'inline style in a view, use a class from styles/styles.css: '+JSON.stringify(x))}
+  if(x.type&&x.props?.style)assert.ok(Object.keys(x.props.style).every(k=>k==='classes'),'inline style in a view: '+JSON.stringify(x.props.style));
+  for(const [k,v] of Object.entries(x)){
+   if(k.endsWith('style.classes')&&v.binding?.config?.expression){
+    // skip what is not a result: dataset column names ([0,"name"], "id", "name") and compared values (= "30")
+    const e=v.binding.config.expression.replace(/\[0,"[a-z_]+"\]|"id", "[a-z_]+"|= "[^"]*"/g,'');
+    for(const [,q] of e.matchAll(/"([a-z0-9 -]*)"/g))add(q)}
+   walk(v)}};
+ walk(views);
+ for(const c of used)assert.ok(defined.has(c),'a screen uses a style class that styles/styles.css does not define: '+c);
+ for(const c of defined)assert.ok(used.has(c),'styles/styles.css defines a class no screen uses: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);

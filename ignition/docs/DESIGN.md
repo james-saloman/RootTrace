@@ -35,7 +35,7 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 ## 2. Foundations
 
 ### 2.1 Colour tokens (light process-diagram style)
-One theme. Values live in `ignition/theme.mjs` (`TOKENS`).
+One theme. Values live in `ignition/styles/theme.mjs` (`TOKENS`).
 
 | Token | Use |
 |---|---|
@@ -160,7 +160,7 @@ Notes:
 - **States:** the eight in 4.1.
 - **Use:** tables, headers. **Don't use:** as a button. A pill is not clickable.
 - **Do:** keep the width fixed (about 110 px) so lists align. **Don't:** write free text in a pill.
-- **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens hardcode hex colours in this label (`ignition/screens.mjs`). Move them to theme variables (section 9).
+- **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens use `pill` with `pill-normal`, `pill-off`, `pill-warn`, `pill-fault` or `pill-comm` from `ignition/styles/styles.css` (section 9.2).
 
 ## 5. Alarms
 
@@ -392,14 +392,24 @@ Retry and Analyse again only request a new report. They never touch the process.
 ## 9. Ignition implementation
 
 ### 9.1 Theme and variables
-- Tokens live in `ignition/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in light theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes use `var(--token)`.
+- Tokens live in `ignition/styles/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in light theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes (`ignition/styles/styles.css`) use `var(--token)`.
 - The project sets `session-props/props.json` to `{"props":{"theme":"roottrace"},"custom":{}}`. The `props` wrapper is required: without it the session silently stays on `light`. Seen working in a browser. The served page links `light.css` first, then switches.
 - Verified on a running 8.3.10 gateway: the theme file is served and contains our variables after the built-in ones.
-- No hex colours in views. `ignition/screens.mjs` uses class names only, and `build.mjs` fails if a hex value appears in it or if a screen names a class that `theme.mjs` does not define. Chart pen colours are the one exception: they are component properties, so they take the `--pen-*` hex values from `theme.mjs`.
+- No hex colours in views or classes. `ignition/screens.mjs` uses class names only. `build.mjs` fails if a hex value appears in it or in `styles.css`, or if a `var(--…)` names a variable that `TOKENS` does not define. Chart pen colours are the one exception: they are component properties, so they take the `--pen-*` hex values from `theme.mjs`.
 - Light grey is the only theme now. A second theme means a second token file with the same variable names.
 
 ### 9.2 Style classes
-Name: `area-element-variant`, lower case with hyphens.
+All classes live in one file, `ignition/styles/styles.css`. `build.mjs` copies it as the project stylesheet (`projects/roottrace/com.inductiveautomation.perspective/stylesheet/stylesheet.css`), and the gateway serves it after the theme. There are no `style-classes/` resources.
+
+- Perspective adds `psc-` to each name in `props.style.classes`. The file defines `.psc-card`; a view says `classes: "card"`.
+- Name: `area-element-variant`, lower case with hyphens. Groups in the file: layout, surfaces, navigation, text, controls, values, pills, diagram lines and symbols, alarm table rows, chart key, incident report.
+- Views set no inline style: `props.style` holds `classes` only, and so do alarm table `rowStyles`. Layout that repeats is a class too: `stack` (the 8px gap every flex container gets from `flex()`), `fill` (may shrink below its content), `scroll`, `panel`, `columns`, `card-dense`, `card-report`. Alignment and wrap stay as container props.
+- Where a state changes a class, bind `props.style.classes` with an expression. Combined classes (`pill pill-fault`, `range range-active`) rely on order in the file: base first, variants after.
+- Hover and other states are plain CSS (`.psc-link:hover`). Shorthands such as `border` work.
+- No `!important`, except on `overflow`: Perspective writes `overflow: auto` inline on every container, and an inline style beats any class (seen on 8.3.10).
+- Alarm tables: base and priority row classes go on the same row element (`alarmTableBodyRow`), so the priority class wins where both set a property.
+
+Planned names for the full design (most are not built yet; add each to `styles.css` when a screen first uses it):
 
 | Class | Use |
 |---|---|
@@ -407,12 +417,10 @@ Name: `area-element-variant`, lower case with hyphens.
 | `text-title`, `text-heading`, `text-body`, `text-label`, `text-value`, `text-small` | Type styles (2.2) |
 | `pill`, `pill-running`, `pill-stopped`, `pill-standby`, `pill-manual`, `pill-maint`, `pill-fault-critical`, `pill-fault-high`, `pill-fault-medium`, `pill-fault-low`, `pill-comm`, `pill-bad-data` | State pill (4.3) |
 | `btn`, `btn-primary`, `btn-quiet`, `btn-busy` | Buttons |
-| `alarm-row-critical` and so on | Alarm table rows |
+| `alarm-critical` and so on (built) | Alarm table rows |
 | `rca-frame`, `rca-header`, `rca-evidence-row` | AI panel |
 
-Rules: one class per job, no `!important`. Colour, type and borders are classes. Layout (gap, size, alignment, wrap) may stay inline in the view. Where a state changes a class, bind `props.style.classes` with an expression.
-
-Verified file format (8.3.10): `style-classes/<name>/style.json` is `{"base":{"style":{…}},"variants":[{"pseudo":"hover","style":{…}}]}`, with camelCase keys. Shorthands such as `border` and `minWidth` are silently dropped. Write `borderWidth`, `borderStyle` and `borderColor` separately (`line()` in `theme.mjs` does this).
+`build.mjs` fails if a screen names a class that `styles.css` does not define, if `styles.css` defines a class no screen uses, or if a view sets any inline style.
 
 Status badges (`screens.mjs`) map the old five kinds to classes: normal and off are grey words, warn is `pill-warn` with `■`, bad is `pill-fault` with `▲`, no data is `pill-comm` with `◇`. This is a first step. A badge does not yet know the alarm's real priority, so every fault shows as High.
 
@@ -534,7 +542,7 @@ Not verified in this session. Confirm each in the Designer before building.
 | 15 | UDT definition format and parameters | 9.4 |
 | 16 | Indirect tag path syntax in expression bindings | 9.4 |
 | 17 | Accessibility properties on components | 10.1 |
-| 18 | ~~How generated files store style classes and themes~~ Done (see 9.1, 9.2) | 9 |
+| 18 | ~~How generated files store style classes and themes~~ Done: one project stylesheet (see 9.1, 9.2) | 9 |
 
 ## Next steps
 1. Confirm the open items in section 11.

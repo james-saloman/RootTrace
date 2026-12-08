@@ -1,0 +1,210 @@
+/* Every style class of the operator screens. Rules: docs/DESIGN.md 9.2.
+   build.mjs copies this file into the project as its stylesheet. Edit here, not in gateway/.
+
+   - Perspective adds "psc-" to each name in props.style.classes, so a view that says
+     classes: "card" gets the rule .psc-card below. Name classes in views without the prefix.
+   - Colours come only from the theme's variables (theme.mjs TOKENS): var(--token), never hex.
+   - Views set no inline style. Layout that repeats (gap, overflow, shrinking) is a class here too.
+   - Classes that combine ("pill pill-fault") rely on order: the base comes first, its variants after.
+   - No !important, except on overflow: Perspective writes overflow inline on every container,
+     and an inline style beats any class. build.mjs rejects !important anywhere else. */
+
+/* ---------- layout ---------- */
+/* every flex container gets it (screens.mjs flex()); the classes below override the gap */
+.psc-stack { gap: 8px; }
+/* a flex child that may shrink below its content, so the page does not scroll */
+.psc-fill { min-height: 0; }
+.psc-scroll { overflow: auto !important; }
+/* bottom panel: one card per subject */
+.psc-panel { gap: 12px; }
+/* two text columns side by side */
+.psc-columns { gap: 16px; }
+
+/* ---------- surfaces ---------- */
+.psc-page {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  padding: 8px;
+  overflow: auto !important;
+  font-variant-numeric: tabular-nums;
+}
+/* a group in the bottom panel or a popup */
+.psc-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 12px;
+  color: var(--text-primary);
+}
+/* a card of short rows, as in the bottom panel */
+.psc-card-dense { gap: 2px; }
+/* a card on the Report screen */
+.psc-card-report { gap: 6px; min-height: 0; }
+.psc-card-title { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
+
+/* ---------- top navigation and status bar ---------- */
+.psc-nav { background-color: var(--bar); padding: 8px 16px; gap: 16px; overflow: hidden !important; }
+.psc-nav-title { color: var(--white); font-size: 16px; font-weight: 700; margin-right: 40px; }
+.psc-nav-item {
+  background-color: var(--bar-btn);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  border-style: none;
+  padding: 0;
+}
+.psc-nav-item:hover,
+.psc-nav-item-active { background-color: var(--accent); }
+.psc-banner { background-color: var(--bar); padding: 0 110px 0 16px; gap: 12px; }
+.psc-bar-text { color: var(--white); font-size: 13px; font-weight: 400; }
+.psc-bar-strong { color: var(--white); font-size: 14px; font-weight: 700; }
+
+/* ---------- text ---------- */
+.psc-text-body { color: var(--text-primary); font-size: 13px; font-weight: 400; }
+.psc-text-strong { color: var(--text-primary); font-size: 13px; font-weight: 700; }
+.psc-text-heading { color: var(--text-primary); font-size: 16px; font-weight: 700; }
+.psc-text-centre { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
+.psc-text-supply { color: var(--supply); font-size: 13px; font-weight: 700; }
+.psc-text-return { color: var(--return); font-size: 13px; font-weight: 700; }
+
+/* ---------- controls ---------- */
+/* equipment name that opens its popup */
+.psc-link {
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  border-style: none;
+  padding: 0;
+  min-height: 20px;
+  height: 20px;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.psc-link:hover { text-decoration: underline; }
+.psc-btn {
+  background-color: var(--bar-btn);
+  border: 1px solid var(--bar-btn);
+  border-radius: 3px;
+  color: var(--white);
+  padding: 6px 12px;
+}
+/* time range buttons on the Trends screen */
+.psc-range {
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+}
+.psc-range-active { background-color: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ---------- values ---------- */
+.psc-value {
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+/* boxed value on a diagram */
+.psc-vbox,
+.psc-vbox-supply {
+  background-color: var(--value-bg);
+  border: 1px solid var(--frame);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.psc-vbox-supply { border-color: var(--supply); }
+
+/* ---------- state pills: colour, shape and word together (docs/DESIGN.md 4) ---------- */
+.psc-pill {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 2px;
+}
+.psc-pill-normal { color: var(--white); background-color: var(--ok); }
+.psc-pill-off { color: var(--white); background-color: var(--bar-btn); }
+.psc-pill-warn { color: var(--bar); background-color: var(--sev-medium); }
+.psc-pill-fault { color: var(--white); background-color: var(--sev-critical); }
+.psc-pill-comm { color: var(--state-comm); border: 1px dashed var(--state-comm); }
+
+/* ---------- diagram lines ---------- */
+.psc-wire { background-color: var(--supply); }
+.psc-wire-gen { background-color: var(--return); }
+.psc-wire-dead { background-color: var(--dead); }
+.psc-wire-comm { background-color: var(--state-comm); }
+.psc-dot { background-color: var(--frame); border-radius: 50%; }
+.psc-dot-supply { background-color: var(--supply); border-radius: 50%; }
+.psc-arrow-supply { color: var(--supply); font-size: 13px; font-weight: 400; text-align: center; }
+.psc-arrow-return { color: var(--return); font-size: 13px; font-weight: 400; text-align: center; }
+
+/* ---------- diagram symbols ---------- */
+/* breaker: closed = filled, open = hollow, tripped = red */
+.psc-bkr-closed { background-color: var(--live); border: 2px solid var(--live); border-radius: 2px; }
+.psc-bkr-open { background-color: var(--white); border: 2px solid var(--live); border-radius: 2px; }
+.psc-bkr-bad { background-color: var(--sev-critical); border: 2px solid var(--sev-critical); border-radius: 2px; }
+.psc-bkr-comm { background-color: var(--white); border: 2px dashed var(--state-comm); border-radius: 2px; }
+/* equipment box */
+.psc-eq { background-color: var(--white); border: 1px solid var(--frame); border-radius: 4px; }
+/* round machine symbol: a coloured ring round its icon */
+.psc-ring,
+.psc-ring-run,
+.psc-ring-bad,
+.psc-ring-comm {
+  background-color: var(--white);
+  border: 2px solid var(--live);
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.psc-ring-run { border-width: 3px; border-color: var(--ok); color: var(--ok); }
+.psc-ring-bad { border-width: 3px; border-color: var(--sev-critical); color: var(--sev-critical); }
+.psc-ring-comm { border-style: dashed; border-color: var(--state-comm); color: var(--state-comm); }
+/* transformer winding */
+.psc-winding { background-color: var(--white); border: 2px solid var(--supply); border-radius: 50%; }
+
+/* ---------- alarm tables: row colour by priority while active; a cleared alarm is quiet (docs/DESIGN.md 5) ---------- */
+.psc-alarm-active { color: var(--text-primary); font-weight: 700; }
+.psc-alarm-low { background-color: var(--bg-panel); }
+.psc-alarm-medium { background-color: var(--sev-medium); }
+.psc-alarm-high { background-color: var(--sev-high); }
+.psc-alarm-critical { background-color: var(--sev-critical); color: var(--white); }
+.psc-alarm-cleared { background-color: var(--bg-panel); color: var(--text-muted); }
+/* alarm history: an alarm still open stands out from past ones */
+.psc-alarm-open { background-color: var(--white); color: var(--text-primary); }
+.psc-alarm-past { background-color: var(--bg-panel); color: var(--text-primary); }
+
+/* ---------- chart key: a bar in the pen's colour beside its name ---------- */
+.psc-key-1, .psc-key-2, .psc-key-3, .psc-key-4, .psc-key-5 {
+  color: var(--text-secondary);
+  font-size: 13px;
+  border-left: 12px solid;
+  padding-left: 6px;
+}
+.psc-key-1 { border-left-color: var(--pen-1); }
+.psc-key-2 { border-left-color: var(--pen-2); }
+.psc-key-3 { border-left-color: var(--pen-3); }
+.psc-key-4 { border-left-color: var(--pen-4); }
+.psc-key-5 { border-left-color: var(--pen-5); }
+
+/* ---------- incident report: stored advice, not live data (docs/DESIGN.md 8.2) ---------- */
+.psc-rca-tag { color: var(--text-primary); font-size: 13px; font-weight: 700; border: 1px solid var(--frame); padding: 1px 6px; }
+.psc-rca-headline { color: var(--text-primary); font-size: 20px; font-weight: 700; white-space: normal; }
+.psc-rca-sub { color: var(--text-muted); font-size: 13px; font-weight: 400; white-space: normal; }
+.psc-rca-text { color: var(--text-primary); font-size: 13px; font-weight: 400; white-space: pre-wrap; line-height: 1.4; }

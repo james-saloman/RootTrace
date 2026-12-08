@@ -18,7 +18,8 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | File | What it is |
 |---|---|
 | `build.mjs` | Writes `gateway/` and checks it |
-| `tags.mjs`, `screens.mjs`, `theme.mjs` | Source: tags, operator screens, colours and style classes |
+| `tags.mjs`, `screens.mjs` | Source: tags, operator screens |
+| `styles/` | Source of the look: `theme.mjs` (colours, the theme) and `styles.css` (every style class, copied in as the project stylesheet). Screens set no inline style |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
 | `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |

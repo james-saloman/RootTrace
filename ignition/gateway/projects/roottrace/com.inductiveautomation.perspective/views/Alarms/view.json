@@ -15,9 +15,7 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
@@ -111,91 +109,89 @@
      "rowStyles": {
       "activeUnacked": {
        "base": {
-        "color": "var(--text-primary)",
-        "fontWeight": "700"
+        "classes": "alarm-active"
        },
        "priorities": {
-        "diagnostic": {},
+        "diagnostic": {
+         "classes": ""
+        },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-low"
         },
         "medium": {
-         "backgroundColor": "var(--sev-medium)"
+         "classes": "alarm-medium"
         },
         "high": {
-         "backgroundColor": "var(--sev-high)"
+         "classes": "alarm-high"
         },
         "critical": {
-         "backgroundColor": "var(--sev-critical)",
-         "color": "var(--open)"
+         "classes": "alarm-critical"
         }
        }
       },
       "activeAcked": {
        "base": {
-        "color": "var(--text-primary)",
-        "fontWeight": "700"
+        "classes": "alarm-active"
        },
        "priorities": {
-        "diagnostic": {},
+        "diagnostic": {
+         "classes": ""
+        },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-low"
         },
         "medium": {
-         "backgroundColor": "var(--sev-medium)"
+         "classes": "alarm-medium"
         },
         "high": {
-         "backgroundColor": "var(--sev-high)"
+         "classes": "alarm-high"
         },
         "critical": {
-         "backgroundColor": "var(--sev-critical)",
-         "color": "var(--open)"
+         "classes": "alarm-critical"
         }
        }
       },
       "clearUnacked": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-muted)"
+        "classes": "alarm-cleared"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         }
        }
       },
       "clearAcked": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-muted)"
+        "classes": "alarm-cleared"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "classes": "alarm-cleared"
         }
        }
       }

@@ -3,7 +3,7 @@
 import {ALARMS} from '../plc/src/demo.mjs';
 import {TREE} from './tags.mjs';
 
-import {PENS} from './theme.mjs';
+import {PENS} from './styles/theme.mjs';
 // status kind -> [style class, shape before the word]. Normal is grey; shapes and words carry state too (docs/DESIGN.md 4)
 const KIND={ok:['pill-normal',''],warn:['pill-warn','■ '],bad:['pill-fault','▲ '],off:['pill-off',''],none:['pill-comm','◇ ']};
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
@@ -13,7 +13,12 @@ const ref=path=>{used.add(path);return`{[default]${path}}`};
 let n=0;
 const node=(type,props={},o={})=>({type,meta:{name:o.name||`c${++n}`},props,...(o.position?{position:o.position}:{}),
  ...(o.propConfig?{propConfig:o.propConfig}:{}),...(o.children?{children:o.children}:{}),...(o.events?{events:o.events}:{})});
-const flex=(direction,children,style={},o={})=>node('ia.container.flex',{direction,style:{gap:'8px',...style},...(style.alignItems?{alignItems:style.alignItems}:{}),...(o.wrap?{wrap:'wrap'}:{})},{children,position:o.position});
+// flex(direction, children, {classes, alignItems, justifyContent}): looks come from classes in styles/styles.css, never inline.
+// Every container gets 'stack' (its gap); a class such as 'panel' changes the gap
+const flex=(direction,children,{classes='',alignItems,justifyContent,...inline}={},o={})=>{
+ if(Object.keys(inline).length)throw new Error('inline style in a view, use a class from styles/styles.css: '+Object.keys(inline));
+ return node('ia.container.flex',{direction,...(alignItems?{alignItems}:{}),...(justifyContent?{justify:justifyContent}:{}),...(o.wrap?{wrap:'wrap'}:{}),
+  style:{classes:`stack ${classes}`.trim()}},{children,position:o.position})};
 const label=(text,style={},position={shrink:0},propConfig)=>node('ia.display.label',{text,style:{classes:'text-body',...style}},{position,propConfig});
 const expr=expression=>({binding:{type:'expr',config:{expression}}});
 const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direct',tagPath:ref(path).slice(1,-1)},
@@ -40,7 +45,7 @@ const of=(comp,title,as,items,name,link=true)=>{
   config:{type:'open',id:'detail',viewPath:`Detail/${comp}`,viewParams:{},title:d.title,modal:true,overlayDismiss:true,showCloseIcon:true,draggable:true,resizable:true,viewportBound:true}}}}}),items)};
 const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
  {classes:'card'},{position:{basis,grow:1,shrink:0}});
-const page=children=>flex('column',children,{classes:'page',overflow:'auto'});
+const page=children=>flex('column',children,{classes:'page'});
 const cards=items=>flex('row',items,{alignItems:'stretch'},{wrap:true,position:{shrink:0}});
 
 /* ---------- equipment rows ---------- */
@@ -81,16 +86,16 @@ const roomUnits=()=>ROOM.map(([name,id])=>motor(name,id));
 /* ---------- pages ---------- */
 const col=(order,width,sort='none')=>({enabled:true,order,width,sort,strictWidth:width!==''});
 const hidden={enabled:false};
-// row colour by priority while active; a cleared alarm is quiet
-const rows=(back,color='var(--text-primary)')=>({base:{backgroundColor:back,color},priorities:Object.fromEntries(['diagnostic','low','medium','high','critical'].map(p=>[p,{backgroundColor:back}]))});
-const active={base:{color:'var(--text-primary)',fontWeight:'700'},priorities:{diagnostic:{},low:{backgroundColor:'var(--bg-panel)'},medium:{backgroundColor:'var(--sev-medium)'},high:{backgroundColor:'var(--sev-high)'},
- critical:{backgroundColor:'var(--sev-critical)',color:'var(--open)'}}};
+// row colour by priority while active; a cleared alarm is quiet. Classes alarm-* in styles/styles.css
+const PRIORITIES=['diagnostic','low','medium','high','critical'];
+const rows=cls=>({base:{classes:cls},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:cls}]))});
+const active={base:{classes:'alarm-active'},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:p==='diagnostic'?'':`alarm-${p}`}]))};
 const PAGER={options:[10,20,50],activeOption:20};
 const alarmTable=basis=>node('ia.display.alarmstatustable',{refreshRate:1000,pager:PAGER,
  toolbar:{enablePreFilters:false,enableShelvedTab:false,enableConfiguration:false,enableFilter:false},
  columns:{active:{activeTime:col(0,170,'descending'),label:col(1,''),priority:col(2,110),state:col(3,220),displayPath:hidden,source:hidden,name:hidden}},
  filters:{active:{states:{activeUnacked:true,activeAcked:true,clearUnacked:true,clearAcked:false}}},
- rowStyles:{activeUnacked:active,activeAcked:active,clearUnacked:rows('var(--bg-panel)','var(--text-muted)'),clearAcked:rows('var(--bg-panel)','var(--text-muted)')}},
+ rowStyles:{activeUnacked:active,activeAcked:active,clearUnacked:rows('alarm-cleared'),clearAcked:rows('alarm-cleared')}},
  {position:{basis,grow:1,shrink:0}});
 // the bar docked under every page
 const banner=()=>{const fo='PLC/Site/FO_Code';
@@ -99,7 +104,7 @@ const banner=()=>{const fo='PLC/Site/FO_Code';
   label('First cause:',{classes:'bar-text'}),
   label('',{classes:'bar-strong'},{grow:1,shrink:1},{'props.text':mapped(fo,{0:'None recorded',...Object.fromEntries(ALARMS.map(a=>[a.code,a.desc]))},'No data from the PLC')}),
   label('',{classes:'bar-strong'},{shrink:0},{'props.text':expr('dateFormat(now(1000), "HH:mm:ss")')})
- ],{classes:'banner',alignItems:'center',gap:'12px'})};
+ ],{classes:'banner',alignItems:'center'})};
 
 /* ---------- diagrams: fixed coordinates on a coordinate container (docs/DESIGN.md 3.3) ---------- */
 const at=(x,y,width,height)=>({x,y,width,height});
@@ -126,7 +131,7 @@ const eq=(cx,y,w,h,comp,title)=>[label('',{classes:'eq'},at(cx-w/2,y,w,h)),popup
 const ring=(cx,cy,paths,bad,run,icon,letter)=>[label(letter??'',{classes:'ring'},at(cx-22,cy-22,44,44),{'props.style.classes':choose(paths,[[bad,'ring-bad'],[run,'ring-run']],'ring','ring-comm')}),
  ...(icon?[node('ia.display.icon',{path:icon,color:'var(--live)',style:{}},{position:at(cx-15,cy-15,30,30),propConfig:{'props.color':choose(paths,[[bad,'var(--sev-critical)'],[run,'var(--ok)']],'var(--live)','var(--state-comm)')}})]:[])];
 // drawn in pixels, stored as fractions, so a shorter window squeezes the drawing instead of scrolling. It never grows past its drawn size
-const diagram=(width,height,children)=>node('ia.container.coord',{mode:'percent',style:{minHeight:'0'}},{position:{basis:`${height}px`,grow:0,shrink:1},
+const diagram=(width,height,children)=>node('ia.container.coord',{mode:'percent',style:{classes:'fill'}},{position:{basis:`${height}px`,grow:0,shrink:1},
  children:children.map(c=>{const p=c.position;return{...c,position:{x:p.x/width,y:p.y/height,width:p.width/width,height:p.height/height}}})});
 
 // breaker square centred on x,y, with its state beside it
@@ -216,9 +221,9 @@ const water=()=>{
  return diagram(1904,580,parts)};
 
 // the equipment rows below also fill DETAILS, so pages call this before drawing popups
-const group=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card',gap:'2px'},{position:{basis:'0px',grow:1,shrink:1}});
+const group=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card card-dense'},{position:{basis:'0px',grow:1,shrink:1}});
 // bottom panel: read only status, one box per subject
-const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{gap:'12px',alignItems:'stretch'},{position:{basis:'264px',shrink:0}});
+const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{classes:'panel',alignItems:'stretch'},{position:{basis:'264px',shrink:0}});
 const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups('Cooling UPS','UPSM'),ups('Services UPS','UPSS'),
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),
@@ -248,7 +253,7 @@ const journal=()=>page([label('Alarm history (stored in the database)',{classes:
  node('ia.display.alarmjournaltable',{name:'journal',refreshRate:5000,pager:PAGER,
   toolbar:{enablePreFilters:false,enableConfiguration:false},
   columns:{eventTime:col(0,170,'descending'),displayPath:col(1,''),label:hidden,eventState:col(2,140),priority:col(3,110),eventId:hidden,source:hidden,name:hidden},
-  rowStyles:Object.fromEntries(['active','acked','cleared','enabled','disabled','system'].map(k=>[k,rows(k==='active'?'var(--open)':'var(--bg-panel)')]))},{position:{basis:'600px',grow:1,shrink:0}})]);
+  rowStyles:Object.fromEntries(['active','acked','cleared','enabled','disabled','system'].map(k=>[k,rows(k==='active'?'alarm-open':'alarm-past')]))},{position:{basis:'600px',grow:1,shrink:0}})]);
 
 // pens: [alias, tag path]. range = minutes, or a property reference. unit adds the live value beside each name
 const chart=(title,pens,position={basis:'520px',grow:1,shrink:0},range='30',unit)=>{pens.forEach(p=>used.add(p[1]));
@@ -261,7 +266,7 @@ const chart=(title,pens,position={basis:'520px',grow:1,shrink:0},range='30',unit
   {position:{basis:'0px',grow:1},propConfig:{'props.series[0].data':{binding:{type:'tag-history',config:{
    dateRange:{mostRecent:range,mostRecentUnits:'MIN'},polling:{enabled:true,rate:'5'},returnFormat:'Wide',valueFormat:'DATASET',aggregate:'LastValue',
    returnSize:{type:'FIXED',numRows:'360'},tags:pens.map(([alias,path])=>({alias,path:`[default]${path}`}))}}}}})],
-  {classes:'card',minHeight:'0'},{position})};
+  {classes:'card fill'},{position})};
 const RANGES=[['30','30 minutes'],['120','2 hours'],['480','8 hours']];
 const trends=()=>{
  const pick=flex('row',[label('Show the last',{classes:'text-strong'}),...RANGES.map(([m,name])=>node('ia.input.button',{text:name,style:{classes:'range'}},{position:{shrink:0,basis:'110px'},
@@ -269,7 +274,7 @@ const trends=()=>{
   events:{component:{onActionPerformed:{type:'script',scope:'G',config:{script:`\tself.view.custom.minutes = "${m}"`}}}}}))],{alignItems:'center'},{position:{shrink:0,basis:'30px'}});
  const half={basis:'0px',grow:1,shrink:1};
  const c=(title,pens,unit)=>chart(title,pens,half,'{view.custom.minutes}',unit);
- const line3=items=>flex('row',items,{alignItems:'stretch',minHeight:'0'},{position:half});
+ const line3=items=>flex('row',items,{classes:'fill',alignItems:'stretch'},{position:half});
  return page([pick,
   line3([c('Data hall temperature, °C',[['Used','PLC/HALL/HALL_TempC'],['Sensor A','PLC/HALL/HALL_TempA_C'],['Sensor B','PLC/HALL/HALL_TempB_C']],'°C'),
    c('Transformer load, %',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_LoadPct`]),'%'),
@@ -296,7 +301,7 @@ const detail=(comp,{status})=>{
    stack('Signals',tags.map(t=>signal(comp,t))),
    stack('Alarms',alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')])],'600px',0),
   column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
-  {classes:'page',overflow:'auto'})};
+  {classes:'page'})};
 
 /* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. Its only write is the engineer's verdict, to the database ---------- */
 const reportPage=()=>{
@@ -305,7 +310,7 @@ const reportPage=()=>{
  const field=name=>`if(${good}, coalesce(lookup(${list}, {view.custom.id}, ${list}[0,"${name}"], "id", "${name}"), ""), "")`;
  const text=(expression,classes='rca-text',position={shrink:0})=>label('',{classes},position,{'props.text':expr(expression)});
  const scripted=(expression,code)=>({binding:{type:'expr',config:{expression},transforms:[{type:'script',code}]}});
- const box=(title,children,position,style={})=>flex('column',[...(title?[label(title,{classes:'card-title'})]:[]),...children],{classes:'card',gap:'6px',minHeight:'0',...style},{position});
+ const box=(title,children,position,extra='')=>flex('column',[...(title?[label(title,{classes:'card-title'})]:[]),...children],{classes:`card card-report ${extra}`.trim()},{position});
  const column=([field,title,width])=>({field,visible:true,sortable:false,header:{title},...(width?{width,strictWidth:true}:{})});
  const table=(name,columns,hidden,rows,position,propConfig,events)=>node('ia.display.table',{columns:[...columns.map(column),{field:hidden,visible:false}],pager:{top:false,bottom:rows>0,initialOption:rows,activeOption:rows,options:[rows]},style:{}},
   {name,position,propConfig,events:{component:events}});
@@ -340,7 +345,7 @@ const reportPage=()=>{
   {alignItems:'flex-start'},{position:{shrink:0}});
  const todo=flex('row',[
   box('Causes (select one)',[bare(causes)],{basis:'330px',shrink:0}),
-  box('What to do',[advice('Cause','Cause'),advice('Inspect','Inspect'),advice('Fix','Fix'),advice('Prevent','Prevent')],{basis:'0px',grow:1},{overflow:'auto'})],
+  box('What to do',[advice('Cause','Cause'),advice('Inspect','Inspect'),advice('Fix','Fix'),advice('Prevent','Prevent')],{basis:'0px',grow:1},'scroll')],
   {alignItems:'stretch'},{position:{basis:'170px',shrink:0}});
 
  // each event opens its equipment popup, where there is one
@@ -352,8 +357,8 @@ const reportPage=()=>{
  const half=n=>label('',{classes:'rca-text'},{basis:'0px',grow:1,shrink:1},{'props.text':{binding:{type:'expr-struct',config:{struct:{summary:field('summary'),followed:field('followed')},waitOnAll:true},
   transforms:[{type:'script',code:`\tlines = (value.summary or "").split("\\n")\n\tmark = "Cause not identified for:"\n\tif mark in (value.followed or ""):\n\t\tlines += [""] + value.followed[value.followed.index(mark):].split("\\n")\n\tcut = (len(lines) + 1) // 2\n\treturn "\\n".join(lines[${n?'cut:':':cut'}])`}]}}});
  const story=flex('row',[
-  box('In plain words',[flex('row',[half(0),half(1)],{gap:'16px',alignItems:'flex-start'},{position:{shrink:0}})],{basis:'0px',grow:1},{overflow:'auto'}),
-  box('Timeline (select an event to see its equipment)',[events],{basis:'0px',grow:1})],{alignItems:'stretch',minHeight:'0'},{position:{basis:'0px',grow:1,shrink:1}});
+  box('In plain words',[flex('row',[half(0),half(1)],{classes:'columns',alignItems:'flex-start'},{position:{shrink:0}})],{basis:'0px',grow:1},'scroll'),
+  box('Timeline (select an event to see its equipment)',[events],{basis:'0px',grow:1})],{classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}});
 
  const verdict=word=>node('ia.input.button',{text:word,style:{classes:'btn'}},{position:{shrink:0,basis:'130px'},
   propConfig:{'custom.report':expr(field('id')),'custom.headline':expr(field('headline'))},
@@ -367,15 +372,15 @@ const reportPage=()=>{
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
   box('Incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
-  flex('column',[header,todo,story,feedback],{minHeight:'0'},{position:{basis:'0px',grow:1}})],
-  {alignItems:'stretch',minHeight:'0'},{position:{basis:'0px',grow:1,shrink:1}})])};
+  flex('column',[header,todo,story,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
+  {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})])};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
 const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
  ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0,basis:'120px'},
   propConfig:{'props.style.classes':expr(`if({page.props.path} = "${url}", "nav-item nav-item-active", "nav-item")`)},
   events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
- {classes:'nav',alignItems:'stretch',overflow:'hidden',gap:'16px'});
+ {classes:'nav',alignItems:'stretch'});
 
 // pages are built first: building them fills DETAILS
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);

@@ -20,9 +20,7 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
@@ -58,12 +56,10 @@
     },
     "props": {
      "direction": "row",
+     "alignItems": "stretch",
      "style": {
-      "gap": "8px",
-      "alignItems": "stretch",
-      "minHeight": "0"
-     },
-     "alignItems": "stretch"
+      "classes": "stack fill"
+     }
     },
     "position": {
      "basis": "0px",
@@ -79,9 +75,7 @@
       "props": {
        "direction": "column",
        "style": {
-        "gap": "6px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card card-report"
        }
       },
       "position": {
@@ -198,8 +192,7 @@
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "minHeight": "0"
+        "classes": "stack fill"
        }
       },
       "position": {
@@ -215,9 +208,7 @@
         "props": {
          "direction": "column",
          "style": {
-          "gap": "6px",
-          "classes": "card",
-          "minHeight": "0"
+          "classes": "stack card card-report"
          }
         },
         "position": {
@@ -231,11 +222,10 @@
           },
           "props": {
            "direction": "row",
+           "alignItems": "center",
            "style": {
-            "gap": "8px",
-            "alignItems": "center"
-           },
-           "alignItems": "center"
+            "classes": "stack"
+           }
           },
           "position": {
            "shrink": 0
@@ -448,11 +438,10 @@
         },
         "props": {
          "direction": "row",
+         "alignItems": "stretch",
          "style": {
-          "gap": "8px",
-          "alignItems": "stretch"
-         },
-         "alignItems": "stretch"
+          "classes": "stack"
+         }
         },
         "position": {
          "basis": "170px",
@@ -467,9 +456,7 @@
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0"
+            "classes": "stack card card-report"
            }
           },
           "position": {
@@ -566,10 +553,7 @@
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0",
-            "overflow": "auto"
+            "classes": "stack card card-report scroll"
            }
           },
           "position": {
@@ -599,11 +583,10 @@
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -671,11 +654,10 @@
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -743,11 +725,10 @@
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -815,11 +796,10 @@
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -891,12 +871,10 @@
         },
         "props": {
          "direction": "row",
+         "alignItems": "stretch",
          "style": {
-          "gap": "8px",
-          "alignItems": "stretch",
-          "minHeight": "0"
-         },
-         "alignItems": "stretch"
+          "classes": "stack fill"
+         }
         },
         "position": {
          "basis": "0px",
@@ -912,10 +890,7 @@
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0",
-            "overflow": "auto"
+            "classes": "stack card card-report scroll"
            }
           },
           "position": {
@@ -945,11 +920,10 @@
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "16px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack columns"
+             }
             },
             "position": {
              "shrink": 0
@@ -1041,9 +1015,7 @@
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0"
+            "classes": "stack card card-report"
            }
           },
           "position": {
@@ -1160,12 +1132,10 @@
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "classes": "card",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack card"
+         }
         },
         "position": {
          "shrink": 0,
