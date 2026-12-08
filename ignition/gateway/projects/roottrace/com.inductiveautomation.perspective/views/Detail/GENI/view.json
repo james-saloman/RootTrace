@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2153"
+     "name": "c2168"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2112"
+       "name": "c2127"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2111"
+         "name": "c2126"
         },
         "props": {
          "text": "Status",
@@ -72,7 +72,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2108"
+         "name": "c2123"
         },
         "props": {
          "direction": "row",
@@ -89,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2107"
+           "name": "c2122"
           },
           "props": {
            "text": "Engine",
@@ -106,7 +106,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c954"
+           "name": "c960"
           },
           "props": {
            "text": "",
@@ -171,7 +171,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c955"
+           "name": "c961"
           },
           "props": {
            "text": "",
@@ -207,7 +207,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2110"
+         "name": "c2125"
         },
         "props": {
          "direction": "row",
@@ -224,7 +224,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2109"
+           "name": "c2124"
           },
           "props": {
            "text": "Fuel",
@@ -241,7 +241,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c958"
+           "name": "c964"
           },
           "props": {
            "text": "",
@@ -271,7 +271,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2132"
+       "name": "c2147"
       },
       "props": {
        "direction": "column",
@@ -287,7 +287,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2131"
+         "name": "c2146"
         },
         "props": {
          "text": "Signals",
@@ -298,316 +298,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2115"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2114"
-          },
-          "props": {
-           "text": "Data hall generator fuel, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2113"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2118"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2117"
-          },
-          "props": {
-           "text": "Data hall generator running",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2116"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/I_GENI_Running}), if({[default]PLC/GENI/I_GENI_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2121"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2120"
-          },
-          "props": {
-           "text": "Data hall generator emergency stop",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2119"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/I_GENI_EStop}), if({[default]PLC/GENI/I_GENI_EStop}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2124"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2123"
-          },
-          "props": {
-           "text": "Data hall generator start output",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2122"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/O_GENI_Start}), if({[default]PLC/GENI/O_GENI_Start}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2127"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2126"
-          },
-          "props": {
-           "text": "Data hall generator manual start",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2125"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_ManualStart}), if({[default]PLC/GENI/Op_GENI_ManualStart}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -632,7 +322,7 @@
            "name": "c2129"
           },
           "props": {
-           "text": "Data hall generator taken out of service",
+           "text": "Data hall generator fuel, percent",
            "style": {
             "classes": "text-body"
            }
@@ -663,51 +353,18 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_Inhibit}), if({[default]PLC/GENI/Op_GENI_Inhibit}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2152"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "gap": "8px",
-        "classes": "card"
-       }
-      },
-      "position": {
-       "shrink": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2151"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2135"
+         "name": "c2133"
         },
         "props": {
          "direction": "row",
@@ -724,7 +381,69 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2134"
+           "name": "c2132"
+          },
+          "props": {
+           "text": "Data hall generator running",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2131"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/I_GENI_Running}), if({[default]PLC/GENI/I_GENI_Running}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2136"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2135"
           },
           "props": {
            "text": "Data hall generator emergency stop",
@@ -741,7 +460,288 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2133"
+           "name": "c2134"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/I_GENI_EStop}), if({[default]PLC/GENI/I_GENI_EStop}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2139"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2138"
+          },
+          "props": {
+           "text": "Data hall generator start output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2137"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/O_GENI_Start}), if({[default]PLC/GENI/O_GENI_Start}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2142"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2141"
+          },
+          "props": {
+           "text": "Data hall generator manual start",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2140"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_ManualStart}), if({[default]PLC/GENI/Op_GENI_ManualStart}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2145"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2144"
+          },
+          "props": {
+           "text": "Data hall generator taken out of service",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2143"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_Inhibit}), if({[default]PLC/GENI/Op_GENI_Inhibit}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2167"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2166"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2150"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2149"
+          },
+          "props": {
+           "text": "Data hall generator emergency stop",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2148"
           },
           "props": {
            "text": "",
@@ -777,7 +777,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2138"
+         "name": "c2153"
         },
         "props": {
          "direction": "row",
@@ -794,7 +794,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2137"
+           "name": "c2152"
           },
           "props": {
            "text": "Data hall generator failed to start",
@@ -811,7 +811,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2136"
+           "name": "c2151"
           },
           "props": {
            "text": "",
@@ -847,7 +847,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2141"
+         "name": "c2156"
         },
         "props": {
          "direction": "row",
@@ -864,7 +864,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2140"
+           "name": "c2155"
           },
           "props": {
            "text": "Data hall generator stopped unexpectedly",
@@ -881,7 +881,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2139"
+           "name": "c2154"
           },
           "props": {
            "text": "",
@@ -917,7 +917,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2144"
+         "name": "c2159"
         },
         "props": {
          "direction": "row",
@@ -934,7 +934,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2143"
+           "name": "c2158"
           },
           "props": {
            "text": "Data hall generator out of service",
@@ -951,7 +951,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2142"
+           "name": "c2157"
           },
           "props": {
            "text": "",
@@ -987,7 +987,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2147"
+         "name": "c2162"
         },
         "props": {
          "direction": "row",
@@ -1004,7 +1004,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2146"
+           "name": "c2161"
           },
           "props": {
            "text": "Data hall generator fuel low",
@@ -1021,7 +1021,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2145"
+           "name": "c2160"
           },
           "props": {
            "text": "",
@@ -1057,7 +1057,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2150"
+         "name": "c2165"
         },
         "props": {
          "direction": "row",
@@ -1074,7 +1074,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2149"
+           "name": "c2164"
           },
           "props": {
            "text": "Data hall generator fuel, percent: sensor failed",
@@ -1091,7 +1091,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2148"
+           "name": "c2163"
           },
           "props": {
            "text": "",
@@ -1131,7 +1131,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2159"
+     "name": "c2174"
     },
     "props": {
      "direction": "column",
@@ -1148,7 +1148,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2158"
+       "name": "c2173"
       },
       "props": {
        "direction": "column",
@@ -1166,7 +1166,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2156"
+         "name": "c2171"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1181,7 +1181,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2155"
+         "name": "c2170"
         },
         "props": {
          "direction": "row",
@@ -1200,7 +1200,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2154"
+           "name": "c2169"
           },
           "props": {
            "text": "Data hall generator fuel  percent",
@@ -1217,7 +1217,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2157"
+         "name": "c2172"
         },
         "props": {
          "series": [

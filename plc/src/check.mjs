@@ -77,7 +77,7 @@ const reset=(m,...clear)=>{for(const c of clear)m.s[c]=0;m.s.Op_Reset=1;m.sec(3)
 const recovered=(m,name)=>{assert.deepEqual(active(m.s),[],name+' did not recover: '+active(m.s));assert.equal(steps(m.s),'0,0,0',name);assert.equal(live(m.s),'111',name)};
 
 let m=normal(),{s,sec}=m;
-assert.deepEqual(active(s),[],'alarm in normal state');assert.equal(s.SOE_Total,0);assert.equal(steps(s),'0,0,0');assert.equal(live(s),'111');assert.ok(s.HALL_TempC<23);
+assert.deepEqual(active(s),[],'alarm in normal state');assert.equal(s.SOE_Total,0);assert.equal(steps(s),'0,0,0');assert.equal(live(s),'111');assert.ok(s.HALL_TempC<25);
 
 // one utility lost, then both: battery bridges, generators take over, return after the supply is stable
 s.Sim_UA_Loss=1;sec(5);assert.equal(first(s),'UA_Lost');assert.equal(steps(s),'0,0,0');
@@ -120,7 +120,13 @@ m=normal();({s,sec}=m);s.Sim_TXI_WindSensor=1;sec(30);assert.ok(!s.O_RMUI_TXI_Tr
 m=normal();({s,sec}=m);s.Sim_Leak=1;sec(100);assert.ok(s.AL_MUW_LongRun.Active&&s.CHW_PressPct>70&&!s.AL_CHW_PressLow.Active&&s.MTR_SECP.Running,'make-up covers the leak');
 s.Sim_MUW_Fail=1;sec(300);assert.ok(s.AL_CHW_PressLow.Active&&!s.MTR_CHWP.Running&&!s.MTR_SECP.Running&&!s.MTR_SECP.Faulted,'low pressure stops the pumps');assert.ok(s.AL_HALL_TempHigh.Active);
 s.Sim_Leak=s.Sim_MUW_Fail=0;reset(m);sec(900);reset(m);sec(60);recovered(m,'water loop');
-m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_TempC>18&&s.HALL_TempC<24);
+m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_TempC>18&&s.HALL_TempC<25);
+
+// speed control: settles on the setpoint at part speed, runs full when blind, and a stuck drive is named
+m=normal();({s,sec}=m);sec(1800);assert.ok(Math.abs(s.HALL_TempC-24)<0.3&&s.SECP_SpeedPct>50&&s.SECP_SpeedPct<75,`loop settles: ${s.HALL_TempC} C at ${s.SECP_SpeedPct}%`);
+s.Sim_HALL_SensorA=1;sec(30);assert.ok(Math.abs(s.HALL_TempC-24)<0.6,'sensor B takes over');
+m=normal();({s,sec}=m);s.Sim_SECP_SpeedStuck=1;sec(600);assert.equal(first(s),'SECP_SpeedFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempCrit.Active,'stuck drive overheats the hall with the pumps still running');
+reset(m,'Sim_SECP_SpeedStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck drive');
 
 // event ring wraps
 m=normal();({s,sec}=m);for(let i=0;i<60;i++){s.Sim_Leak=1;sec(2);s.Sim_Leak=0;sec(1);s.Sim_GENI_EStop=1;sec(1);s.Sim_GENI_EStop=0;sec(1)}assert.ok(s.SOE_Total>100&&s.SOE_Next<100);

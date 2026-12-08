@@ -71,58 +71,60 @@ code,tag,component,class,priority,meaning
 70,AL_MUW_Fault.Active,MUW,cause,1,Make-up water pump fault contact
 71,AL_MUW_FailStart.Active,MUW,cause,1,Make-up water pump failed to start
 72,AL_MUW_FailRun.Active,MUW,cause,1,Make-up water pump stopped unexpectedly
-73,AL_UA_Volt_Sensor.Active,UA,cause,3,"Utility voltage, percent: sensor failed"
-74,AL_UB_Volt_Sensor.Active,UB,cause,3,"Utility voltage, percent: sensor failed"
-75,AL_TXI_Load_Sensor.Active,TXI,cause,3,"Data hall transformer load, percent: sensor failed"
-76,AL_TXI_Wind_Sensor.Active,TXI,cause,3,"Data hall transformer winding temperature, degrees C: sensor failed"
-77,AL_GENI_Fuel_Sensor.Active,GENI,cause,3,"Data hall generator fuel, percent: sensor failed"
-78,AL_TXM_Load_Sensor.Active,TXM,cause,3,"Cooling plant transformer load, percent: sensor failed"
-79,AL_TXM_Wind_Sensor.Active,TXM,cause,3,"Cooling plant transformer winding temperature, degrees C: sensor failed"
-80,AL_GENM_Fuel_Sensor.Active,GENM,cause,3,"Cooling plant generator fuel, percent: sensor failed"
-81,AL_TXB_Load_Sensor.Active,TXB,cause,3,"Building services transformer load, percent: sensor failed"
-82,AL_TXB_Wind_Sensor.Active,TXB,cause,3,"Building services transformer winding temperature, degrees C: sensor failed"
-83,AL_GENB_Fuel_Sensor.Active,GENB,cause,3,"Building services generator fuel, percent: sensor failed"
-84,AL_BATT_Soc_Sensor.Active,BATT,cause,3,"Main battery charge, percent: sensor failed"
-85,AL_UPSM_Soc_Sensor.Active,UPSM,cause,3,"Cooling UPS charge, percent: sensor failed"
-86,AL_UPSS_Soc_Sensor.Active,UPSS,cause,3,"Services UPS charge, percent: sensor failed"
-87,AL_TES_Level_Sensor.Active,TES,cause,3,"Thermal storage charge, percent: sensor failed"
-88,AL_CHW_Press_Sensor.Active,ET,cause,3,"Chilled water loop pressure, percent of fill pressure: sensor failed"
-89,AL_CHW_Cond_Sensor.Active,CHEM,cause,3,"Chilled water conductivity, percent of limit: sensor failed"
-90,AL_HALL_TempA_Sensor.Active,HALL,cause,3,"Data hall temperature sensor A, degrees C: sensor failed"
-91,AL_HALL_TempB_Sensor.Active,HALL,cause,3,"Data hall temperature sensor B, degrees C: sensor failed"
-92,AL_HALL_Load_Sensor.Active,HALL,cause,3,"Data hall cooling demand, percent of design: sensor failed"
-93,AL_HALL_Rh_Sensor.Active,HALL,cause,3,"Data hall relative humidity, percent: sensor failed"
-94,AL_HALL_TempDiff.Active,HALL,cause,3,Data hall sensors disagree
-95,AL_HALL_RhHigh.Active,HALL,cause,3,Data hall humidity above 60 percent
-96,AL_CHEM_Quality.Active,CHEM,cause,3,Chilled water quality outside limits
-97,AL_TXI_WindingHigh.Active,TXI,symptom,2,Data hall transformer winding hot
-98,AL_SWBI_Dead.Active,SWBI,symptom,1,Data hall switchboard has no voltage
-99,AL_SWBI_Transfer.Active,SWBI,symptom,1,Data hall changeover failed
-100,AL_SWBI_Interlock.Active,SWBI,symptom,1,Data hall utility and generator breakers closed together
-101,AL_TXM_WindingHigh.Active,TXM,symptom,2,Cooling plant transformer winding hot
-102,AL_SWBM_Dead.Active,SWBM,symptom,1,Cooling plant switchboard has no voltage
-103,AL_SWBM_Transfer.Active,SWBM,symptom,1,Cooling plant changeover failed
-104,AL_SWBM_Interlock.Active,SWBM,symptom,1,Cooling plant utility and generator breakers closed together
-105,AL_TXB_WindingHigh.Active,TXB,symptom,2,Building services transformer winding hot
-106,AL_SWBB_Dead.Active,SWBB,symptom,1,Building services switchboard has no voltage
-107,AL_SWBB_Transfer.Active,SWBB,symptom,1,Building services changeover failed
-108,AL_SWBB_Interlock.Active,SWBB,symptom,1,Building services utility and generator breakers closed together
-109,AL_BATT_OnBattery.Active,BATT,symptom,2,Main battery on battery
-110,AL_BATT_Low.Active,BATT,symptom,1,Main battery charge low
-111,AL_UPSM_OnBattery.Active,UPSM,symptom,2,Cooling UPS on battery
-112,AL_UPSM_Low.Active,UPSM,symptom,1,Cooling UPS charge low
-113,AL_UPSS_OnBattery.Active,UPSS,symptom,2,Services UPS on battery
-114,AL_UPSS_Low.Active,UPSS,symptom,1,Services UPS charge low
-115,AL_CHWP_Stopped.Active,CHWP,symptom,2,Primary pumps not running
-116,AL_CH_Stopped.Active,CH,symptom,2,Chillers not running
-117,AL_SECP_Stopped.Active,SECP,symptom,2,Secondary pumps not running
-118,AL_CDU_Stopped.Active,CDU,symptom,2,Coolant distribution unit not running
-119,AL_CAHU_Stopped.Active,CAHU,symptom,2,Room air handler not running
-120,AL_FWU_Stopped.Active,FWU,symptom,2,Fan wall not running
-121,AL_AHU_Stopped.Active,AHU,symptom,2,Electrical room air handler not running
-122,AL_CHW_PressLow.Active,ET,symptom,2,Chilled water loop pressure low
-123,AL_MUW_LongRun.Active,MUW,symptom,2,Make-up water pump running for a long time
-124,AL_TES_Discharging.Active,TES,symptom,2,Thermal storage discharging
-125,AL_TES_Empty.Active,TES,symptom,1,Thermal storage used up
-126,AL_HALL_TempHigh.Active,HALL,symptom,2,Data hall above 27 degrees C
-127,AL_HALL_TempCrit.Active,HALL,symptom,1,Data hall above 32 degrees C
+73,AL_SECP_SpeedFail.Active,SECP,cause,2,Secondary pump speed does not follow its command
+74,AL_UA_Volt_Sensor.Active,UA,cause,3,"Utility voltage, percent: sensor failed"
+75,AL_UB_Volt_Sensor.Active,UB,cause,3,"Utility voltage, percent: sensor failed"
+76,AL_TXI_Load_Sensor.Active,TXI,cause,3,"Data hall transformer load, percent: sensor failed"
+77,AL_TXI_Wind_Sensor.Active,TXI,cause,3,"Data hall transformer winding temperature, degrees C: sensor failed"
+78,AL_GENI_Fuel_Sensor.Active,GENI,cause,3,"Data hall generator fuel, percent: sensor failed"
+79,AL_TXM_Load_Sensor.Active,TXM,cause,3,"Cooling plant transformer load, percent: sensor failed"
+80,AL_TXM_Wind_Sensor.Active,TXM,cause,3,"Cooling plant transformer winding temperature, degrees C: sensor failed"
+81,AL_GENM_Fuel_Sensor.Active,GENM,cause,3,"Cooling plant generator fuel, percent: sensor failed"
+82,AL_TXB_Load_Sensor.Active,TXB,cause,3,"Building services transformer load, percent: sensor failed"
+83,AL_TXB_Wind_Sensor.Active,TXB,cause,3,"Building services transformer winding temperature, degrees C: sensor failed"
+84,AL_GENB_Fuel_Sensor.Active,GENB,cause,3,"Building services generator fuel, percent: sensor failed"
+85,AL_BATT_Soc_Sensor.Active,BATT,cause,3,"Main battery charge, percent: sensor failed"
+86,AL_UPSM_Soc_Sensor.Active,UPSM,cause,3,"Cooling UPS charge, percent: sensor failed"
+87,AL_UPSS_Soc_Sensor.Active,UPSS,cause,3,"Services UPS charge, percent: sensor failed"
+88,AL_TES_Level_Sensor.Active,TES,cause,3,"Thermal storage charge, percent: sensor failed"
+89,AL_CHW_Press_Sensor.Active,ET,cause,3,"Chilled water loop pressure, percent of fill pressure: sensor failed"
+90,AL_CHW_Cond_Sensor.Active,CHEM,cause,3,"Chilled water conductivity, percent of limit: sensor failed"
+91,AL_SECP_Speed_Sensor.Active,SECP,cause,3,"Secondary pump speed, percent: sensor failed"
+92,AL_HALL_TempA_Sensor.Active,HALL,cause,3,"Data hall temperature sensor A, degrees C: sensor failed"
+93,AL_HALL_TempB_Sensor.Active,HALL,cause,3,"Data hall temperature sensor B, degrees C: sensor failed"
+94,AL_HALL_Load_Sensor.Active,HALL,cause,3,"Data hall cooling demand, percent of design: sensor failed"
+95,AL_HALL_Rh_Sensor.Active,HALL,cause,3,"Data hall relative humidity, percent: sensor failed"
+96,AL_HALL_TempDiff.Active,HALL,cause,3,Data hall sensors disagree
+97,AL_HALL_RhHigh.Active,HALL,cause,3,Data hall humidity above 60 percent
+98,AL_CHEM_Quality.Active,CHEM,cause,3,Chilled water quality outside limits
+99,AL_TXI_WindingHigh.Active,TXI,symptom,2,Data hall transformer winding hot
+100,AL_SWBI_Dead.Active,SWBI,symptom,1,Data hall switchboard has no voltage
+101,AL_SWBI_Transfer.Active,SWBI,symptom,1,Data hall changeover failed
+102,AL_SWBI_Interlock.Active,SWBI,symptom,1,Data hall utility and generator breakers closed together
+103,AL_TXM_WindingHigh.Active,TXM,symptom,2,Cooling plant transformer winding hot
+104,AL_SWBM_Dead.Active,SWBM,symptom,1,Cooling plant switchboard has no voltage
+105,AL_SWBM_Transfer.Active,SWBM,symptom,1,Cooling plant changeover failed
+106,AL_SWBM_Interlock.Active,SWBM,symptom,1,Cooling plant utility and generator breakers closed together
+107,AL_TXB_WindingHigh.Active,TXB,symptom,2,Building services transformer winding hot
+108,AL_SWBB_Dead.Active,SWBB,symptom,1,Building services switchboard has no voltage
+109,AL_SWBB_Transfer.Active,SWBB,symptom,1,Building services changeover failed
+110,AL_SWBB_Interlock.Active,SWBB,symptom,1,Building services utility and generator breakers closed together
+111,AL_BATT_OnBattery.Active,BATT,symptom,2,Main battery on battery
+112,AL_BATT_Low.Active,BATT,symptom,1,Main battery charge low
+113,AL_UPSM_OnBattery.Active,UPSM,symptom,2,Cooling UPS on battery
+114,AL_UPSM_Low.Active,UPSM,symptom,1,Cooling UPS charge low
+115,AL_UPSS_OnBattery.Active,UPSS,symptom,2,Services UPS on battery
+116,AL_UPSS_Low.Active,UPSS,symptom,1,Services UPS charge low
+117,AL_CHWP_Stopped.Active,CHWP,symptom,2,Primary pumps not running
+118,AL_CH_Stopped.Active,CH,symptom,2,Chillers not running
+119,AL_SECP_Stopped.Active,SECP,symptom,2,Secondary pumps not running
+120,AL_CDU_Stopped.Active,CDU,symptom,2,Coolant distribution unit not running
+121,AL_CAHU_Stopped.Active,CAHU,symptom,2,Room air handler not running
+122,AL_FWU_Stopped.Active,FWU,symptom,2,Fan wall not running
+123,AL_AHU_Stopped.Active,AHU,symptom,2,Electrical room air handler not running
+124,AL_CHW_PressLow.Active,ET,symptom,2,Chilled water loop pressure low
+125,AL_MUW_LongRun.Active,MUW,symptom,2,Make-up water pump running for a long time
+126,AL_TES_Discharging.Active,TES,symptom,2,Thermal storage discharging
+127,AL_TES_Empty.Active,TES,symptom,1,Thermal storage used up
+128,AL_HALL_TempHigh.Active,HALL,symptom,2,Data hall above 27 degrees C
+129,AL_HALL_TempCrit.Active,HALL,symptom,1,Data hall above 32 degrees C

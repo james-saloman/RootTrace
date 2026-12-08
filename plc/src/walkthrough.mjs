@@ -12,7 +12,7 @@ const STATES={0:'stopped',1:'start delay',2:'cranking',3:'resting between cranks
 const ROUTINES=[['Equipment','What does the simulated plant report? (P_Sim, stands in for the wiring)'],['Init','Has the controller just started?'],['Signals','What do the sensors say, and are they believable?'],
  ['Breakers','May each breaker close, and did it move?'],['Generators','Is utility power gone? Start engines and change over'],['Protection','Is a transformer too hot?'],
  ['Cooling','Run pumps and chillers in a safe order'],['Alarms','What is wrong?'],['Events','What went wrong first?'],['Housekeeping','Clear the operator buttons']];
-const HOME={A_Breaker:'Breakers',A_Transfer:'Generators',A_Generator:'Generators',A_Motor:'Cooling',A_Alarm:'Alarms'};
+const HOME={A_Breaker:'Breakers',A_Transfer:'Generators',A_Generator:'Generators',A_Motor:'Cooling',A_Loop:'Cooling',A_Alarm:'Alarms'};
 
 /* ---------- a rung in words ---------- */
 const name=x=>x.endsWith('.DN')?`timer ${x.slice(0,-3)} finished`:x;

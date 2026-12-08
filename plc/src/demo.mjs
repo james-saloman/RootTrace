@@ -43,6 +43,7 @@ const ANALOG=[
  ['TES_Level','TES','Thermal storage charge, percent',0,100,{LimL:25,LimLL:1},'TES_LevelPct'],
  ['CHW_Press','ET','Chilled water loop pressure, percent of fill pressure',0,150,{LimL:70,LimLL:40},'CHW_PressPct'],
  ['CHW_Cond','CHEM','Chilled water conductivity, percent of limit',0,200,{LimH:100},'CHW_CondPct'],
+ ['SECP_Speed','SECP','Secondary pump speed, percent',0,100,{},'SECP_SpeedPct'],
  ['HALL_TempA','HALL','Data hall temperature sensor A, degrees C',0,60,{},'HALL_TempA_C'],
  ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
  ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct'],
@@ -68,6 +69,7 @@ for(const b of BLOCKS){const {k,what,tx,swb,gen,feed}=b;
 for(const m of MOTORS){I(m.id+'_Running',m.id,m.what+' running feedback');I(m.id+'_Fault',m.id,m.what+' fault contact');O(m.id+'_Run',m.id,m.what+' run output');
  device('MTR_'+m.id,'A_Motor',m.id,m.what);internal('Perm_'+m.id)}
 timer('CHW_FlowTmr',10000);internal('MUW_Call');
+add('O_SECP_Speed_Raw','REAL','output','SECP','Secondary pump speed command, 4-20 mA');device('LOOP_SECP','A_Loop','SECP','Secondary pump speed control');internal('HALL_NoSensor');internal('SECP_Dev','REAL');
 for(const u of UPS){I(u.id+'_OnBattery',u.id,u.what+' discharging')}
 I('UPSM_OutputOk','UPSM','Cooling UPS output healthy');I('LDS_Leak','LDS','Leak sensor');
 for(const [a,d] of AREAS){I('COMM_'+a+'_Beat','',d+' heartbeat',{type:'DINT'});device('WD_'+a,'A_Watchdog','',d+' communication check')}
@@ -92,6 +94,7 @@ for(const [a,d] of AREAS)sim('COMM_'+a,d+' communication lost',{expect:'COMM_'+a
 sim('Leak','leak in the data hall',{expect:'LDS_Leak'});
 sim('HALL_Humid','data hall air becomes too damp',{expect:'HALL_RhHigh'});
 sim('CHEM_Fail','water treatment stops dosing',{expect:'CHEM_Quality'});
+sim('SECP_SpeedStuck','secondary pump drive sticks at low speed',{expect:'SECP_SpeedFail'});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
 
 /* ---------- alarms: list order is the priority for first-out within one scan ---------- */
@@ -113,6 +116,7 @@ for(const b of BLOCKS){const g=b.gen;
 for(const m of MOTORS){alm(m.id+'_Fault',m.id,'cause',1,m.what+' fault contact',`XIC(I_${m.id}_Fault)`,100);
  alm(m.id+'_FailStart',m.id,'cause',1,m.what+' failed to start',`XIC(MTR_${m.id}.FailStart)`,0);
  alm(m.id+'_FailRun',m.id,'cause',1,m.what+' stopped unexpectedly',`XIC(MTR_${m.id}.FailRun)`,0)}
+alm('SECP_SpeedFail','SECP','cause',2,'Secondary pump speed does not follow its command','XIC(MTR_SECP.Running)XIO(AI_SECP_Speed.SensorBad)GRT(SECP_Dev,10.0)',5000);
 for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC(AI_${n}.SensorBad)`,1000);
 alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
 alm('HALL_RhHigh','HALL','cause',3,'Data hall humidity above 60 percent','XIC(AI_HALL_Rh.AlmH)',5000);
@@ -190,7 +194,10 @@ const cooling=[
  ['Use sensor B if A has failed','XIC(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)MOV(HALL_TempB_C,HALL_TempC);'],
  ['Take the higher of two good sensors','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_TempB_C,HALL_TempC)MOV(HALL_TempB_C,HALL_TempC);'],
  ['Difference between the sensors','SUB(HALL_TempA_C,HALL_TempB_C,HALL_Dev)ABS(HALL_Dev,HALL_Dev);'],
- ['Sensors disagree','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);']];
+ ['Sensors disagree','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);'],
+ ['No usable hall temperature','XIC(AI_HALL_TempA.SensorBad)XIC(AI_HALL_TempB.SensorBad)OTE(HALL_NoSensor);'],
+ ['Secondary pump speed holds the data hall temperature','A_Loop(LOOP_SECP,HALL_TempC,MTR_SECP.Running,HALL_NoSensor,O_SECP_Speed_Raw);'],
+ ['Difference between the speed and its command','SUB(SECP_SpeedPct,LOOP_SECP.OutPct,SECP_Dev)ABS(SECP_Dev,SECP_Dev);']];
 
 const alarms=ALARMS.flatMap(a=>[
  [`${a.code} ${a.desc}`,`${a.when}OTE(Cond_${a.id});`],
@@ -215,7 +222,7 @@ for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'
 for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
 for(const u of UPS)P(u.id+'_Soc','REAL',100);
 for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
-for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Press',100]])P(n,'REAL',init);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Press',100],['Speed',0],['Flow',0]])P(n,'REAL',init);
 
 const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
 const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
@@ -291,13 +298,18 @@ P_Air := 0.0;
 IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;
 IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
 IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
+// secondary pump drive: it follows the command unless it is stuck. Less water flow leaves the hall warmer
+IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 25.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;
+P_Flow := P_Speed / 100.0;
 IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;
 ${clamp('P_Target','21.0','60.0')}
+P_Target := P_Target + (1.0 - P_Flow) * (1.0 - P_Flow) * 20.0;
 P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;
 ${area('Cooling',`${MOTORS.map(({id})=>`I_${id}_Running := P_${id}_Run >= 20;
 I_${id}_Fault := Sim_${id}_Overload;`).join('\n')}
 ${raw('TES_Level','P_Level',0,100)}
 ${raw('CHW_Press','P_Press',0,150)}
+${raw('SECP_Speed','P_Speed',0,100)}
 IF Sim_CHEM_Fail THEN ${raw('CHW_Cond','150.0',0,200)} ELSE ${raw('CHW_Cond','40.0',0,200)} END_IF;
 ${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
 IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;

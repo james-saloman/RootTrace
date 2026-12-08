@@ -24,13 +24,52 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Running on the emulator. All 46 faults raise their expected alarm (`plc/test_results.csv`) |
+| Full PLC program | Running on the emulator: 50 faults, all passing offline. The last full live run covered 46 (`plc/test_results.csv`) |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
-| SCADA connection | Connected to the emulator: tags, history and screens work. All 46 faults tested one at a time: each alarm stored and each report naming its cause |
-| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator. All 46 faults: each alarm stored and each report naming its cause. |
-| Real site data | Not received |
-| AI agent | Not started, no AI access yet |
+| SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
+| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator |
+| Real site data | Not received. A site-level simulation stands in for it (see below) |
+| AI agent | Not started. A personal subscription is enough for experiments; no commercial AI access yet |
+
+## Next steps
+
+Real site data needs approval we do not have yet, so the simulation is made as close to a real site as we can.
+
+| Step | Status |
+|---|---|
+| Realistic plant models | Done |
+| Room cooling and humidity | Done |
+| Water circuit: loop pressure, make-up water, water treatment | Done, tested on the emulator |
+| Speed control loop: secondary pump speed holds the data hall temperature | Done, tested on the emulator |
+| Scoring set | Not started |
+| AI experiment: one incident, one prompt, no tools | Not started |
+| MCP server: read-only tools for an AI agent | Not started |
+| Valve and pressure control | Not started, after the AI work |
+
+In this order:
+1. Commit the speed control loop.
+2. Build the scoring set: hard incidents, such as two faults at once, each with its correct cause written down. Measure the fixed rules on it now, and the AI agent later. It needs no real data and no AI access.
+3. Try one prompt on one stored incident, to see what an AI answer looks like. A personal subscription is enough while the data is simulated.
+4. Build the MCP (Model Context Protocol) server, then let an agent investigate with it. Score it against the fixed rules.
+5. Add valve and pressure control, if more realism is wanted.
+
+The AI model and agent:
+- For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
+- Not for a site service or real data: those need approval and commercial terms.
+- No agent framework is chosen. Hermes Agent was suggested but is not decided: it can run commands and writes its own skills, which would need locking down.
+- Hard cases for the scoring set: two faults at once, a missing alarm, a slow trend before any alarm.
+
+The MCP server:
+- Tools: list incidents, read one incident's events, read a trend, what feeds a component, equipment notes, the control logic behind an alarm.
+- Read only: a database login that can only read, and no connection to the controller.
+- The agent must never see the answers: no `Sim_` or `P_` tags, no plant simulation logic and no fault list.
+
+Ask for these now, because they depend on others and phases 4 to 6 cannot start without them:
+- Written approval to use real site data, and the exports.
+- Commercial AI access, for real data or a site service.
+- A decision on whether real data may go to a cloud AI.
+- An engineer's review of the cause text and of the demonstration limits and rates.
 
 ## Phases
 
@@ -114,8 +153,9 @@ It also explains the event in simple words for non-technical people.
 - Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
 - With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
-- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). Control loops are a later step.
+- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). One control loop: secondary pump speed holds the data hall temperature. Valve and pressure control are later steps.
 - Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
+- Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. A sensor reading high makes the pumps run at full speed, which overcools.
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 
 ## Open questions

@@ -37,6 +37,7 @@ While it runs, `Sim_Enable` is off, so the PLC's own model is idle. Stopping put
 
 ## Limits
 - Timings are chosen to fit the PLC's limits: running signals within its 5 s proof time. Some real chillers take longer to report running.
+- The secondary pump drive follows the PLC's speed command at once, with no ramp.
 - Humidity is a fixed value, raised by its fault. Water conductivity too.
 - Loop pressure is a simple balance of leak against make-up, not part of the Modelica model.
 - If the program is killed instead of stopped with Ctrl+C, set `Sim_Enable` back to 1 by hand.

@@ -1,5 +1,31 @@
 [
  {
+  "name": "I_SECP_Speed_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_SECP_Speed_Raw",
+  "documentation": "Secondary pump speed, percent, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "SECP_SpeedPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]SECP_SpeedPct",
+  "documentation": "Secondary pump speed, percent",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_SECP_Running",
   "tagType": "AtomicTag",
   "valueSource": "opc",
@@ -34,6 +60,19 @@
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]O_SECP_Run",
   "documentation": "Secondary pumps run output",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "O_SECP_Speed_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_SECP_Speed_Raw",
+  "documentation": "Secondary pump speed command, 4-20 mA",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"

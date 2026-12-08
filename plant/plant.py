@@ -31,6 +31,7 @@ IT_MW = 1.0                  # data hall load at full design; the injected surge
 SURGE = 2.2
 PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
+STUCK_SPEED = 25.0           # percent: where a stuck secondary pump drive stays
 LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
 UPS_LOCAL = {'UPSM': (0.03, 0.0075), 'UPSS': (0.01, 0.01)}   # small UPS: (load MW, energy MWh)
@@ -52,7 +53,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
+SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -230,9 +231,11 @@ class Plant:
         running = {m: self.motor_t[m] >= MOTOR_START_S[m] for m in MOTORS}
         # water loop pressure
         self.press = max(0.0, min(100.0, self.press + (MAKEUP_PCT_S * running['MUW'] - LEAK_PCT_S * sim['Sim_Leak']) * dt))
+        # secondary pump drive: follows the PLC's 4-20 mA speed command unless it is stuck
+        speed = 0.0 if not running['SECP'] else STUCK_SPEED if sim['Sim_SECP_SpeedStuck'] else (o['O_SECP_Speed_Raw'] - 4) / 16 * 100
         # cooling water and data hall air
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
-        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=float(running['SECP']),
+        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=speed / 100,
                                    airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]), QIT=q_it)
         # transformer winding hot spot
         wind = {}
@@ -258,6 +261,7 @@ class Plant:
         t = self.c['THall']
         cooling = {f'I_{m}_{x}': v for m in MOTORS for x, v in (('Running', running[m]), ('Fault', sim[f'Sim_{m}_Overload']))}
         cooling |= {'I_TES_Level_Raw': raw('TES_Level', self.c['charge']),
+                    'I_SECP_Speed_Raw': raw('SECP_Speed', speed),
                     'I_CHW_Press_Raw': raw('CHW_Press', self.press + noise('volt')),
                     'I_CHW_Cond_Raw': raw('CHW_Cond', 150.0 if sim['Sim_CHEM_Fail'] else 40.0),
                     'I_HALL_TempA_Raw': 0.0 if sim['Sim_HALL_SensorA'] else raw('HALL_TempA', t + noise('temp')),
@@ -302,7 +306,7 @@ def run():
         sent, late, last, next_at = {}, 0, time.monotonic(), time.monotonic()
         try:
             while True:
-                values = {r.tag: bool(r.value) for r in plc.read(*outputs, *SIMS)}
+                values = {r.tag: r.value for r in plc.read(*outputs, *SIMS)}
                 now = time.monotonic()
                 write = plant.step(min(now - last, 1.0), values, values)
                 last = now
@@ -326,7 +330,7 @@ def run():
 # ---------- check: the models on their own, with a stand-in for the PLC's outputs ----------
 def check():
     normal = {f'O_{b}_Close': nc for b, nc in BREAKERS.items()} | {f'O_GEN{k}_Start': False for k in BLOCKS} \
-        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'Op_Reset': False}
+        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'Op_Reset': False}
     def scenario(minutes, faults=(), outputs=None, watch=lambda pl, w: None):
         random.seed(1)   # the same sensor noise in every run, so runs can be compared
         pl = Plant()
@@ -390,6 +394,12 @@ def check():
     print(f"leak with the make-up pump failed: loop pressure {val(w, 'CHW_Press'):.0f}% after 3 min")
     assert not w['I_MUW_Running'] and val(w, 'CHW_Press') < 40
     assert val(scenario(3, {'Sim_Leak'})[1], 'CHW_Press') > 95, 'the make-up pump must cover a leak'
+
+    # less secondary water leaves the hall warmer: what the PLC's speed control relies on
+    hall = {pct: val(scenario(30, outputs={'O_SECP_Speed_Raw': 4 + pct * 0.16})[1], 'HALL_TempA') for pct in (100, 60, 40)}
+    stuck = val(scenario(30, {'Sim_SECP_SpeedStuck'})[1], 'HALL_TempA')
+    print('hall after 30 min at speed', {k: round(v, 1) for k, v in hall.items()}, f' drive stuck low {stuck:.1f} C')
+    assert hall[100] < 23 < 25 < hall[40] and hall[100] < hall[60] < hall[40] and stuck > 27
 
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]

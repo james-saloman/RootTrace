@@ -74,6 +74,7 @@ const transformer=([k,what])=>{const c=`TX${k}`,title=`${what} transformer`;
  return[of(c,title,'Load',[number(`PLC/${c}/${c}_LoadPct`,'0','%')],`${what} load`),
   of(c,title,'Winding temperature',[number(`PLC/${c}/${c}_WindingC`,'0','°C')],'Winding temperature',false)]};
 const storage=()=>of('TES','Thermal storage','Level',[number('PLC/TES/TES_LevelPct','0','%')],'Thermal storage');
+const speed=()=>of('SECP','Secondary pumps','Speed',[number('PLC/SECP/SECP_SpeedPct','0','%')],'Pump speed',false);
 const pressure=()=>of('ET','Expansion tank','Loop pressure',[number('PLC/ET/CHW_PressPct','0','%')],'Loop pressure');
 const quality=()=>of('CHEM','Water treatment','Conductivity',[number('PLC/CHEM/CHW_CondPct','0','%')],'Conductivity');
 const waterCircuit=()=>[pressure(),motor('Make-up water pump','MUW'),quality()];
@@ -206,6 +207,9 @@ const water=()=>{
   tag(380,316,100,[short],[[ref(short),'Short','bad']],['Capacity OK','ok']),
   ...wire([[660,260],[1080,260]],flow('SECP'),'wire-gen'),...machine(660,260,100,'SECP','Secondary pumps','material/toys'),arrow(1040,260,'▶'),
   text(750,236,'supply','text-return',80),
+  // speed control: the speed, and the hall temperature it is holding
+  ...vbox(620,332,'','PLC/SECP/SECP_SpeedPct','0','%'),text(610,362,'speed','text-centre',100),
+  live(580,382,180,20,`if(isGood(${ref('PLC/SECP/LOOP_SECP/ActiveSP')}), "holds hall at " + numberFormat(${ref('PLC/SECP/LOOP_SECP/ActiveSP')}, "0.#") + " °C", "---")`,'text-centre'),
   ...eq(880,220,110,86,'TES','Thermal storage'),...vbox(840,236,'','PLC/TES/TES_LevelPct','0','%'),text(830,272,'charge','text-centre',100),
   ...wire([[1080,70],[1080,430]],flow('SECP'),'wire-gen'),dot(1080,260,'dot')];
  [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Electrical room AHU',430]].forEach(([id,title,y])=>{
@@ -233,7 +237,7 @@ const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups(
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),
  ...BLOCKS.flatMap(transformer),...BLOCKS.flatMap(transfer),...BLOCKS.flatMap(generator),
- motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage(),...roomUnits(),...waterCircuit(),
+ motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),storage(),...roomUnits(),...waterCircuit(),
  hall('Temperature','Temperature','HALL_TempC','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),
  hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%'),
  (()=>{const l='PLC/LDS/I_LDS_Leak';return of('LDS','Leak sensor','State',[badge([l],[[ref(l),'Leak','bad']],['Dry','ok'])],'Leak sensor')})(),
@@ -248,7 +252,7 @@ const powerPage=()=>{equipment();return page([power(),panel([supplies(),
  ['Changeover',BLOCKS.flatMap(transfer)],['Generators',BLOCKS.flatMap(generator)],['Transformers',BLOCKS.flatMap(transformer)],
  ['UPS breakers',[breaker('Output','UPSTXU_UPSOUT'),breaker('Bypass','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH')]]])])};
 const cooling=()=>{equipment();return page([water(),panel([
- ['Chilled water',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage()]],
+ ['Chilled water',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),storage()]],
  ['Room cooling',roomUnits()],
  ['Water circuit',waterCircuit()],
  ['Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM'),breaker('Chiller feeder','SWBM_CH')]],
