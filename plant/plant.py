@@ -269,6 +269,16 @@ class Plant:
 
 
 # ---------- the controller ----------
+def send(plc, write, sent):
+    """Write only the inputs that changed: the emulator takes about 1 ms for each tag. Returns the tags that failed."""
+    new = {t: v for t, v in write.items() if sent.get(t) != v}
+    if not new:
+        return []
+    sent.update(new)
+    res = plc.write(*new.items())
+    return [r.tag for r in (res if isinstance(res, list) else [res]) if r.error]   # one tag comes back on its own
+
+
 def run():
     from pycomm3 import LogixDriver
     env = dict(l.strip().split('=', 1) for l in open(ROOT / 'ignition/.env') if l.startswith('PLC_'))
@@ -283,14 +293,14 @@ def run():
         plant = Plant({r.tag: r.value for r in plc.read(*inputs)})
         assert plc.write(('Sim_Enable', False)), 'cannot turn off the PLC plant model'
         print('running: the PLC plant model is off until this stops (Ctrl+C)', flush=True)
-        late, last, next_at = 0, time.monotonic(), time.monotonic()
+        sent, late, last, next_at = {}, 0, time.monotonic(), time.monotonic()
         try:
             while True:
                 values = {r.tag: bool(r.value) for r in plc.read(*outputs, *SIMS)}
                 now = time.monotonic()
                 write = plant.step(min(now - last, 1.0), values, values)
                 last = now
-                bad = [r.tag for r in plc.write(*write.items()) if r.error]
+                bad = send(plc, write, sent)
                 if bad:
                     sys.exit(f'write failed: {bad[:5]}')
                 next_at += DT
@@ -322,6 +332,16 @@ def check():
             watch(pl, w)
         return pl, w
     val = lambda w, name: (w[f'I_{name}_Raw'] - 4) / 16 * SCALE[name]
+
+    class FakePlc:   # answers like pycomm3: a list, or one result for one tag
+        def write(self, *tags):
+            self.got = dict(tags)
+            res = [type('R', (), dict(tag=t, error=None)) for t in self.got]
+            return res if len(res) > 1 else res[0]
+    plc, sent = FakePlc(), {}
+    assert send(plc, {'a': 1, 'b': 2}, sent) == [] and plc.got == {'a': 1, 'b': 2}
+    assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}
+    assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}   # nothing changed: nothing written
 
     pl, w = scenario(10)
     loads = [round(val(w, f'TX{k}_Load')) for k in BLOCKS]
