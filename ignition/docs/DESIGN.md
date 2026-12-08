@@ -35,15 +35,21 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 ## 2. Foundations
 
 ### 2.1 Colour tokens (light process-diagram style)
-One theme. Values live in `ignition/styles/theme.mjs` (`TOKENS`).
+One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two steps:
+1. `PALETTE`: each colour value once, greys from light to dark, then the hues round the colour wheel. No other file holds a colour value.
+2. `ROLES`: what each colour is for, as a palette name. Each role becomes a variable (`--bg-app`), and `styles.css` uses only these. Two roles may share a palette colour (`--frame` and `--return` are both `steel`).
 
-| Token | Use |
+| Group | Roles |
 |---|---|
-| `--bar`, `--bar-btn`, `--accent` | Top and bottom bars, tabs, current tab |
-| `--supply`, `--return`, `--battery` | Lines: utility power and warm water; generator power and chilled water; battery |
-| `--dead` | A line with no power or no flow |
-| `--ok`, `--bar-btn` | Status tags: healthy or running (green), stopped or open (dark) |
-| `--sev-critical`, `--sev-medium`, `--state-comm` | Fault, warning, bad data |
+| Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--value-bg`, `--border`, `--white` |
+| Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
+| Bars and controls | `--bar`, `--bar-btn` (tabs, buttons, stopped or open), `--accent` (current tab, chosen button) |
+| Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
+| States | `--ok`, `--sev-critical`, `--sev-high`, `--sev-medium`, `--state-comm` (bad data) |
+| Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1), `--ai` (8.2) |
+| Chart pens | `--pen-1` to `--pen-5`, never alarm colours |
+
+`build.mjs` fails if a palette colour appears twice or no role uses it, if a role is not used (unless it is in `PLANNED`), or if a colour value appears in any other source file.
 
 Rules:
 - Every state has a word as well as a colour.

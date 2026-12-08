@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
-import {THEME_NAME,THEME_FILES,TOKENS} from './styles/theme.mjs';
+import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,PEN_ROLES} from './styles/theme.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -80,12 +80,24 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
 
 /* ---------- checks ---------- */
 {const screens=readFileSync(new URL('screens.mjs',import.meta.url),'utf8');
- assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(screens),'screens.mjs has a hex colour: use a style class from styles/styles.css');
+ // colour values are written only in styles/theme.mjs
+ for(const f of['screens.mjs','tags.mjs','report.mjs','build.mjs'])
+  assert.ok(!/['"`]#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(readFileSync(new URL(f,import.meta.url),'utf8')),f+' has a colour value: use a style class from styles/styles.css');
  const css=CSS.replace(/\/\*[\s\S]*?\*\//g,'');
  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css),'styles/styles.css has a hex colour: use var(--token) from styles/theme.mjs');
  // Perspective writes overflow inline on containers, so only overflow may be !important
  for(const [d] of css.matchAll(/[a-z-]+:[^;{}]*!important/g))assert.ok(d.startsWith('overflow:'),'styles/styles.css uses !important outside overflow: '+d);
- for(const [,k] of (css+screens).matchAll(/var\(--([a-z0-9-]+)\)/g))assert.ok(k in TOKENS,'var(--'+k+') is not a token in styles/theme.mjs');
+ assert.ok(!/rgba?\(|hsla?\(/.test(css),'styles/styles.css has a colour value: use var(--token) from styles/theme.mjs');
+ const vars=new Set([...(css+screens).matchAll(/var\(--([a-z0-9-]+)\)/g)].map(m=>m[1]));
+ for(const k of vars)assert.ok(k in TOKENS,'var(--'+k+') is not a role in styles/theme.mjs');
+ // the palette: each colour once, each used by a role; each role used on a screen, unless planned
+ const hexes=Object.values(PALETTE);
+ assert.ok(hexes.every(h=>/^#[0-9A-F]{6}$/.test(h)),'PALETTE values must be 6-digit upper-case hex');
+ assert.equal(new Set(hexes).size,hexes.length,'PALETTE has the same colour twice: give the role the existing name');
+ for(const name of Object.keys(PALETTE))assert.ok(Object.values(ROLES).includes(name),'PALETTE has a colour no role uses: '+name);
+ const roles=new Set([...vars,...Object.values(NEUTRAL),...PEN_ROLES]);
+ for(const role of Object.keys(ROLES))assert.ok(roles.has(role)!==PLANNED.has(role),
+  PLANNED.has(role)?'a planned role is now used, take it out of PLANNED: '+role:'a role nothing uses: '+role);
  const defined=new Set([...css.matchAll(/\.psc-([a-z0-9-]+)/g)].map(m=>m[1]));
  // class names a view sets, fixed or chosen by an expression; and no other inline style
  const used=new Set(),add=str=>str.split(' ').filter(Boolean).forEach(c=>used.add(c));
