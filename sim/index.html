@@ -602,7 +602,8 @@ function report(rec){const d=diagnose(rec),K=globalThis.KNOWLEDGE;if(!d.records.
  const groups=d.groups.map(g=>({t:clockAt(g.causes[0].t),title:g.causes.map(label).join(' and '),active:[...g.causes,...g.effects].some(live),
   causes:g.causes.map(r=>({...line(r),...K.causes[r.kind],active:live(r)})),effects:g.effects.map(line)}));
  const plain=[...d.groups.flatMap(g=>[`At ${clockAt(g.causes[0].t)}: ${[...new Set(g.causes.map(r=>K.causes[r.kind].plain))].join(' ')}`,
-   ...new Set(g.effects.map(r=>K.events[r.kind].plain))]),
+   // a hall alarm traced only to a sensor must not be told as a real overheating
+   ...new Set(g.effects.map(r=>/^hall_/.test(r.kind)&&g.causes.every(c=>c.kind==='sensor_bad')?'The computer room temperature alarm may be false, because a sensor reading is wrong.':K.events[r.kind].plain))]),
   d.records.some(r=>r.kind==='power_lost')?d.records.some(r=>r.kind==='power_lost'&&live(r))?'The computers still have no power.':'':'No loss of computer power was recorded.',
   d.unknown.length?`The cause of ${d.groups.length?'some events':'these events'} was not identified.`:'',
   d.records.some(r=>r.kind==='comm_lost')?'Some events may be missing or late, because a data link was lost.':'',

@@ -202,6 +202,8 @@ d=sim.diagnose([{t:1,id:'CHWP',kind:'machine_fail',on:true},{t:2,id:'CH',kind:'s
 d=sim.diagnose([{t:1,id:'CH',kind:'machine_fail',on:true},{t:6,id:'CHWP',kind:'stopped',on:true}]);assert.deepEqual(d.unknown,[],'a failed chiller explains stopped primary pumps');
 const hot=gap=>sim.diagnose([{t:1,id:'HALL',kind:'sensor_bad',on:true},{t:1+gap,id:'HALL',kind:'hall_hot',on:true}]).unknown.length;
 assert.equal(hot(.1),0,'a sensor reading high explains the hall alarm that comes with it');assert.equal(hot(60),1,'an old sensor fault does not');
+const told=sim.report([{t:1,id:'HALL',kind:'sensor_bad',on:true},{t:1.1,id:'HALL',kind:'hall_hot',on:true}]).plain.join(' ');
+assert.ok(/may be false/.test(told)&&!/became too warm/.test(told),'a sensor fault is not told as a hot room');
 // changeovers leave a short gap: effects just after the planned return are traced to the outage, later ones are not
 const ret=gap=>sim.diagnose([[1,'UA','supply_lost'],[1,'UB','supply_lost'],[10,'SWBM','changeover'],[20,'UA','supply_lost',false],[20,'UB','supply_lost',false],[50,'SWBM','changeover',false],[50+gap,'SWBM','no_voltage'],[50+gap,'CHWP','stopped']].map(([t,id,kind,on=true])=>({t,id,kind,on})));
 assert.deepEqual(ret(2).unknown,[]);assert.equal(ret(40).unknown.length,2);
