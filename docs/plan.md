@@ -28,7 +28,7 @@ It also explains the event in simple words for non-technical people.
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
 | SCADA connection | Connected to the emulator: tags, history and screens work. All 46 faults tested one at a time: each alarm stored and each report naming its cause |
-| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator. All 46 faults: each alarm stored and each report naming its cause. Two reports leave one alarm unexplained (see Known limits) |
+| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator. All 46 faults: each alarm stored and each report naming its cause. |
 | Real site data | Not received |
 | AI agent | Not started, no AI access yet |
 
@@ -110,10 +110,9 @@ It also explains the event in simple words for non-technical people.
 | Test program differs from the real site | Treat simulator results as practice. Prove on real past incidents |
 
 ## Known limits
-- Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.5 s.
+- Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
 - Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
-- With the plant models, the report does not link "hall too hot" to a data hall sensor reading high, or "changeover failed" to a cooling plant incomer trip.
 - With the plant models, about 4% of exchanges with the emulator take longer than 0.2 s. Cause not yet found.
 - When the chillers stop, the PLC keeps the primary pumps running, so the data hall overheats (`plant/README.md`).
 - The PLC models 25 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units and humidity. The water circuit (tanks, make-up water, treatment) and control loops are later steps.

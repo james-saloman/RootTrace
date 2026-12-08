@@ -562,7 +562,9 @@ function explain(r,on,causes,why){
    return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
   case'stopped':{const needs=r.id==='CH'?['CH','CHWP']:[r.id];return roots([...needs.flatMap(cut),...broke(needs)])}   // chillers also need the primary pumps
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
-   return roots([...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU'])])}   // failed secondary pumps or data hall units
+   const found=[...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU'])];if(found.length)return roots(found);   // failed secondary pumps or data hall units
+   // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading
+   const bad=on.get('HALL|sensor_bad');return roots(bad&&r.t-bad.t<2?['HALL|sensor_bad']:[])}
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
 // records split into incidents
 function incidents(rec){const open=new Set(),out=[];

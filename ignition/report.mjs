@@ -44,7 +44,7 @@ for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
 // kinds whose label is too general on its own, so the PLC's own wording is added
 const VAGUE=new Set(['comm_lost','sensor_bad','gen_inhibit','machine_fail','breaker_fail']);
-const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.5;   // s: alarms stored this close together can arrive in any order
+const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.75;  // s: more than the PLC's 0.5 s alarm on-delay ("changeover failed" has none), plus storage jitter
 function records(events){   // events: [{ms, name, on}] in stored order
  const out=[];
  for(const e of events){const m=MAP[e.name];if(!m)continue;
@@ -93,6 +93,9 @@ if(process.argv.includes('--check')){
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
+ // seen on the emulator: "changeover failed" stored just over one alarm on-delay before the trip that caused it
+ const late=sim.diagnose(records([{ms:ORIGIN,name:'SWBM_Transfer',on:true},{ms:ORIGIN+501,name:'TXM_SWBM_Trip',on:true}]));
+ assert.deepEqual(late.unknown,[],'changeover stored before its trip');
  // the utility test run on the emulator: both supplies lost, then returned
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
