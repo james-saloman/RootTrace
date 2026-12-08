@@ -524,6 +524,8 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
 const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','sensor_bad','comm_lost']);
+// one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
+const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
 const blockFaults=g=>[g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
 const QUIET=60;   // s: an event this long after everything has ended starts a new incident
@@ -569,17 +571,16 @@ function explain(r,on,causes,why){
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    const found=[...(now.length?now:water),...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail'].filter(k=>on.has(k))];if(found.length)return roots(found);   // failed secondary pumps or data hall units
    // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading
-   const bad=on.get('HALL|sensor_bad');return roots(bad&&r.t-bad.t<2?['HALL|sensor_bad']:[])}
+   return roots([...on].filter(([k,x])=>k.startsWith('HALL|sensor_bad')&&r.t-x.t<2).map(([k])=>k))}
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
 // records split into incidents
 function incidents(rec){const open=new Set(),out=[];
- rec.forEach((r,i)=>{if(!out.length||(r.on&&!open.size&&r.t-rec[i-1].t>QUIET))out.push([]);open[r.on?'add':'delete'](r.id+'|'+r.kind);out.at(-1).push(r)});return out}
+ rec.forEach((r,i)=>{if(!out.length||(r.on&&!open.size&&r.t-rec[i-1].t>QUIET))out.push([]);open[r.on?'add':'delete'](recKey(r));out.at(-1).push(r)});return out}
 // -> {records (latest incident), groups: [{causes, effects}] by first cause, unknown: effects with no cause found}
 // causes that explain the same effect form one group (a joint cause); otherwise they are separate problems
 function diagnose(rec){
- const key=r=>r.id+'|'+r.kind;
  const records=incidents(rec).at(-1)||[],on=new Map(),causes=new Map(),why=new Map(),effects=[],unknown=[];
- for(const r of records){const k=key(r);
+ for(const r of records){const k=recKey(r);
   for(const[x,at]of on)if(x.endsWith('|switched')&&r.t-at.t>SETTLE)on.delete(x);
   if(r.kind==='changeover')on.set(r.id+'|switched',r);
   if(!r.on){on.delete(k);continue}
@@ -602,8 +603,8 @@ const thing=id=>NODE[id]?.name||`Breaker ${NODE[EDGE[id].from].name} → ${NODE[
 // the diagnosis in words; null when nothing has been recorded
 function report(rec){const d=diagnose(rec),K=globalThis.KNOWLEDGE;if(!d.records.length)return null;
  const label=r=>`${thing(r.id)}: ${K.events[r.kind].label}${r.note?` (${r.note})`:''}`,line=r=>({t:clockAt(r.t),text:label(r)+(r.on?'':' ended'),id:r.id});
- const open=new Set();for(const r of d.records)open[r.on?'add':'delete'](r.id+'|'+r.kind);
- const live=r=>open.has(r.id+'|'+r.kind);
+ const open=new Set();for(const r of d.records)open[r.on?'add':'delete'](recKey(r));
+ const live=r=>open.has(recKey(r));
  const groups=d.groups.map(g=>({t:clockAt(g.causes[0].t),title:g.causes.map(label).join(' and '),active:[...g.causes,...g.effects].some(live),
   causes:g.causes.map(r=>({...line(r),...K.causes[r.kind],active:live(r)})),effects:g.effects.map(line)}));
  const plain=[...d.groups.flatMap(g=>[`At ${clockAt(g.causes[0].t)}: ${[...new Set(g.causes.map(r=>K.causes[r.kind].plain))].join(' ')}`,

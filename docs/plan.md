@@ -150,7 +150,6 @@ Ask for these now, because they depend on others and phases 4 to 6 cannot start 
 
 ## Known limits
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
-- Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
 - With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
 - The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). One control loop: secondary pump speed holds the data hall temperature. Valve and pressure control are later steps.

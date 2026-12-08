@@ -14,7 +14,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
 const html=read('../sim/index.html');
 const sim=new Function('tokHex','getToken','toast','refresh',html.slice(html.indexOf('const TOPOLOGY=(()=>{'),html.indexOf('3. 3D SCENE BUILDER')).replace(/\/\* =+\s*$/,'')+
- ';return{NODE,EDGE,CAUSES,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
+ ';return{NODE,EDGE,CAUSES,recKey,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
 const K=globalThis.KNOWLEDGE;
 
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
@@ -36,7 +36,7 @@ const STATES=['I','M','B'].flatMap(k=>[
  {name:'SWB'+k+'_OnGen',id:'SWB'+k,kind:'changeover',tag:`BKR_GEN${k}_SWB${k}.IsClosed`,path:`plc/gen${k}_swb${k}/bkr_gen${k}_swb${k}/isclosed`.toLowerCase()},
  {name:'GEN'+k+'_Start',id:'GEN'+k,kind:'gen_start',tag:`GEN_GEN${k}.StartOut`,path:`plc/gen${k}/gen_gen${k}/startout`.toLowerCase()}]);
 for(const s of STATES)MAP[s.name]={id:s.id,kind:s.kind};
-// causes are keyed by component and kind, so two causes sharing both would show as one (same component is fine)
+// causes are keyed by component and kind (sensor faults also by alarm), so two causes sharing both would show as one
 for(const k of ['comm_lost'])assert.equal(new Set(Object.values(MAP).filter(m=>m.kind===k).map(m=>m.id)).size,Object.values(MAP).filter(m=>m.kind===k).length,k+': two alarms share a component');
 for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id],`${name}: ${m.id} is not in the simulator`);assert.ok(K.events[m.kind],`${name}: no text for ${m.kind}`);
  assert.equal(sim.CAUSES.has(m.kind),ALARMS.find(a=>a.id===name)?.cls==='cause',`${name}: PLC class and rule kind disagree`)}
@@ -58,7 +58,7 @@ const utc=ms=>new Date(ms).toISOString().slice(0,19).replace('T',' ');
 const lines=list=>list.map(e=>`${e.t}  ${e.text}`).join('\n');
 function rows(events){
  return sim.incidents(records(events)).filter(i=>i.some(r=>r.on)).slice(-30).map(i=>{
-  const r=sim.report(i),open=new Set();for(const x of i)open[x.on?'add':'delete'](x.id+'|'+x.kind);
+  const r=sim.report(i),open=new Set();for(const x of i)open[x.on?'add':'delete'](sim.recKey(x));
   const at=x=>ORIGIN+Math.round(x.t*1000),lost=i.some(x=>x.on&&x.kind==='comm_lost');
   // words, never a percentage: nothing has been measured against past incidents (docs/DESIGN.md 8.4)
   const confidence=!r.groups.length?'NOT IDENTIFIED: no cause alarm explains these events'
@@ -96,6 +96,12 @@ if(process.argv.includes('--check')){
   assert.ok(g?.causes.some(r=>r.kind==='leak')&&['pressure_low','stopped','hall_hot'].every(k=>g.effects.some(r=>r.kind===k)),'water loop chain not traced');assert.deepEqual(d.unknown,[],'water loop')}
  // a stuck pump drive is named as the reason the hall overheats, although every pump still runs
  {const d=run(s=>{s.Sim_SECP_SpeedStuck=1},600);assert.ok(d.groups[0].causes[0].kind==='speed_fail'&&d.groups[0].effects.some(r=>r.kind==='hall_critical'),'stuck drive');assert.deepEqual(d.unknown,[],'stuck drive')}
+ // seen on the emulator: sensor A fails and recovers, then sensor B reads high. The hot alarm belongs to the second, not the first
+ {const ev=(s,name,on=true)=>({ms:ORIGIN+s*1000,name,on}),d=sim.diagnose(records([ev(0,'HALL_TempA_Sensor'),ev(13,'HALL_TempA_Sensor',false),ev(30,'HALL_TempHigh'),ev(30.001,'HALL_TempDiff')]));
+  assert.equal(d.groups.length,2,'two sensor problems are two causes');assert.deepEqual(d.unknown,[]);
+  assert.match(d.groups.find(g=>g.effects.length).causes.map(c=>c.note).join(),/^Data hall sensors disagree$/,'the hot alarm follows the sensor that is wrong now');
+  // one sensor alarm ending must not end the other
+  assert.equal(rows([ev(0,'HALL_TempA_Sensor'),ev(5,'HALL_TempDiff'),ev(10,'HALL_TempDiff',false)])[0].state,'Active')}
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
