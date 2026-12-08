@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1370"
+     "name": "c1820"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1349"
+       "name": "c1799"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1348"
+         "name": "c1798"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1347"
+         "name": "c1797"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1346"
+           "name": "c1796"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c137"
+           "name": "c888"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"◇ NO DATA\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"▲ TRIPPED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"▲ FAILED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"CLOSED\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"◇ NO DATA\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"▲ Tripped\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"▲ Failed\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"Closed\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1366"
+       "name": "c1816"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1365"
+         "name": "c1815"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1352"
+         "name": "c1802"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1351"
+           "name": "c1801"
           },
           "props": {
            "text": "Building services transformer feeder closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1350"
+           "name": "c1800"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1355"
+         "name": "c1805"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1354"
+           "name": "c1804"
           },
           "props": {
            "text": "Building services transformer feeder open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1353"
+           "name": "c1803"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1358"
+         "name": "c1808"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1357"
+           "name": "c1807"
           },
           "props": {
            "text": "Building services transformer feeder trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1356"
+           "name": "c1806"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1361"
+         "name": "c1811"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1360"
+           "name": "c1810"
           },
           "props": {
            "text": "Building services transformer feeder close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1359"
+           "name": "c1809"
           },
           "props": {
            "text": "",
@@ -418,14 +423,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1364"
+         "name": "c1814"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -434,7 +440,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1363"
+           "name": "c1813"
           },
           "props": {
            "text": "Building services transformer protection trip output",
@@ -445,13 +451,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1362"
+           "name": "c1812"
           },
           "props": {
            "text": "",
@@ -481,7 +487,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1369"
+       "name": "c1819"
       },
       "props": {
        "direction": "column",
@@ -497,7 +503,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1368"
+         "name": "c1818"
         },
         "props": {
          "text": "Alarms",
@@ -512,7 +518,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1367"
+         "name": "c1817"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -531,7 +537,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1380"
+     "name": "c1830"
     },
     "props": {
      "direction": "column",
@@ -548,13 +554,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1379"
+       "name": "c1829"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -565,12 +572,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1377"
+         "name": "c1827"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -580,13 +587,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1376"
+         "name": "c1826"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -596,7 +606,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1371"
+           "name": "c1821"
           },
           "props": {
            "text": "Building services transformer feeder closed contact",
@@ -611,7 +621,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1372"
+           "name": "c1822"
           },
           "props": {
            "text": "Building services transformer feeder open contact",
@@ -626,7 +636,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1373"
+           "name": "c1823"
           },
           "props": {
            "text": "Building services transformer feeder trip contact",
@@ -641,7 +651,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1374"
+           "name": "c1824"
           },
           "props": {
            "text": "Building services transformer feeder close output",
@@ -656,7 +666,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1375"
+           "name": "c1825"
           },
           "props": {
            "text": "Building services transformer protection trip output",
@@ -673,7 +683,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1378"
+         "name": "c1828"
         },
         "props": {
          "series": [
@@ -695,23 +705,23 @@
              "columns": [
               {
                "key": "Building services transformer feeder closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Building services transformer feeder open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Building services transformer feeder trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Building services transformer feeder close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               },
               {
                "key": "Building services transformer protection trip output",
-               "color": "#C58BFF"
+               "color": "#7A4E8C"
               }
              ]
             }
@@ -720,7 +730,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

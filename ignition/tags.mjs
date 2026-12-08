@@ -21,7 +21,7 @@ const atomic=p=>({name:p.member||p.tag,tagType:'AtomicTag',valueSource:'opc',dat
  ...(p.tag.endsWith('_Beat')?{}:{historyEnabled:true,historyProvider:'history',
   // store every change: the default compression for decimals holds a single step back until the next one
   historicalDeadbandStyle:'Discrete'}),
- ...(p.alarm?{alarms:[{name:p.alarm.id,label:p.alarm.desc,mode:'Equality',setpointA:1,priority:PRIORITY[p.alarm.pri]}]}:{})});
+ ...(p.alarm?{alarms:[{name:p.alarm.id,label:p.alarm.desc,displayPath:p.alarm.desc,mode:'Equality',setpointA:1,priority:PRIORITY[p.alarm.pri]}]}:{})});
 
 // folders: PLC / component / tag, or PLC / component / device / member
 export const TREE={};

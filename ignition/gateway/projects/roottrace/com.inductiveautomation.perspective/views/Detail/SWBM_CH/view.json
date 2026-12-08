@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1715"
+     "name": "c1521"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1697"
+       "name": "c1503"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1696"
+         "name": "c1502"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1695"
+         "name": "c1501"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1694"
+           "name": "c1500"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c253"
+           "name": "c1121"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"◇ NO DATA\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"▲ TRIPPED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"▲ FAILED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"CLOSED\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"◇ NO DATA\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"▲ Tripped\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"▲ Failed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"Closed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1711"
+       "name": "c1517"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1710"
+         "name": "c1516"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1700"
+         "name": "c1506"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1699"
+           "name": "c1505"
           },
           "props": {
            "text": "Chiller feeder closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1698"
+           "name": "c1504"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1703"
+         "name": "c1509"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1702"
+           "name": "c1508"
           },
           "props": {
            "text": "Chiller feeder open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1701"
+           "name": "c1507"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1706"
+         "name": "c1512"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1705"
+           "name": "c1511"
           },
           "props": {
            "text": "Chiller feeder trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1704"
+           "name": "c1510"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1709"
+         "name": "c1515"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1708"
+           "name": "c1514"
           },
           "props": {
            "text": "Chiller feeder close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1707"
+           "name": "c1513"
           },
           "props": {
            "text": "",
@@ -420,7 +425,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1714"
+       "name": "c1520"
       },
       "props": {
        "direction": "column",
@@ -436,7 +441,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1713"
+         "name": "c1519"
         },
         "props": {
          "text": "Alarms",
@@ -451,7 +456,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1712"
+         "name": "c1518"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -470,7 +475,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1724"
+     "name": "c1530"
     },
     "props": {
      "direction": "column",
@@ -487,13 +492,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1723"
+       "name": "c1529"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -504,12 +510,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1721"
+         "name": "c1527"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -519,13 +525,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1720"
+         "name": "c1526"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -535,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1716"
+           "name": "c1522"
           },
           "props": {
            "text": "Chiller feeder closed contact",
@@ -550,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1717"
+           "name": "c1523"
           },
           "props": {
            "text": "Chiller feeder open contact",
@@ -565,7 +574,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1718"
+           "name": "c1524"
           },
           "props": {
            "text": "Chiller feeder trip contact",
@@ -580,7 +589,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1719"
+           "name": "c1525"
           },
           "props": {
            "text": "Chiller feeder close output",
@@ -597,7 +606,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1722"
+         "name": "c1528"
         },
         "props": {
          "series": [
@@ -619,19 +628,19 @@
              "columns": [
               {
                "key": "Chiller feeder closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Chiller feeder open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Chiller feeder trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Chiller feeder close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               }
              ]
             }
@@ -640,7 +649,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

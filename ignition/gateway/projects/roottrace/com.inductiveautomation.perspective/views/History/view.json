@@ -24,7 +24,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c350"
+     "name": "c1199"
     },
     "props": {
      "text": "Alarm history (stored in the database)",
@@ -39,11 +39,205 @@
    {
     "type": "ia.display.alarmjournaltable",
     "meta": {
-     "name": "c351"
+     "name": "c1200"
     },
     "props": {
      "name": "journal",
-     "refreshRate": 5000
+     "refreshRate": 5000,
+     "pager": {
+      "options": [
+       10,
+       20,
+       50
+      ],
+      "activeOption": 20
+     },
+     "toolbar": {
+      "enablePreFilters": false,
+      "enableConfiguration": false
+     },
+     "columns": {
+      "eventTime": {
+       "enabled": true,
+       "order": 0,
+       "width": 170,
+       "sort": "descending",
+       "strictWidth": true
+      },
+      "displayPath": {
+       "enabled": true,
+       "order": 1,
+       "width": "",
+       "sort": "none",
+       "strictWidth": false
+      },
+      "label": {
+       "enabled": false
+      },
+      "eventState": {
+       "enabled": true,
+       "order": 2,
+       "width": 140,
+       "sort": "none",
+       "strictWidth": true
+      },
+      "priority": {
+       "enabled": true,
+       "order": 3,
+       "width": 110,
+       "sort": "none",
+       "strictWidth": true
+      },
+      "eventId": {
+       "enabled": false
+      },
+      "source": {
+       "enabled": false
+      },
+      "name": {
+       "enabled": false
+      }
+     },
+     "rowStyles": {
+      "active": {
+       "base": {
+        "backgroundColor": "var(--open)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--open)"
+        },
+        "low": {
+         "backgroundColor": "var(--open)"
+        },
+        "medium": {
+         "backgroundColor": "var(--open)"
+        },
+        "high": {
+         "backgroundColor": "var(--open)"
+        },
+        "critical": {
+         "backgroundColor": "var(--open)"
+        }
+       }
+      },
+      "acked": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      },
+      "cleared": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      },
+      "enabled": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      },
+      "disabled": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      },
+      "system": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-primary)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      }
+     }
     },
     "position": {
      "basis": "600px",

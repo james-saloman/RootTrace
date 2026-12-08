@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c818"
+     "name": "c2283"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c789"
+       "name": "c2254"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c788"
+         "name": "c2253"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c785"
+         "name": "c2250"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c784"
+           "name": "c2249"
           },
           "props": {
            "text": "State",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c247"
+           "name": "c1093"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ FAULT\", if({[default]PLC/CH/MTR_CH/Running}, \"RUNNING\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ STARTING\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ WAITING\", \"STOPPED\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -141,14 +142,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c787"
+         "name": "c2252"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -157,7 +159,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c786"
+           "name": "c2251"
           },
           "props": {
            "text": "Capacity",
@@ -168,13 +170,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c284"
+           "name": "c999"
           },
           "props": {
            "text": "",
@@ -184,14 +186,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ SHORT\", \"ENOUGH\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ Short\", \"Enough\"))"
              }
             }
            },
@@ -212,7 +214,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c803"
+       "name": "c2268"
       },
       "props": {
        "direction": "column",
@@ -228,7 +230,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c802"
+         "name": "c2267"
         },
         "props": {
          "text": "Signals",
@@ -243,14 +245,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c792"
+         "name": "c2257"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -259,7 +262,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c791"
+           "name": "c2256"
           },
           "props": {
            "text": "Chillers running feedback",
@@ -270,13 +273,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c790"
+           "name": "c2255"
           },
           "props": {
            "text": "",
@@ -304,14 +307,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c795"
+         "name": "c2260"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -320,7 +324,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c794"
+           "name": "c2259"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -331,13 +335,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c793"
+           "name": "c2258"
           },
           "props": {
            "text": "",
@@ -365,14 +369,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c798"
+         "name": "c2263"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -381,7 +386,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c797"
+           "name": "c2262"
           },
           "props": {
            "text": "Chillers run output",
@@ -392,13 +397,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c796"
+           "name": "c2261"
           },
           "props": {
            "text": "",
@@ -426,14 +431,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c801"
+         "name": "c2266"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -442,7 +448,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c800"
+           "name": "c2265"
           },
           "props": {
            "text": "Chiller capacity below demand",
@@ -453,13 +459,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c799"
+           "name": "c2264"
           },
           "props": {
            "text": "",
@@ -489,7 +495,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c817"
+       "name": "c2282"
       },
       "props": {
        "direction": "column",
@@ -505,7 +511,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c816"
+         "name": "c2281"
         },
         "props": {
          "text": "Alarms",
@@ -520,14 +526,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c806"
+         "name": "c2271"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -536,7 +543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c805"
+           "name": "c2270"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -547,13 +554,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c804"
+           "name": "c2269"
           },
           "props": {
            "text": "",
@@ -563,14 +570,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -589,14 +596,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c809"
+         "name": "c2274"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -605,7 +613,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c808"
+           "name": "c2273"
           },
           "props": {
            "text": "Chillers failed to start",
@@ -616,13 +624,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c807"
+           "name": "c2272"
           },
           "props": {
            "text": "",
@@ -632,14 +640,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -658,14 +666,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c812"
+         "name": "c2277"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -674,7 +683,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c811"
+           "name": "c2276"
           },
           "props": {
            "text": "Chillers stopped unexpectedly",
@@ -685,13 +694,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c810"
+           "name": "c2275"
           },
           "props": {
            "text": "",
@@ -701,14 +710,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -727,14 +736,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c815"
+         "name": "c2280"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -743,7 +753,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c814"
+           "name": "c2279"
           },
           "props": {
            "text": "Chillers not running",
@@ -754,13 +764,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c813"
+           "name": "c2278"
           },
           "props": {
            "text": "",
@@ -770,14 +780,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -800,7 +810,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c827"
+     "name": "c2292"
     },
     "props": {
      "direction": "column",
@@ -817,13 +827,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c826"
+       "name": "c2291"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -834,12 +845,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c824"
+         "name": "c2289"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -849,13 +860,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c823"
+         "name": "c2288"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -865,7 +879,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c819"
+           "name": "c2284"
           },
           "props": {
            "text": "Chillers running feedback",
@@ -880,7 +894,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c820"
+           "name": "c2285"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -895,7 +909,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c821"
+           "name": "c2286"
           },
           "props": {
            "text": "Chillers run output",
@@ -910,7 +924,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c822"
+           "name": "c2287"
           },
           "props": {
            "text": "Chiller capacity below demand",
@@ -927,7 +941,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c825"
+         "name": "c2290"
         },
         "props": {
          "series": [
@@ -949,19 +963,19 @@
              "columns": [
               {
                "key": "Chillers running feedback",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Chillers fault contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Chillers run output",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Chiller capacity below demand",
-               "color": "#4CC38A"
+               "color": "#00796B"
               }
              ]
             }
@@ -970,7 +984,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

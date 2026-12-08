@@ -22,594 +22,9 @@
   },
   "children": [
    {
-    "type": "ia.container.flex",
-    "meta": {
-     "name": "c311"
-    },
-    "props": {
-     "direction": "row",
-     "style": {
-      "gap": "8px",
-      "classes": "banner",
-      "alignItems": "center"
-     }
-    },
-    "position": {
-     "shrink": 0
-    },
-    "children": [
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c308"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "text-body"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "basis": "130px"
-      },
-      "propConfig": {
-       "props.text": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"◇ NO DATA\", \"PLC DATA OK\")"
-         }
-        }
-       },
-       "props.style.classes": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-comm\", \"pill pill-normal\")"
-         }
-        }
-       }
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c309"
-      },
-      "props": {
-       "text": "First cause:",
-       "style": {
-        "classes": "text-strong"
-       }
-      },
-      "position": {
-       "shrink": 0
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c310"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "text-heading"
-       }
-      },
-      "position": {
-       "grow": 1,
-       "shrink": 1
-      },
-      "propConfig": {
-       "props.text": {
-        "binding": {
-         "type": "tag",
-         "config": {
-          "mode": "direct",
-          "tagPath": "[default]PLC/Site/FO_Code"
-         },
-         "transforms": [
-          {
-           "type": "map",
-           "inputType": "scalar",
-           "outputType": "scalar",
-           "fallback": "No data from the PLC",
-           "mappings": [
-            {
-             "input": 0,
-             "output": "None recorded"
-            },
-            {
-             "input": 1,
-             "output": "Power relay gateway communication lost"
-            },
-            {
-             "input": 2,
-             "output": "Cooling controller gateway communication lost"
-            },
-            {
-             "input": 3,
-             "output": "UPS gateway communication lost"
-            },
-            {
-             "input": 4,
-             "output": "Utility A lost"
-            },
-            {
-             "input": 5,
-             "output": "Utility B lost"
-            },
-            {
-             "input": 6,
-             "output": "Battery UPS output breaker tripped"
-            },
-            {
-             "input": 7,
-             "output": "Battery UPS output breaker failed to operate"
-            },
-            {
-             "input": 8,
-             "output": "Battery UPS bypass breaker tripped"
-            },
-            {
-             "input": 9,
-             "output": "Battery UPS bypass breaker failed to operate"
-            },
-            {
-             "input": 10,
-             "output": "Data hall transformer feeder breaker tripped"
-            },
-            {
-             "input": 11,
-             "output": "Data hall transformer feeder breaker failed to operate"
-            },
-            {
-             "input": 12,
-             "output": "Data hall incomer breaker tripped"
-            },
-            {
-             "input": 13,
-             "output": "Data hall incomer breaker failed to operate"
-            },
-            {
-             "input": 14,
-             "output": "Data hall generator breaker breaker tripped"
-            },
-            {
-             "input": 15,
-             "output": "Data hall generator breaker breaker failed to operate"
-            },
-            {
-             "input": 16,
-             "output": "Cooling plant transformer feeder breaker tripped"
-            },
-            {
-             "input": 17,
-             "output": "Cooling plant transformer feeder breaker failed to operate"
-            },
-            {
-             "input": 18,
-             "output": "Cooling plant incomer breaker tripped"
-            },
-            {
-             "input": 19,
-             "output": "Cooling plant incomer breaker failed to operate"
-            },
-            {
-             "input": 20,
-             "output": "Cooling plant generator breaker breaker tripped"
-            },
-            {
-             "input": 21,
-             "output": "Cooling plant generator breaker breaker failed to operate"
-            },
-            {
-             "input": 22,
-             "output": "Building services transformer feeder breaker tripped"
-            },
-            {
-             "input": 23,
-             "output": "Building services transformer feeder breaker failed to operate"
-            },
-            {
-             "input": 24,
-             "output": "Building services incomer breaker tripped"
-            },
-            {
-             "input": 25,
-             "output": "Building services incomer breaker failed to operate"
-            },
-            {
-             "input": 26,
-             "output": "Building services generator breaker breaker tripped"
-            },
-            {
-             "input": 27,
-             "output": "Building services generator breaker breaker failed to operate"
-            },
-            {
-             "input": 28,
-             "output": "Chiller feeder breaker tripped"
-            },
-            {
-             "input": 29,
-             "output": "Chiller feeder breaker failed to operate"
-            },
-            {
-             "input": 30,
-             "output": "Data hall transformer overload"
-            },
-            {
-             "input": 31,
-             "output": "Cooling plant transformer overload"
-            },
-            {
-             "input": 32,
-             "output": "Building services transformer overload"
-            },
-            {
-             "input": 33,
-             "output": "Leak detected in the data hall"
-            },
-            {
-             "input": 34,
-             "output": "Data hall generator emergency stop"
-            },
-            {
-             "input": 35,
-             "output": "Data hall generator failed to start"
-            },
-            {
-             "input": 36,
-             "output": "Data hall generator stopped unexpectedly"
-            },
-            {
-             "input": 37,
-             "output": "Data hall generator out of service"
-            },
-            {
-             "input": 38,
-             "output": "Data hall generator fuel low"
-            },
-            {
-             "input": 39,
-             "output": "Cooling plant generator emergency stop"
-            },
-            {
-             "input": 40,
-             "output": "Cooling plant generator failed to start"
-            },
-            {
-             "input": 41,
-             "output": "Cooling plant generator stopped unexpectedly"
-            },
-            {
-             "input": 42,
-             "output": "Cooling plant generator out of service"
-            },
-            {
-             "input": 43,
-             "output": "Cooling plant generator fuel low"
-            },
-            {
-             "input": 44,
-             "output": "Building services generator emergency stop"
-            },
-            {
-             "input": 45,
-             "output": "Building services generator failed to start"
-            },
-            {
-             "input": 46,
-             "output": "Building services generator stopped unexpectedly"
-            },
-            {
-             "input": 47,
-             "output": "Building services generator out of service"
-            },
-            {
-             "input": 48,
-             "output": "Building services generator fuel low"
-            },
-            {
-             "input": 49,
-             "output": "Primary pumps fault contact"
-            },
-            {
-             "input": 50,
-             "output": "Primary pumps failed to start"
-            },
-            {
-             "input": 51,
-             "output": "Primary pumps stopped unexpectedly"
-            },
-            {
-             "input": 52,
-             "output": "Chillers fault contact"
-            },
-            {
-             "input": 53,
-             "output": "Chillers failed to start"
-            },
-            {
-             "input": 54,
-             "output": "Chillers stopped unexpectedly"
-            },
-            {
-             "input": 55,
-             "output": "Secondary pumps fault contact"
-            },
-            {
-             "input": 56,
-             "output": "Secondary pumps failed to start"
-            },
-            {
-             "input": 57,
-             "output": "Secondary pumps stopped unexpectedly"
-            },
-            {
-             "input": 58,
-             "output": "Coolant distribution unit fault contact"
-            },
-            {
-             "input": 59,
-             "output": "Coolant distribution unit failed to start"
-            },
-            {
-             "input": 60,
-             "output": "Coolant distribution unit stopped unexpectedly"
-            },
-            {
-             "input": 61,
-             "output": "Room air handler fault contact"
-            },
-            {
-             "input": 62,
-             "output": "Room air handler failed to start"
-            },
-            {
-             "input": 63,
-             "output": "Room air handler stopped unexpectedly"
-            },
-            {
-             "input": 64,
-             "output": "Fan wall fault contact"
-            },
-            {
-             "input": 65,
-             "output": "Fan wall failed to start"
-            },
-            {
-             "input": 66,
-             "output": "Fan wall stopped unexpectedly"
-            },
-            {
-             "input": 67,
-             "output": "Electrical room air handler fault contact"
-            },
-            {
-             "input": 68,
-             "output": "Electrical room air handler failed to start"
-            },
-            {
-             "input": 69,
-             "output": "Electrical room air handler stopped unexpectedly"
-            },
-            {
-             "input": 70,
-             "output": "Utility voltage, percent: sensor failed"
-            },
-            {
-             "input": 71,
-             "output": "Utility voltage, percent: sensor failed"
-            },
-            {
-             "input": 72,
-             "output": "Data hall transformer load, percent: sensor failed"
-            },
-            {
-             "input": 73,
-             "output": "Data hall transformer winding temperature, degrees C: sensor failed"
-            },
-            {
-             "input": 74,
-             "output": "Data hall generator fuel, percent: sensor failed"
-            },
-            {
-             "input": 75,
-             "output": "Cooling plant transformer load, percent: sensor failed"
-            },
-            {
-             "input": 76,
-             "output": "Cooling plant transformer winding temperature, degrees C: sensor failed"
-            },
-            {
-             "input": 77,
-             "output": "Cooling plant generator fuel, percent: sensor failed"
-            },
-            {
-             "input": 78,
-             "output": "Building services transformer load, percent: sensor failed"
-            },
-            {
-             "input": 79,
-             "output": "Building services transformer winding temperature, degrees C: sensor failed"
-            },
-            {
-             "input": 80,
-             "output": "Building services generator fuel, percent: sensor failed"
-            },
-            {
-             "input": 81,
-             "output": "Main battery charge, percent: sensor failed"
-            },
-            {
-             "input": 82,
-             "output": "Cooling UPS charge, percent: sensor failed"
-            },
-            {
-             "input": 83,
-             "output": "Services UPS charge, percent: sensor failed"
-            },
-            {
-             "input": 84,
-             "output": "Thermal storage charge, percent: sensor failed"
-            },
-            {
-             "input": 85,
-             "output": "Data hall temperature sensor A, degrees C: sensor failed"
-            },
-            {
-             "input": 86,
-             "output": "Data hall temperature sensor B, degrees C: sensor failed"
-            },
-            {
-             "input": 87,
-             "output": "Data hall cooling demand, percent of design: sensor failed"
-            },
-            {
-             "input": 88,
-             "output": "Data hall relative humidity, percent: sensor failed"
-            },
-            {
-             "input": 89,
-             "output": "Data hall sensors disagree"
-            },
-            {
-             "input": 90,
-             "output": "Data hall humidity above 60 percent"
-            },
-            {
-             "input": 91,
-             "output": "Data hall transformer winding hot"
-            },
-            {
-             "input": 92,
-             "output": "Data hall switchboard has no voltage"
-            },
-            {
-             "input": 93,
-             "output": "Data hall changeover failed"
-            },
-            {
-             "input": 94,
-             "output": "Data hall utility and generator breakers closed together"
-            },
-            {
-             "input": 95,
-             "output": "Cooling plant transformer winding hot"
-            },
-            {
-             "input": 96,
-             "output": "Cooling plant switchboard has no voltage"
-            },
-            {
-             "input": 97,
-             "output": "Cooling plant changeover failed"
-            },
-            {
-             "input": 98,
-             "output": "Cooling plant utility and generator breakers closed together"
-            },
-            {
-             "input": 99,
-             "output": "Building services transformer winding hot"
-            },
-            {
-             "input": 100,
-             "output": "Building services switchboard has no voltage"
-            },
-            {
-             "input": 101,
-             "output": "Building services changeover failed"
-            },
-            {
-             "input": 102,
-             "output": "Building services utility and generator breakers closed together"
-            },
-            {
-             "input": 103,
-             "output": "Main battery on battery"
-            },
-            {
-             "input": 104,
-             "output": "Main battery charge low"
-            },
-            {
-             "input": 105,
-             "output": "Cooling UPS on battery"
-            },
-            {
-             "input": 106,
-             "output": "Cooling UPS charge low"
-            },
-            {
-             "input": 107,
-             "output": "Services UPS on battery"
-            },
-            {
-             "input": 108,
-             "output": "Services UPS charge low"
-            },
-            {
-             "input": 109,
-             "output": "Primary pumps not running"
-            },
-            {
-             "input": 110,
-             "output": "Chillers not running"
-            },
-            {
-             "input": 111,
-             "output": "Secondary pumps not running"
-            },
-            {
-             "input": 112,
-             "output": "Coolant distribution unit not running"
-            },
-            {
-             "input": 113,
-             "output": "Room air handler not running"
-            },
-            {
-             "input": 114,
-             "output": "Fan wall not running"
-            },
-            {
-             "input": 115,
-             "output": "Electrical room air handler not running"
-            },
-            {
-             "input": 116,
-             "output": "Thermal storage discharging"
-            },
-            {
-             "input": 117,
-             "output": "Thermal storage used up"
-            },
-            {
-             "input": 118,
-             "output": "Data hall above 27 degrees C"
-            },
-            {
-             "input": 119,
-             "output": "Data hall above 32 degrees C"
-            }
-           ]
-          }
-         ]
-        }
-       }
-      }
-     }
-    ]
-   },
-   {
     "type": "ia.display.label",
     "meta": {
-     "name": "c312"
+     "name": "c1149"
     },
     "props": {
      "text": "Active alarms",
@@ -624,14 +39,170 @@
    {
     "type": "ia.display.alarmstatustable",
     "meta": {
-     "name": "c313"
+     "name": "c1150"
     },
     "props": {
      "refreshRate": 1000,
-     "style": {}
+     "pager": {
+      "options": [
+       10,
+       20,
+       50
+      ],
+      "activeOption": 20
+     },
+     "toolbar": {
+      "enablePreFilters": false,
+      "enableShelvedTab": false,
+      "enableConfiguration": false,
+      "enableFilter": false
+     },
+     "columns": {
+      "active": {
+       "activeTime": {
+        "enabled": true,
+        "order": 0,
+        "width": 170,
+        "sort": "descending",
+        "strictWidth": true
+       },
+       "label": {
+        "enabled": true,
+        "order": 1,
+        "width": "",
+        "sort": "none",
+        "strictWidth": false
+       },
+       "priority": {
+        "enabled": true,
+        "order": 2,
+        "width": 110,
+        "sort": "none",
+        "strictWidth": true
+       },
+       "state": {
+        "enabled": true,
+        "order": 3,
+        "width": 220,
+        "sort": "none",
+        "strictWidth": true
+       },
+       "displayPath": {
+        "enabled": false
+       },
+       "source": {
+        "enabled": false
+       },
+       "name": {
+        "enabled": false
+       }
+      }
+     },
+     "filters": {
+      "active": {
+       "states": {
+        "activeUnacked": true,
+        "activeAcked": true,
+        "clearUnacked": true,
+        "clearAcked": false
+       }
+      }
+     },
+     "rowStyles": {
+      "activeUnacked": {
+       "base": {
+        "color": "var(--text-primary)",
+        "fontWeight": "700"
+       },
+       "priorities": {
+        "diagnostic": {},
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--sev-medium)"
+        },
+        "high": {
+         "backgroundColor": "var(--sev-high)"
+        },
+        "critical": {
+         "backgroundColor": "var(--sev-critical)",
+         "color": "var(--open)"
+        }
+       }
+      },
+      "activeAcked": {
+       "base": {
+        "color": "var(--text-primary)",
+        "fontWeight": "700"
+       },
+       "priorities": {
+        "diagnostic": {},
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--sev-medium)"
+        },
+        "high": {
+         "backgroundColor": "var(--sev-high)"
+        },
+        "critical": {
+         "backgroundColor": "var(--sev-critical)",
+         "color": "var(--open)"
+        }
+       }
+      },
+      "clearUnacked": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-muted)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      },
+      "clearAcked": {
+       "base": {
+        "backgroundColor": "var(--bg-panel)",
+        "color": "var(--text-muted)"
+       },
+       "priorities": {
+        "diagnostic": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "low": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "medium": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "high": {
+         "backgroundColor": "var(--bg-panel)"
+        },
+        "critical": {
+         "backgroundColor": "var(--bg-panel)"
+        }
+       }
+      }
+     }
     },
     "position": {
-     "basis": "600px",
+     "basis": "300px",
      "grow": 1,
      "shrink": 0
     }

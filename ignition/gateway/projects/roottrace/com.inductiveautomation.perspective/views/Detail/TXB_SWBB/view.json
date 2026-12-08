@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1587"
+     "name": "c1853"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1569"
+       "name": "c1835"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1568"
+         "name": "c1834"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1567"
+         "name": "c1833"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1566"
+           "name": "c1832"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c168"
+           "name": "c891"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen})), \"◇ NO DATA\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}, \"▲ TRIPPED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}, \"▲ FAILED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}, \"CLOSED\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}) && isGood({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen})), \"◇ NO DATA\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Tripped}, \"▲ Tripped\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailClose} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/FailOpen} || {[default]PLC/TXB_SWBB/BKR_TXB_SWBB/Discrepancy}, \"▲ Failed\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsClosed}, \"Closed\", if({[default]PLC/TXB_SWBB/BKR_TXB_SWBB/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1583"
+       "name": "c1849"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1582"
+         "name": "c1848"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1572"
+         "name": "c1838"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1571"
+           "name": "c1837"
           },
           "props": {
            "text": "Building services incomer closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1570"
+           "name": "c1836"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1575"
+         "name": "c1841"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1574"
+           "name": "c1840"
           },
           "props": {
            "text": "Building services incomer open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1573"
+           "name": "c1839"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1578"
+         "name": "c1844"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1577"
+           "name": "c1843"
           },
           "props": {
            "text": "Building services incomer trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1576"
+           "name": "c1842"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1581"
+         "name": "c1847"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1580"
+           "name": "c1846"
           },
           "props": {
            "text": "Building services incomer close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1579"
+           "name": "c1845"
           },
           "props": {
            "text": "",
@@ -420,7 +425,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1586"
+       "name": "c1852"
       },
       "props": {
        "direction": "column",
@@ -436,7 +441,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1585"
+         "name": "c1851"
         },
         "props": {
          "text": "Alarms",
@@ -451,7 +456,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1584"
+         "name": "c1850"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -470,7 +475,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1596"
+     "name": "c1862"
     },
     "props": {
      "direction": "column",
@@ -487,13 +492,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1595"
+       "name": "c1861"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -504,12 +510,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1593"
+         "name": "c1859"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -519,13 +525,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1592"
+         "name": "c1858"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -535,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1588"
+           "name": "c1854"
           },
           "props": {
            "text": "Building services incomer closed contact",
@@ -550,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1589"
+           "name": "c1855"
           },
           "props": {
            "text": "Building services incomer open contact",
@@ -565,7 +574,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1590"
+           "name": "c1856"
           },
           "props": {
            "text": "Building services incomer trip contact",
@@ -580,7 +589,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1591"
+           "name": "c1857"
           },
           "props": {
            "text": "Building services incomer close output",
@@ -597,7 +606,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1594"
+         "name": "c1860"
         },
         "props": {
          "series": [
@@ -619,19 +628,19 @@
              "columns": [
               {
                "key": "Building services incomer closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Building services incomer open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Building services incomer trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Building services incomer close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               }
              ]
             }
@@ -640,7 +649,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

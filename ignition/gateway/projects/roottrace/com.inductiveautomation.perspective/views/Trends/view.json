@@ -1,5 +1,7 @@
 {
- "custom": {},
+ "custom": {
+  "minutes": "30"
+ },
  "params": {},
  "props": {
   "defaultSize": {
@@ -24,47 +26,197 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c389"
+     "name": "c1206"
     },
     "props": {
      "direction": "row",
      "style": {
       "gap": "8px",
-      "alignItems": "stretch"
+      "alignItems": "center"
      },
-     "wrap": "wrap"
+     "alignItems": "center"
     },
     "position": {
-     "shrink": 0
+     "shrink": 0,
+     "basis": "30px"
+    },
+    "children": [
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1202"
+      },
+      "props": {
+       "text": "Show the last",
+       "style": {
+        "classes": "text-strong"
+       }
+      },
+      "position": {
+       "shrink": 0
+      }
+     },
+     {
+      "type": "ia.input.button",
+      "meta": {
+       "name": "c1203"
+      },
+      "props": {
+       "text": "30 minutes",
+       "style": {
+        "classes": "range"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "110px"
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if({view.custom.minutes} = \"30\", \"range range-active\", \"range\")"
+         }
+        }
+       }
+      },
+      "events": {
+       "component": {
+        "onActionPerformed": {
+         "type": "script",
+         "scope": "G",
+         "config": {
+          "script": "\tself.view.custom.minutes = \"30\""
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.input.button",
+      "meta": {
+       "name": "c1204"
+      },
+      "props": {
+       "text": "2 hours",
+       "style": {
+        "classes": "range"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "110px"
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if({view.custom.minutes} = \"120\", \"range range-active\", \"range\")"
+         }
+        }
+       }
+      },
+      "events": {
+       "component": {
+        "onActionPerformed": {
+         "type": "script",
+         "scope": "G",
+         "config": {
+          "script": "\tself.view.custom.minutes = \"120\""
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.input.button",
+      "meta": {
+       "name": "c1205"
+      },
+      "props": {
+       "text": "8 hours",
+       "style": {
+        "classes": "range"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "basis": "110px"
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if({view.custom.minutes} = \"480\", \"range range-active\", \"range\")"
+         }
+        }
+       }
+      },
+      "events": {
+       "component": {
+        "onActionPerformed": {
+         "type": "script",
+         "scope": "G",
+         "config": {
+          "script": "\tself.view.custom.minutes = \"480\""
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c1237"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "stretch",
+      "minHeight": "0"
+     },
+     "alignItems": "stretch"
+    },
+    "position": {
+     "basis": "0px",
+     "grow": 1,
+     "shrink": 1
     },
     "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c359"
+       "name": "c1216"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
-       "basis": "520px",
+       "basis": "0px",
        "grow": 1,
-       "shrink": 0
+       "shrink": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c357"
+         "name": "c1214"
         },
         "props": {
          "text": "Data hall temperature, °C",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -74,13 +226,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c356"
+         "name": "c1213"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -90,7 +245,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c353"
+           "name": "c1207"
           },
           "props": {
            "text": "Used",
@@ -105,7 +260,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c354"
+           "name": "c1208"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC}), numberFormat({[default]PLC/HALL/HALL_TempC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1209"
           },
           "props": {
            "text": "Sensor A",
@@ -120,7 +301,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c355"
+           "name": "c1210"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempA_C}), numberFormat({[default]PLC/HALL/HALL_TempA_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1211"
           },
           "props": {
            "text": "Sensor B",
@@ -131,13 +338,39 @@
           "position": {
            "shrink": 0
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1212"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempB_C}), numberFormat({[default]PLC/HALL/HALL_TempB_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c358"
+         "name": "c1215"
         },
         "props": {
          "series": [
@@ -159,15 +392,15 @@
              "columns": [
               {
                "key": "Used",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Sensor A",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Sensor B",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               }
              ]
             }
@@ -176,7 +409,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
@@ -185,7 +418,7 @@
            "type": "tag-history",
            "config": {
             "dateRange": {
-             "mostRecent": "30",
+             "mostRecent": "{view.custom.minutes}",
              "mostRecentUnits": "MIN"
             },
             "polling": {
@@ -223,30 +456,31 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c366"
+       "name": "c1226"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
-       "basis": "520px",
+       "basis": "0px",
        "grow": 1,
-       "shrink": 0
+       "shrink": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c364"
+         "name": "c1224"
         },
         "props": {
          "text": "Transformer load, %",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -256,13 +490,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c363"
+         "name": "c1223"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -272,7 +509,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c360"
+           "name": "c1217"
           },
           "props": {
            "text": "Data hall",
@@ -287,7 +524,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c361"
+           "name": "c1218"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXI/TXI_LoadPct}), numberFormat({[default]PLC/TXI/TXI_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1219"
           },
           "props": {
            "text": "Cooling plant",
@@ -302,7 +565,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c362"
+           "name": "c1220"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXM/TXM_LoadPct}), numberFormat({[default]PLC/TXM/TXM_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1221"
           },
           "props": {
            "text": "Building services",
@@ -313,13 +602,39 @@
           "position": {
            "shrink": 0
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1222"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c365"
+         "name": "c1225"
         },
         "props": {
          "series": [
@@ -341,15 +656,15 @@
              "columns": [
               {
                "key": "Data hall",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Cooling plant",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Building services",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               }
              ]
             }
@@ -358,7 +673,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
@@ -367,7 +682,7 @@
            "type": "tag-history",
            "config": {
             "dateRange": {
-             "mostRecent": "30",
+             "mostRecent": "{view.custom.minutes}",
              "mostRecentUnits": "MIN"
             },
             "polling": {
@@ -405,30 +720,31 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c373"
+       "name": "c1236"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
-       "basis": "520px",
+       "basis": "0px",
        "grow": 1,
-       "shrink": 0
+       "shrink": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c371"
+         "name": "c1234"
         },
         "props": {
          "text": "Transformer winding, °C",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -438,13 +754,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c370"
+         "name": "c1233"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -454,7 +773,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c367"
+           "name": "c1227"
           },
           "props": {
            "text": "Data hall",
@@ -469,7 +788,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c368"
+           "name": "c1228"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1229"
           },
           "props": {
            "text": "Cooling plant",
@@ -484,7 +829,33 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c369"
+           "name": "c1230"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXM/TXM_WindingC}), numberFormat({[default]PLC/TXM/TXM_WindingC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1231"
           },
           "props": {
            "text": "Building services",
@@ -495,13 +866,39 @@
           "position": {
            "shrink": 0
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1232"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c372"
+         "name": "c1235"
         },
         "props": {
          "series": [
@@ -523,15 +920,15 @@
              "columns": [
               {
                "key": "Data hall",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Cooling plant",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Building services",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               }
              ]
             }
@@ -540,7 +937,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
@@ -549,7 +946,7 @@
            "type": "tag-history",
            "config": {
             "dateRange": {
-             "mostRecent": "30",
+             "mostRecent": "{view.custom.minutes}",
              "mostRecentUnits": "MIN"
             },
             "polling": {
@@ -583,34 +980,57 @@
         }
        }
       ]
+     }
+    ]
+   },
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c1264"
+    },
+    "props": {
+     "direction": "row",
+     "style": {
+      "gap": "8px",
+      "alignItems": "stretch",
+      "minHeight": "0"
      },
+     "alignItems": "stretch"
+    },
+    "position": {
+     "basis": "0px",
+     "grow": 1,
+     "shrink": 1
+    },
+    "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c380"
+       "name": "c1247"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
-       "basis": "520px",
+       "basis": "0px",
        "grow": 1,
-       "shrink": 0
+       "shrink": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c378"
+         "name": "c1245"
         },
         "props": {
          "text": "Battery charge, %",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -620,13 +1040,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c377"
+         "name": "c1244"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -636,10 +1059,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c374"
+           "name": "c1238"
           },
           "props": {
-           "text": "Main battery",
+           "text": "Main",
            "style": {
             "classes": "key-1"
            }
@@ -651,10 +1074,36 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c375"
+           "name": "c1239"
           },
           "props": {
-           "text": "Cooling UPS",
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/BATT/BATT_SocPct}), numberFormat({[default]PLC/BATT/BATT_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1240"
+          },
+          "props": {
+           "text": "Cooling",
            "style": {
             "classes": "key-2"
            }
@@ -666,10 +1115,36 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c376"
+           "name": "c1241"
           },
           "props": {
-           "text": "Services UPS",
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSM/UPSM_SocPct}), numberFormat({[default]PLC/UPSM/UPSM_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1242"
+          },
+          "props": {
+           "text": "Services",
            "style": {
             "classes": "key-3"
            }
@@ -677,13 +1152,39 @@
           "position": {
            "shrink": 0
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1243"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSS/UPSS_SocPct}), numberFormat({[default]PLC/UPSS/UPSS_SocPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c379"
+         "name": "c1246"
         },
         "props": {
          "series": [
@@ -704,16 +1205,16 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Main battery",
-               "color": "#5AB0F0"
+               "key": "Main",
+               "color": "#2563C9"
               },
               {
-               "key": "Cooling UPS",
-               "color": "#E8EAED"
+               "key": "Cooling",
+               "color": "#B0505A"
               },
               {
-               "key": "Services UPS",
-               "color": "#9AA2AF"
+               "key": "Services",
+               "color": "#3E8E41"
               }
              ]
             }
@@ -722,7 +1223,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
@@ -731,7 +1232,7 @@
            "type": "tag-history",
            "config": {
             "dateRange": {
-             "mostRecent": "30",
+             "mostRecent": "{view.custom.minutes}",
              "mostRecentUnits": "MIN"
             },
             "polling": {
@@ -747,15 +1248,15 @@
             },
             "tags": [
              {
-              "alias": "Main battery",
+              "alias": "Main",
               "path": "[default]PLC/BATT/BATT_SocPct"
              },
              {
-              "alias": "Cooling UPS",
+              "alias": "Cooling",
               "path": "[default]PLC/UPSM/UPSM_SocPct"
              },
              {
-              "alias": "Services UPS",
+              "alias": "Services",
               "path": "[default]PLC/UPSS/UPSS_SocPct"
              }
             ]
@@ -769,30 +1270,31 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c388"
+       "name": "c1253"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
-       "basis": "520px",
+       "basis": "0px",
        "grow": 1,
-       "shrink": 0
+       "shrink": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c386"
+         "name": "c1251"
         },
         "props": {
-         "text": "Storage and fuel, %",
+         "text": "Thermal storage, %",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -802,13 +1304,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c385"
+         "name": "c1250"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -818,10 +1323,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c381"
+           "name": "c1248"
           },
           "props": {
-           "text": "Thermal storage",
+           "text": "Charge",
            "style": {
             "classes": "key-1"
            }
@@ -833,46 +1338,27 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c382"
+           "name": "c1249"
           },
           "props": {
-           "text": "Data hall fuel",
+           "text": "",
            "style": {
-            "classes": "key-2"
+            "classes": "value"
            }
           },
           "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c383"
+           "shrink": 0,
+           "basis": "64px"
           },
-          "props": {
-           "text": "Cooling plant fuel",
-           "style": {
-            "classes": "key-3"
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
            }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c384"
-          },
-          "props": {
-           "text": "Building services fuel",
-           "style": {
-            "classes": "key-4"
-           }
-          },
-          "position": {
-           "shrink": 0
           }
          }
         ]
@@ -880,7 +1366,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c387"
+         "name": "c1252"
         },
         "props": {
          "series": [
@@ -901,20 +1387,8 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Thermal storage",
-               "color": "#5AB0F0"
-              },
-              {
-               "key": "Data hall fuel",
-               "color": "#E8EAED"
-              },
-              {
-               "key": "Cooling plant fuel",
-               "color": "#9AA2AF"
-              },
-              {
-               "key": "Building services fuel",
-               "color": "#4CC38A"
+               "key": "Charge",
+               "color": "#2563C9"
               }
              ]
             }
@@ -923,7 +1397,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
@@ -932,7 +1406,7 @@
            "type": "tag-history",
            "config": {
             "dateRange": {
-             "mostRecent": "30",
+             "mostRecent": "{view.custom.minutes}",
              "mostRecentUnits": "MIN"
             },
             "polling": {
@@ -948,19 +1422,271 @@
             },
             "tags": [
              {
-              "alias": "Thermal storage",
+              "alias": "Charge",
               "path": "[default]PLC/TES/TES_LevelPct"
-             },
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1263"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card",
+        "minHeight": "0"
+       }
+      },
+      "position": {
+       "basis": "0px",
+       "grow": 1,
+       "shrink": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1261"
+        },
+        "props": {
+         "text": "Generator fuel, %",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1260"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
+         },
+         "alignItems": "center",
+         "wrap": "wrap"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1254"
+          },
+          "props": {
+           "text": "Data hall",
+           "style": {
+            "classes": "key-1"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1255"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1256"
+          },
+          "props": {
+           "text": "Cooling plant",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1257"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENM/GENM_FuelPct}), numberFormat({[default]PLC/GENM/GENM_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1258"
+          },
+          "props": {
+           "text": "Building services",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1259"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.chart.timeseries",
+        "meta": {
+         "name": "c1262"
+        },
+        "props": {
+         "series": [
+          {
+           "name": "data",
+           "data": []
+          }
+         ],
+         "plots": [
+          {
+           "relativeWeight": 1,
+           "trends": [
+            {
+             "visible": true,
+             "type": "line",
+             "series": "data",
+             "interpolation": "curveStepAfter",
+             "breakLine": false,
+             "columns": [
+              {
+               "key": "Data hall",
+               "color": "#2563C9"
+              },
+              {
+               "key": "Cooling plant",
+               "color": "#B0505A"
+              },
+              {
+               "key": "Building services",
+               "color": "#3E8E41"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "position": {
+         "basis": "0px",
+         "grow": 1
+        },
+        "propConfig": {
+         "props.series[0].data": {
+          "binding": {
+           "type": "tag-history",
+           "config": {
+            "dateRange": {
+             "mostRecent": "{view.custom.minutes}",
+             "mostRecentUnits": "MIN"
+            },
+            "polling": {
+             "enabled": true,
+             "rate": "5"
+            },
+            "returnFormat": "Wide",
+            "valueFormat": "DATASET",
+            "aggregate": "LastValue",
+            "returnSize": {
+             "type": "FIXED",
+             "numRows": "360"
+            },
+            "tags": [
              {
-              "alias": "Data hall fuel",
+              "alias": "Data hall",
               "path": "[default]PLC/GENI/GENI_FuelPct"
              },
              {
-              "alias": "Cooling plant fuel",
+              "alias": "Cooling plant",
               "path": "[default]PLC/GENM/GENM_FuelPct"
              },
              {
-              "alias": "Building services fuel",
+              "alias": "Building services",
               "path": "[default]PLC/GENB/GENB_FuelPct"
              }
             ]

@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1619"
+     "name": "c1621"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1601"
+       "name": "c1603"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1600"
+         "name": "c1602"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1599"
+         "name": "c1601"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1598"
+           "name": "c1600"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c173"
+           "name": "c870"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"▲ TRIPPED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"▲ FAILED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"CLOSED\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"▲ Tripped\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"▲ Failed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1615"
+       "name": "c1617"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1614"
+         "name": "c1616"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1604"
+         "name": "c1606"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1603"
+           "name": "c1605"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1602"
+           "name": "c1604"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1607"
+         "name": "c1609"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1606"
+           "name": "c1608"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1605"
+           "name": "c1607"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1610"
+         "name": "c1612"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1609"
+           "name": "c1611"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1608"
+           "name": "c1610"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1613"
+         "name": "c1615"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1612"
+           "name": "c1614"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1611"
+           "name": "c1613"
           },
           "props": {
            "text": "",
@@ -420,7 +425,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1618"
+       "name": "c1620"
       },
       "props": {
        "direction": "column",
@@ -436,7 +441,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1617"
+         "name": "c1619"
         },
         "props": {
          "text": "Alarms",
@@ -451,7 +456,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1616"
+         "name": "c1618"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -470,7 +475,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1628"
+     "name": "c1630"
     },
     "props": {
      "direction": "column",
@@ -487,13 +492,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1627"
+       "name": "c1629"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -504,12 +510,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1625"
+         "name": "c1627"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -519,13 +525,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1624"
+         "name": "c1626"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -535,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1620"
+           "name": "c1622"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -550,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1621"
+           "name": "c1623"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -565,7 +574,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1622"
+           "name": "c1624"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -580,7 +589,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1623"
+           "name": "c1625"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -597,7 +606,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1626"
+         "name": "c1628"
         },
         "props": {
          "series": [
@@ -619,19 +628,19 @@
              "columns": [
               {
                "key": "Data hall generator breaker closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Data hall generator breaker open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Data hall generator breaker trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Data hall generator breaker close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               }
              ]
             }
@@ -640,7 +649,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

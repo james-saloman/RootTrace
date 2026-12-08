@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c479"
+     "name": "c1359"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c459"
+       "name": "c1339"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c458"
+         "name": "c1338"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c457"
+         "name": "c1337"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c456"
+           "name": "c1336"
           },
           "props": {
            "text": "Battery",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c117"
+           "name": "c843"
           },
           "props": {
            "text": "",
@@ -115,7 +116,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "90px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -131,7 +132,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c118"
+           "name": "c844"
           },
           "props": {
            "text": "",
@@ -141,14 +142,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"◇ NO DATA\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"■ ON BATTERY\", \"ON MAINS\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"◇ NO DATA\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"■ On battery\", \"On mains\"))"
              }
             }
            },
@@ -169,7 +170,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c467"
+       "name": "c1347"
       },
       "props": {
        "direction": "column",
@@ -185,7 +186,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c466"
+         "name": "c1346"
         },
         "props": {
          "text": "Signals",
@@ -200,14 +201,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c462"
+         "name": "c1342"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -216,7 +218,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c461"
+           "name": "c1341"
           },
           "props": {
            "text": "Main battery charge, percent",
@@ -227,13 +229,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c460"
+           "name": "c1340"
           },
           "props": {
            "text": "",
@@ -261,14 +263,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c465"
+         "name": "c1345"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -277,7 +280,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c464"
+           "name": "c1344"
           },
           "props": {
            "text": "Main battery discharging",
@@ -288,13 +291,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c463"
+           "name": "c1343"
           },
           "props": {
            "text": "",
@@ -324,7 +327,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c478"
+       "name": "c1358"
       },
       "props": {
        "direction": "column",
@@ -340,7 +343,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c477"
+         "name": "c1357"
         },
         "props": {
          "text": "Alarms",
@@ -355,14 +358,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c470"
+         "name": "c1350"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -371,7 +375,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c469"
+           "name": "c1349"
           },
           "props": {
            "text": "Main battery charge, percent: sensor failed",
@@ -382,13 +386,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c468"
+           "name": "c1348"
           },
           "props": {
            "text": "",
@@ -398,14 +402,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -424,14 +428,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c473"
+         "name": "c1353"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -440,7 +445,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c472"
+           "name": "c1352"
           },
           "props": {
            "text": "Main battery on battery",
@@ -451,13 +456,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c471"
+           "name": "c1351"
           },
           "props": {
            "text": "",
@@ -467,14 +472,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -493,14 +498,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c476"
+         "name": "c1356"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -509,7 +515,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c475"
+           "name": "c1355"
           },
           "props": {
            "text": "Main battery charge low",
@@ -520,13 +526,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c474"
+           "name": "c1354"
           },
           "props": {
            "text": "",
@@ -536,14 +542,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Low/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_Low/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Low/Active})), \"◇ NO DATA\", if({[default]PLC/BATT/AL_BATT_Low/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -566,7 +572,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c485"
+     "name": "c1365"
     },
     "props": {
      "direction": "column",
@@ -583,13 +589,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c484"
+       "name": "c1364"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -600,12 +607,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c482"
+         "name": "c1362"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -615,13 +622,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c481"
+         "name": "c1361"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -631,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c480"
+           "name": "c1360"
           },
           "props": {
            "text": "Main battery charge  percent",
@@ -648,7 +658,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c483"
+         "name": "c1363"
         },
         "props": {
          "series": [
@@ -670,7 +680,7 @@
              "columns": [
               {
                "key": "Main battery charge  percent",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -679,7 +689,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

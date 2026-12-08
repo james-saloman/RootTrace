@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c683"
+     "name": "c2148"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c642"
+       "name": "c2107"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c641"
+         "name": "c2106"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c638"
+         "name": "c2103"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c637"
+           "name": "c2102"
           },
           "props": {
            "text": "Engine",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c222"
+           "name": "c943"
           },
           "props": {
            "text": "",
@@ -170,7 +171,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c223"
+           "name": "c944"
           },
           "props": {
            "text": "",
@@ -180,14 +181,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"◇ NO DATA\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"▲ NO START\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"▲ STOPPED\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"READY\", \"STANDBY\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"◇ NO DATA\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"▲ No start\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"▲ STOPPED\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"Ready\", \"Standby\"))))"
              }
             }
            },
@@ -206,14 +207,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c640"
+         "name": "c2105"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -222,7 +224,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c639"
+           "name": "c2104"
           },
           "props": {
            "text": "Fuel",
@@ -233,13 +235,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c226"
+           "name": "c947"
           },
           "props": {
            "text": "",
@@ -249,7 +251,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "90px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -269,7 +271,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c662"
+       "name": "c2127"
       },
       "props": {
        "direction": "column",
@@ -285,7 +287,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c661"
+         "name": "c2126"
         },
         "props": {
          "text": "Signals",
@@ -300,14 +302,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c645"
+         "name": "c2110"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -316,7 +319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c644"
+           "name": "c2109"
           },
           "props": {
            "text": "Cooling plant generator fuel, percent",
@@ -327,13 +330,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c643"
+           "name": "c2108"
           },
           "props": {
            "text": "",
@@ -361,14 +364,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c648"
+         "name": "c2113"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -377,7 +381,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c647"
+           "name": "c2112"
           },
           "props": {
            "text": "Cooling plant generator running",
@@ -388,13 +392,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c646"
+           "name": "c2111"
           },
           "props": {
            "text": "",
@@ -422,14 +426,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c651"
+         "name": "c2116"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -438,7 +443,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c650"
+           "name": "c2115"
           },
           "props": {
            "text": "Cooling plant generator emergency stop",
@@ -449,13 +454,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c649"
+           "name": "c2114"
           },
           "props": {
            "text": "",
@@ -483,14 +488,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c654"
+         "name": "c2119"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -499,7 +505,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c653"
+           "name": "c2118"
           },
           "props": {
            "text": "Cooling plant generator start output",
@@ -510,13 +516,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c652"
+           "name": "c2117"
           },
           "props": {
            "text": "",
@@ -544,14 +550,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c657"
+         "name": "c2122"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -560,7 +567,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c656"
+           "name": "c2121"
           },
           "props": {
            "text": "Cooling plant generator manual start",
@@ -571,13 +578,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c655"
+           "name": "c2120"
           },
           "props": {
            "text": "",
@@ -605,14 +612,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c660"
+         "name": "c2125"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -621,7 +629,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c659"
+           "name": "c2124"
           },
           "props": {
            "text": "Cooling plant generator taken out of service",
@@ -632,13 +640,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c658"
+           "name": "c2123"
           },
           "props": {
            "text": "",
@@ -668,7 +676,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c682"
+       "name": "c2147"
       },
       "props": {
        "direction": "column",
@@ -684,7 +692,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c681"
+         "name": "c2146"
         },
         "props": {
          "text": "Alarms",
@@ -699,14 +707,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c665"
+         "name": "c2130"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -715,7 +724,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c664"
+           "name": "c2129"
           },
           "props": {
            "text": "Cooling plant generator emergency stop",
@@ -726,13 +735,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c663"
+           "name": "c2128"
           },
           "props": {
            "text": "",
@@ -742,14 +751,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_EStop/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_EStop/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_EStop/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_EStop/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -768,14 +777,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c668"
+         "name": "c2133"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -784,7 +794,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c667"
+           "name": "c2132"
           },
           "props": {
            "text": "Cooling plant generator failed to start",
@@ -795,13 +805,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c666"
+           "name": "c2131"
           },
           "props": {
            "text": "",
@@ -811,14 +821,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_FailStart/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -837,14 +847,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c671"
+         "name": "c2136"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -853,7 +864,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c670"
+           "name": "c2135"
           },
           "props": {
            "text": "Cooling plant generator stopped unexpectedly",
@@ -864,13 +875,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c669"
+           "name": "c2134"
           },
           "props": {
            "text": "",
@@ -880,14 +891,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_FailRun/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -906,14 +917,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c674"
+         "name": "c2139"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -922,7 +934,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c673"
+           "name": "c2138"
           },
           "props": {
            "text": "Cooling plant generator out of service",
@@ -933,13 +945,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c672"
+           "name": "c2137"
           },
           "props": {
            "text": "",
@@ -949,14 +961,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_Inhibit/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_Inhibit/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_Inhibit/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_Inhibit/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -975,14 +987,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c677"
+         "name": "c2142"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -991,7 +1004,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c676"
+           "name": "c2141"
           },
           "props": {
            "text": "Cooling plant generator fuel low",
@@ -1002,13 +1015,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c675"
+           "name": "c2140"
           },
           "props": {
            "text": "",
@@ -1018,14 +1031,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_LowFuel/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_LowFuel/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_LowFuel/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_LowFuel/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1044,14 +1057,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c680"
+         "name": "c2145"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -1060,7 +1074,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c679"
+           "name": "c2144"
           },
           "props": {
            "text": "Cooling plant generator fuel, percent: sensor failed",
@@ -1071,13 +1085,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c678"
+           "name": "c2143"
           },
           "props": {
            "text": "",
@@ -1087,14 +1101,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_Fuel_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_Fuel_Sensor/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/GENM/AL_GENM_Fuel_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/GENM/AL_GENM_Fuel_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1117,7 +1131,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c689"
+     "name": "c2154"
     },
     "props": {
      "direction": "column",
@@ -1134,13 +1148,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c688"
+       "name": "c2153"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -1151,12 +1166,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c686"
+         "name": "c2151"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -1166,13 +1181,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c685"
+         "name": "c2150"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -1182,7 +1200,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c684"
+           "name": "c2149"
           },
           "props": {
            "text": "Cooling plant generator fuel  percent",
@@ -1199,7 +1217,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c687"
+         "name": "c2152"
         },
         "props": {
          "series": [
@@ -1221,7 +1239,7 @@
              "columns": [
               {
                "key": "Cooling plant generator fuel  percent",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -1230,7 +1248,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

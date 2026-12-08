@@ -34,39 +34,21 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 
 ## 2. Foundations
 
-### 2.1 Colour tokens (dark grey theme)
-One theme for now. A light theme is future work: add it by copying this table with new values, nothing else changes.
+### 2.1 Colour tokens (light process-diagram style)
+One theme. Values live in `ignition/theme.mjs` (`TOKENS`).
 
-Contrast is the WCAG ratio against the surface. Text needs at least 4.5:1. Symbols and lines need at least 3:1.
-
-**Surfaces and text**
-| Token | Hex | On `--bg-panel` | Use |
-|---|---|---|---|
-| `--bg-app` | `#1B1E23` | | Page background |
-| `--bg-panel` | `#242830` | | Cards, panels |
-| `--bg-raised` | `#2E333C` | | Table headers, popups, hover |
-| `--border` | `#434B57` | 1.7:1 | Dividers only. Never the only way to show a boundary or state |
-| `--text-primary` | `#E8EAED` | 12.3:1 | Values, titles |
-| `--text-secondary` | `#B6BCC7` | 7.7:1 | Labels, units, normal equipment |
-| `--text-muted` | `#9AA2AF` | 5.7:1 | Hints, timestamps |
-| `--text-disabled` | `#7C8594` | 4.0:1 | Disabled items only. Always paired with a "disabled" word or lock icon |
-| `--accent` | `#5AB0F0` | 6.3:1 | Selection, focus ring, links |
-
-**State and alarm colours** (strong colour = abnormal only)
-| Token | Hex | On `--bg-panel` | Shape and word that go with it |
-|---|---|---|---|
-| `--sev-critical` | `#FF5C5C` | 4.9:1 | Filled diamond, "CRITICAL" |
-| `--sev-high` | `#FF9A3D` | 7.0:1 | Filled triangle, "HIGH" |
-| `--sev-medium` | `#F2CC30` | 9.5:1 | Filled square, "MEDIUM" |
-| `--sev-low` | `#5AA9FF` | 6.0:1 | Filled circle, "LOW" |
-| `--state-ok` | `#4CC38A` | 6.7:1 | Used only for confirmations, never for "normal" equipment |
-| `--state-comm` | `#C58BFF` | 6.0:1 | Dashed outline, "NO COMM" |
-| `--ai` | `#B79CFF` | 6.5:1 | "AI" tag, dashed border (section 8) |
+| Token | Use |
+|---|---|
+| `--bar`, `--bar-btn`, `--accent` | Top and bottom bars, tabs, current tab |
+| `--supply`, `--return`, `--battery` | Lines: utility power and warm water; generator power and chilled water; battery |
+| `--dead` | A line with no power or no flow |
+| `--ok`, `--bar-btn` | Status tags: healthy or running (green), stopped or open (dark) |
+| `--sev-critical`, `--sev-medium`, `--state-comm` | Fault, warning, bad data |
 
 Rules:
-- `--sev-critical` as **text** on `--bg-raised` is 4.2:1 and fails. Put critical text on `--bg-app` or `--bg-panel`, or use a critical fill with `--bg-app` text (5.5:1).
-- `--state-comm` and `--ai` are both purple-leaning. They never appear together without their different shapes and words.
-- Do not use red, orange, yellow or blue for anything except alarms and their states.
+- Every state has a word as well as a colour.
+- Each plant page is a diagram with boxed equipment and values, then a read-only panel of groups.
+- The bottom bar shows data status, first cause and time on every page. Alarm lists are on the Alarms page only.
 
 ### 2.2 Typography
 | Style | Font | Size / line | Weight | Use |
@@ -410,11 +392,11 @@ Retry and Analyse again only request a new report. They never touch the process.
 ## 9. Ignition implementation
 
 ### 9.1 Theme and variables
-- Tokens live in `ignition/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in dark theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes use `var(--token)`.
+- Tokens live in `ignition/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in light theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes use `var(--token)`.
 - The project sets `session-props/props.json` to `{"props":{"theme":"roottrace"},"custom":{}}`. The `props` wrapper is required: without it the session silently stays on `light`. Seen working in a browser. The served page links `light.css` first, then switches.
 - Verified on a running 8.3.10 gateway: the theme file is served and contains our variables after the built-in ones.
 - No hex colours in views. `ignition/screens.mjs` uses class names only, and `build.mjs` fails if a hex value appears in it or if a screen names a class that `theme.mjs` does not define. Chart pen colours are the one exception: they are component properties, so they take the `--pen-*` hex values from `theme.mjs`.
-- Dark grey is the only theme now. A second theme means a second token file with the same variable names.
+- Light grey is the only theme now. A second theme means a second token file with the same variable names.
 
 ### 9.2 Style classes
 Name: `area-element-variant`, lower case with hyphens.

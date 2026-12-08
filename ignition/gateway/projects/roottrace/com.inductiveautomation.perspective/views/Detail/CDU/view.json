@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c925"
+     "name": "c2390"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c899"
+       "name": "c2364"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c898"
+         "name": "c2363"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c897"
+         "name": "c2362"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c896"
+           "name": "c2361"
           },
           "props": {
            "text": "State",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c258"
+           "name": "c1102"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"▲ FAULT\", if({[default]PLC/CDU/MTR_CDU/Running}, \"RUNNING\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"■ STARTING\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"■ WAITING\", \"STOPPED\")))))"
+              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"▲ Fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"Running\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"■ Starting\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c910"
+       "name": "c2375"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c909"
+         "name": "c2374"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c902"
+         "name": "c2367"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c901"
+           "name": "c2366"
           },
           "props": {
            "text": "Coolant distribution unit running feedback",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c900"
+           "name": "c2365"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c905"
+         "name": "c2370"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c904"
+           "name": "c2369"
           },
           "props": {
            "text": "Coolant distribution unit fault contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c903"
+           "name": "c2368"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c908"
+         "name": "c2373"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c907"
+           "name": "c2372"
           },
           "props": {
            "text": "Coolant distribution unit run output",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c906"
+           "name": "c2371"
           },
           "props": {
            "text": "",
@@ -359,7 +363,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c924"
+       "name": "c2389"
       },
       "props": {
        "direction": "column",
@@ -375,7 +379,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c923"
+         "name": "c2388"
         },
         "props": {
          "text": "Alarms",
@@ -390,14 +394,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c913"
+         "name": "c2378"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -406,7 +411,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c912"
+           "name": "c2377"
           },
           "props": {
            "text": "Coolant distribution unit fault contact",
@@ -417,13 +422,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c911"
+           "name": "c2376"
           },
           "props": {
            "text": "",
@@ -433,14 +438,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -459,14 +464,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c916"
+         "name": "c2381"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -475,7 +481,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c915"
+           "name": "c2380"
           },
           "props": {
            "text": "Coolant distribution unit failed to start",
@@ -486,13 +492,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c914"
+           "name": "c2379"
           },
           "props": {
            "text": "",
@@ -502,14 +508,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -528,14 +534,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c919"
+         "name": "c2384"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -544,7 +551,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c918"
+           "name": "c2383"
           },
           "props": {
            "text": "Coolant distribution unit stopped unexpectedly",
@@ -555,13 +562,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c917"
+           "name": "c2382"
           },
           "props": {
            "text": "",
@@ -571,14 +578,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -597,14 +604,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c922"
+         "name": "c2387"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -613,7 +621,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c921"
+           "name": "c2386"
           },
           "props": {
            "text": "Coolant distribution unit not running",
@@ -624,13 +632,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c920"
+           "name": "c2385"
           },
           "props": {
            "text": "",
@@ -640,14 +648,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_Stopped/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CDU/AL_CDU_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -670,7 +678,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c933"
+     "name": "c2398"
     },
     "props": {
      "direction": "column",
@@ -687,13 +695,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c932"
+       "name": "c2397"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -704,12 +713,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c930"
+         "name": "c2395"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -719,13 +728,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c929"
+         "name": "c2394"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -735,7 +747,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c926"
+           "name": "c2391"
           },
           "props": {
            "text": "Coolant distribution unit running feedback",
@@ -750,7 +762,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c927"
+           "name": "c2392"
           },
           "props": {
            "text": "Coolant distribution unit fault contact",
@@ -765,7 +777,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c928"
+           "name": "c2393"
           },
           "props": {
            "text": "Coolant distribution unit run output",
@@ -782,7 +794,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c931"
+         "name": "c2396"
         },
         "props": {
          "series": [
@@ -804,15 +816,15 @@
              "columns": [
               {
                "key": "Coolant distribution unit running feedback",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Coolant distribution unit fault contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Coolant distribution unit run output",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               }
              ]
             }
@@ -821,7 +833,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

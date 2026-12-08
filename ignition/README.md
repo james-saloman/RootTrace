@@ -58,7 +58,7 @@ Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the dat
 
 The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, Report, History and Trends.
 
-The **Report** screen lists each incident from the last 7 days. It shows the likely cause, what to inspect and fix, what followed and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
+The **Report** screen lists each incident from the last 7 days. It shows the first cause, what to inspect and fix for each cause (select one), a plain summary and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table. It is the only thing a screen writes, and only to the database.
 

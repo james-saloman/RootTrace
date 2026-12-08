@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c575"
+     "name": "c1920"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c558"
+       "name": "c1903"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c557"
+         "name": "c1902"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c552"
+         "name": "c1897"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c551"
+           "name": "c1896"
           },
           "props": {
            "text": "Supplied by",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c190"
+           "name": "c897"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"▲ DEAD\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"■ GENERATOR\", \"UTILITY\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"▲ Dead\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"■ GENERATOR\", \"Utility\")))"
              }
             }
            },
@@ -141,14 +142,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c554"
+         "name": "c1899"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -157,7 +159,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c553"
+           "name": "c1898"
           },
           "props": {
            "text": "Changeover",
@@ -168,13 +170,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c207"
+           "name": "c930"
           },
           "props": {
            "text": "",
@@ -184,7 +186,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "200px"
+           "basis": "180px"
           },
           "propConfig": {
            "props.text": {
@@ -249,14 +251,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c556"
+         "name": "c1901"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -265,7 +268,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c555"
+           "name": "c1900"
           },
           "props": {
            "text": "Blocked by",
@@ -276,13 +279,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c210"
+           "name": "c933"
           },
           "props": {
            "text": "",
@@ -292,7 +295,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "200px"
+           "basis": "180px"
           },
           "propConfig": {
            "props.text": {
@@ -347,7 +350,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c563"
+       "name": "c1908"
       },
       "props": {
        "direction": "column",
@@ -363,7 +366,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c562"
+         "name": "c1907"
         },
         "props": {
          "text": "Signals",
@@ -378,14 +381,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c561"
+         "name": "c1906"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -394,7 +398,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c560"
+           "name": "c1905"
           },
           "props": {
            "text": "Building services switchboard voltage present",
@@ -405,13 +409,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c559"
+           "name": "c1904"
           },
           "props": {
            "text": "",
@@ -441,7 +445,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c574"
+       "name": "c1919"
       },
       "props": {
        "direction": "column",
@@ -457,7 +461,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c573"
+         "name": "c1918"
         },
         "props": {
          "text": "Alarms",
@@ -472,14 +476,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c566"
+         "name": "c1911"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -488,7 +493,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c565"
+           "name": "c1910"
           },
           "props": {
            "text": "Building services switchboard has no voltage",
@@ -499,13 +504,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c564"
+           "name": "c1909"
           },
           "props": {
            "text": "",
@@ -515,14 +520,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -541,14 +546,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c569"
+         "name": "c1914"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -557,7 +563,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c568"
+           "name": "c1913"
           },
           "props": {
            "text": "Building services changeover failed",
@@ -568,13 +574,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c567"
+           "name": "c1912"
           },
           "props": {
            "text": "",
@@ -584,14 +590,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -610,14 +616,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c572"
+         "name": "c1917"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -626,7 +633,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c571"
+           "name": "c1916"
           },
           "props": {
            "text": "Building services utility and generator breakers closed together",
@@ -637,13 +644,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c570"
+           "name": "c1915"
           },
           "props": {
            "text": "",
@@ -653,14 +660,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Interlock/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Interlock/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Interlock/Active})), \"◇ NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Interlock/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -683,7 +690,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c581"
+     "name": "c1926"
     },
     "props": {
      "direction": "column",
@@ -700,13 +707,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c580"
+       "name": "c1925"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -717,12 +725,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c578"
+         "name": "c1923"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -732,13 +740,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c577"
+         "name": "c1922"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -748,7 +759,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c576"
+           "name": "c1921"
           },
           "props": {
            "text": "Building services switchboard voltage present",
@@ -765,7 +776,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c579"
+         "name": "c1924"
         },
         "props": {
          "series": [
@@ -787,7 +798,7 @@
              "columns": [
               {
                "key": "Building services switchboard voltage present",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -796,7 +807,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

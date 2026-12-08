@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1334"
+     "name": "c1688"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1313"
+       "name": "c1667"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1312"
+         "name": "c1666"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1311"
+         "name": "c1665"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1310"
+           "name": "c1664"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c134"
+           "name": "c876"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"◇ NO DATA\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"▲ TRIPPED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"▲ FAILED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"CLOSED\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"◇ NO DATA\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"▲ Tripped\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"▲ Failed\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"Closed\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1330"
+       "name": "c1684"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1329"
+         "name": "c1683"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1316"
+         "name": "c1670"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1315"
+           "name": "c1669"
           },
           "props": {
            "text": "Cooling plant transformer feeder closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1314"
+           "name": "c1668"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1319"
+         "name": "c1673"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1318"
+           "name": "c1672"
           },
           "props": {
            "text": "Cooling plant transformer feeder open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1317"
+           "name": "c1671"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1322"
+         "name": "c1676"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1321"
+           "name": "c1675"
           },
           "props": {
            "text": "Cooling plant transformer feeder trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1320"
+           "name": "c1674"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1325"
+         "name": "c1679"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1324"
+           "name": "c1678"
           },
           "props": {
            "text": "Cooling plant transformer feeder close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1323"
+           "name": "c1677"
           },
           "props": {
            "text": "",
@@ -418,14 +423,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1328"
+         "name": "c1682"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -434,7 +440,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1327"
+           "name": "c1681"
           },
           "props": {
            "text": "Cooling plant transformer protection trip output",
@@ -445,13 +451,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1326"
+           "name": "c1680"
           },
           "props": {
            "text": "",
@@ -481,7 +487,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1333"
+       "name": "c1687"
       },
       "props": {
        "direction": "column",
@@ -497,7 +503,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1332"
+         "name": "c1686"
         },
         "props": {
          "text": "Alarms",
@@ -512,7 +518,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1331"
+         "name": "c1685"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -531,7 +537,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1344"
+     "name": "c1698"
     },
     "props": {
      "direction": "column",
@@ -548,13 +554,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1343"
+       "name": "c1697"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -565,12 +572,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1341"
+         "name": "c1695"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -580,13 +587,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1340"
+         "name": "c1694"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -596,7 +606,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1335"
+           "name": "c1689"
           },
           "props": {
            "text": "Cooling plant transformer feeder closed contact",
@@ -611,7 +621,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1336"
+           "name": "c1690"
           },
           "props": {
            "text": "Cooling plant transformer feeder open contact",
@@ -626,7 +636,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1337"
+           "name": "c1691"
           },
           "props": {
            "text": "Cooling plant transformer feeder trip contact",
@@ -641,7 +651,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1338"
+           "name": "c1692"
           },
           "props": {
            "text": "Cooling plant transformer feeder close output",
@@ -656,7 +666,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1339"
+           "name": "c1693"
           },
           "props": {
            "text": "Cooling plant transformer protection trip output",
@@ -673,7 +683,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1342"
+         "name": "c1696"
         },
         "props": {
          "series": [
@@ -695,23 +705,23 @@
              "columns": [
               {
                "key": "Cooling plant transformer feeder closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Cooling plant transformer feeder open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Cooling plant transformer feeder trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Cooling plant transformer feeder close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               },
               {
                "key": "Cooling plant transformer protection trip output",
-               "color": "#C58BFF"
+               "color": "#7A4E8C"
               }
              ]
             }
@@ -720,7 +730,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

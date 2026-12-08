@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1133"
+     "name": "c2598"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1122"
+       "name": "c2587"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1121"
+         "name": "c2586"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1120"
+         "name": "c2585"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1119"
+           "name": "c2584"
           },
           "props": {
            "text": "State",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c88"
+           "name": "c996"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"◇ NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"▲ LEAK\", \"DRY\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"◇ NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"▲ Leak\", \"Dry\"))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1127"
+       "name": "c2592"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1126"
+         "name": "c2591"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1125"
+         "name": "c2590"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1124"
+           "name": "c2589"
           },
           "props": {
            "text": "Leak sensor",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1123"
+           "name": "c2588"
           },
           "props": {
            "text": "",
@@ -237,7 +239,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1132"
+       "name": "c2597"
       },
       "props": {
        "direction": "column",
@@ -253,7 +255,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1131"
+         "name": "c2596"
         },
         "props": {
          "text": "Alarms",
@@ -268,14 +270,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1130"
+         "name": "c2595"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -284,7 +287,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1129"
+           "name": "c2594"
           },
           "props": {
            "text": "Leak detected in the data hall",
@@ -295,13 +298,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1128"
+           "name": "c2593"
           },
           "props": {
            "text": "",
@@ -311,14 +314,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"◇ NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"◇ NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -341,7 +344,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1139"
+     "name": "c2604"
     },
     "props": {
      "direction": "column",
@@ -358,13 +361,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1138"
+       "name": "c2603"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -375,12 +379,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1136"
+         "name": "c2601"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -390,13 +394,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1135"
+         "name": "c2600"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -406,7 +413,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1134"
+           "name": "c2599"
           },
           "props": {
            "text": "Leak sensor",
@@ -423,7 +430,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1137"
+         "name": "c2602"
         },
         "props": {
          "series": [
@@ -445,7 +452,7 @@
              "columns": [
               {
                "key": "Leak sensor",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -454,7 +461,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

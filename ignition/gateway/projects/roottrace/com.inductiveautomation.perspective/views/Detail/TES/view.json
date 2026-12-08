@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c888"
+     "name": "c2353"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c871"
+       "name": "c2336"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c870"
+         "name": "c2335"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c869"
+         "name": "c2334"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c868"
+           "name": "c2333"
           },
           "props": {
            "text": "Level",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c281"
+           "name": "c1099"
           },
           "props": {
            "text": "",
@@ -115,7 +116,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "90px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -135,7 +136,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c876"
+       "name": "c2341"
       },
       "props": {
        "direction": "column",
@@ -151,7 +152,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c875"
+         "name": "c2340"
         },
         "props": {
          "text": "Signals",
@@ -166,14 +167,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c874"
+         "name": "c2339"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -182,7 +184,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c873"
+           "name": "c2338"
           },
           "props": {
            "text": "Thermal storage charge, percent",
@@ -193,13 +195,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c872"
+           "name": "c2337"
           },
           "props": {
            "text": "",
@@ -229,7 +231,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c887"
+       "name": "c2352"
       },
       "props": {
        "direction": "column",
@@ -245,7 +247,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c886"
+         "name": "c2351"
         },
         "props": {
          "text": "Alarms",
@@ -260,14 +262,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c879"
+         "name": "c2344"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -276,7 +279,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c878"
+           "name": "c2343"
           },
           "props": {
            "text": "Thermal storage charge, percent: sensor failed",
@@ -287,13 +290,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c877"
+           "name": "c2342"
           },
           "props": {
            "text": "",
@@ -303,14 +306,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -329,14 +332,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c882"
+         "name": "c2347"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -345,7 +349,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c881"
+           "name": "c2346"
           },
           "props": {
            "text": "Thermal storage discharging",
@@ -356,13 +360,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c880"
+           "name": "c2345"
           },
           "props": {
            "text": "",
@@ -372,14 +376,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -398,14 +402,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c885"
+         "name": "c2350"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -414,7 +419,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c884"
+           "name": "c2349"
           },
           "props": {
            "text": "Thermal storage used up",
@@ -425,13 +430,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c883"
+           "name": "c2348"
           },
           "props": {
            "text": "",
@@ -441,14 +446,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -471,7 +476,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c894"
+     "name": "c2359"
     },
     "props": {
      "direction": "column",
@@ -488,13 +493,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c893"
+       "name": "c2358"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -505,12 +511,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c891"
+         "name": "c2356"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -520,13 +526,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c890"
+         "name": "c2355"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -536,7 +545,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c889"
+           "name": "c2354"
           },
           "props": {
            "text": "Thermal storage charge  percent",
@@ -553,7 +562,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c892"
+         "name": "c2357"
         },
         "props": {
          "series": [
@@ -575,7 +584,7 @@
              "columns": [
               {
                "key": "Thermal storage charge  percent",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -584,7 +593,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1197"
+     "name": "c1488"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1176"
+       "name": "c1467"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1175"
+         "name": "c1466"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1174"
+         "name": "c1465"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1173"
+           "name": "c1464"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c114"
+           "name": "c858"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"◇ NO DATA\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"▲ TRIPPED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"▲ FAILED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"CLOSED\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"◇ NO DATA\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"▲ Tripped\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"▲ Failed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"Closed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1193"
+       "name": "c1484"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1192"
+         "name": "c1483"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1179"
+         "name": "c1470"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1178"
+           "name": "c1469"
           },
           "props": {
            "text": "Close the battery UPS bypass",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1177"
+           "name": "c1468"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1182"
+         "name": "c1473"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1181"
+           "name": "c1472"
           },
           "props": {
            "text": "Battery UPS bypass closed contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1180"
+           "name": "c1471"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1185"
+         "name": "c1476"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1184"
+           "name": "c1475"
           },
           "props": {
            "text": "Battery UPS bypass open contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1183"
+           "name": "c1474"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1188"
+         "name": "c1479"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1187"
+           "name": "c1478"
           },
           "props": {
            "text": "Battery UPS bypass trip contact",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1186"
+           "name": "c1477"
           },
           "props": {
            "text": "",
@@ -418,14 +423,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1191"
+         "name": "c1482"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -434,7 +440,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1190"
+           "name": "c1481"
           },
           "props": {
            "text": "Battery UPS bypass close output",
@@ -445,13 +451,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1189"
+           "name": "c1480"
           },
           "props": {
            "text": "",
@@ -481,7 +487,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1196"
+       "name": "c1487"
       },
       "props": {
        "direction": "column",
@@ -497,7 +503,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1195"
+         "name": "c1486"
         },
         "props": {
          "text": "Alarms",
@@ -512,7 +518,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1194"
+         "name": "c1485"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -531,7 +537,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1207"
+     "name": "c1498"
     },
     "props": {
      "direction": "column",
@@ -548,13 +554,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1206"
+       "name": "c1497"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -565,12 +572,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1204"
+         "name": "c1495"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -580,13 +587,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1203"
+         "name": "c1494"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -596,7 +606,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1198"
+           "name": "c1489"
           },
           "props": {
            "text": "Close the battery UPS bypass",
@@ -611,7 +621,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1199"
+           "name": "c1490"
           },
           "props": {
            "text": "Battery UPS bypass closed contact",
@@ -626,7 +636,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1200"
+           "name": "c1491"
           },
           "props": {
            "text": "Battery UPS bypass open contact",
@@ -641,7 +651,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1201"
+           "name": "c1492"
           },
           "props": {
            "text": "Battery UPS bypass trip contact",
@@ -656,7 +666,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1202"
+           "name": "c1493"
           },
           "props": {
            "text": "Battery UPS bypass close output",
@@ -673,7 +683,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1205"
+         "name": "c1496"
         },
         "props": {
          "series": [
@@ -695,23 +705,23 @@
              "columns": [
               {
                "key": "Close the battery UPS bypass",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Battery UPS bypass closed contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Battery UPS bypass open contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Battery UPS bypass trip contact",
-               "color": "#4CC38A"
+               "color": "#00796B"
               },
               {
                "key": "Battery UPS bypass close output",
-               "color": "#C58BFF"
+               "color": "#7A4E8C"
               }
              ]
             }
@@ -720,7 +730,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

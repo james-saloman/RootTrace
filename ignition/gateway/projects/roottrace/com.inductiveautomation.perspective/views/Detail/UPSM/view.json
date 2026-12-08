@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1235"
+     "name": "c1393"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1212"
+       "name": "c1370"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1211"
+         "name": "c1369"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1210"
+         "name": "c1368"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1209"
+           "name": "c1367"
           },
           "props": {
            "text": "Battery",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c275"
+           "name": "c1117"
           },
           "props": {
            "text": "",
@@ -115,7 +116,7 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "90px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -131,7 +132,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c276"
+           "name": "c1118"
           },
           "props": {
            "text": "",
@@ -141,14 +142,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"◇ NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"■ ON BATTERY\", \"ON MAINS\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"◇ NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"■ On battery\", \"On mains\"))"
              }
             }
            },
@@ -169,7 +170,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1223"
+       "name": "c1381"
       },
       "props": {
        "direction": "column",
@@ -185,7 +186,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1222"
+         "name": "c1380"
         },
         "props": {
          "text": "Signals",
@@ -200,14 +201,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1215"
+         "name": "c1373"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -216,7 +218,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1214"
+           "name": "c1372"
           },
           "props": {
            "text": "Cooling UPS charge, percent",
@@ -227,13 +229,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1213"
+           "name": "c1371"
           },
           "props": {
            "text": "",
@@ -261,14 +263,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1218"
+         "name": "c1376"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -277,7 +280,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1217"
+           "name": "c1375"
           },
           "props": {
            "text": "Cooling UPS discharging",
@@ -288,13 +291,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1216"
+           "name": "c1374"
           },
           "props": {
            "text": "",
@@ -322,14 +325,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1221"
+         "name": "c1379"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -338,7 +342,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1220"
+           "name": "c1378"
           },
           "props": {
            "text": "Cooling UPS output healthy",
@@ -349,13 +353,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1219"
+           "name": "c1377"
           },
           "props": {
            "text": "",
@@ -385,7 +389,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1234"
+       "name": "c1392"
       },
       "props": {
        "direction": "column",
@@ -401,7 +405,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1233"
+         "name": "c1391"
         },
         "props": {
          "text": "Alarms",
@@ -416,14 +420,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1226"
+         "name": "c1384"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -432,7 +437,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1225"
+           "name": "c1383"
           },
           "props": {
            "text": "Cooling UPS charge, percent: sensor failed",
@@ -443,13 +448,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1224"
+           "name": "c1382"
           },
           "props": {
            "text": "",
@@ -459,14 +464,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -485,14 +490,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1229"
+         "name": "c1387"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -501,7 +507,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1228"
+           "name": "c1386"
           },
           "props": {
            "text": "Cooling UPS on battery",
@@ -512,13 +518,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1227"
+           "name": "c1385"
           },
           "props": {
            "text": "",
@@ -528,14 +534,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -554,14 +560,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1232"
+         "name": "c1390"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -570,7 +577,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1231"
+           "name": "c1389"
           },
           "props": {
            "text": "Cooling UPS charge low",
@@ -581,13 +588,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1230"
+           "name": "c1388"
           },
           "props": {
            "text": "",
@@ -597,14 +604,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"▲ ACTIVE\", \"NORMAL\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"▲ ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -627,7 +634,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1241"
+     "name": "c1399"
     },
     "props": {
      "direction": "column",
@@ -644,13 +651,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1240"
+       "name": "c1398"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -661,12 +669,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1238"
+         "name": "c1396"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -676,13 +684,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1237"
+         "name": "c1395"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -692,7 +703,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1236"
+           "name": "c1394"
           },
           "props": {
            "text": "Cooling UPS charge  percent",
@@ -709,7 +720,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1239"
+         "name": "c1397"
         },
         "props": {
          "series": [
@@ -731,7 +742,7 @@
              "columns": [
               {
                "key": "Cooling UPS charge  percent",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               }
              ]
             }
@@ -740,7 +751,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {

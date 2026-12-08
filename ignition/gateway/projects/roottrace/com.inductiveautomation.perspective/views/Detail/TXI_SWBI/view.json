@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1523"
+     "name": "c1589"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1505"
+       "name": "c1571"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1504"
+         "name": "c1570"
         },
         "props": {
          "text": "Status",
@@ -72,14 +72,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1503"
+         "name": "c1569"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -88,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1502"
+           "name": "c1568"
           },
           "props": {
            "text": "Position",
@@ -99,13 +100,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c162"
+           "name": "c867"
           },
           "props": {
            "text": "",
@@ -115,14 +116,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "100px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"▲ TRIPPED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"▲ FAILED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"CLOSED\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"OPEN\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"▲ Tripped\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"▲ Failed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"Open\", \"■ MOVING\")))))"
              }
             }
            },
@@ -143,7 +144,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1519"
+       "name": "c1585"
       },
       "props": {
        "direction": "column",
@@ -159,7 +160,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1518"
+         "name": "c1584"
         },
         "props": {
          "text": "Signals",
@@ -174,14 +175,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1508"
+         "name": "c1574"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -190,7 +192,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1507"
+           "name": "c1573"
           },
           "props": {
            "text": "Data hall incomer closed contact",
@@ -201,13 +203,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1506"
+           "name": "c1572"
           },
           "props": {
            "text": "",
@@ -235,14 +237,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1511"
+         "name": "c1577"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -251,7 +254,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1510"
+           "name": "c1576"
           },
           "props": {
            "text": "Data hall incomer open contact",
@@ -262,13 +265,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1509"
+           "name": "c1575"
           },
           "props": {
            "text": "",
@@ -296,14 +299,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1514"
+         "name": "c1580"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -312,7 +316,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1513"
+           "name": "c1579"
           },
           "props": {
            "text": "Data hall incomer trip contact",
@@ -323,13 +327,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1512"
+           "name": "c1578"
           },
           "props": {
            "text": "",
@@ -357,14 +361,15 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1517"
+         "name": "c1583"
         },
         "props": {
          "direction": "row",
          "style": {
           "gap": "8px",
           "alignItems": "center"
-         }
+         },
+         "alignItems": "center"
         },
         "position": {
          "shrink": 0
@@ -373,7 +378,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1516"
+           "name": "c1582"
           },
           "props": {
            "text": "Data hall incomer close output",
@@ -384,13 +389,13 @@
           "position": {
            "grow": 1,
            "shrink": 1,
-           "basis": "140px"
+           "basis": "100px"
           }
          },
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1515"
+           "name": "c1581"
           },
           "props": {
            "text": "",
@@ -420,7 +425,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1522"
+       "name": "c1588"
       },
       "props": {
        "direction": "column",
@@ -436,7 +441,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1521"
+         "name": "c1587"
         },
         "props": {
          "text": "Alarms",
@@ -451,7 +456,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1520"
+         "name": "c1586"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -470,7 +475,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1532"
+     "name": "c1598"
     },
     "props": {
      "direction": "column",
@@ -487,13 +492,14 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1531"
+       "name": "c1597"
       },
       "props": {
        "direction": "column",
        "style": {
         "gap": "8px",
-        "classes": "card"
+        "classes": "card",
+        "minHeight": "0"
        }
       },
       "position": {
@@ -504,12 +510,12 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1529"
+         "name": "c1595"
         },
         "props": {
          "text": "Last 30 minutes",
          "style": {
-          "classes": "text-heading"
+          "classes": "card-title"
          }
         },
         "position": {
@@ -519,13 +525,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1528"
+         "name": "c1594"
         },
         "props": {
          "direction": "row",
          "style": {
-          "gap": "8px"
+          "gap": "8px",
+          "alignItems": "center",
+          "justifyContent": "center"
          },
+         "alignItems": "center",
          "wrap": "wrap"
         },
         "position": {
@@ -535,7 +544,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1524"
+           "name": "c1590"
           },
           "props": {
            "text": "Data hall incomer closed contact",
@@ -550,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1525"
+           "name": "c1591"
           },
           "props": {
            "text": "Data hall incomer open contact",
@@ -565,7 +574,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1526"
+           "name": "c1592"
           },
           "props": {
            "text": "Data hall incomer trip contact",
@@ -580,7 +589,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1527"
+           "name": "c1593"
           },
           "props": {
            "text": "Data hall incomer close output",
@@ -597,7 +606,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1530"
+         "name": "c1596"
         },
         "props": {
          "series": [
@@ -619,19 +628,19 @@
              "columns": [
               {
                "key": "Data hall incomer closed contact",
-               "color": "#5AB0F0"
+               "color": "#2563C9"
               },
               {
                "key": "Data hall incomer open contact",
-               "color": "#E8EAED"
+               "color": "#B0505A"
               },
               {
                "key": "Data hall incomer trip contact",
-               "color": "#9AA2AF"
+               "color": "#3E8E41"
               },
               {
                "key": "Data hall incomer close output",
-               "color": "#4CC38A"
+               "color": "#00796B"
               }
              ]
             }
@@ -640,7 +649,7 @@
          ]
         },
         "position": {
-         "basis": "280px",
+         "basis": "0px",
          "grow": 1
         },
         "propConfig": {
