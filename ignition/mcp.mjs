@@ -296,8 +296,11 @@ const TOOLS = {
       const edge = (x) =>
         `${x.from} (${NODE[x.from].name}) -> ${x.to} (${NODE[x.to].name})` +
         (x.tap ? '' : `, breaker ${x.from}_${x.to}${x.br === 'open' ? ' normally open' : ''}`);
-      const waterFrom = WATER.filter(([, b]) => b === id).map(([a]) => a);
-      const waterTo = WATER.filter(([a]) => a === id).map(([, b]) => b);
+      const from = (x) => WATER.filter(([, b]) => b === x).map(([a]) => a);
+      const named = (x) => `${x} (${NODE[x].name})`;
+      // one more step up, named: loop pressure sits two steps before the pumps and was not found in scoring
+      const waterFrom = from(id).map((a) => named(a) + (from(a).length ? ', fed by ' + from(a).map(named).join(', ') : ''));
+      const waterTo = WATER.filter(([a]) => a === id).map(([, b]) => named(b));
       return [
         `${id}: ${n.name}`,
         'Power in:',
@@ -450,6 +453,7 @@ if (process.argv.includes('--check')) {
   assert.match(describe('plc/hall/hall_tempc'), /used for control/);
   assert.match(describe('plc/hall/ai_hall_tempa/pv'), /sensor A.*\(pv\)/);
   assert.match(TOOLS.connections.run({component: 'CH'}), /SWBM/);
+  assert.match(TOOLS.connections.run({component: 'CHWP'}), /fed by .*ET \(Expansion tank\)/);
   assert.match(TOOLS.equipment_notes.run({component: 'CH'}), /failureModes/);
   assert.ok(
     Object.keys(TOOLS).every((n) => tool(n).inputSchema.required.every((r) => r in TOOLS[n].args)),
