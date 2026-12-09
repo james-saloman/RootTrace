@@ -46,6 +46,7 @@ const ANALOG=[
  ['SECP_Speed','SECP','Secondary pump speed, percent',0,100,{},'SECP_SpeedPct'],
  ['HALL_TempA','HALL','Data hall temperature sensor A, degrees C',0,60,{},'HALL_TempA_C'],
  ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
+ ['HALL_TempC','HALL','Data hall temperature sensor C, degrees C',0,60,{},'HALL_TempC_C'],
  ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct'],
  ['HALL_Rh','HALL','Data hall relative humidity, percent',0,100,{LimH:60},'HALL_RhPct']];
 const AREAS=[['Power','Power relay gateway'],['Cooling','Cooling controller gateway'],['UPS','UPS gateway']];
@@ -73,7 +74,8 @@ add('O_SECP_Speed_Raw','REAL','output','SECP','Secondary pump speed command, 4-2
 for(const u of UPS){I(u.id+'_OnBattery',u.id,u.what+' discharging')}
 I('UPSM_OutputOk','UPSM','Cooling UPS output healthy');I('LDS_Leak','LDS','Leak sensor');
 for(const [a,d] of AREAS){I('COMM_'+a+'_Beat','',d+' heartbeat',{type:'DINT'});device('WD_'+a,'A_Watchdog','',d+' communication check')}
-value('HALL_TempC','REAL','HALL','Data hall temperature used for alarms');internal('HALL_Dev','REAL');internal('HALL_DevHigh');
+value('HALL_Temp','REAL','HALL','Data hall temperature used for control and alarms');internal('HALL_Dev','REAL');internal('HALL_DevHigh');
+for(const n of ['HALL_Lo','HALL_Hi','HALL_DevX'])internal(n,'REAL');
 value('CHW_Short','BOOL','CH','Chiller capacity below demand');
 
 /* ---------- fault injection ---------- */
@@ -132,8 +134,8 @@ alm('CHW_PressLow','ET','symptom',2,'Chilled water loop pressure low','XIC(AI_CH
 alm('MUW_LongRun','MUW','symptom',2,'Make-up water pump running for a long time','XIC(MTR_MUW.Running)',60000);
 alm('TES_Discharging','TES','symptom',2,'Thermal storage discharging','XIC(MTR_SECP.Running)XIC(CHW_Short)XIO(AI_TES_Level.AlmLL)',5000);
 alm('TES_Empty','TES','symptom',1,'Thermal storage used up','XIC(CHW_Short)XIC(AI_TES_Level.AlmLL)',1000);
-alm('HALL_TempHigh','HALL','symptom',2,'Data hall above 27 degrees C','GRT(HALL_TempC,27.0)',5000);
-alm('HALL_TempCrit','HALL','symptom',1,'Data hall above 32 degrees C','GRT(HALL_TempC,32.0)',5000);
+alm('HALL_TempHigh','HALL','symptom',2,'Data hall above 27 degrees C','GRT(HALL_Temp,27.0)',5000);
+alm('HALL_TempCrit','HALL','symptom',1,'Data hall above 32 degrees C','GRT(HALL_Temp,32.0)',5000);
 for(const a of ALARMS){device(a.tag,'A_Alarm',a.comp,a.desc);internal('Cond_'+a.id)}
 
 add('SOE','U_Event','value','','Sequence of events, a ring of 100 entries',{dim:100});
@@ -190,13 +192,24 @@ const cooling=[
  ...['CDU','CAHU','FWU'].map(id=>motor(id,'Perm_'+id)),
  ['The electrical room air handler needs the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_AHU);'],motor('AHU','Perm_AHU'),
  ['Short of cooling','[XIO(MTR_CH.Running),XIO(MTR_CHWP.Running),GRT(HALL_LoadPct,120.0)]OTE(CHW_Short);'],
- ['Use sensor A','XIO(AI_HALL_TempA.SensorBad)MOV(HALL_TempA_C,HALL_TempC);'],
- ['Use sensor B if A has failed','XIC(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)MOV(HALL_TempB_C,HALL_TempC);'],
- ['Take the higher of two good sensors','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_TempB_C,HALL_TempC)MOV(HALL_TempB_C,HALL_TempC);'],
- ['Difference between the sensors','SUB(HALL_TempA_C,HALL_TempB_C,HALL_Dev)ABS(HALL_Dev,HALL_Dev);'],
- ['Sensors disagree','XIO(AI_HALL_TempA.SensorBad)XIO(AI_HALL_TempB.SensorBad)GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);'],
- ['No usable hall temperature','XIC(AI_HALL_TempA.SensorBad)XIC(AI_HALL_TempB.SensorBad)OTE(HALL_NoSensor);'],
- ['Secondary pump speed holds the data hall temperature','A_Loop(LOOP_SECP,HALL_TempC,MTR_SECP.Running,HALL_NoSensor,O_SECP_Speed_Raw);'],
+// data hall temperature: the middle of three good sensors, so one wrong sensor is outvoted;
+ // of two good sensors the higher (cautious: they cannot outvote each other); of one, that one
+ ...(()=>{const ok=x=>`XIO(AI_HALL_Temp${x}.SensorBad)`,bad=x=>`XIC(AI_HALL_Temp${x}.SensorBad)`,v=x=>`HALL_Temp${x}_C`,all=ok('A')+ok('B')+ok('C');
+  return[['Use sensor A',`${ok('A')}MOV(${v('A')},HALL_Temp);`],
+   ['Use sensor B if A has failed',`${bad('A')}${ok('B')}MOV(${v('B')},HALL_Temp);`],
+   ['Use sensor C if A and B have failed',`${bad('A')}${bad('B')}${ok('C')}MOV(${v('C')},HALL_Temp);`],
+   ['C failed: the higher of A and B',`${ok('A')}${ok('B')}${bad('C')}GRT(${v('B')},HALL_Temp)MOV(${v('B')},HALL_Temp);`],
+   ['B failed: the higher of A and C',`${ok('A')}${bad('B')}${ok('C')}GRT(${v('C')},HALL_Temp)MOV(${v('C')},HALL_Temp);`],
+   ['A failed: the higher of B and C',`${bad('A')}${ok('B')}${ok('C')}GRT(${v('C')},HALL_Temp)MOV(${v('C')},HALL_Temp);`],
+   ['All good: the lower and higher of A and B',`${all}MOV(${v('A')},HALL_Lo)MOV(${v('B')},HALL_Hi)GRT(${v('A')},${v('B')})MOV(${v('B')},HALL_Lo)MOV(${v('A')},HALL_Hi);`],
+   ['All good: start from C',`${all}MOV(${v('C')},HALL_Temp);`],
+   ['All good: C is below both, so the lower of A and B is the middle',`${all}LES(${v('C')},HALL_Lo)MOV(HALL_Lo,HALL_Temp);`],
+   ['All good: C is above both, so the higher of A and B is the middle',`${all}GRT(${v('C')},HALL_Hi)MOV(HALL_Hi,HALL_Temp);`],
+   ['Largest difference between a good sensor and the value used','MOV(0,HALL_Dev);'],
+   ...['A','B','C'].map(x=>[`Sensor ${x} difference`,`${ok(x)}SUB(${v(x)},HALL_Temp,HALL_DevX)ABS(HALL_DevX,HALL_DevX)GRT(HALL_DevX,HALL_Dev)MOV(HALL_DevX,HALL_Dev);`]),
+   ['Sensors disagree','GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);'],
+   ['No usable hall temperature',`${bad('A')}${bad('B')}${bad('C')}OTE(HALL_NoSensor);`]]})(),
+ ['Secondary pump speed holds the data hall temperature','A_Loop(LOOP_SECP,HALL_Temp,MTR_SECP.Running,HALL_NoSensor,O_SECP_Speed_Raw);'],
  ['Difference between the speed and its command','SUB(SECP_SpeedPct,LOOP_SECP.OutPct,SECP_Dev)ABS(SECP_Dev,SECP_Dev);']];
 
 const alarms=ALARMS.flatMap(a=>[
@@ -313,6 +326,7 @@ ${raw('SECP_Speed','P_Speed',0,100)}
 IF Sim_CHEM_Fail THEN ${raw('CHW_Cond','150.0',0,200)} ELSE ${raw('CHW_Cond','40.0',0,200)} END_IF;
 ${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
 IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;
+${raw('HALL_TempC','P_Temp',0,60)}
 ${raw('HALL_Load','P_HallLoad',0,300)}
 IF Sim_HALL_Humid THEN ${raw('HALL_Rh','75.0',0,100)} ELSE ${raw('HALL_Rh','45.0',0,100)} END_IF;
 I_LDS_Leak := Sim_Leak;`)}

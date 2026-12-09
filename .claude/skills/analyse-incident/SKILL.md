@@ -50,13 +50,13 @@ order by eventtime, id;
 Trends often move before the first alarm, so look from several minutes before it.
 
 ```sql
--- which values are stored (paths are lower case, for example plc/hall/hall_tempc)
+-- which values are stored (paths are lower case, for example plc/hall/hall_temp)
 select tagpath from sqlth_te where tagpath like 'plc/hall/%' and retired is null order by 1;
 
 -- one or more trends; the table is named by month: sqlt_data_1_YYYY_MM
 select to_char(to_timestamp(d.t_stamp/1000.0) at time zone 'UTC','HH24:MI:SS') as time, t.tagpath, coalesce(d.floatvalue, d.intvalue) as value
 from sqlt_data_1_YYYY_MM d join sqlth_te t on t.id = d.tagid
-where d.dataintegrity = 192 and t.tagpath in ('plc/hall/hall_tempc')
+where d.dataintegrity = 192 and t.tagpath in ('plc/hall/hall_temp')
   and d.t_stamp between extract(epoch from timestamp 'START' - interval '5 minutes')*1000 and extract(epoch from timestamp 'END')*1000
 order by d.t_stamp limit 500;
 ```

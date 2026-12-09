@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2744"
+     "name": "c2768"
     },
     "props": {
      "direction": "column",
@@ -41,7 +41,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2700"
+       "name": "c2718"
       },
       "props": {
        "direction": "column",
@@ -57,7 +57,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2699"
+         "name": "c2717"
         },
         "props": {
          "text": "Status",
@@ -72,7 +72,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2690"
+         "name": "c2706"
         },
         "props": {
          "direction": "row",
@@ -89,7 +89,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2689"
+           "name": "c2705"
           },
           "props": {
            "text": "Temperature",
@@ -106,7 +106,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1194"
+           "name": "c1205"
           },
           "props": {
            "text": "",
@@ -123,7 +123,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC}), numberFormat({[default]PLC/HALL/HALL_TempC}, \"0.0\") + \" °C\", \"-\")"
+              "expression": "if(isGood({[default]PLC/HALL/HALL_Temp}), numberFormat({[default]PLC/HALL/HALL_Temp}, \"0.0\") + \" °C\", \"-\")"
              }
             }
            }
@@ -134,7 +134,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2692"
+         "name": "c2708"
         },
         "props": {
          "direction": "row",
@@ -151,7 +151,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2691"
+           "name": "c2707"
           },
           "props": {
            "text": "Sensor A",
@@ -168,7 +168,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1197"
+           "name": "c1208"
           },
           "props": {
            "text": "",
@@ -196,7 +196,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2694"
+         "name": "c2710"
         },
         "props": {
          "direction": "row",
@@ -213,7 +213,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2693"
+           "name": "c2709"
           },
           "props": {
            "text": "Sensor B",
@@ -230,7 +230,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1200"
+           "name": "c1211"
           },
           "props": {
            "text": "",
@@ -248,349 +248,6 @@
              "type": "expr",
              "config": {
               "expression": "if(isGood({[default]PLC/HALL/HALL_TempB_C}), numberFormat({[default]PLC/HALL/HALL_TempB_C}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2696"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2695"
-          },
-          "props": {
-           "text": "Cooling demand",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1203"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_LoadPct}), numberFormat({[default]PLC/HALL/HALL_LoadPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2698"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2697"
-          },
-          "props": {
-           "text": "Humidity",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1206"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_RhPct}), numberFormat({[default]PLC/HALL/HALL_RhPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2717"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "gap": "8px",
-        "classes": "card"
-       }
-      },
-      "position": {
-       "shrink": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2716"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2703"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2702"
-          },
-          "props": {
-           "text": "Data hall temperature sensor A, degrees C",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2701"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_TempA_C}), numberFormat({[default]PLC/HALL/HALL_TempA_C}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2706"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2705"
-          },
-          "props": {
-           "text": "Data hall temperature sensor B, degrees C",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2704"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_TempB_C}), numberFormat({[default]PLC/HALL/HALL_TempB_C}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2709"
-        },
-        "props": {
-         "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2708"
-          },
-          "props": {
-           "text": "Data hall cooling demand, percent of design",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2707"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_LoadPct}), numberFormat({[default]PLC/HALL/HALL_LoadPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -621,6 +278,473 @@
            "name": "c2711"
           },
           "props": {
+           "text": "Sensor C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1214"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC_C}), numberFormat({[default]PLC/HALL/HALL_TempC_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2714"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2713"
+          },
+          "props": {
+           "text": "Cooling demand",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1217"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_LoadPct}), numberFormat({[default]PLC/HALL/HALL_LoadPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2716"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2715"
+          },
+          "props": {
+           "text": "Humidity",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1220"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_RhPct}), numberFormat({[default]PLC/HALL/HALL_RhPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2738"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "gap": "8px",
+        "classes": "card"
+       }
+      },
+      "position": {
+       "shrink": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2737"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2721"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2720"
+          },
+          "props": {
+           "text": "Data hall temperature sensor A, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2719"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempA_C}), numberFormat({[default]PLC/HALL/HALL_TempA_C}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2724"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2723"
+          },
+          "props": {
+           "text": "Data hall temperature sensor B, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2722"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempB_C}), numberFormat({[default]PLC/HALL/HALL_TempB_C}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2727"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2726"
+          },
+          "props": {
+           "text": "Data hall temperature sensor C, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2725"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC_C}), numberFormat({[default]PLC/HALL/HALL_TempC_C}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2730"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2729"
+          },
+          "props": {
+           "text": "Data hall cooling demand, percent of design",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2728"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_LoadPct}), numberFormat({[default]PLC/HALL/HALL_LoadPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2733"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2732"
+          },
+          "props": {
            "text": "Data hall relative humidity, percent",
            "style": {
             "classes": "text-body"
@@ -635,7 +759,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2710"
+           "name": "c2731"
           },
           "props": {
            "text": "",
@@ -663,7 +787,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2715"
+         "name": "c2736"
         },
         "props": {
          "direction": "row",
@@ -680,10 +804,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2714"
+           "name": "c2735"
           },
           "props": {
-           "text": "Data hall temperature used for alarms",
+           "text": "Data hall temperature used for control and alarms",
            "style": {
             "classes": "text-body"
            }
@@ -697,7 +821,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2713"
+           "name": "c2734"
           },
           "props": {
            "text": "",
@@ -714,7 +838,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC}), numberFormat({[default]PLC/HALL/HALL_TempC}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/HALL/HALL_Temp}), numberFormat({[default]PLC/HALL/HALL_Temp}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -727,7 +851,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2743"
+       "name": "c2767"
       },
       "props": {
        "direction": "column",
@@ -743,7 +867,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2742"
+         "name": "c2766"
         },
         "props": {
          "text": "Alarms",
@@ -758,7 +882,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2720"
+         "name": "c2741"
         },
         "props": {
          "direction": "row",
@@ -775,7 +899,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2719"
+           "name": "c2740"
           },
           "props": {
            "text": "Data hall temperature sensor A, degrees C: sensor failed",
@@ -792,7 +916,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2718"
+           "name": "c2739"
           },
           "props": {
            "text": "",
@@ -828,7 +952,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2723"
+         "name": "c2744"
         },
         "props": {
          "direction": "row",
@@ -845,7 +969,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2722"
+           "name": "c2743"
           },
           "props": {
            "text": "Data hall temperature sensor B, degrees C: sensor failed",
@@ -862,7 +986,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2721"
+           "name": "c2742"
           },
           "props": {
            "text": "",
@@ -898,7 +1022,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2726"
+         "name": "c2747"
         },
         "props": {
          "direction": "row",
@@ -915,7 +1039,77 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2725"
+           "name": "c2746"
+          },
+          "props": {
+           "text": "Data hall temperature sensor C, degrees C: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2745"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "100px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/HALL/AL_HALL_TempC_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/HALL/AL_HALL_TempC_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/HALL/AL_HALL_TempC_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/HALL/AL_HALL_TempC_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2750"
+        },
+        "props": {
+         "direction": "row",
+         "style": {
+          "gap": "8px",
+          "alignItems": "center"
+         },
+         "alignItems": "center"
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2749"
           },
           "props": {
            "text": "Data hall cooling demand, percent of design: sensor failed",
@@ -932,7 +1126,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2724"
+           "name": "c2748"
           },
           "props": {
            "text": "",
@@ -968,7 +1162,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2729"
+         "name": "c2753"
         },
         "props": {
          "direction": "row",
@@ -985,7 +1179,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2728"
+           "name": "c2752"
           },
           "props": {
            "text": "Data hall relative humidity, percent: sensor failed",
@@ -1002,7 +1196,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2727"
+           "name": "c2751"
           },
           "props": {
            "text": "",
@@ -1038,7 +1232,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2732"
+         "name": "c2756"
         },
         "props": {
          "direction": "row",
@@ -1055,7 +1249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2731"
+           "name": "c2755"
           },
           "props": {
            "text": "Data hall sensors disagree",
@@ -1072,7 +1266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2730"
+           "name": "c2754"
           },
           "props": {
            "text": "",
@@ -1108,7 +1302,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2735"
+         "name": "c2759"
         },
         "props": {
          "direction": "row",
@@ -1125,7 +1319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2734"
+           "name": "c2758"
           },
           "props": {
            "text": "Data hall humidity above 60 percent",
@@ -1142,7 +1336,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2733"
+           "name": "c2757"
           },
           "props": {
            "text": "",
@@ -1178,7 +1372,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2738"
+         "name": "c2762"
         },
         "props": {
          "direction": "row",
@@ -1195,7 +1389,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2737"
+           "name": "c2761"
           },
           "props": {
            "text": "Data hall above 27 degrees C",
@@ -1212,7 +1406,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2736"
+           "name": "c2760"
           },
           "props": {
            "text": "",
@@ -1248,7 +1442,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2741"
+         "name": "c2765"
         },
         "props": {
          "direction": "row",
@@ -1265,7 +1459,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2740"
+           "name": "c2764"
           },
           "props": {
            "text": "Data hall above 32 degrees C",
@@ -1282,7 +1476,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2739"
+           "name": "c2763"
           },
           "props": {
            "text": "",
@@ -1322,7 +1516,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2754"
+     "name": "c2778"
     },
     "props": {
      "direction": "column",
@@ -1339,7 +1533,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2753"
+       "name": "c2777"
       },
       "props": {
        "direction": "column",
@@ -1357,7 +1551,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2751"
+         "name": "c2775"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1372,7 +1566,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2750"
+         "name": "c2774"
         },
         "props": {
          "direction": "row",
@@ -1391,7 +1585,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2745"
+           "name": "c2769"
           },
           "props": {
            "text": "Data hall temperature sensor A  degrees C",
@@ -1406,7 +1600,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2746"
+           "name": "c2770"
           },
           "props": {
            "text": "Data hall temperature sensor B  degrees C",
@@ -1421,10 +1615,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2747"
+           "name": "c2771"
           },
           "props": {
-           "text": "Data hall cooling demand  percent of design",
+           "text": "Data hall temperature sensor C  degrees C",
            "style": {
             "classes": "key-3"
            }
@@ -1436,10 +1630,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2748"
+           "name": "c2772"
           },
           "props": {
-           "text": "Data hall relative humidity  percent",
+           "text": "Data hall cooling demand  percent of design",
            "style": {
             "classes": "key-4"
            }
@@ -1451,10 +1645,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2749"
+           "name": "c2773"
           },
           "props": {
-           "text": "Data hall temperature used for alarms",
+           "text": "Data hall relative humidity  percent",
            "style": {
             "classes": "key-5"
            }
@@ -1468,7 +1662,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2752"
+         "name": "c2776"
         },
         "props": {
          "series": [
@@ -1497,15 +1691,15 @@
                "color": "#B0505A"
               },
               {
-               "key": "Data hall cooling demand  percent of design",
+               "key": "Data hall temperature sensor C  degrees C",
                "color": "#3E8E41"
               },
               {
-               "key": "Data hall relative humidity  percent",
+               "key": "Data hall cooling demand  percent of design",
                "color": "#00796B"
               },
               {
-               "key": "Data hall temperature used for alarms",
+               "key": "Data hall relative humidity  percent",
                "color": "#7A4E8C"
               }
              ]
@@ -1548,16 +1742,16 @@
               "path": "[default]PLC/HALL/HALL_TempB_C"
              },
              {
+              "alias": "Data hall temperature sensor C  degrees C",
+              "path": "[default]PLC/HALL/HALL_TempC_C"
+             },
+             {
               "alias": "Data hall cooling demand  percent of design",
               "path": "[default]PLC/HALL/HALL_LoadPct"
              },
              {
               "alias": "Data hall relative humidity  percent",
               "path": "[default]PLC/HALL/HALL_RhPct"
-             },
-             {
-              "alias": "Data hall temperature used for alarms",
-              "path": "[default]PLC/HALL/HALL_TempC"
              }
             ]
            }

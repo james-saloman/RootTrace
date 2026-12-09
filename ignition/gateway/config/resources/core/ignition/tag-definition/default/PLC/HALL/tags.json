@@ -52,6 +52,32 @@
   "historicalDeadbandStyle": "Discrete"
  },
  {
+  "name": "I_HALL_TempC_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_TempC_Raw",
+  "documentation": "Data hall temperature sensor C, degrees C, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "HALL_TempC_C",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_TempC_C",
+  "documentation": "Data hall temperature sensor C, degrees C",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_HALL_Load_Raw",
   "tagType": "AtomicTag",
   "valueSource": "opc",
@@ -104,14 +130,14 @@
   "historicalDeadbandStyle": "Discrete"
  },
  {
-  "name": "HALL_TempC",
+  "name": "HALL_Temp",
   "tagType": "AtomicTag",
   "valueSource": "opc",
   "dataType": "Float4",
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
-  "opcItemPath": "ns=1;s=[plc]HALL_TempC",
-  "documentation": "Data hall temperature used for alarms",
+  "opcItemPath": "ns=1;s=[plc]HALL_Temp",
+  "documentation": "Data hall temperature used for control and alarms",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"

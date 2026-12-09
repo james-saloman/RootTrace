@@ -53,7 +53,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
+SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -266,6 +266,7 @@ class Plant:
                     'I_CHW_Cond_Raw': raw('CHW_Cond', 150.0 if sim['Sim_CHEM_Fail'] else 40.0),
                     'I_HALL_TempA_Raw': 0.0 if sim['Sim_HALL_SensorA'] else raw('HALL_TempA', t + noise('temp')),
                     'I_HALL_TempB_Raw': raw('HALL_TempB', t + noise('temp') + (8.0 if sim['Sim_HALL_DriftB'] else 0.0)),
+                    'I_HALL_TempC_Raw': raw('HALL_TempC', t + noise('temp')),
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
                     'I_HALL_Rh_Raw': raw('HALL_Rh', (75.0 if sim['Sim_HALL_Humid'] else 45.0) + noise('rh')),
                     'I_LDS_Leak': sim['Sim_Leak']}

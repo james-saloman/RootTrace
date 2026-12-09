@@ -124,6 +124,9 @@ HALL_TempA_C,REAL,value,HALL,"Data hall temperature sensor A, degrees C"
 I_HALL_TempB_Raw,REAL,input,HALL,"Data hall temperature sensor B, degrees C, 4-20 mA"
 AI_HALL_TempB,A_Analog,device,HALL,"Data hall temperature sensor B, degrees C"
 HALL_TempB_C,REAL,value,HALL,"Data hall temperature sensor B, degrees C"
+I_HALL_TempC_Raw,REAL,input,HALL,"Data hall temperature sensor C, degrees C, 4-20 mA"
+AI_HALL_TempC,A_Analog,device,HALL,"Data hall temperature sensor C, degrees C"
+HALL_TempC_C,REAL,value,HALL,"Data hall temperature sensor C, degrees C"
 I_HALL_Load_Raw,REAL,input,HALL,"Data hall cooling demand, percent of design, 4-20 mA"
 AI_HALL_Load,A_Analog,device,HALL,"Data hall cooling demand, percent of design"
 HALL_LoadPct,REAL,value,HALL,"Data hall cooling demand, percent of design"
@@ -208,7 +211,7 @@ I_COMM_Cooling_Beat,DINT,input,,Cooling controller gateway heartbeat
 WD_Cooling,A_Watchdog,device,,Cooling controller gateway communication check
 I_COMM_UPS_Beat,DINT,input,,UPS gateway heartbeat
 WD_UPS,A_Watchdog,device,,UPS gateway communication check
-HALL_TempC,REAL,value,HALL,Data hall temperature used for alarms
+HALL_Temp,REAL,value,HALL,Data hall temperature used for control and alarms
 CHW_Short,BOOL,value,CH,Chiller capacity below demand
 AL_COMM_Power_Lost,A_Alarm,device,,Power relay gateway communication lost
 AL_COMM_Cooling_Lost,A_Alarm,device,,Cooling controller gateway communication lost
@@ -303,6 +306,7 @@ AL_CHW_Cond_Sensor,A_Alarm,device,CHEM,"Chilled water conductivity, percent of l
 AL_SECP_Speed_Sensor,A_Alarm,device,SECP,"Secondary pump speed, percent: sensor failed"
 AL_HALL_TempA_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor A, degrees C: sensor failed"
 AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degrees C: sensor failed"
+AL_HALL_TempC_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor C, degrees C: sensor failed"
 AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
 AL_HALL_Rh_Sensor,A_Alarm,device,HALL,"Data hall relative humidity, percent: sensor failed"
 AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree

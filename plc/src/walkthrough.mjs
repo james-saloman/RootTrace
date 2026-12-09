@@ -60,7 +60,7 @@ const contact=(s,b)=>{const d=s['BKR_'+b];return d.Tripped?'tripped':d.FailClose
 const snapshot=s=>({ua:+!!s.UA_Ok,ub:+!!s.UB_Ok,batt:Math.round(s.BATT_SocPct),onBatt:+!!s.I_BATT_OnBattery,ups:contact(s,'UPSTXU_UPSOUT'),bypass:contact(s,'UPSIN_UPSOUT'),
  boards:BLOCKS.map(([k])=>({feed:contact(s,`RMU${k}_TX${k}`),main:contact(s,`TX${k}_SWB${k}`),own:contact(s,`GEN${k}_SWB${k}`),volt:+!!s[`I_SWB${k}_VoltOk`],grid:+!!s[`TX${k}_GridOk`],
   step:s[`ATS_SWB${k}`].SeqStep,gen:s[`GEN_GEN${k}`].State,bad:+!!(s[`GEN_GEN${k}`].FailStart||s[`GEN_GEN${k}`].FailRun)})),
- motors:MOTORS.map(([m])=>s[`MTR_${m}`].Faulted?'fault':s[`MTR_${m}`].Running?'running':'stopped'),tes:Math.round(s.TES_LevelPct),temp:+s.HALL_TempC.toFixed(1),
+ motors:MOTORS.map(([m])=>s[`MTR_${m}`].Faulted?'fault':s[`MTR_${m}`].Running?'running':'stopped'),tes:Math.round(s.TES_LevelPct),temp:+s.HALL_Temp.toFixed(1),
  first:s.FO_Code?ALARMS[s.FO_Code-1].desc:'',alarms:ALARMS.filter(a=>s[a.tag].Active).length});
 
 let settled;{const m=load(DEMO);for(let i=0;i<1200;i++)m.scan();settled=m.s}

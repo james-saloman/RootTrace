@@ -92,39 +92,40 @@ code,tag,component,class,priority,meaning
 91,AL_SECP_Speed_Sensor.Active,SECP,cause,3,"Secondary pump speed, percent: sensor failed"
 92,AL_HALL_TempA_Sensor.Active,HALL,cause,3,"Data hall temperature sensor A, degrees C: sensor failed"
 93,AL_HALL_TempB_Sensor.Active,HALL,cause,3,"Data hall temperature sensor B, degrees C: sensor failed"
-94,AL_HALL_Load_Sensor.Active,HALL,cause,3,"Data hall cooling demand, percent of design: sensor failed"
-95,AL_HALL_Rh_Sensor.Active,HALL,cause,3,"Data hall relative humidity, percent: sensor failed"
-96,AL_HALL_TempDiff.Active,HALL,cause,3,Data hall sensors disagree
-97,AL_HALL_RhHigh.Active,HALL,cause,3,Data hall humidity above 60 percent
-98,AL_CHEM_Quality.Active,CHEM,cause,3,Chilled water quality outside limits
-99,AL_TXI_WindingHigh.Active,TXI,symptom,2,Data hall transformer winding hot
-100,AL_SWBI_Dead.Active,SWBI,symptom,1,Data hall switchboard has no voltage
-101,AL_SWBI_Transfer.Active,SWBI,symptom,1,Data hall changeover failed
-102,AL_SWBI_Interlock.Active,SWBI,symptom,1,Data hall utility and generator breakers closed together
-103,AL_TXM_WindingHigh.Active,TXM,symptom,2,Cooling plant transformer winding hot
-104,AL_SWBM_Dead.Active,SWBM,symptom,1,Cooling plant switchboard has no voltage
-105,AL_SWBM_Transfer.Active,SWBM,symptom,1,Cooling plant changeover failed
-106,AL_SWBM_Interlock.Active,SWBM,symptom,1,Cooling plant utility and generator breakers closed together
-107,AL_TXB_WindingHigh.Active,TXB,symptom,2,Building services transformer winding hot
-108,AL_SWBB_Dead.Active,SWBB,symptom,1,Building services switchboard has no voltage
-109,AL_SWBB_Transfer.Active,SWBB,symptom,1,Building services changeover failed
-110,AL_SWBB_Interlock.Active,SWBB,symptom,1,Building services utility and generator breakers closed together
-111,AL_BATT_OnBattery.Active,BATT,symptom,2,Main battery on battery
-112,AL_BATT_Low.Active,BATT,symptom,1,Main battery charge low
-113,AL_UPSM_OnBattery.Active,UPSM,symptom,2,Cooling UPS on battery
-114,AL_UPSM_Low.Active,UPSM,symptom,1,Cooling UPS charge low
-115,AL_UPSS_OnBattery.Active,UPSS,symptom,2,Services UPS on battery
-116,AL_UPSS_Low.Active,UPSS,symptom,1,Services UPS charge low
-117,AL_CHWP_Stopped.Active,CHWP,symptom,2,Primary pumps not running
-118,AL_CH_Stopped.Active,CH,symptom,2,Chillers not running
-119,AL_SECP_Stopped.Active,SECP,symptom,2,Secondary pumps not running
-120,AL_CDU_Stopped.Active,CDU,symptom,2,Coolant distribution unit not running
-121,AL_CAHU_Stopped.Active,CAHU,symptom,2,Room air handler not running
-122,AL_FWU_Stopped.Active,FWU,symptom,2,Fan wall not running
-123,AL_AHU_Stopped.Active,AHU,symptom,2,Electrical room air handler not running
-124,AL_CHW_PressLow.Active,ET,symptom,2,Chilled water loop pressure low
-125,AL_MUW_LongRun.Active,MUW,symptom,2,Make-up water pump running for a long time
-126,AL_TES_Discharging.Active,TES,symptom,2,Thermal storage discharging
-127,AL_TES_Empty.Active,TES,symptom,1,Thermal storage used up
-128,AL_HALL_TempHigh.Active,HALL,symptom,2,Data hall above 27 degrees C
-129,AL_HALL_TempCrit.Active,HALL,symptom,1,Data hall above 32 degrees C
+94,AL_HALL_TempC_Sensor.Active,HALL,cause,3,"Data hall temperature sensor C, degrees C: sensor failed"
+95,AL_HALL_Load_Sensor.Active,HALL,cause,3,"Data hall cooling demand, percent of design: sensor failed"
+96,AL_HALL_Rh_Sensor.Active,HALL,cause,3,"Data hall relative humidity, percent: sensor failed"
+97,AL_HALL_TempDiff.Active,HALL,cause,3,Data hall sensors disagree
+98,AL_HALL_RhHigh.Active,HALL,cause,3,Data hall humidity above 60 percent
+99,AL_CHEM_Quality.Active,CHEM,cause,3,Chilled water quality outside limits
+100,AL_TXI_WindingHigh.Active,TXI,symptom,2,Data hall transformer winding hot
+101,AL_SWBI_Dead.Active,SWBI,symptom,1,Data hall switchboard has no voltage
+102,AL_SWBI_Transfer.Active,SWBI,symptom,1,Data hall changeover failed
+103,AL_SWBI_Interlock.Active,SWBI,symptom,1,Data hall utility and generator breakers closed together
+104,AL_TXM_WindingHigh.Active,TXM,symptom,2,Cooling plant transformer winding hot
+105,AL_SWBM_Dead.Active,SWBM,symptom,1,Cooling plant switchboard has no voltage
+106,AL_SWBM_Transfer.Active,SWBM,symptom,1,Cooling plant changeover failed
+107,AL_SWBM_Interlock.Active,SWBM,symptom,1,Cooling plant utility and generator breakers closed together
+108,AL_TXB_WindingHigh.Active,TXB,symptom,2,Building services transformer winding hot
+109,AL_SWBB_Dead.Active,SWBB,symptom,1,Building services switchboard has no voltage
+110,AL_SWBB_Transfer.Active,SWBB,symptom,1,Building services changeover failed
+111,AL_SWBB_Interlock.Active,SWBB,symptom,1,Building services utility and generator breakers closed together
+112,AL_BATT_OnBattery.Active,BATT,symptom,2,Main battery on battery
+113,AL_BATT_Low.Active,BATT,symptom,1,Main battery charge low
+114,AL_UPSM_OnBattery.Active,UPSM,symptom,2,Cooling UPS on battery
+115,AL_UPSM_Low.Active,UPSM,symptom,1,Cooling UPS charge low
+116,AL_UPSS_OnBattery.Active,UPSS,symptom,2,Services UPS on battery
+117,AL_UPSS_Low.Active,UPSS,symptom,1,Services UPS charge low
+118,AL_CHWP_Stopped.Active,CHWP,symptom,2,Primary pumps not running
+119,AL_CH_Stopped.Active,CH,symptom,2,Chillers not running
+120,AL_SECP_Stopped.Active,SECP,symptom,2,Secondary pumps not running
+121,AL_CDU_Stopped.Active,CDU,symptom,2,Coolant distribution unit not running
+122,AL_CAHU_Stopped.Active,CAHU,symptom,2,Room air handler not running
+123,AL_FWU_Stopped.Active,FWU,symptom,2,Fan wall not running
+124,AL_AHU_Stopped.Active,AHU,symptom,2,Electrical room air handler not running
+125,AL_CHW_PressLow.Active,ET,symptom,2,Chilled water loop pressure low
+126,AL_MUW_LongRun.Active,MUW,symptom,2,Make-up water pump running for a long time
+127,AL_TES_Discharging.Active,TES,symptom,2,Thermal storage discharging
+128,AL_TES_Empty.Active,TES,symptom,1,Thermal storage used up
+129,AL_HALL_TempHigh.Active,HALL,symptom,2,Data hall above 27 degrees C
+130,AL_HALL_TempCrit.Active,HALL,symptom,1,Data hall above 32 degrees C
