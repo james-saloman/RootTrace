@@ -94,6 +94,16 @@ if(process.argv.includes('--check')){
  // a leak with a failed make-up pump: both are named, and the stopped pumps and hot hall follow from them
  {const d=run((s,sec)=>{s.Sim_Leak=1;sec(60);s.Sim_MUW_Fail=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id==='MUW'));
   assert.ok(g?.causes.some(r=>r.kind==='leak')&&['pressure_low','stopped','hall_hot'].every(k=>g.effects.some(r=>r.kind===k)),'water loop chain not traced');assert.deepEqual(d.unknown,[],'water loop')}
+ // scoring set, case 2: the same, then both cleared and reset. The refill and the chiller restart follow from the leak
+ {const d=run((s,sec)=>{s.Sim_Leak=1;sec(60);s.Sim_MUW_Fail=1;sec(300);s.Sim_Leak=s.Sim_MUW_Fail=0;sec(1);s.Op_Reset=1},400);
+  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'water loop recovery')}
+ // case 3: a chiller fails during a cooling link loss. The pump speed alarm comes from the frozen link, not the drive
+ {const d=run((s,sec)=>{s.Sim_COMM_Cooling=1;sec(20);s.Sim_CH_Fail=1;sec(70);s.Sim_COMM_Cooling=0},120),causes=d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind);
+  assert.ok(causes.includes('CH|machine_fail')&&!causes.includes('SECP|speed_fail'),'link loss: causes are '+causes)}
+ // case 5: a drive sticks during a utility loss. The hot hall is the drive's, not the outage's
+ {const d=run((s,sec)=>{loss(s,sec);sec(37);s.Sim_SECP_SpeedStuck=1;sec(260);s.Sim_UA_Loss=s.Sim_UB_Loss=0},150),
+   g=d.groups.find(g=>g.effects.some(r=>r.kind==='hall_hot'));
+  assert.deepEqual(g?.causes.map(r=>r.kind),['speed_fail'],'drive in outage: hot hall follows '+g?.causes.map(r=>r.id+'|'+r.kind))}
  // a stuck pump drive is named as the reason the hall overheats, although every pump still runs
  {const d=run(s=>{s.Sim_SECP_SpeedStuck=1},600);assert.ok(d.groups[0].causes[0].kind==='speed_fail'&&d.groups[0].effects.some(r=>r.kind==='hall_critical'),'stuck drive');assert.deepEqual(d.unknown,[],'stuck drive')}
  // seen on the emulator: sensor A fails and recovers, then sensor B reads high. The hot alarm belongs to the second, not the first
