@@ -45,11 +45,11 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | Scoring set: 6 hard incidents, rules and skill scored | Done (see below) |
 | AI experiment: a skill that investigates a stored incident | Done |
 | Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
-| MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it. Scoring set not yet rerun through it |
+| MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it, scoring set rerun through it |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Rerun the scoring set through the MCP (Model Context Protocol) server. Score it against the earlier skill run and the fixed rules.
+1. Group the rules' "followed" list under each cause: readers misread the flat list three times.
 2. Grow the scoring set: a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
 3. Add valve and pressure control, if more realism is wanted.
 
@@ -93,7 +93,9 @@ What it led to:
 - The skill saw part of the fault definitions once, through a search of the PLC source. It now reads only the control routines.
 - Two of the written answers were wrong and one incomplete; the skill's evidence corrected them.
 
-Limits: six incidents, each analysed once. The faults were chosen by someone who knew the design. The skill always stopped before its last step, the comparison with the rules, to ask permission, so that comparison was done by hand. This is evidence that the approach works, not proof.
+Run 2, through the MCP (Model Context Protocol) server: again 14 of 14 causes and no false ones. It never saw the answers and needed no permission prompts. Two wrong readings, both caused by the tools and both fixed: stored values had no meanings, so a renamed temperature was misread, and thinning dropped a step that then held for minutes. Lessons: describe every value; never thin away a held value; restart the session after changing the server (`/clear` keeps it running); the tools show only the current PLC program, so an older incident can be read against newer logic. The agent also noticed two test artefacts: the step when the plant models take over, and faults all clearing at once. The next scoring set should avoid both.
+
+Limits: six incidents, each analysed once per run. The faults were chosen by someone who knew the design. The skill always stopped before its last step, the comparison with the rules, to ask permission, so that comparison was done by hand. This is evidence that the approach works, not proof.
 
 ## Phases
 
