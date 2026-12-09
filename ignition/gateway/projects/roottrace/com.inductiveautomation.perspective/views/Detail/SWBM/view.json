@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 324
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1788"
+     "name": "c1791"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1771"
+       "name": "c1786"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1770"
+         "name": "c1785"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1765"
+         "name": "c1768"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1764"
+           "name": "c1767"
           },
           "props": {
            "text": "Supplied by",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1114"
+           "name": "c1116"
           },
           "props": {
            "text": "",
@@ -138,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1767"
+         "name": "c1770"
         },
         "props": {
          "direction": "row",
@@ -154,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1766"
+           "name": "c1769"
           },
           "props": {
            "text": "Changeover",
@@ -171,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c924"
+           "name": "c926"
           },
           "props": {
            "text": "",
@@ -246,7 +247,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1769"
+         "name": "c1772"
         },
         "props": {
          "direction": "row",
@@ -262,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1768"
+           "name": "c1771"
           },
           "props": {
            "text": "Blocked by",
@@ -279,7 +280,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c927"
+           "name": "c929"
           },
           "props": {
            "text": "",
@@ -344,7 +345,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1776"
+       "name": "c1788"
       },
       "props": {
        "direction": "column",
@@ -353,13 +354,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1775"
+         "name": "c1787"
         },
         "props": {
          "text": "Signals",
@@ -374,7 +376,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1774"
+         "name": "c1775"
         },
         "props": {
          "direction": "row",
@@ -390,7 +392,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1773"
+           "name": "c1774"
           },
           "props": {
            "text": "Cooling plant switchboard voltage present",
@@ -407,7 +409,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1772"
+           "name": "c1773"
           },
           "props": {
            "text": "",
@@ -437,7 +439,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1787"
+       "name": "c1790"
       },
       "props": {
        "direction": "column",
@@ -446,13 +448,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1786"
+         "name": "c1789"
         },
         "props": {
          "text": "Alarms",
@@ -467,7 +470,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1779"
+         "name": "c1778"
         },
         "props": {
          "direction": "row",
@@ -483,7 +486,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1778"
+           "name": "c1777"
           },
           "props": {
            "text": "Cooling plant switchboard has no voltage",
@@ -500,7 +503,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1777"
+           "name": "c1776"
           },
           "props": {
            "text": "",
@@ -536,7 +539,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1782"
+         "name": "c1781"
         },
         "props": {
          "direction": "row",
@@ -552,7 +555,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1781"
+           "name": "c1780"
           },
           "props": {
            "text": "Cooling plant changeover failed",
@@ -569,7 +572,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1780"
+           "name": "c1779"
           },
           "props": {
            "text": "",
@@ -605,7 +608,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1785"
+         "name": "c1784"
         },
         "props": {
          "direction": "row",
@@ -621,7 +624,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1784"
+           "name": "c1783"
           },
           "props": {
            "text": "Cooling plant utility and generator breakers closed together",
@@ -638,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1783"
+           "name": "c1782"
           },
           "props": {
            "text": "",
@@ -678,7 +681,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1794"
+     "name": "c1797"
     },
     "props": {
      "direction": "column",
@@ -695,7 +698,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1793"
+       "name": "c1796"
       },
       "props": {
        "direction": "column",
@@ -705,13 +708,14 @@
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1791"
+         "name": "c1794"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -726,7 +730,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1790"
+         "name": "c1793"
         },
         "props": {
          "direction": "row",
@@ -744,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1789"
+           "name": "c1792"
           },
           "props": {
            "text": "Cooling plant switchboard voltage present",
@@ -761,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1792"
+         "name": "c1795"
         },
         "props": {
          "series": [

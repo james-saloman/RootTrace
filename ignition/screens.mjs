@@ -1,5 +1,6 @@
 // Operator screens (Perspective views). Read only: no screen writes to the controller.
 // Every state is shown as a word as well as a colour.
+import {readFileSync} from 'node:fs';
 import {ALARMS} from '../plc/src/demo.mjs';
 import {TREE} from './tags.mjs';
 
@@ -47,7 +48,8 @@ const of=(comp,title,as,items,name,link=true)=>{
  return line(nameLink(name,comp,NAME),items)};
 const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
  {classes:'card'},{position:{basis,grow:1,shrink:0}});
-const page=children=>flex('column',children,{classes:'page'});
+// a main page (not a popup): class screen scales it to the window size, styles/styles.css
+const page=children=>flex('column',children,{classes:'page screen'});
 const cards=items=>flex('row',items,{alignItems:'stretch'},{wrap:true,position:{shrink:0}});
 
 /* ---------- equipment rows ---------- */
@@ -125,21 +127,27 @@ const when=(paths,expression,gen)=>({paths,when:expression,gen});
 const dot=(x,y,classes='dot-supply')=>label('',{classes},at(x-4,y-4,8,8));
 const arrow=(x,y,glyph,classes='arrow-return')=>text(x-8,y-9,glyph,classes,16,18);
 const popup=(x,y,w,comp,title)=>nameLink(title,comp,at(x,y,w,20),'link link-centre');
-const tag=(x,y,w,paths,cases,fallback)=>{const b=badge(paths,cases,fallback);b.position=at(x,y,w,18);return b};
+// at least 84 px wide, so "NO DATA" fits on one line; a narrower one widens about its centre
+const TAG_W=84;
+const tag=(x,y,w,paths,cases,fallback)=>{const b=badge(paths,cases,fallback);b.position=at(x-Math.max(0,TAG_W-w)/2,y,Math.max(w,TAG_W),18);return b};
 // equipment box: its name above (opens the popup)
 const eq=(cx,y,w,h,comp,title)=>[label('',{classes:'eq'},at(cx-w/2,y,w,h)),popup(cx-90,y-22,180,comp,title)];
 // round symbol: green ring when running, red on a fault; icon or letter inside
 const ring=(cx,cy,paths,bad,run,icon,letter)=>[label(letter??'',{classes:'ring'},at(cx-22,cy-22,44,44),{'props.style.classes':choose(paths,[[bad,'ring-bad'],[run,'ring-run']],'ring','ring-comm')}),
  ...(icon?[node('ia.display.icon',{path:icon,color:'var(--live)',style:{}},{position:at(cx-15,cy-15,30,30),propConfig:{'props.color':choose(paths,[[bad,'var(--sev-critical)'],[run,'var(--ok)']],'var(--live)','var(--state-comm)')}})]:[])];
-// drawn in pixels, stored as fractions, so a shorter window squeezes the drawing instead of scrolling. It never grows past its drawn size
-const diagram=(width,height,children)=>node('ia.container.coord',{mode:'percent',style:{classes:'fill'}},{position:{basis:`${height}px`,grow:0,shrink:1},
- children:children.map(c=>{const p=c.position;return{...c,position:{x:p.x/width,y:p.y/height,width:p.width/width,height:p.height/height}}})});
+// drawn in pixels, stored as fractions. It is as tall as its shape allows at the page width (class diagram), shrinks when
+// the window is short, and keeps its shape (aspectRatio) so it scales evenly instead of stretching.
+// The page scale (class screen) keeps text and boxes in step
+const diagram=(width,height,children)=>{
+ if(width/height!==1904/580)throw new Error('styles/styles.css .psc-diagram assumes drawings of 1904 x 580');
+ return node('ia.container.coord',{mode:'percent',aspectRatio:`${width}:${height}`,style:{classes:'fill diagram'}},{position:{basis:'auto',grow:0,shrink:1},
+  children:children.map(c=>{const p=c.position;return{...c,position:{x:p.x/width,y:p.y/height,width:p.width/width,height:p.height/height}}})})};
 
 // breaker square centred on x,y, with its state beside it
 const bkr=(x,y,comp,left)=>{const p=m=>`PLC/${comp}/BKR_${comp}/${m}`,has=m=>ref(p(m)),paths=['Tripped','FailClose','FailOpen','Discrepancy','IsClosed','IsOpen'].map(p);
  const bad=`${has('Tripped')} || ${has('FailClose')} || ${has('FailOpen')} || ${has('Discrepancy')}`;
  return[label('',{classes:'bkr-open'},at(x-9,y-9,18,18),{'props.style.classes':choose(paths,[[bad,'bkr-bad'],[has('IsClosed'),'bkr-closed']],'bkr-open','bkr-comm')}),
-  tag(left?x-84:x+16,y-9,68,paths,[[has('Tripped'),'Tripped','bad'],[bad,'Failed','bad'],[has('IsClosed'),'Closed','ok'],[has('IsOpen'),'Open','off']],['Moving','warn'])]};
+  tag(left?x-16-TAG_W:x+16,y-9,TAG_W,paths,[[has('Tripped'),'Tripped','bad'],[bad,'Failed','bad'],[has('IsClosed'),'Closed','ok'],[has('IsOpen'),'Open','off']],['Moving','warn'])]};
 const closed=c=>ref(`PLC/${c}/BKR_${c}/IsClosed`);
 
 const X={I:380,M:950,B:1520};   // one column per power block
@@ -154,7 +162,8 @@ const power=()=>{
    ...wire([[x,12],[x,86]],when([p],ref(p))),arrow(x,16,'▼','arrow-supply'),dot(x,86)]),
   ...wire([[560,86],[1300,86]],when(g,grid),'wire',4),text(466,76,'UPS input','text-supply',90),
   ...wire([[950,86],[950,112]],when(g,grid)),dot(950,86),
-  ...eq(950,112,130,56,'BATT','Main battery'),
+  // its name left of the box, so the line from the UPS input does not cross it
+  ...eq(950,112,130,56,'BATT','Main battery').slice(0,1),nameLink('Main battery','BATT',at(755,130,120,20),'link link-right'),
   node('ia.display.icon',{path:'material/battery_charging_full',color:'var(--live)',style:{}},{position:at(895,124,32,32)}),
   live(928,118,70,22,shown('PLC/BATT/BATT_SocPct','0','%'),'text-centre'),
   tag(924,142,84,[bat],[[ref(bat),'On battery','warn']],['On mains','ok']),
@@ -224,7 +233,7 @@ const water=()=>{
 // the equipment rows below also fill DETAILS, so pages call this before drawing popups
 const group=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card card-dense'},{position:{basis:'0px',grow:1,shrink:1}});
 // bottom panel: read only status, one box per subject
-const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{classes:'panel',alignItems:'stretch'},{position:{basis:'264px',shrink:0}});
+const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{classes:'panel',alignItems:'stretch'},{position:{basis:'auto',grow:1,shrink:0}});
 const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups('Cooling UPS','UPSM'),ups('Services UPS','UPSS'),
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),
@@ -289,6 +298,9 @@ const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
  const text=t.dataType==='Boolean'?`if(${ref(path)}, "YES", "NO")`:`numberFormat(${ref(path)}, "0.#")`;
  return row(t.documentation,label('',{classes:'value'},{shrink:0,basis:'80px'},{'props.text':expr(`if(isGood(${ref(path)}), ${text}, "-")`)}))};
 const alarmRow=a=>{const p=`PLC/${a.comp}/${a.tag}/Active`;return row(a.desc,badge([p],[[ref(p),'ACTIVE','bad']],['Normal','ok']))};
+// popup sizes in px, measured in a browser: a card is its title plus a row each; cards and page edges are 8 apart
+const POP={card:32,row:28,gap:8,pad:8};
+// returns [view, height]: the popup is as tall as its content, so it leaves no empty space at the bottom
 const detail=(comp,{status})=>{
  const tags=(TREE.PLC[comp]._tags??[]).filter(t=>!t.name.endsWith('_Raw'));
  // trend the analog values; equipment without any trends its on/off signals
@@ -296,13 +308,15 @@ const detail=(comp,{status})=>{
  const alarms=ALARMS.filter(a=>a.comp===comp);
  // two columns, so the popup fits a 1920x1080 browser window without scrolling
  const column=(children,basis,grow)=>flex('column',children,{},{position:{basis,grow,shrink:0}});
- const stack=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card'},{position:{shrink:0}});
- return flex('row',[
-  column([stack('Status',[...status].map(([as,items])=>row(as,...items))),
-   stack('Signals',tags.map(t=>signal(comp,t))),
-   stack('Alarms',alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')])],'600px',0),
-  column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
-  {classes:'page'})};
+ const stack=(title,rows,grow=0)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card'},{position:{shrink:0,grow}});
+ const cards=[[...status].map(([as,items])=>row(as,...items)),tags.map(t=>signal(comp,t)),alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')]];
+ const left=cards.reduce((h,rows)=>h+POP.card+POP.row*rows.length,0)+POP.gap*(cards.length-1),chartH=280+26*pens.length;
+ // the chart and the last card fill their columns, so both end at the bottom of the popup
+ const view=flex('row',[
+  column([stack('Status',cards[0]),stack('Signals',cards[1]),stack('Alarms',cards[2],1)],'600px',0),
+  column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${chartH}px`,grow:1,shrink:0})],'440px',1)],
+  {classes:'page'});
+ return[view,Math.max(left,chartH)+2*POP.pad]};
 
 /* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. Its only write is the engineer's verdict, to the database ---------- */
 const reportPage=()=>{
@@ -377,15 +391,18 @@ const reportPage=()=>{
   {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})])};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
-const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
- ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0,basis:'120px'},
+// the logo is embedded in the view, so the gateway needs no image upload
+const LOGO='data:image/png;base64,'+readFileSync(new URL('styles/logo.png',import.meta.url)).toString('base64');
+const nav=()=>flex('row',[node('ia.display.image',{source:LOGO,alt:'RootTrace logo',fit:{mode:'contain'},style:{classes:'nav-logo'}},{position:{shrink:0,basis:'88px'}}),
+ label('RootTrace',{classes:'nav-title'},{shrink:0}),
+ ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0,basis:'96px'},
   propConfig:{'props.style.classes':expr(`if({page.props.path} = "${url}", "nav-item nav-item-active", "nav-item")`)},
   events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
  {classes:'nav',alignItems:'stretch'});
 
 // pages are built first: building them fills DETAILS
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
- return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,820]])]};
+ return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,...[...DETAILS].map(([comp,d])=>{const [view,height]=detail(comp,d);return[`Detail/${comp}`,view,[1100,height]]})]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}],
   bottom:[{anchor:'fixed',content:'push',handle:'hide',id:'status',modal:false,resizable:false,show:'visible',size:36,viewPath:'Status',viewParams:{}}]}};

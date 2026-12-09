@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 380
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1999"
+     "name": "c2002"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1973"
+       "name": "c1997"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1972"
+         "name": "c1996"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1969"
+         "name": "c1972"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1968"
+           "name": "c1971"
           },
           "props": {
            "text": "Load",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c906"
+           "name": "c908"
           },
           "props": {
            "text": "",
@@ -130,7 +131,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1971"
+         "name": "c1974"
         },
         "props": {
          "direction": "row",
@@ -146,7 +147,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1970"
+           "name": "c1973"
           },
           "props": {
            "text": "Winding temperature",
@@ -163,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c909"
+           "name": "c911"
           },
           "props": {
            "text": "",
@@ -193,7 +194,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1984"
+       "name": "c1999"
       },
       "props": {
        "direction": "column",
@@ -202,13 +203,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1983"
+         "name": "c1998"
         },
         "props": {
          "text": "Signals",
@@ -223,7 +225,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1976"
+         "name": "c1977"
         },
         "props": {
          "direction": "row",
@@ -239,7 +241,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1975"
+           "name": "c1976"
           },
           "props": {
            "text": "Cooling plant transformer load, percent",
@@ -256,7 +258,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1974"
+           "name": "c1975"
           },
           "props": {
            "text": "",
@@ -284,7 +286,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1979"
+         "name": "c1980"
         },
         "props": {
          "direction": "row",
@@ -300,7 +302,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1978"
+           "name": "c1979"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature, degrees C",
@@ -317,7 +319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1977"
+           "name": "c1978"
           },
           "props": {
            "text": "",
@@ -345,7 +347,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1982"
+         "name": "c1983"
         },
         "props": {
          "direction": "row",
@@ -361,7 +363,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1981"
+           "name": "c1982"
           },
           "props": {
            "text": "Cooling plant utility supply available",
@@ -378,7 +380,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1980"
+           "name": "c1981"
           },
           "props": {
            "text": "",
@@ -408,7 +410,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1998"
+       "name": "c2001"
       },
       "props": {
        "direction": "column",
@@ -417,13 +419,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1997"
+         "name": "c2000"
         },
         "props": {
          "text": "Alarms",
@@ -438,7 +441,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1987"
+         "name": "c1986"
         },
         "props": {
          "direction": "row",
@@ -454,7 +457,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1986"
+           "name": "c1985"
           },
           "props": {
            "text": "Cooling plant transformer overload",
@@ -471,7 +474,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1985"
+           "name": "c1984"
           },
           "props": {
            "text": "",
@@ -507,7 +510,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1990"
+         "name": "c1989"
         },
         "props": {
          "direction": "row",
@@ -523,7 +526,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1989"
+           "name": "c1988"
           },
           "props": {
            "text": "Cooling plant transformer load, percent: sensor failed",
@@ -540,7 +543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1988"
+           "name": "c1987"
           },
           "props": {
            "text": "",
@@ -576,7 +579,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1993"
+         "name": "c1992"
         },
         "props": {
          "direction": "row",
@@ -592,7 +595,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1992"
+           "name": "c1991"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature, degrees C: sensor failed",
@@ -609,7 +612,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1991"
+           "name": "c1990"
           },
           "props": {
            "text": "",
@@ -645,7 +648,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1996"
+         "name": "c1995"
         },
         "props": {
          "direction": "row",
@@ -661,7 +664,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1995"
+           "name": "c1994"
           },
           "props": {
            "text": "Cooling plant transformer winding hot",
@@ -678,7 +681,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1994"
+           "name": "c1993"
           },
           "props": {
            "text": "",
@@ -718,7 +721,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2006"
+     "name": "c2009"
     },
     "props": {
      "direction": "column",
@@ -735,7 +738,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2005"
+       "name": "c2008"
       },
       "props": {
        "direction": "column",
@@ -745,13 +748,14 @@
       },
       "position": {
        "basis": "332px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2003"
+         "name": "c2006"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -766,7 +770,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2002"
+         "name": "c2005"
         },
         "props": {
          "direction": "row",
@@ -784,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2000"
+           "name": "c2003"
           },
           "props": {
            "text": "Cooling plant transformer load  percent",
@@ -799,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2001"
+           "name": "c2004"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature  degrees C",
@@ -816,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2004"
+         "name": "c2007"
         },
         "props": {
          "series": [

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1521"
+     "name": "c1524"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1503"
+       "name": "c1519"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1502"
+         "name": "c1518"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1501"
+         "name": "c1504"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1500"
+           "name": "c1503"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1121"
+           "name": "c1123"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1517"
+       "name": "c1521"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1516"
+         "name": "c1520"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1506"
+         "name": "c1507"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1505"
+           "name": "c1506"
           },
           "props": {
            "text": "Chiller feeder closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1504"
+           "name": "c1505"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1509"
+         "name": "c1510"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1508"
+           "name": "c1509"
           },
           "props": {
            "text": "Chiller feeder open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1507"
+           "name": "c1508"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1512"
+         "name": "c1513"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1511"
+           "name": "c1512"
           },
           "props": {
            "text": "Chiller feeder trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1510"
+           "name": "c1511"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1515"
+         "name": "c1516"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1514"
+           "name": "c1515"
           },
           "props": {
            "text": "Chiller feeder close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1513"
+           "name": "c1514"
           },
           "props": {
            "text": "",
@@ -416,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1520"
+       "name": "c1523"
       },
       "props": {
        "direction": "column",
@@ -425,13 +427,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1519"
+         "name": "c1522"
         },
         "props": {
          "text": "Alarms",
@@ -446,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1518"
+         "name": "c1517"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -465,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1530"
+     "name": "c1533"
     },
     "props": {
      "direction": "column",
@@ -482,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1529"
+       "name": "c1532"
       },
       "props": {
        "direction": "column",
@@ -492,13 +495,14 @@
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1527"
+         "name": "c1530"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -513,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1526"
+         "name": "c1529"
         },
         "props": {
          "direction": "row",
@@ -531,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1522"
+           "name": "c1525"
           },
           "props": {
            "text": "Chiller feeder closed contact",
@@ -546,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1523"
+           "name": "c1526"
           },
           "props": {
            "text": "Chiller feeder open contact",
@@ -561,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1524"
+           "name": "c1527"
           },
           "props": {
            "text": "Chiller feeder trip contact",
@@ -576,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1525"
+           "name": "c1528"
           },
           "props": {
            "text": "Chiller feeder close output",
@@ -593,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1528"
+         "name": "c1531"
         },
         "props": {
          "series": [

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1621"
+     "name": "c1624"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1603"
+       "name": "c1619"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1602"
+         "name": "c1618"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1601"
+         "name": "c1604"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1600"
+           "name": "c1603"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c870"
+           "name": "c872"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1617"
+       "name": "c1621"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1616"
+         "name": "c1620"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1606"
+         "name": "c1607"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1605"
+           "name": "c1606"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1604"
+           "name": "c1605"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1609"
+         "name": "c1610"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1608"
+           "name": "c1609"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1607"
+           "name": "c1608"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1612"
+         "name": "c1613"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1611"
+           "name": "c1612"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1610"
+           "name": "c1611"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1615"
+         "name": "c1616"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1614"
+           "name": "c1615"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1613"
+           "name": "c1614"
           },
           "props": {
            "text": "",
@@ -416,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1620"
+       "name": "c1623"
       },
       "props": {
        "direction": "column",
@@ -425,13 +427,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1619"
+         "name": "c1622"
         },
         "props": {
          "text": "Alarms",
@@ -446,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1618"
+         "name": "c1617"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -465,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1630"
+     "name": "c1633"
     },
     "props": {
      "direction": "column",
@@ -482,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1629"
+       "name": "c1632"
       },
       "props": {
        "direction": "column",
@@ -492,13 +495,14 @@
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1627"
+         "name": "c1630"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -513,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1626"
+         "name": "c1629"
         },
         "props": {
          "direction": "row",
@@ -531,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1622"
+           "name": "c1625"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -546,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1623"
+           "name": "c1626"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -561,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1624"
+           "name": "c1627"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -576,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1625"
+           "name": "c1628"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -593,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1628"
+         "name": "c1631"
         },
         "props": {
          "series": [

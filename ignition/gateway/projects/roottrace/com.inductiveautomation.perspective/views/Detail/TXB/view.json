@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 380
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2039"
+     "name": "c2042"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2013"
+       "name": "c2037"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2012"
+         "name": "c2036"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2009"
+         "name": "c2012"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2008"
+           "name": "c2011"
           },
           "props": {
            "text": "Load",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c912"
+           "name": "c914"
           },
           "props": {
            "text": "",
@@ -130,7 +131,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2011"
+         "name": "c2014"
         },
         "props": {
          "direction": "row",
@@ -146,7 +147,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2010"
+           "name": "c2013"
           },
           "props": {
            "text": "Winding temperature",
@@ -163,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c915"
+           "name": "c917"
           },
           "props": {
            "text": "",
@@ -193,7 +194,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2024"
+       "name": "c2039"
       },
       "props": {
        "direction": "column",
@@ -202,13 +203,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2023"
+         "name": "c2038"
         },
         "props": {
          "text": "Signals",
@@ -223,7 +225,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2016"
+         "name": "c2017"
         },
         "props": {
          "direction": "row",
@@ -239,7 +241,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2015"
+           "name": "c2016"
           },
           "props": {
            "text": "Building services transformer load, percent",
@@ -256,7 +258,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2014"
+           "name": "c2015"
           },
           "props": {
            "text": "",
@@ -284,7 +286,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2019"
+         "name": "c2020"
         },
         "props": {
          "direction": "row",
@@ -300,7 +302,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2018"
+           "name": "c2019"
           },
           "props": {
            "text": "Building services transformer winding temperature, degrees C",
@@ -317,7 +319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2017"
+           "name": "c2018"
           },
           "props": {
            "text": "",
@@ -345,7 +347,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2022"
+         "name": "c2023"
         },
         "props": {
          "direction": "row",
@@ -361,7 +363,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2021"
+           "name": "c2022"
           },
           "props": {
            "text": "Building services utility supply available",
@@ -378,7 +380,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2020"
+           "name": "c2021"
           },
           "props": {
            "text": "",
@@ -408,7 +410,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2038"
+       "name": "c2041"
       },
       "props": {
        "direction": "column",
@@ -417,13 +419,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2037"
+         "name": "c2040"
         },
         "props": {
          "text": "Alarms",
@@ -438,7 +441,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2027"
+         "name": "c2026"
         },
         "props": {
          "direction": "row",
@@ -454,7 +457,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2026"
+           "name": "c2025"
           },
           "props": {
            "text": "Building services transformer overload",
@@ -471,7 +474,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2025"
+           "name": "c2024"
           },
           "props": {
            "text": "",
@@ -507,7 +510,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2030"
+         "name": "c2029"
         },
         "props": {
          "direction": "row",
@@ -523,7 +526,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2029"
+           "name": "c2028"
           },
           "props": {
            "text": "Building services transformer load, percent: sensor failed",
@@ -540,7 +543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2028"
+           "name": "c2027"
           },
           "props": {
            "text": "",
@@ -576,7 +579,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2033"
+         "name": "c2032"
         },
         "props": {
          "direction": "row",
@@ -592,7 +595,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2032"
+           "name": "c2031"
           },
           "props": {
            "text": "Building services transformer winding temperature, degrees C: sensor failed",
@@ -609,7 +612,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2031"
+           "name": "c2030"
           },
           "props": {
            "text": "",
@@ -645,7 +648,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2036"
+         "name": "c2035"
         },
         "props": {
          "direction": "row",
@@ -661,7 +664,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2035"
+           "name": "c2034"
           },
           "props": {
            "text": "Building services transformer winding hot",
@@ -678,7 +681,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2034"
+           "name": "c2033"
           },
           "props": {
            "text": "",
@@ -718,7 +721,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2046"
+     "name": "c2049"
     },
     "props": {
      "direction": "column",
@@ -735,7 +738,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2045"
+       "name": "c2048"
       },
       "props": {
        "direction": "column",
@@ -745,13 +748,14 @@
       },
       "position": {
        "basis": "332px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2043"
+         "name": "c2046"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -766,7 +770,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2042"
+         "name": "c2045"
         },
         "props": {
          "direction": "row",
@@ -784,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2040"
+           "name": "c2043"
           },
           "props": {
            "text": "Building services transformer load  percent",
@@ -799,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2041"
+           "name": "c2044"
           },
           "props": {
            "text": "Building services transformer winding temperature  degrees C",
@@ -816,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2044"
+         "name": "c2047"
         },
         "props": {
          "series": [

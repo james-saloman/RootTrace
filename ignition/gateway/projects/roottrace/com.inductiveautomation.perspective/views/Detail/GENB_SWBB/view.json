@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1885"
+     "name": "c1888"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1867"
+       "name": "c1883"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1866"
+         "name": "c1882"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1865"
+         "name": "c1868"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1864"
+           "name": "c1867"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c894"
+           "name": "c896"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1881"
+       "name": "c1885"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1880"
+         "name": "c1884"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1870"
+         "name": "c1871"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1869"
+           "name": "c1870"
           },
           "props": {
            "text": "Building services generator breaker closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1868"
+           "name": "c1869"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1873"
+         "name": "c1874"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1872"
+           "name": "c1873"
           },
           "props": {
            "text": "Building services generator breaker open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1871"
+           "name": "c1872"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1876"
+         "name": "c1877"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1875"
+           "name": "c1876"
           },
           "props": {
            "text": "Building services generator breaker trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1874"
+           "name": "c1875"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1879"
+         "name": "c1880"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1878"
+           "name": "c1879"
           },
           "props": {
            "text": "Building services generator breaker close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1877"
+           "name": "c1878"
           },
           "props": {
            "text": "",
@@ -416,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1884"
+       "name": "c1887"
       },
       "props": {
        "direction": "column",
@@ -425,13 +427,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1883"
+         "name": "c1886"
         },
         "props": {
          "text": "Alarms",
@@ -446,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1882"
+         "name": "c1881"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -465,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1894"
+     "name": "c1897"
     },
     "props": {
      "direction": "column",
@@ -482,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1893"
+       "name": "c1896"
       },
       "props": {
        "direction": "column",
@@ -492,13 +495,14 @@
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1891"
+         "name": "c1894"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -513,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1890"
+         "name": "c1893"
         },
         "props": {
          "direction": "row",
@@ -531,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1886"
+           "name": "c1889"
           },
           "props": {
            "text": "Building services generator breaker closed contact",
@@ -546,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1887"
+           "name": "c1890"
           },
           "props": {
            "text": "Building services generator breaker open contact",
@@ -561,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1888"
+           "name": "c1891"
           },
           "props": {
            "text": "Building services generator breaker trip contact",
@@ -576,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1889"
+           "name": "c1892"
           },
           "props": {
            "text": "Building services generator breaker close output",
@@ -593,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1892"
+         "name": "c1895"
         },
         "props": {
          "series": [

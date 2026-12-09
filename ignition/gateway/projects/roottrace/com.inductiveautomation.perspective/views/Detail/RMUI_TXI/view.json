@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 426
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1556"
+     "name": "c1559"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1535"
+       "name": "c1554"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1534"
+         "name": "c1553"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1533"
+         "name": "c1536"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1532"
+           "name": "c1535"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c864"
+           "name": "c866"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1552"
+       "name": "c1556"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1551"
+         "name": "c1555"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1538"
+         "name": "c1539"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1537"
+           "name": "c1538"
           },
           "props": {
            "text": "Data hall transformer feeder closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1536"
+           "name": "c1537"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1541"
+         "name": "c1542"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1540"
+           "name": "c1541"
           },
           "props": {
            "text": "Data hall transformer feeder open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1539"
+           "name": "c1540"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1544"
+         "name": "c1545"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1543"
+           "name": "c1544"
           },
           "props": {
            "text": "Data hall transformer feeder trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1542"
+           "name": "c1543"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1547"
+         "name": "c1548"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1546"
+           "name": "c1547"
           },
           "props": {
            "text": "Data hall transformer feeder close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1545"
+           "name": "c1546"
           },
           "props": {
            "text": "",
@@ -414,7 +416,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1550"
+         "name": "c1551"
         },
         "props": {
          "direction": "row",
@@ -430,7 +432,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1549"
+           "name": "c1550"
           },
           "props": {
            "text": "Data hall transformer protection trip output",
@@ -447,7 +449,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1548"
+           "name": "c1549"
           },
           "props": {
            "text": "",
@@ -477,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1555"
+       "name": "c1558"
       },
       "props": {
        "direction": "column",
@@ -486,13 +488,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1554"
+         "name": "c1557"
         },
         "props": {
          "text": "Alarms",
@@ -507,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1553"
+         "name": "c1552"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -526,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1566"
+     "name": "c1569"
     },
     "props": {
      "direction": "column",
@@ -543,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1565"
+       "name": "c1568"
       },
       "props": {
        "direction": "column",
@@ -553,13 +556,14 @@
       },
       "position": {
        "basis": "410px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1563"
+         "name": "c1566"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -574,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1562"
+         "name": "c1565"
         },
         "props": {
          "direction": "row",
@@ -592,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1557"
+           "name": "c1560"
           },
           "props": {
            "text": "Data hall transformer feeder closed contact",
@@ -607,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1558"
+           "name": "c1561"
           },
           "props": {
            "text": "Data hall transformer feeder open contact",
@@ -622,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1559"
+           "name": "c1562"
           },
           "props": {
            "text": "Data hall transformer feeder trip contact",
@@ -637,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1560"
+           "name": "c1563"
           },
           "props": {
            "text": "Data hall transformer feeder close output",
@@ -652,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1561"
+           "name": "c1564"
           },
           "props": {
            "text": "Data hall transformer protection trip output",
@@ -669,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1564"
+         "name": "c1567"
         },
         "props": {
          "series": [

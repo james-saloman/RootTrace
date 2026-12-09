@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2598"
+     "name": "c2601"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2587"
+       "name": "c2596"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2586"
+         "name": "c2595"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2585"
+         "name": "c2588"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2584"
+           "name": "c2587"
           },
           "props": {
            "text": "State",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c996"
+           "name": "c998"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2592"
+       "name": "c2598"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2591"
+         "name": "c2597"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2590"
+         "name": "c2591"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2589"
+           "name": "c2590"
           },
           "props": {
            "text": "Leak sensor",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2588"
+           "name": "c2589"
           },
           "props": {
            "text": "",
@@ -233,7 +235,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2597"
+       "name": "c2600"
       },
       "props": {
        "direction": "column",
@@ -242,13 +244,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2596"
+         "name": "c2599"
         },
         "props": {
          "text": "Alarms",
@@ -263,7 +266,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2595"
+         "name": "c2594"
         },
         "props": {
          "direction": "row",
@@ -279,7 +282,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2594"
+           "name": "c2593"
           },
           "props": {
            "text": "Leak detected in the data hall",
@@ -296,7 +299,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2593"
+           "name": "c2592"
           },
           "props": {
            "text": "",
@@ -336,7 +339,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2604"
+     "name": "c2607"
     },
     "props": {
      "direction": "column",
@@ -353,7 +356,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2603"
+       "name": "c2606"
       },
       "props": {
        "direction": "column",
@@ -363,13 +366,14 @@
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2601"
+         "name": "c2604"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -384,7 +388,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2600"
+         "name": "c2603"
         },
         "props": {
          "direction": "row",
@@ -402,7 +406,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2599"
+           "name": "c2602"
           },
           "props": {
            "text": "Leak sensor",
@@ -419,7 +423,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2602"
+         "name": "c2605"
         },
         "props": {
          "series": [

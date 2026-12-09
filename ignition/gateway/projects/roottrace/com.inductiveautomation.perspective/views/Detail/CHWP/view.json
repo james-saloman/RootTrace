@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 374
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2239"
+     "name": "c2242"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2213"
+       "name": "c2237"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2212"
+         "name": "c2236"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2211"
+         "name": "c2214"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2210"
+           "name": "c2213"
           },
           "props": {
            "text": "State",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1090"
+           "name": "c1092"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2224"
+       "name": "c2239"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2223"
+         "name": "c2238"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2216"
+         "name": "c2217"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2215"
+           "name": "c2216"
           },
           "props": {
            "text": "Primary pumps running feedback",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2214"
+           "name": "c2215"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2219"
+         "name": "c2220"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2218"
+           "name": "c2219"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2217"
+           "name": "c2218"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2222"
+         "name": "c2223"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2221"
+           "name": "c2222"
           },
           "props": {
            "text": "Primary pumps run output",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2220"
+           "name": "c2221"
           },
           "props": {
            "text": "",
@@ -355,7 +357,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2238"
+       "name": "c2241"
       },
       "props": {
        "direction": "column",
@@ -364,13 +366,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2237"
+         "name": "c2240"
         },
         "props": {
          "text": "Alarms",
@@ -385,7 +388,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2227"
+         "name": "c2226"
         },
         "props": {
          "direction": "row",
@@ -401,7 +404,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2226"
+           "name": "c2225"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -418,7 +421,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2225"
+           "name": "c2224"
           },
           "props": {
            "text": "",
@@ -454,7 +457,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2230"
+         "name": "c2229"
         },
         "props": {
          "direction": "row",
@@ -470,7 +473,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2229"
+           "name": "c2228"
           },
           "props": {
            "text": "Primary pumps failed to start",
@@ -487,7 +490,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2228"
+           "name": "c2227"
           },
           "props": {
            "text": "",
@@ -523,7 +526,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2233"
+         "name": "c2232"
         },
         "props": {
          "direction": "row",
@@ -539,7 +542,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2232"
+           "name": "c2231"
           },
           "props": {
            "text": "Primary pumps stopped unexpectedly",
@@ -556,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2231"
+           "name": "c2230"
           },
           "props": {
            "text": "",
@@ -592,7 +595,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2236"
+         "name": "c2235"
         },
         "props": {
          "direction": "row",
@@ -608,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2235"
+           "name": "c2234"
           },
           "props": {
            "text": "Primary pumps not running",
@@ -625,7 +628,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2234"
+           "name": "c2233"
           },
           "props": {
            "text": "",
@@ -665,7 +668,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2247"
+     "name": "c2250"
     },
     "props": {
      "direction": "column",
@@ -682,7 +685,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2246"
+       "name": "c2249"
       },
       "props": {
        "direction": "column",
@@ -692,13 +695,14 @@
       },
       "position": {
        "basis": "358px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2244"
+         "name": "c2247"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -713,7 +717,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2243"
+         "name": "c2246"
         },
         "props": {
          "direction": "row",
@@ -731,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2240"
+           "name": "c2243"
           },
           "props": {
            "text": "Primary pumps running feedback",
@@ -746,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2241"
+           "name": "c2244"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -761,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2242"
+           "name": "c2245"
           },
           "props": {
            "text": "Primary pumps run output",
@@ -778,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2245"
+         "name": "c2248"
         },
         "props": {
          "series": [

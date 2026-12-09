@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1721"
+     "name": "c1724"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1703"
+       "name": "c1719"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1702"
+         "name": "c1718"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1701"
+         "name": "c1704"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1700"
+           "name": "c1703"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c879"
+           "name": "c881"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1717"
+       "name": "c1721"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1716"
+         "name": "c1720"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1706"
+         "name": "c1707"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1705"
+           "name": "c1706"
           },
           "props": {
            "text": "Cooling plant incomer closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1704"
+           "name": "c1705"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1709"
+         "name": "c1710"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1708"
+           "name": "c1709"
           },
           "props": {
            "text": "Cooling plant incomer open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1707"
+           "name": "c1708"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1712"
+         "name": "c1713"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1711"
+           "name": "c1712"
           },
           "props": {
            "text": "Cooling plant incomer trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1710"
+           "name": "c1711"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1715"
+         "name": "c1716"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1714"
+           "name": "c1715"
           },
           "props": {
            "text": "Cooling plant incomer close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1713"
+           "name": "c1714"
           },
           "props": {
            "text": "",
@@ -416,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1720"
+       "name": "c1723"
       },
       "props": {
        "direction": "column",
@@ -425,13 +427,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1719"
+         "name": "c1722"
         },
         "props": {
          "text": "Alarms",
@@ -446,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1718"
+         "name": "c1717"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -465,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1730"
+     "name": "c1733"
     },
     "props": {
      "direction": "column",
@@ -482,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1729"
+       "name": "c1732"
       },
       "props": {
        "direction": "column",
@@ -492,13 +495,14 @@
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1727"
+         "name": "c1730"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -513,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1726"
+         "name": "c1729"
         },
         "props": {
          "direction": "row",
@@ -531,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1722"
+           "name": "c1725"
           },
           "props": {
            "text": "Cooling plant incomer closed contact",
@@ -546,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1723"
+           "name": "c1726"
           },
           "props": {
            "text": "Cooling plant incomer open contact",
@@ -561,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1724"
+           "name": "c1727"
           },
           "props": {
            "text": "Cooling plant incomer trip contact",
@@ -576,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1725"
+           "name": "c1728"
           },
           "props": {
            "text": "Cooling plant incomer close output",
@@ -593,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1728"
+         "name": "c1731"
         },
         "props": {
          "series": [

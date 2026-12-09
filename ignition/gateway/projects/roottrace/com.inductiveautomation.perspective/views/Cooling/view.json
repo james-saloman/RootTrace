@@ -15,23 +15,24 @@
   "props": {
    "direction": "column",
    "style": {
-    "classes": "stack page"
+    "classes": "stack page screen"
    }
   },
   "children": [
    {
     "type": "ia.container.coord",
     "meta": {
-     "name": "c1089"
+     "name": "c1091"
     },
     "props": {
      "mode": "percent",
+     "aspectRatio": "1904:580",
      "style": {
-      "classes": "fill"
+      "classes": "fill diagram"
      }
     },
     "position": {
-     "basis": "580px",
+     "basis": "auto",
      "grow": 0,
      "shrink": 1
     },
@@ -39,7 +40,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1002"
+       "name": "c1004"
       },
       "props": {
        "text": "",
@@ -57,7 +58,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1003"
+       "name": "c1005"
       },
       "props": {
        "text": "",
@@ -75,7 +76,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1004"
+       "name": "c1006"
       },
       "props": {
        "text": "",
@@ -93,7 +94,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1005"
+       "name": "c1007"
       },
       "props": {
        "text": "",
@@ -111,7 +112,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1006"
+       "name": "c1008"
       },
       "props": {
        "text": "◀",
@@ -129,7 +130,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1007"
+       "name": "c1009"
       },
       "props": {
        "text": "▶",
@@ -147,7 +148,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1008"
+       "name": "c1010"
       },
       "props": {
        "text": "return",
@@ -165,7 +166,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1009"
+       "name": "c1011"
       },
       "props": {
        "text": "",
@@ -193,7 +194,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1010"
+       "name": "c1012"
       },
       "props": {
        "text": "",
@@ -211,7 +212,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1011"
+       "name": "c1013"
       },
       "props": {
        "text": "Primary pumps",
@@ -250,7 +251,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1012"
+       "name": "c1014"
       },
       "props": {
        "text": "",
@@ -278,7 +279,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1013"
+       "name": "c1015"
       },
       "props": {
        "path": "material/toys",
@@ -305,7 +306,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1014"
+       "name": "c1016"
       },
       "props": {
        "text": "",
@@ -314,9 +315,9 @@
        }
       },
       "position": {
-       "x": 0.09453781512605042,
+       "x": 0.0934873949579832,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -341,7 +342,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1015"
+       "name": "c1017"
       },
       "props": {
        "text": "▶",
@@ -359,7 +360,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1016"
+       "name": "c1018"
       },
       "props": {
        "text": "",
@@ -387,7 +388,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1017"
+       "name": "c1019"
       },
       "props": {
        "text": "",
@@ -405,7 +406,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1018"
+       "name": "c1020"
       },
       "props": {
        "text": "Chillers",
@@ -444,7 +445,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1019"
+       "name": "c1021"
       },
       "props": {
        "text": "",
@@ -472,7 +473,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1020"
+       "name": "c1022"
       },
       "props": {
        "path": "material/ac_unit",
@@ -499,7 +500,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1021"
+       "name": "c1023"
       },
       "props": {
        "text": "",
@@ -508,9 +509,9 @@
        }
       },
       "position": {
-       "x": 0.20483193277310924,
+       "x": 0.20378151260504201,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -535,7 +536,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1022"
+       "name": "c1024"
       },
       "props": {
        "text": "",
@@ -571,7 +572,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1023"
+       "name": "c1025"
       },
       "props": {
        "text": "",
@@ -599,7 +600,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1024"
+       "name": "c1026"
       },
       "props": {
        "text": "",
@@ -617,7 +618,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1025"
+       "name": "c1027"
       },
       "props": {
        "text": "Secondary pumps",
@@ -656,7 +657,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1026"
+       "name": "c1028"
       },
       "props": {
        "text": "",
@@ -684,7 +685,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1027"
+       "name": "c1029"
       },
       "props": {
        "path": "material/toys",
@@ -711,7 +712,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1028"
+       "name": "c1030"
       },
       "props": {
        "text": "",
@@ -720,9 +721,9 @@
        }
       },
       "position": {
-       "x": 0.32563025210084034,
+       "x": 0.3245798319327731,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -747,7 +748,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1029"
+       "name": "c1031"
       },
       "props": {
        "text": "▶",
@@ -765,7 +766,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1030"
+       "name": "c1032"
       },
       "props": {
        "text": "supply",
@@ -783,7 +784,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1031"
+       "name": "c1033"
       },
       "props": {
        "text": "",
@@ -801,7 +802,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1032"
+       "name": "c1034"
       },
       "props": {
        "text": "Thermal storage",
@@ -840,7 +841,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1033"
+       "name": "c1035"
       },
       "props": {
        "text": "",
@@ -868,7 +869,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1034"
+       "name": "c1036"
       },
       "props": {
        "text": "charge",
@@ -886,7 +887,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1035"
+       "name": "c1037"
       },
       "props": {
        "text": "",
@@ -914,7 +915,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1036"
+       "name": "c1038"
       },
       "props": {
        "text": "",
@@ -932,7 +933,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1037"
+       "name": "c1039"
       },
       "props": {
        "text": "",
@@ -960,7 +961,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1038"
+       "name": "c1040"
       },
       "props": {
        "text": "▶",
@@ -978,7 +979,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1039"
+       "name": "c1041"
       },
       "props": {
        "text": "",
@@ -996,7 +997,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1040"
+       "name": "c1042"
       },
       "props": {
        "text": "",
@@ -1014,7 +1015,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1041"
+       "name": "c1043"
       },
       "props": {
        "text": "Coolant distribution",
@@ -1053,7 +1054,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1042"
+       "name": "c1044"
       },
       "props": {
        "text": "",
@@ -1081,7 +1082,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1043"
+       "name": "c1045"
       },
       "props": {
        "path": "material/toys",
@@ -1108,7 +1109,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1044"
+       "name": "c1046"
       },
       "props": {
        "text": "",
@@ -1117,9 +1118,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.15172413793103448,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1144,7 +1145,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1045"
+       "name": "c1047"
       },
       "props": {
        "text": "",
@@ -1172,7 +1173,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1046"
+       "name": "c1048"
       },
       "props": {
        "text": "▶",
@@ -1190,7 +1191,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1047"
+       "name": "c1049"
       },
       "props": {
        "text": "",
@@ -1218,7 +1219,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1048"
+       "name": "c1050"
       },
       "props": {
        "text": "▶",
@@ -1236,7 +1237,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1049"
+       "name": "c1051"
       },
       "props": {
        "text": "",
@@ -1254,7 +1255,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1050"
+       "name": "c1052"
       },
       "props": {
        "text": "",
@@ -1272,7 +1273,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1051"
+       "name": "c1053"
       },
       "props": {
        "text": "Room air handler",
@@ -1311,7 +1312,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1052"
+       "name": "c1054"
       },
       "props": {
        "text": "",
@@ -1339,7 +1340,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1053"
+       "name": "c1055"
       },
       "props": {
        "path": "material/toys",
@@ -1366,7 +1367,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1054"
+       "name": "c1056"
       },
       "props": {
        "text": "",
@@ -1375,9 +1376,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.3586206896551724,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1402,7 +1403,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1055"
+       "name": "c1057"
       },
       "props": {
        "text": "",
@@ -1430,7 +1431,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1056"
+       "name": "c1058"
       },
       "props": {
        "text": "▶",
@@ -1448,7 +1449,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1057"
+       "name": "c1059"
       },
       "props": {
        "text": "",
@@ -1476,7 +1477,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1058"
+       "name": "c1060"
       },
       "props": {
        "text": "▶",
@@ -1494,7 +1495,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1059"
+       "name": "c1061"
       },
       "props": {
        "text": "",
@@ -1512,7 +1513,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1060"
+       "name": "c1062"
       },
       "props": {
        "text": "",
@@ -1530,7 +1531,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1061"
+       "name": "c1063"
       },
       "props": {
        "text": "Fan wall",
@@ -1569,7 +1570,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1062"
+       "name": "c1064"
       },
       "props": {
        "text": "",
@@ -1597,7 +1598,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1063"
+       "name": "c1065"
       },
       "props": {
        "path": "material/toys",
@@ -1624,7 +1625,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1064"
+       "name": "c1066"
       },
       "props": {
        "text": "",
@@ -1633,9 +1634,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.5655172413793104,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1660,7 +1661,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1065"
+       "name": "c1067"
       },
       "props": {
        "text": "",
@@ -1688,7 +1689,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1066"
+       "name": "c1068"
       },
       "props": {
        "text": "▶",
@@ -1706,7 +1707,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1067"
+       "name": "c1069"
       },
       "props": {
        "text": "",
@@ -1734,7 +1735,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1068"
+       "name": "c1070"
       },
       "props": {
        "text": "▶",
@@ -1752,7 +1753,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1069"
+       "name": "c1071"
       },
       "props": {
        "text": "",
@@ -1770,7 +1771,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1070"
+       "name": "c1072"
       },
       "props": {
        "text": "",
@@ -1788,7 +1789,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1071"
+       "name": "c1073"
       },
       "props": {
        "text": "Electrical room AHU",
@@ -1827,7 +1828,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1072"
+       "name": "c1074"
       },
       "props": {
        "text": "",
@@ -1855,7 +1856,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1073"
+       "name": "c1075"
       },
       "props": {
        "path": "material/toys",
@@ -1882,7 +1883,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1074"
+       "name": "c1076"
       },
       "props": {
        "text": "",
@@ -1891,9 +1892,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.7724137931034483,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1918,7 +1919,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1075"
+       "name": "c1077"
       },
       "props": {
        "text": "",
@@ -1936,7 +1937,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1076"
+       "name": "c1078"
       },
       "props": {
        "text": "Data hall",
@@ -1975,7 +1976,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1077"
+       "name": "c1079"
       },
       "props": {
        "text": "Temperature",
@@ -1993,7 +1994,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1078"
+       "name": "c1080"
       },
       "props": {
        "text": "",
@@ -2021,7 +2022,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1079"
+       "name": "c1081"
       },
       "props": {
        "text": "Sensor A",
@@ -2039,7 +2040,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1080"
+       "name": "c1082"
       },
       "props": {
        "text": "",
@@ -2067,7 +2068,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1081"
+       "name": "c1083"
       },
       "props": {
        "text": "Sensor B",
@@ -2085,7 +2086,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1082"
+       "name": "c1084"
       },
       "props": {
        "text": "",
@@ -2113,7 +2114,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1083"
+       "name": "c1085"
       },
       "props": {
        "text": "Cooling demand",
@@ -2131,7 +2132,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1084"
+       "name": "c1086"
       },
       "props": {
        "text": "",
@@ -2159,7 +2160,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1085"
+       "name": "c1087"
       },
       "props": {
        "text": "Humidity",
@@ -2177,7 +2178,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1086"
+       "name": "c1088"
       },
       "props": {
        "text": "",
@@ -2205,7 +2206,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1087"
+       "name": "c1089"
       },
       "props": {
        "text": "Leak sensor",
@@ -2244,7 +2245,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1088"
+       "name": "c1090"
       },
       "props": {
        "text": "",
@@ -2253,9 +2254,9 @@
        }
       },
       "position": {
-       "x": 0.9086134453781513,
+       "x": 0.907563025210084,
        "y": 0.5948275862068966,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2282,7 +2283,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1147"
+     "name": "c1149"
     },
     "props": {
      "direction": "row",
@@ -2292,14 +2293,15 @@
      }
     },
     "position": {
-     "basis": "264px",
+     "basis": "auto",
+     "grow": 1,
      "shrink": 0
     },
     "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1140"
+       "name": "c1142"
       },
       "props": {
        "direction": "column",
@@ -2316,7 +2318,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1139"
+         "name": "c1141"
         },
         "props": {
          "text": "Chilled water",
@@ -2331,7 +2333,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1092"
+         "name": "c1094"
         },
         "props": {
          "direction": "row",
@@ -2347,7 +2349,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1091"
+           "name": "c1093"
           },
           "props": {
            "text": "Primary pumps",
@@ -2385,7 +2387,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1090"
+           "name": "c1092"
           },
           "props": {
            "text": "",
@@ -2421,7 +2423,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1095"
+         "name": "c1097"
         },
         "props": {
          "direction": "row",
@@ -2437,7 +2439,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1094"
+           "name": "c1096"
           },
           "props": {
            "text": "Chillers",
@@ -2475,7 +2477,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1093"
+           "name": "c1095"
           },
           "props": {
            "text": "",
@@ -2511,7 +2513,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1098"
+         "name": "c1100"
         },
         "props": {
          "direction": "row",
@@ -2527,7 +2529,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1097"
+           "name": "c1099"
           },
           "props": {
            "text": "Secondary pumps",
@@ -2565,7 +2567,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1096"
+           "name": "c1098"
           },
           "props": {
            "text": "",
@@ -2601,7 +2603,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1101"
+         "name": "c1103"
         },
         "props": {
          "direction": "row",
@@ -2617,7 +2619,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1100"
+           "name": "c1102"
           },
           "props": {
            "text": "Thermal storage",
@@ -2655,7 +2657,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1099"
+           "name": "c1101"
           },
           "props": {
            "text": "",
@@ -2685,7 +2687,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1142"
+       "name": "c1144"
       },
       "props": {
        "direction": "column",
@@ -2702,7 +2704,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1141"
+         "name": "c1143"
         },
         "props": {
          "text": "Room cooling",
@@ -2717,7 +2719,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1104"
+         "name": "c1106"
         },
         "props": {
          "direction": "row",
@@ -2733,7 +2735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1103"
+           "name": "c1105"
           },
           "props": {
            "text": "Coolant distribution unit",
@@ -2771,7 +2773,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1102"
+           "name": "c1104"
           },
           "props": {
            "text": "",
@@ -2807,7 +2809,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1107"
+         "name": "c1109"
         },
         "props": {
          "direction": "row",
@@ -2823,7 +2825,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1106"
+           "name": "c1108"
           },
           "props": {
            "text": "Room air handler",
@@ -2861,7 +2863,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1105"
+           "name": "c1107"
           },
           "props": {
            "text": "",
@@ -2897,7 +2899,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1110"
+         "name": "c1112"
         },
         "props": {
          "direction": "row",
@@ -2913,7 +2915,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1109"
+           "name": "c1111"
           },
           "props": {
            "text": "Fan wall",
@@ -2951,7 +2953,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1108"
+           "name": "c1110"
           },
           "props": {
            "text": "",
@@ -2987,7 +2989,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1113"
+         "name": "c1115"
         },
         "props": {
          "direction": "row",
@@ -3003,7 +3005,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1112"
+           "name": "c1114"
           },
           "props": {
            "text": "Electrical room air handler",
@@ -3041,7 +3043,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1111"
+           "name": "c1113"
           },
           "props": {
            "text": "",
@@ -3079,7 +3081,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1144"
+       "name": "c1146"
       },
       "props": {
        "direction": "column",
@@ -3096,7 +3098,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1143"
+         "name": "c1145"
         },
         "props": {
          "text": "Supplies",
@@ -3111,7 +3113,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1116"
+         "name": "c1118"
         },
         "props": {
          "direction": "row",
@@ -3127,7 +3129,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1115"
+           "name": "c1117"
           },
           "props": {
            "text": "Cooling plant",
@@ -3165,7 +3167,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1114"
+           "name": "c1116"
           },
           "props": {
            "text": "",
@@ -3201,7 +3203,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1120"
+         "name": "c1122"
         },
         "props": {
          "direction": "row",
@@ -3217,7 +3219,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1119"
+           "name": "c1121"
           },
           "props": {
            "text": "Cooling UPS",
@@ -3255,7 +3257,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1117"
+           "name": "c1119"
           },
           "props": {
            "text": "",
@@ -3281,7 +3283,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1118"
+           "name": "c1120"
           },
           "props": {
            "text": "",
@@ -3317,7 +3319,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1123"
+         "name": "c1125"
         },
         "props": {
          "direction": "row",
@@ -3333,7 +3335,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1122"
+           "name": "c1124"
           },
           "props": {
            "text": "Chiller feeder",
@@ -3371,7 +3373,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1121"
+           "name": "c1123"
           },
           "props": {
            "text": "",
@@ -3409,7 +3411,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1146"
+       "name": "c1148"
       },
       "props": {
        "direction": "column",
@@ -3426,7 +3428,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1145"
+         "name": "c1147"
         },
         "props": {
          "text": "Data hall",
@@ -3441,7 +3443,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1126"
+         "name": "c1128"
         },
         "props": {
          "direction": "row",
@@ -3457,7 +3459,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1125"
+           "name": "c1127"
           },
           "props": {
            "text": "Temperature",
@@ -3495,7 +3497,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1124"
+           "name": "c1126"
           },
           "props": {
            "text": "",
@@ -3523,7 +3525,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1129"
+         "name": "c1131"
         },
         "props": {
          "direction": "row",
@@ -3539,7 +3541,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1128"
+           "name": "c1130"
           },
           "props": {
            "text": "Sensor A",
@@ -3577,7 +3579,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1127"
+           "name": "c1129"
           },
           "props": {
            "text": "",
@@ -3605,7 +3607,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1132"
+         "name": "c1134"
         },
         "props": {
          "direction": "row",
@@ -3621,7 +3623,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1131"
+           "name": "c1133"
           },
           "props": {
            "text": "Sensor B",
@@ -3659,7 +3661,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1130"
+           "name": "c1132"
           },
           "props": {
            "text": "",
@@ -3687,7 +3689,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1135"
+         "name": "c1137"
         },
         "props": {
          "direction": "row",
@@ -3703,7 +3705,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1134"
+           "name": "c1136"
           },
           "props": {
            "text": "Cooling demand",
@@ -3741,7 +3743,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1133"
+           "name": "c1135"
           },
           "props": {
            "text": "",
@@ -3769,7 +3771,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1138"
+         "name": "c1140"
         },
         "props": {
          "direction": "row",
@@ -3785,7 +3787,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1137"
+           "name": "c1139"
           },
           "props": {
            "text": "Humidity",
@@ -3823,7 +3825,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1136"
+           "name": "c1138"
           },
           "props": {
            "text": "",

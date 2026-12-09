@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1424"
+     "name": "c1427"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1404"
+       "name": "c1422"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1403"
+         "name": "c1421"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1402"
+         "name": "c1405"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1401"
+           "name": "c1404"
           },
           "props": {
            "text": "Battery",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c851"
+           "name": "c853"
           },
           "props": {
            "text": "",
@@ -128,7 +129,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c852"
+           "name": "c854"
           },
           "props": {
            "text": "",
@@ -166,7 +167,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1412"
+       "name": "c1424"
       },
       "props": {
        "direction": "column",
@@ -175,13 +176,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1411"
+         "name": "c1423"
         },
         "props": {
          "text": "Signals",
@@ -196,7 +198,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1407"
+         "name": "c1408"
         },
         "props": {
          "direction": "row",
@@ -212,7 +214,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1406"
+           "name": "c1407"
           },
           "props": {
            "text": "Services UPS charge, percent",
@@ -229,7 +231,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1405"
+           "name": "c1406"
           },
           "props": {
            "text": "",
@@ -257,7 +259,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1410"
+         "name": "c1411"
         },
         "props": {
          "direction": "row",
@@ -273,7 +275,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1409"
+           "name": "c1410"
           },
           "props": {
            "text": "Services UPS discharging",
@@ -290,7 +292,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1408"
+           "name": "c1409"
           },
           "props": {
            "text": "",
@@ -320,7 +322,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1423"
+       "name": "c1426"
       },
       "props": {
        "direction": "column",
@@ -329,13 +331,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1422"
+         "name": "c1425"
         },
         "props": {
          "text": "Alarms",
@@ -350,7 +353,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1415"
+         "name": "c1414"
         },
         "props": {
          "direction": "row",
@@ -366,7 +369,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1414"
+           "name": "c1413"
           },
           "props": {
            "text": "Services UPS charge, percent: sensor failed",
@@ -383,7 +386,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1413"
+           "name": "c1412"
           },
           "props": {
            "text": "",
@@ -419,7 +422,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1418"
+         "name": "c1417"
         },
         "props": {
          "direction": "row",
@@ -435,7 +438,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1417"
+           "name": "c1416"
           },
           "props": {
            "text": "Services UPS on battery",
@@ -452,7 +455,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1416"
+           "name": "c1415"
           },
           "props": {
            "text": "",
@@ -488,7 +491,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1421"
+         "name": "c1420"
         },
         "props": {
          "direction": "row",
@@ -504,7 +507,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1420"
+           "name": "c1419"
           },
           "props": {
            "text": "Services UPS charge low",
@@ -521,7 +524,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1419"
+           "name": "c1418"
           },
           "props": {
            "text": "",
@@ -561,7 +564,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1430"
+     "name": "c1433"
     },
     "props": {
      "direction": "column",
@@ -578,7 +581,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1429"
+       "name": "c1432"
       },
       "props": {
        "direction": "column",
@@ -588,13 +591,14 @@
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1427"
+         "name": "c1430"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -609,7 +613,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1426"
+         "name": "c1429"
         },
         "props": {
          "direction": "row",
@@ -627,7 +631,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1425"
+           "name": "c1428"
           },
           "props": {
            "text": "Services UPS charge  percent",
@@ -644,7 +648,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1428"
+         "name": "c1431"
         },
         "props": {
          "series": [

@@ -45,11 +45,12 @@ export const ROLES={
  'text-muted':'grey-600',
  'text-disabled':'grey-400',
  // bars and controls
- 'bar':'black',              // top and bottom bars
- 'bar-btn':'grey-800',       // tabs, buttons, the "off" pill
- 'bar-hover':'grey-600',     // a tab under the pointer
- 'bar-active':'white',       // current tab: a light tab on the black bar
- 'accent':'black',           // chosen button on a light surface
+ 'bar':'grey-50',            // top and bottom bars, and buttons: light, the card colour
+ 'off':'grey-800',           // the "off" pill: stopped or open
+ 'bar-text':'grey-600',      // a tab at rest: grey text on the light bar
+ 'bar-hover':'black',        // a tab under the pointer: black text
+ 'bar-active':'grey-700',    // current tab: a dark grey tab, white text
+ 'accent':'grey-700',        // chosen button: dark grey, as the current tab
  // diagram: process-diagram style, boxed equipment and lines
  'frame':'grey-500',         // box and value edges
  'live':'grey-800',          // breaker and ring outlines
@@ -91,7 +92,7 @@ export const PENS=PEN_ROLES.map(k=>TOKENS[k]);
 // Perspective's own neutral scale, remapped so built-in components (tables, buttons) follow our greys
 export const NEUTRAL={10:'bg-app',20:'bg-panel',30:'bg-raised',40:'border',50:'text-disabled',60:'text-disabled',70:'text-muted',80:'text-secondary',90:'text-secondary',100:'text-primary'};
 // Perspective's built-in blues (checkboxes, toggles, focus, pager, selected rows, info), as palette names
-export const BUILT_IN={'callToAction':'black','callToAction--hover':'grey-600','callToAction--active':'grey-800','callToAction--activeAltInvis':'black',
+export const BUILT_IN={'callToAction':'grey-700','callToAction--hover':'grey-600','callToAction--active':'grey-800','callToAction--activeAltInvis':'grey-700',
  'callToActionHighlight':'grey-150','callToAction--activeAlt':'grey-200','info':'grey-700','infoSecondary':'grey-250'};
 // copy of the built-in light theme, then our variables
 export const THEME_NAME='roottrace';

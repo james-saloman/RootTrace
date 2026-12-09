@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1753"
+     "name": "c1756"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1735"
+       "name": "c1751"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1734"
+         "name": "c1750"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1733"
+         "name": "c1736"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1732"
+           "name": "c1735"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c882"
+           "name": "c884"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1749"
+       "name": "c1753"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1748"
+         "name": "c1752"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1738"
+         "name": "c1739"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1737"
+           "name": "c1738"
           },
           "props": {
            "text": "Cooling plant generator breaker closed contact",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1736"
+           "name": "c1737"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1741"
+         "name": "c1742"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1740"
+           "name": "c1741"
           },
           "props": {
            "text": "Cooling plant generator breaker open contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1739"
+           "name": "c1740"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1744"
+         "name": "c1745"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1743"
+           "name": "c1744"
           },
           "props": {
            "text": "Cooling plant generator breaker trip contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1742"
+           "name": "c1743"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1747"
+         "name": "c1748"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1746"
+           "name": "c1747"
           },
           "props": {
            "text": "Cooling plant generator breaker close output",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1745"
+           "name": "c1746"
           },
           "props": {
            "text": "",
@@ -416,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1752"
+       "name": "c1755"
       },
       "props": {
        "direction": "column",
@@ -425,13 +427,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1751"
+         "name": "c1754"
         },
         "props": {
          "text": "Alarms",
@@ -446,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1750"
+         "name": "c1749"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -465,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1762"
+     "name": "c1765"
     },
     "props": {
      "direction": "column",
@@ -482,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1761"
+       "name": "c1764"
       },
       "props": {
        "direction": "column",
@@ -492,13 +495,14 @@
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1759"
+         "name": "c1762"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -513,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1758"
+         "name": "c1761"
         },
         "props": {
          "direction": "row",
@@ -531,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1754"
+           "name": "c1757"
           },
           "props": {
            "text": "Cooling plant generator breaker closed contact",
@@ -546,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1755"
+           "name": "c1758"
           },
           "props": {
            "text": "Cooling plant generator breaker open contact",
@@ -561,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1756"
+           "name": "c1759"
           },
           "props": {
            "text": "Cooling plant generator breaker trip contact",
@@ -576,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1757"
+           "name": "c1760"
           },
           "props": {
            "text": "Cooling plant generator breaker close output",
@@ -593,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1760"
+         "name": "c1763"
         },
         "props": {
          "series": [

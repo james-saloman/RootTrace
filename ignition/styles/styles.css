@@ -28,6 +28,18 @@
   overflow: auto !important;
   font-variant-numeric: tabular-nums;
 }
+/* a main page scales with the window, like a browser zoom: laid out for about 1920x1080, then enlarged on bigger
+   screens and reduced on small ones. Width and height must both allow a step. Popups and the top and bottom bars do not scale */
+@media (max-width: 1679px), (max-height: 939px) { .psc-screen { zoom: 0.9; } }
+@media (max-width: 1439px), (max-height: 819px) { .psc-screen { zoom: 0.8; } }
+@media (min-width: 2240px) and (min-height: 1260px) { .psc-screen { zoom: 1.15; } }
+@media (min-width: 2400px) and (min-height: 1350px) { .psc-screen { zoom: 1.25; } }
+@media (min-width: 2880px) and (min-height: 1620px) { .psc-screen { zoom: 1.5; } }
+@media (min-width: 3360px) and (min-height: 1890px) { .psc-screen { zoom: 1.75; } }
+@media (min-width: 3840px) and (min-height: 2160px) { .psc-screen { zoom: 2; } }
+/* a drawing on a coordinate container: as tall as its shape allows (all are drawn 1904 x 580, screens.mjs diagram()),
+   at the top of the page; the cards below take the spare height. It never scrolls, it scales */
+.psc-diagram { aspect-ratio: 1904 / 580; overflow: hidden !important; }
 /* a group in the bottom panel or a popup */
 .psc-card {
   background-color: var(--bg-panel);
@@ -43,23 +55,37 @@
 .psc-card-title { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
 
 /* ---------- top navigation and status bar ---------- */
-.psc-nav { background-color: var(--bar); padding: 8px 16px; gap: 16px; overflow: hidden !important; }
-.psc-nav-title { color: var(--white); font-size: 16px; font-weight: 700; margin-right: 40px; }
+.psc-nav { background-color: var(--bar); border-bottom: 1px solid var(--border); padding: 8px 16px; gap: 16px; overflow: hidden !important; }
+.psc-nav-logo { padding: 2px; }
+.psc-nav-title { color: var(--text-primary); font-size: 16px; font-weight: 700; margin-right: 32px; }
+/* tabs are text only: grey at rest, black under the pointer; the current one is a dark grey tab with white text */
 .psc-nav-item {
-  background-color: var(--bar-btn);
-  color: var(--white);
+  background-color: transparent;
+  color: var(--bar-text);
   font-size: 14px;
   font-weight: 600;
-  border-radius: var(--radius-md);
   border-style: none;
+  border-radius: var(--radius-md);
+  box-shadow: none;
   padding: 0;
 }
-.psc-nav-item:hover { background-color: var(--bar-hover); }
+/* no box after a click; a white ring only when moving through the tabs with the keyboard */
+.psc-nav-item.psc-nav-item:focus,
+.psc-nav-item.psc-nav-item:hover { outline: none; box-shadow: none; }
+.psc-nav-item.psc-nav-item:focus-visible { outline: 2px solid var(--bar-active); outline-offset: 2px; }
+.psc-nav-item:hover { background-color: transparent; color: var(--bar-hover); }
 .psc-nav-item-active,
-.psc-nav-item-active:hover { background-color: var(--bar-active); color: var(--bar); }
-.psc-banner { background-color: var(--bar); padding: 0 110px 0 16px; gap: 12px; }
-.psc-bar-text { color: var(--white); font-size: 13px; font-weight: 400; }
-.psc-bar-strong { color: var(--white); font-size: 14px; font-weight: 700; }
+.psc-nav-item-active:hover { background-color: var(--bar-active); color: var(--white); font-weight: 700; }
+.psc-banner { background-color: var(--bar); border-top: 1px solid var(--border); padding: 0 110px 0 16px; gap: 12px; }
+.psc-bar-text { color: var(--text-secondary); font-size: 13px; font-weight: 400; }
+.psc-bar-strong { color: var(--text-primary); font-size: 14px; font-weight: 700; }
+/* the bars keep their height (fixed docks), so on very large screens only their text grows */
+@media (min-width: 2880px) and (min-height: 1620px) {
+  .psc-nav-title { font-size: 22px; }
+  .psc-nav-item { font-size: 19px; }
+  .psc-bar-text { font-size: 16px; }
+  .psc-bar-strong { font-size: 17px; }
+}
 
 /* ---------- text ---------- */
 .psc-text-body { color: var(--text-primary); font-size: 13px; font-weight: 400; }
@@ -80,12 +106,13 @@
 }
 /* the name above an equipment box on a diagram */
 .psc-link-centre { text-align: center; }
+.psc-link-right { text-align: right; }
 .psc-link:hover { text-decoration: underline; }
 .psc-btn {
-  background-color: var(--bar-btn);
-  border: 1px solid var(--bar-btn);
+  background-color: var(--bar);
+  border: 1px solid var(--frame);
   border-radius: var(--radius-sm);
-  color: var(--white);
+  color: var(--text-primary);
   padding: 6px 12px;
 }
 /* time range buttons on the Trends screen */
@@ -130,6 +157,7 @@
 
 /* ---------- state pills: colour, shape and word together (docs/DESIGN.md 4) ---------- */
 .psc-pill {
+  white-space: nowrap;
   padding: 0 6px;
   font-size: 12px;
   font-weight: 700;
@@ -138,8 +166,8 @@
   border-radius: var(--radius-xs);
 }
 .psc-pill-normal { color: var(--white); background-color: var(--ok); }
-.psc-pill-off { color: var(--white); background-color: var(--bar-btn); }
-.psc-pill-warn { color: var(--bar); background-color: var(--sev-medium); }
+.psc-pill-off { color: var(--white); background-color: var(--off); }
+.psc-pill-warn { color: var(--text-primary); background-color: var(--sev-medium); }
 .psc-pill-fault { color: var(--white); background-color: var(--sev-critical); }
 .psc-pill-comm { color: var(--state-comm); border: 1px dashed var(--state-comm); }
 

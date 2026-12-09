@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 426
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1488"
+     "name": "c1491"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1467"
+       "name": "c1486"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1466"
+         "name": "c1485"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1465"
+         "name": "c1468"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1464"
+           "name": "c1467"
           },
           "props": {
            "text": "Position",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c858"
+           "name": "c860"
           },
           "props": {
            "text": "",
@@ -140,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1484"
+       "name": "c1488"
       },
       "props": {
        "direction": "column",
@@ -149,13 +150,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1483"
+         "name": "c1487"
         },
         "props": {
          "text": "Signals",
@@ -170,7 +172,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1470"
+         "name": "c1471"
         },
         "props": {
          "direction": "row",
@@ -186,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1469"
+           "name": "c1470"
           },
           "props": {
            "text": "Close the battery UPS bypass",
@@ -203,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1468"
+           "name": "c1469"
           },
           "props": {
            "text": "",
@@ -231,7 +233,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1473"
+         "name": "c1474"
         },
         "props": {
          "direction": "row",
@@ -247,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1472"
+           "name": "c1473"
           },
           "props": {
            "text": "Battery UPS bypass closed contact",
@@ -264,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1471"
+           "name": "c1472"
           },
           "props": {
            "text": "",
@@ -292,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1476"
+         "name": "c1477"
         },
         "props": {
          "direction": "row",
@@ -308,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1475"
+           "name": "c1476"
           },
           "props": {
            "text": "Battery UPS bypass open contact",
@@ -325,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1474"
+           "name": "c1475"
           },
           "props": {
            "text": "",
@@ -353,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1479"
+         "name": "c1480"
         },
         "props": {
          "direction": "row",
@@ -369,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1478"
+           "name": "c1479"
           },
           "props": {
            "text": "Battery UPS bypass trip contact",
@@ -386,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1477"
+           "name": "c1478"
           },
           "props": {
            "text": "",
@@ -414,7 +416,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1482"
+         "name": "c1483"
         },
         "props": {
          "direction": "row",
@@ -430,7 +432,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1481"
+           "name": "c1482"
           },
           "props": {
            "text": "Battery UPS bypass close output",
@@ -447,7 +449,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1480"
+           "name": "c1481"
           },
           "props": {
            "text": "",
@@ -477,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1487"
+       "name": "c1490"
       },
       "props": {
        "direction": "column",
@@ -486,13 +488,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1486"
+         "name": "c1489"
         },
         "props": {
          "text": "Alarms",
@@ -507,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1485"
+         "name": "c1484"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -526,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1498"
+     "name": "c1501"
     },
     "props": {
      "direction": "column",
@@ -543,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1497"
+       "name": "c1500"
       },
       "props": {
        "direction": "column",
@@ -553,13 +556,14 @@
       },
       "position": {
        "basis": "410px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1495"
+         "name": "c1498"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -574,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1494"
+         "name": "c1497"
         },
         "props": {
          "direction": "row",
@@ -592,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1489"
+           "name": "c1492"
           },
           "props": {
            "text": "Close the battery UPS bypass",
@@ -607,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1490"
+           "name": "c1493"
           },
           "props": {
            "text": "Battery UPS bypass closed contact",
@@ -622,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1491"
+           "name": "c1494"
           },
           "props": {
            "text": "Battery UPS bypass open contact",
@@ -637,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1492"
+           "name": "c1495"
           },
           "props": {
            "text": "Battery UPS bypass trip contact",
@@ -652,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1493"
+           "name": "c1496"
           },
           "props": {
            "text": "Battery UPS bypass close output",
@@ -669,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1496"
+         "name": "c1499"
         },
         "props": {
          "series": [

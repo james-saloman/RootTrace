@@ -15,23 +15,24 @@
   "props": {
    "direction": "column",
    "style": {
-    "classes": "stack page"
+    "classes": "stack page screen"
    }
   },
   "children": [
    {
     "type": "ia.container.coord",
     "meta": {
-     "name": "c736"
+     "name": "c738"
     },
     "props": {
      "mode": "percent",
+     "aspectRatio": "1904:580",
      "style": {
-      "classes": "fill"
+      "classes": "fill diagram"
      }
     },
     "position": {
-     "basis": "580px",
+     "basis": "auto",
      "grow": 0,
      "shrink": 1
     },
@@ -39,7 +40,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c588"
+       "name": "c589"
       },
       "props": {
        "text": "Utility A",
@@ -78,7 +79,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c589"
+       "name": "c590"
       },
       "props": {
        "text": "",
@@ -106,7 +107,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c590"
+       "name": "c591"
       },
       "props": {
        "text": "",
@@ -115,9 +116,9 @@
        }
       },
       "position": {
-       "x": 0.3739495798319328,
+       "x": 0.37184873949579833,
        "y": 0.056896551724137934,
-       "width": 0.03991596638655462,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -142,7 +143,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c591"
+       "name": "c592"
       },
       "props": {
        "text": "",
@@ -170,7 +171,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c592"
+       "name": "c593"
       },
       "props": {
        "text": "▼",
@@ -188,7 +189,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c593"
+       "name": "c594"
       },
       "props": {
        "text": "",
@@ -206,7 +207,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c594"
+       "name": "c595"
       },
       "props": {
        "text": "Utility B",
@@ -245,7 +246,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c595"
+       "name": "c596"
       },
       "props": {
        "text": "",
@@ -273,7 +274,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c596"
+       "name": "c597"
       },
       "props": {
        "text": "",
@@ -282,9 +283,9 @@
        }
       },
       "position": {
-       "x": 0.5840336134453782,
+       "x": 0.5819327731092437,
        "y": 0.056896551724137934,
-       "width": 0.03991596638655462,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -309,7 +310,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c597"
+       "name": "c598"
       },
       "props": {
        "text": "",
@@ -337,7 +338,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c598"
+       "name": "c599"
       },
       "props": {
        "text": "▼",
@@ -355,7 +356,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c599"
+       "name": "c600"
       },
       "props": {
        "text": "",
@@ -373,7 +374,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c600"
+       "name": "c601"
       },
       "props": {
        "text": "",
@@ -401,7 +402,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c601"
+       "name": "c602"
       },
       "props": {
        "text": "UPS input",
@@ -419,7 +420,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c602"
+       "name": "c603"
       },
       "props": {
        "text": "",
@@ -447,7 +448,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c603"
+       "name": "c604"
       },
       "props": {
        "text": "",
@@ -465,7 +466,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c604"
+       "name": "c605"
       },
       "props": {
        "text": "",
@@ -483,18 +484,18 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c605"
+       "name": "c607"
       },
       "props": {
        "text": "Main battery",
        "style": {
-        "classes": "link link-centre"
+        "classes": "link link-right"
        }
       },
       "position": {
-       "x": 0.45168067226890757,
-       "y": 0.15517241379310345,
-       "width": 0.09453781512605042,
+       "x": 0.39653361344537813,
+       "y": 0.22413793103448276,
+       "width": 0.06302521008403361,
        "height": 0.034482758620689655
       },
       "events": {
@@ -522,7 +523,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c606"
+       "name": "c608"
       },
       "props": {
        "path": "material/battery_charging_full",
@@ -539,7 +540,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c607"
+       "name": "c609"
       },
       "props": {
        "text": "",
@@ -567,7 +568,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c608"
+       "name": "c610"
       },
       "props": {
        "text": "",
@@ -603,7 +604,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c609"
+       "name": "c611"
       },
       "props": {
        "text": "",
@@ -631,7 +632,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c610"
+       "name": "c612"
       },
       "props": {
        "text": "",
@@ -659,7 +660,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c611"
+       "name": "c613"
       },
       "props": {
        "text": "",
@@ -670,7 +671,7 @@
       "position": {
        "x": 0.5073529411764706,
        "y": 0.32241379310344825,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -695,7 +696,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c612"
+       "name": "c614"
       },
       "props": {
        "text": "Output",
@@ -713,7 +714,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c613"
+       "name": "c615"
       },
       "props": {
        "text": "",
@@ -741,7 +742,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c614"
+       "name": "c616"
       },
       "props": {
        "text": "",
@@ -769,7 +770,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c615"
+       "name": "c617"
       },
       "props": {
        "text": "",
@@ -780,7 +781,7 @@
       "position": {
        "x": 0.6911764705882353,
        "y": 0.253448275862069,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -805,7 +806,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c616"
+       "name": "c618"
       },
       "props": {
        "text": "Bypass",
@@ -823,7 +824,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c617"
+       "name": "c619"
       },
       "props": {
        "text": "",
@@ -851,7 +852,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c618"
+       "name": "c620"
       },
       "props": {
        "text": "UPS output",
@@ -869,7 +870,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c619"
+       "name": "c621"
       },
       "props": {
        "text": "",
@@ -887,7 +888,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c620"
+       "name": "c622"
       },
       "props": {
        "text": "",
@@ -905,7 +906,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c621"
+       "name": "c623"
       },
       "props": {
        "text": "",
@@ -923,7 +924,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c622"
+       "name": "c624"
       },
       "props": {
        "text": "",
@@ -951,7 +952,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c623"
+       "name": "c625"
       },
       "props": {
        "text": "",
@@ -979,7 +980,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c624"
+       "name": "c626"
       },
       "props": {
        "text": "",
@@ -990,7 +991,7 @@
       "position": {
        "x": 0.20798319327731093,
        "y": 0.42586206896551726,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1015,7 +1016,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c625"
+       "name": "c627"
       },
       "props": {
        "text": "",
@@ -1033,7 +1034,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c627"
+       "name": "c629"
       },
       "props": {
        "text": "Data hall TX",
@@ -1072,7 +1073,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c628"
+       "name": "c630"
       },
       "props": {
        "text": "",
@@ -1090,7 +1091,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c629"
+       "name": "c631"
       },
       "props": {
        "text": "",
@@ -1108,7 +1109,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c630"
+       "name": "c632"
       },
       "props": {
        "text": "",
@@ -1136,7 +1137,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c631"
+       "name": "c633"
       },
       "props": {
        "text": "",
@@ -1164,7 +1165,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c632"
+       "name": "c634"
       },
       "props": {
        "text": "load",
@@ -1182,7 +1183,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c633"
+       "name": "c635"
       },
       "props": {
        "text": "winding",
@@ -1200,7 +1201,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c634"
+       "name": "c636"
       },
       "props": {
        "text": "",
@@ -1228,7 +1229,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c635"
+       "name": "c637"
       },
       "props": {
        "text": "",
@@ -1256,7 +1257,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c636"
+       "name": "c638"
       },
       "props": {
        "text": "",
@@ -1265,9 +1266,9 @@
        }
       },
       "position": {
-       "x": 0.15546218487394958,
+       "x": 0.14705882352941177,
        "y": 0.7051724137931035,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1292,7 +1293,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c637"
+       "name": "c639"
       },
       "props": {
        "text": "",
@@ -1320,7 +1321,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c638"
+       "name": "c640"
       },
       "props": {
        "text": "",
@@ -1338,7 +1339,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c639"
+       "name": "c641"
       },
       "props": {
        "text": "",
@@ -1356,7 +1357,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c640"
+       "name": "c642"
       },
       "props": {
        "text": "Data hall",
@@ -1395,7 +1396,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c641"
+       "name": "c643"
       },
       "props": {
        "text": "",
@@ -1431,7 +1432,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c642"
+       "name": "c644"
       },
       "props": {
        "text": "",
@@ -1459,7 +1460,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c643"
+       "name": "c645"
       },
       "props": {
        "text": "",
@@ -1487,7 +1488,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c644"
+       "name": "c646"
       },
       "props": {
        "text": "",
@@ -1515,7 +1516,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c645"
+       "name": "c647"
       },
       "props": {
        "text": "",
@@ -1524,9 +1525,9 @@
        }
       },
       "position": {
-       "x": 0.21323529411764705,
+       "x": 0.20483193277310924,
        "y": 0.7086206896551724,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1551,7 +1552,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c646"
+       "name": "c648"
       },
       "props": {
        "text": "",
@@ -1569,7 +1570,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c647"
+       "name": "c649"
       },
       "props": {
        "text": "Generator",
@@ -1608,7 +1609,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c648"
+       "name": "c650"
       },
       "props": {
        "text": "G",
@@ -1636,7 +1637,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c649"
+       "name": "c651"
       },
       "props": {
        "text": "",
@@ -1664,7 +1665,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c650"
+       "name": "c652"
       },
       "props": {
        "text": "",
@@ -1673,9 +1674,9 @@
        }
       },
       "position": {
-       "x": 0.29516806722689076,
+       "x": 0.2930672268907563,
        "y": 0.6655172413793103,
-       "width": 0.03991596638655462,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1700,7 +1701,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c651"
+       "name": "c653"
       },
       "props": {
        "text": "",
@@ -1728,7 +1729,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c652"
+       "name": "c654"
       },
       "props": {
        "text": "",
@@ -1746,7 +1747,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c653"
+       "name": "c655"
       },
       "props": {
        "text": "",
@@ -1774,7 +1775,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c654"
+       "name": "c656"
       },
       "props": {
        "text": "",
@@ -1802,7 +1803,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c655"
+       "name": "c657"
       },
       "props": {
        "text": "",
@@ -1813,7 +1814,7 @@
       "position": {
        "x": 0.5073529411764706,
        "y": 0.42586206896551726,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1838,7 +1839,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c656"
+       "name": "c658"
       },
       "props": {
        "text": "",
@@ -1856,7 +1857,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c658"
+       "name": "c660"
       },
       "props": {
        "text": "Cooling plant TX",
@@ -1895,7 +1896,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c659"
+       "name": "c661"
       },
       "props": {
        "text": "",
@@ -1913,7 +1914,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c660"
+       "name": "c662"
       },
       "props": {
        "text": "",
@@ -1931,7 +1932,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c661"
+       "name": "c663"
       },
       "props": {
        "text": "",
@@ -1959,7 +1960,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c662"
+       "name": "c664"
       },
       "props": {
        "text": "",
@@ -1987,7 +1988,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c663"
+       "name": "c665"
       },
       "props": {
        "text": "load",
@@ -2005,7 +2006,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c664"
+       "name": "c666"
       },
       "props": {
        "text": "winding",
@@ -2023,7 +2024,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c665"
+       "name": "c667"
       },
       "props": {
        "text": "",
@@ -2051,7 +2052,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c666"
+       "name": "c668"
       },
       "props": {
        "text": "",
@@ -2079,7 +2080,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c667"
+       "name": "c669"
       },
       "props": {
        "text": "",
@@ -2088,9 +2089,9 @@
        }
       },
       "position": {
-       "x": 0.45483193277310924,
+       "x": 0.44642857142857145,
        "y": 0.7051724137931035,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2115,7 +2116,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c668"
+       "name": "c670"
       },
       "props": {
        "text": "",
@@ -2143,7 +2144,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c669"
+       "name": "c671"
       },
       "props": {
        "text": "",
@@ -2161,7 +2162,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c670"
+       "name": "c672"
       },
       "props": {
        "text": "",
@@ -2179,7 +2180,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c671"
+       "name": "c673"
       },
       "props": {
        "text": "Cooling plant",
@@ -2218,7 +2219,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c672"
+       "name": "c674"
       },
       "props": {
        "text": "",
@@ -2254,7 +2255,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c673"
+       "name": "c675"
       },
       "props": {
        "text": "",
@@ -2282,7 +2283,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c674"
+       "name": "c676"
       },
       "props": {
        "text": "",
@@ -2310,7 +2311,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c675"
+       "name": "c677"
       },
       "props": {
        "text": "",
@@ -2338,7 +2339,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c676"
+       "name": "c678"
       },
       "props": {
        "text": "",
@@ -2347,9 +2348,9 @@
        }
       },
       "position": {
-       "x": 0.5126050420168067,
+       "x": 0.5042016806722689,
        "y": 0.7086206896551724,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2374,7 +2375,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c677"
+       "name": "c679"
       },
       "props": {
        "text": "",
@@ -2392,7 +2393,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c678"
+       "name": "c680"
       },
       "props": {
        "text": "Generator",
@@ -2431,7 +2432,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c679"
+       "name": "c681"
       },
       "props": {
        "text": "G",
@@ -2459,7 +2460,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c680"
+       "name": "c682"
       },
       "props": {
        "text": "",
@@ -2487,7 +2488,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c681"
+       "name": "c683"
       },
       "props": {
        "text": "",
@@ -2496,9 +2497,9 @@
        }
       },
       "position": {
-       "x": 0.5945378151260504,
+       "x": 0.592436974789916,
        "y": 0.6655172413793103,
-       "width": 0.03991596638655462,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2523,7 +2524,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c682"
+       "name": "c684"
       },
       "props": {
        "text": "",
@@ -2551,7 +2552,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c683"
+       "name": "c685"
       },
       "props": {
        "text": "",
@@ -2569,7 +2570,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c684"
+       "name": "c686"
       },
       "props": {
        "text": "",
@@ -2597,7 +2598,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c685"
+       "name": "c687"
       },
       "props": {
        "text": "",
@@ -2625,7 +2626,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c686"
+       "name": "c688"
       },
       "props": {
        "text": "",
@@ -2636,7 +2637,7 @@
       "position": {
        "x": 0.8067226890756303,
        "y": 0.42586206896551726,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2661,7 +2662,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c687"
+       "name": "c689"
       },
       "props": {
        "text": "",
@@ -2679,7 +2680,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c689"
+       "name": "c691"
       },
       "props": {
        "text": "Building services TX",
@@ -2718,7 +2719,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c690"
+       "name": "c692"
       },
       "props": {
        "text": "",
@@ -2736,7 +2737,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c691"
+       "name": "c693"
       },
       "props": {
        "text": "",
@@ -2754,7 +2755,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c692"
+       "name": "c694"
       },
       "props": {
        "text": "",
@@ -2782,7 +2783,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c693"
+       "name": "c695"
       },
       "props": {
        "text": "",
@@ -2810,7 +2811,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c694"
+       "name": "c696"
       },
       "props": {
        "text": "load",
@@ -2828,7 +2829,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c695"
+       "name": "c697"
       },
       "props": {
        "text": "winding",
@@ -2846,7 +2847,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c696"
+       "name": "c698"
       },
       "props": {
        "text": "",
@@ -2874,7 +2875,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c697"
+       "name": "c699"
       },
       "props": {
        "text": "",
@@ -2902,7 +2903,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c698"
+       "name": "c700"
       },
       "props": {
        "text": "",
@@ -2911,9 +2912,9 @@
        }
       },
       "position": {
-       "x": 0.7542016806722689,
+       "x": 0.7457983193277311,
        "y": 0.7051724137931035,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2938,7 +2939,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c699"
+       "name": "c701"
       },
       "props": {
        "text": "",
@@ -2966,7 +2967,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c700"
+       "name": "c702"
       },
       "props": {
        "text": "",
@@ -2984,7 +2985,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c701"
+       "name": "c703"
       },
       "props": {
        "text": "",
@@ -3002,7 +3003,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c702"
+       "name": "c704"
       },
       "props": {
        "text": "Building services",
@@ -3041,7 +3042,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c703"
+       "name": "c705"
       },
       "props": {
        "text": "",
@@ -3077,7 +3078,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c704"
+       "name": "c706"
       },
       "props": {
        "text": "",
@@ -3105,7 +3106,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c705"
+       "name": "c707"
       },
       "props": {
        "text": "",
@@ -3133,7 +3134,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c706"
+       "name": "c708"
       },
       "props": {
        "text": "",
@@ -3161,7 +3162,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c707"
+       "name": "c709"
       },
       "props": {
        "text": "",
@@ -3170,9 +3171,9 @@
        }
       },
       "position": {
-       "x": 0.8119747899159664,
+       "x": 0.8035714285714286,
        "y": 0.7086206896551724,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -3197,7 +3198,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c708"
+       "name": "c710"
       },
       "props": {
        "text": "",
@@ -3215,7 +3216,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c709"
+       "name": "c711"
       },
       "props": {
        "text": "Generator",
@@ -3254,7 +3255,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c710"
+       "name": "c712"
       },
       "props": {
        "text": "G",
@@ -3282,7 +3283,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c711"
+       "name": "c713"
       },
       "props": {
        "text": "",
@@ -3310,7 +3311,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c712"
+       "name": "c714"
       },
       "props": {
        "text": "",
@@ -3319,9 +3320,9 @@
        }
       },
       "position": {
-       "x": 0.8939075630252101,
+       "x": 0.8918067226890757,
        "y": 0.6655172413793103,
-       "width": 0.03991596638655462,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -3346,7 +3347,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c713"
+       "name": "c715"
       },
       "props": {
        "text": "",
@@ -3374,7 +3375,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c714"
+       "name": "c716"
       },
       "props": {
        "text": "",
@@ -3402,7 +3403,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c715"
+       "name": "c717"
       },
       "props": {
        "text": "▼",
@@ -3420,7 +3421,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c716"
+       "name": "c718"
       },
       "props": {
        "text": "",
@@ -3438,7 +3439,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c717"
+       "name": "c719"
       },
       "props": {
        "text": "Data hall racks",
@@ -3477,7 +3478,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c718"
+       "name": "c720"
       },
       "props": {
        "text": "",
@@ -3505,7 +3506,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c719"
+       "name": "c721"
       },
       "props": {
        "text": "▼",
@@ -3523,7 +3524,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c720"
+       "name": "c722"
       },
       "props": {
        "text": "",
@@ -3541,7 +3542,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c721"
+       "name": "c723"
       },
       "props": {
        "text": "",
@@ -3569,7 +3570,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c722"
+       "name": "c724"
       },
       "props": {
        "text": "",
@@ -3580,7 +3581,7 @@
       "position": {
        "x": 0.46008403361344535,
        "y": 0.846551724137931,
-       "width": 0.03571428571428571,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -3605,7 +3606,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c723"
+       "name": "c725"
       },
       "props": {
        "text": "Chillers",
@@ -3644,7 +3645,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c724"
+       "name": "c726"
       },
       "props": {
        "text": "",
@@ -3672,7 +3673,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c725"
+       "name": "c727"
       },
       "props": {
        "text": "▼",
@@ -3690,7 +3691,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c726"
+       "name": "c728"
       },
       "props": {
        "text": "",
@@ -3708,7 +3709,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c727"
+       "name": "c729"
       },
       "props": {
        "text": "Cooling UPS",
@@ -3747,7 +3748,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c728"
+       "name": "c730"
       },
       "props": {
        "text": "",
@@ -3775,7 +3776,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c729"
+       "name": "c731"
       },
       "props": {
        "text": "",
@@ -3784,9 +3785,9 @@
        }
       },
       "position": {
-       "x": 0.5220588235294118,
+       "x": 0.5210084033613446,
        "y": 0.9586206896551724,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -3811,7 +3812,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c730"
+       "name": "c732"
       },
       "props": {
        "text": "",
@@ -3839,7 +3840,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c731"
+       "name": "c733"
       },
       "props": {
        "text": "▼",
@@ -3857,7 +3858,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c732"
+       "name": "c734"
       },
       "props": {
        "text": "",
@@ -3875,7 +3876,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c733"
+       "name": "c735"
       },
       "props": {
        "text": "Services UPS",
@@ -3914,7 +3915,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c734"
+       "name": "c736"
       },
       "props": {
        "text": "",
@@ -3942,7 +3943,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c735"
+       "name": "c737"
       },
       "props": {
        "text": "",
@@ -3951,9 +3952,9 @@
        }
       },
       "position": {
-       "x": 0.7951680672268907,
+       "x": 0.7941176470588235,
        "y": 0.9586206896551724,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -3980,7 +3981,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c833"
+     "name": "c835"
     },
     "props": {
      "direction": "row",
@@ -3990,14 +3991,15 @@
      }
     },
     "position": {
-     "basis": "264px",
+     "basis": "auto",
+     "grow": 1,
      "shrink": 0
     },
     "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c824"
+       "name": "c826"
       },
       "props": {
        "direction": "column",
@@ -4014,7 +4016,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c823"
+         "name": "c825"
         },
         "props": {
          "text": "Utility and battery",
@@ -4029,7 +4031,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c740"
+         "name": "c742"
         },
         "props": {
          "direction": "row",
@@ -4045,7 +4047,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c739"
+           "name": "c741"
           },
           "props": {
            "text": "Utility A",
@@ -4083,7 +4085,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c737"
+           "name": "c739"
           },
           "props": {
            "text": "",
@@ -4109,7 +4111,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c738"
+           "name": "c740"
           },
           "props": {
            "text": "",
@@ -4145,7 +4147,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c744"
+         "name": "c746"
         },
         "props": {
          "direction": "row",
@@ -4161,7 +4163,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c743"
+           "name": "c745"
           },
           "props": {
            "text": "Utility B",
@@ -4199,7 +4201,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c741"
+           "name": "c743"
           },
           "props": {
            "text": "",
@@ -4225,7 +4227,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c742"
+           "name": "c744"
           },
           "props": {
            "text": "",
@@ -4261,7 +4263,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c748"
+         "name": "c750"
         },
         "props": {
          "direction": "row",
@@ -4277,7 +4279,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c747"
+           "name": "c749"
           },
           "props": {
            "text": "Main battery",
@@ -4315,7 +4317,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c745"
+           "name": "c747"
           },
           "props": {
            "text": "",
@@ -4341,7 +4343,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c746"
+           "name": "c748"
           },
           "props": {
            "text": "",
@@ -4377,7 +4379,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c752"
+         "name": "c754"
         },
         "props": {
          "direction": "row",
@@ -4393,7 +4395,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c751"
+           "name": "c753"
           },
           "props": {
            "text": "Cooling UPS",
@@ -4431,7 +4433,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c749"
+           "name": "c751"
           },
           "props": {
            "text": "",
@@ -4457,7 +4459,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c750"
+           "name": "c752"
           },
           "props": {
            "text": "",
@@ -4493,7 +4495,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c756"
+         "name": "c758"
         },
         "props": {
          "direction": "row",
@@ -4509,7 +4511,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c755"
+           "name": "c757"
           },
           "props": {
            "text": "Services UPS",
@@ -4547,7 +4549,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c753"
+           "name": "c755"
           },
           "props": {
            "text": "",
@@ -4573,7 +4575,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c754"
+           "name": "c756"
           },
           "props": {
            "text": "",
@@ -4611,7 +4613,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c826"
+       "name": "c828"
       },
       "props": {
        "direction": "column",
@@ -4628,7 +4630,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c825"
+         "name": "c827"
         },
         "props": {
          "text": "Changeover",
@@ -4643,7 +4645,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c759"
+         "name": "c761"
         },
         "props": {
          "direction": "row",
@@ -4659,7 +4661,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c758"
+           "name": "c760"
           },
           "props": {
            "text": "Data hall",
@@ -4697,7 +4699,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c757"
+           "name": "c759"
           },
           "props": {
            "text": "",
@@ -4772,7 +4774,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c762"
+         "name": "c764"
         },
         "props": {
          "direction": "row",
@@ -4788,7 +4790,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c761"
+           "name": "c763"
           },
           "props": {
            "text": "Blocked by",
@@ -4805,7 +4807,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c760"
+           "name": "c762"
           },
           "props": {
            "text": "",
@@ -4868,7 +4870,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c765"
+         "name": "c767"
         },
         "props": {
          "direction": "row",
@@ -4884,7 +4886,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c764"
+           "name": "c766"
           },
           "props": {
            "text": "Cooling plant",
@@ -4922,7 +4924,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c763"
+           "name": "c765"
           },
           "props": {
            "text": "",
@@ -4997,7 +4999,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c768"
+         "name": "c770"
         },
         "props": {
          "direction": "row",
@@ -5013,7 +5015,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c767"
+           "name": "c769"
           },
           "props": {
            "text": "Blocked by",
@@ -5030,7 +5032,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c766"
+           "name": "c768"
           },
           "props": {
            "text": "",
@@ -5093,7 +5095,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c771"
+         "name": "c773"
         },
         "props": {
          "direction": "row",
@@ -5109,7 +5111,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c770"
+           "name": "c772"
           },
           "props": {
            "text": "Building services",
@@ -5147,7 +5149,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c769"
+           "name": "c771"
           },
           "props": {
            "text": "",
@@ -5222,7 +5224,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c774"
+         "name": "c776"
         },
         "props": {
          "direction": "row",
@@ -5238,7 +5240,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c773"
+           "name": "c775"
           },
           "props": {
            "text": "Blocked by",
@@ -5255,7 +5257,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c772"
+           "name": "c774"
           },
           "props": {
            "text": "",
@@ -5320,7 +5322,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c828"
+       "name": "c830"
       },
       "props": {
        "direction": "column",
@@ -5337,7 +5339,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c827"
+         "name": "c829"
         },
         "props": {
          "text": "Generators",
@@ -5352,7 +5354,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c778"
+         "name": "c780"
         },
         "props": {
          "direction": "row",
@@ -5368,7 +5370,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c777"
+           "name": "c779"
           },
           "props": {
            "text": "Data hall",
@@ -5406,7 +5408,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c775"
+           "name": "c777"
           },
           "props": {
            "text": "",
@@ -5471,7 +5473,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c776"
+           "name": "c778"
           },
           "props": {
            "text": "",
@@ -5507,7 +5509,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c781"
+         "name": "c783"
         },
         "props": {
          "direction": "row",
@@ -5523,7 +5525,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c780"
+           "name": "c782"
           },
           "props": {
            "text": "Fuel",
@@ -5540,7 +5542,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c779"
+           "name": "c781"
           },
           "props": {
            "text": "",
@@ -5568,7 +5570,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c785"
+         "name": "c787"
         },
         "props": {
          "direction": "row",
@@ -5584,7 +5586,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c784"
+           "name": "c786"
           },
           "props": {
            "text": "Cooling plant",
@@ -5622,7 +5624,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c782"
+           "name": "c784"
           },
           "props": {
            "text": "",
@@ -5687,7 +5689,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c783"
+           "name": "c785"
           },
           "props": {
            "text": "",
@@ -5723,7 +5725,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c788"
+         "name": "c790"
         },
         "props": {
          "direction": "row",
@@ -5739,7 +5741,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c787"
+           "name": "c789"
           },
           "props": {
            "text": "Fuel",
@@ -5756,7 +5758,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c786"
+           "name": "c788"
           },
           "props": {
            "text": "",
@@ -5784,7 +5786,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c792"
+         "name": "c794"
         },
         "props": {
          "direction": "row",
@@ -5800,7 +5802,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c791"
+           "name": "c793"
           },
           "props": {
            "text": "Building services",
@@ -5838,7 +5840,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c789"
+           "name": "c791"
           },
           "props": {
            "text": "",
@@ -5903,7 +5905,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c790"
+           "name": "c792"
           },
           "props": {
            "text": "",
@@ -5939,7 +5941,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c795"
+         "name": "c797"
         },
         "props": {
          "direction": "row",
@@ -5955,7 +5957,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c794"
+           "name": "c796"
           },
           "props": {
            "text": "Fuel",
@@ -5972,7 +5974,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c793"
+           "name": "c795"
           },
           "props": {
            "text": "",
@@ -6002,7 +6004,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c830"
+       "name": "c832"
       },
       "props": {
        "direction": "column",
@@ -6019,7 +6021,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c829"
+         "name": "c831"
         },
         "props": {
          "text": "Transformers",
@@ -6034,7 +6036,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c798"
+         "name": "c800"
         },
         "props": {
          "direction": "row",
@@ -6050,7 +6052,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c797"
+           "name": "c799"
           },
           "props": {
            "text": "Data hall load",
@@ -6088,7 +6090,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c796"
+           "name": "c798"
           },
           "props": {
            "text": "",
@@ -6116,7 +6118,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c801"
+         "name": "c803"
         },
         "props": {
          "direction": "row",
@@ -6132,7 +6134,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c800"
+           "name": "c802"
           },
           "props": {
            "text": "Winding temperature",
@@ -6149,7 +6151,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c799"
+           "name": "c801"
           },
           "props": {
            "text": "",
@@ -6177,7 +6179,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c804"
+         "name": "c806"
         },
         "props": {
          "direction": "row",
@@ -6193,7 +6195,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c803"
+           "name": "c805"
           },
           "props": {
            "text": "Cooling plant load",
@@ -6231,7 +6233,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c802"
+           "name": "c804"
           },
           "props": {
            "text": "",
@@ -6259,7 +6261,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c807"
+         "name": "c809"
         },
         "props": {
          "direction": "row",
@@ -6275,7 +6277,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c806"
+           "name": "c808"
           },
           "props": {
            "text": "Winding temperature",
@@ -6292,7 +6294,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c805"
+           "name": "c807"
           },
           "props": {
            "text": "",
@@ -6320,7 +6322,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c810"
+         "name": "c812"
         },
         "props": {
          "direction": "row",
@@ -6336,7 +6338,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c809"
+           "name": "c811"
           },
           "props": {
            "text": "Building services load",
@@ -6374,7 +6376,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c808"
+           "name": "c810"
           },
           "props": {
            "text": "",
@@ -6402,7 +6404,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c813"
+         "name": "c815"
         },
         "props": {
          "direction": "row",
@@ -6418,7 +6420,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c812"
+           "name": "c814"
           },
           "props": {
            "text": "Winding temperature",
@@ -6435,7 +6437,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c811"
+           "name": "c813"
           },
           "props": {
            "text": "",
@@ -6465,7 +6467,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c832"
+       "name": "c834"
       },
       "props": {
        "direction": "column",
@@ -6482,7 +6484,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c831"
+         "name": "c833"
         },
         "props": {
          "text": "UPS breakers",
@@ -6497,7 +6499,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c816"
+         "name": "c818"
         },
         "props": {
          "direction": "row",
@@ -6513,7 +6515,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c815"
+           "name": "c817"
           },
           "props": {
            "text": "Output",
@@ -6551,7 +6553,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c814"
+           "name": "c816"
           },
           "props": {
            "text": "",
@@ -6587,7 +6589,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c819"
+         "name": "c821"
         },
         "props": {
          "direction": "row",
@@ -6603,7 +6605,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c818"
+           "name": "c820"
           },
           "props": {
            "text": "Bypass",
@@ -6641,7 +6643,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c817"
+           "name": "c819"
           },
           "props": {
            "text": "",
@@ -6677,7 +6679,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c822"
+         "name": "c824"
         },
         "props": {
          "direction": "row",
@@ -6693,7 +6695,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c821"
+           "name": "c823"
           },
           "props": {
            "text": "Chiller feeder",
@@ -6731,7 +6733,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c820"
+           "name": "c822"
           },
           "props": {
            "text": "",

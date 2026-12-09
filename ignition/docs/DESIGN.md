@@ -44,7 +44,7 @@ One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two 
 |---|---|
 | Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--value-bg`, `--border`, `--white` |
 | Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
-| Bars and controls | `--bar` (black), `--bar-btn` (tabs, buttons, stopped or open), `--bar-hover`, `--bar-active` (current tab: white on the black bar), `--accent` (chosen button on a light surface: black) |
+| Bars and controls | `--bar` (light card grey, with a `--border` line against the page; also buttons), `--off` (the pill for stopped or open), `--bar-text` (tab text at rest: grey), `--bar-hover` (tab under the pointer: black), `--bar-active` (current tab: a dark grey tab with white text), `--accent` (chosen button: the same dark grey) |
 | Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
 | States | `--ok`, `--sev-critical`, `--sev-high`, `--sev-medium`, `--state-comm` (bad data) |
 | Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1, grey for now: choose a colour when it is built, since grey means normal), `--ai` (8.2) |
@@ -79,7 +79,7 @@ Rules:
 | Variable | Size | Use |
 |---|---|---|
 | `--radius-lg` | 16 px | Popups, cards, tables |
-| `--radius-md` | 12 px | Equipment boxes, nav tabs |
+| `--radius-md` | 12 px | Equipment boxes, the current nav tab |
 | `--radius-sm` | 10 px | Buttons, diagram value boxes, text fields |
 | `--radius-xs` | 6 px | Boxes under about 24 px tall (row values, pills, tags), where 10 px would make a pill |
 
@@ -120,7 +120,7 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 ### 3.2 Navigation
 - **Top bar (docked, always visible):** title, site state word, alarm banner (section 5), UTC clock, user.
 - **Left rail (docked):** the four levels, as text with icons. The current page is marked by a bar and bold text, not only by colour.
-- **Tabs:** the `Nav` view is a docked top bar (verified). Each page is a flat tab. The current page gets brighter, bolder text, a `--bg-panel` fill and a 3 px `--accent` bar underneath, from `{page.props.path}`. Hover lightens the tab. Until the left rail exists, the tabs are the navigation.
+- **Tabs:** the `Nav` view is a docked top bar (verified). It starts with the logo, the roots of a tree in black with no tile (`styles/logo.png`, embedded in the view), and the name. Each page is a flat tab drawn as text only, no fill: grey at rest, black under the pointer, a dark grey tab with bold white text (`--radius-md` corners) when current, from `{page.props.path}`. No outline after a click; a 2 px dark grey ring outside the tab shows only for keyboard focus. Until the left rail exists, the tabs are the navigation.
 - Every equipment symbol and alarm row is a link to its equipment screen.
 
 ### 3.3 Standard page layout (1920x1080)
@@ -137,6 +137,9 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 ```
 - Main area gets all spare width. The side panel closes on tablets and opens as a bottom sheet.
 - No scrolling on levels 1 and 2. Levels 3 and 4 may scroll inside their cards, never the whole page.
+- Other screen sizes (built): each main page (class `screen`) is laid out for about 1920x1080 and scaled to the window with CSS `zoom` in steps, like a browser zoom: 0.8 and 0.9 on small screens, 1.15 to 2 on large ones; width and height must both allow a step. Popups do not scale. The top and bottom bars keep their height; on screens from 2880x1620 only their text grows. The 0.8 step puts text near 10 px: a laptop is read from closer than a control-room screen.
+- Equipment popups (built): each is as tall as its own content, worked out in `screens.mjs` `detail()` from its row counts (`POP`: 32 px per card, 28 px per row, 8 px gaps), so no popup has empty space at the bottom. The trend chart and the last card stretch so both columns end together. A popup taller than the window scrolls.
+- Diagrams keep their shape (`aspectRatio` on the coordinate container, CSS `aspect-ratio` on class `diagram`), sit at the top of the page and shrink when the window is short. The cards below take the spare height.
 - Tablet (portrait, 1024 px wide): the left rail becomes icons plus words in a menu, the side panel a bottom sheet.
 
 ## 4. Equipment symbols and states

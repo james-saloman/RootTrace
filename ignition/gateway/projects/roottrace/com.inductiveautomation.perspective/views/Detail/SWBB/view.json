@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 324
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1920"
+     "name": "c1923"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1903"
+       "name": "c1918"
       },
       "props": {
        "direction": "column",
@@ -48,13 +48,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1902"
+         "name": "c1917"
         },
         "props": {
          "text": "Status",
@@ -69,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1897"
+         "name": "c1900"
         },
         "props": {
          "direction": "row",
@@ -85,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1896"
+           "name": "c1899"
           },
           "props": {
            "text": "Supplied by",
@@ -102,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c897"
+           "name": "c899"
           },
           "props": {
            "text": "",
@@ -138,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1899"
+         "name": "c1902"
         },
         "props": {
          "direction": "row",
@@ -154,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1898"
+           "name": "c1901"
           },
           "props": {
            "text": "Changeover",
@@ -171,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c930"
+           "name": "c932"
           },
           "props": {
            "text": "",
@@ -246,7 +247,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1901"
+         "name": "c1904"
         },
         "props": {
          "direction": "row",
@@ -262,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1900"
+           "name": "c1903"
           },
           "props": {
            "text": "Blocked by",
@@ -279,7 +280,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c933"
+           "name": "c935"
           },
           "props": {
            "text": "",
@@ -344,7 +345,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1908"
+       "name": "c1920"
       },
       "props": {
        "direction": "column",
@@ -353,13 +354,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1907"
+         "name": "c1919"
         },
         "props": {
          "text": "Signals",
@@ -374,7 +376,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1906"
+         "name": "c1907"
         },
         "props": {
          "direction": "row",
@@ -390,7 +392,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1905"
+           "name": "c1906"
           },
           "props": {
            "text": "Building services switchboard voltage present",
@@ -407,7 +409,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1904"
+           "name": "c1905"
           },
           "props": {
            "text": "",
@@ -437,7 +439,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1919"
+       "name": "c1922"
       },
       "props": {
        "direction": "column",
@@ -446,13 +448,14 @@
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1918"
+         "name": "c1921"
         },
         "props": {
          "text": "Alarms",
@@ -467,7 +470,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1911"
+         "name": "c1910"
         },
         "props": {
          "direction": "row",
@@ -483,7 +486,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1910"
+           "name": "c1909"
           },
           "props": {
            "text": "Building services switchboard has no voltage",
@@ -500,7 +503,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1909"
+           "name": "c1908"
           },
           "props": {
            "text": "",
@@ -536,7 +539,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1914"
+         "name": "c1913"
         },
         "props": {
          "direction": "row",
@@ -552,7 +555,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1913"
+           "name": "c1912"
           },
           "props": {
            "text": "Building services changeover failed",
@@ -569,7 +572,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1912"
+           "name": "c1911"
           },
           "props": {
            "text": "",
@@ -605,7 +608,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1917"
+         "name": "c1916"
         },
         "props": {
          "direction": "row",
@@ -621,7 +624,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1916"
+           "name": "c1915"
           },
           "props": {
            "text": "Building services utility and generator breakers closed together",
@@ -638,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1915"
+           "name": "c1914"
           },
           "props": {
            "text": "",
@@ -678,7 +681,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1926"
+     "name": "c1929"
     },
     "props": {
      "direction": "column",
@@ -695,7 +698,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1925"
+       "name": "c1928"
       },
       "props": {
        "direction": "column",
@@ -705,13 +708,14 @@
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1923"
+         "name": "c1926"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -726,7 +730,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1922"
+         "name": "c1925"
         },
         "props": {
          "direction": "row",
@@ -744,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1921"
+           "name": "c1924"
           },
           "props": {
            "text": "Building services switchboard voltage present",
@@ -761,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1924"
+         "name": "c1927"
         },
         "props": {
          "series": [
