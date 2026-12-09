@@ -30,7 +30,7 @@ It also explains the event in simple words for non-technical people.
 | SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
 | Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator |
 | Real site data | Not received. A site-level simulation stands in for it (see below) |
-| AI agent | Not started. A personal subscription is enough for experiments; no commercial AI access yet |
+| AI agent | A skill (`/analyse-incident`) investigates a stored incident read-only. On the scoring set it found every cause, with no wrong ones (see below). Personal subscription only; no commercial AI access yet |
 
 ## Next steps
 
@@ -42,23 +42,21 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | Room cooling and humidity | Done |
 | Water circuit: loop pressure, make-up water, water treatment | Done, tested on the emulator |
 | Speed control loop: secondary pump speed holds the data hall temperature | Done, tested on the emulator |
-| Scoring set | Not started |
-| AI experiment: one incident, one prompt, no tools | Not started |
+| Scoring set: 6 hard incidents, rules and skill scored | Done (see below) |
+| AI experiment: a skill that investigates a stored incident | Done |
+| Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
 | MCP server: read-only tools for an AI agent | Not started |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Commit the speed control loop.
-2. Build the scoring set: hard incidents, such as two faults at once, each with its correct cause written down. Measure the fixed rules on it now, and the AI agent later. It needs no real data and no AI access.
-3. Try one prompt on one stored incident, to see what an AI answer looks like. A personal subscription is enough while the data is simulated.
-4. Build the MCP (Model Context Protocol) server, then let an agent investigate with it. Score it against the fixed rules.
-5. Add valve and pressure control, if more realism is wanted.
+1. Build the MCP (Model Context Protocol) server, then rerun the scoring set through it. Score it against the skill and the fixed rules.
+2. Grow the scoring set: a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
+3. Add valve and pressure control, if more realism is wanted.
 
 The AI model and agent:
 - For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
 - Not for a site service or real data: those need approval and commercial terms.
 - No agent framework is chosen. Hermes Agent was suggested but is not decided: it can run commands and writes its own skills, which would need locking down.
-- Hard cases for the scoring set: two faults at once, a missing alarm, a slow trend before any alarm.
 
 The MCP server:
 - Tools: list incidents, read one incident's events, read a trend, what feeds a component, equipment notes, the control logic behind an alarm.
@@ -70,6 +68,32 @@ Ask for these now, because they depend on others and phases 4 to 6 cannot start 
 - Commercial AI access, for real data or a site service.
 - A decision on whether real data may go to a cloud AI.
 - An engineer's review of the cause text and of the demonstration limits and rates.
+
+## Scoring set results
+
+Six hard incidents were run on the emulator with the plant models, each with its correct causes written down beforehand. The answers are kept outside the repository, so the agent cannot read them. Each incident was then analysed by the skill in a fresh session, and compared with the fixed rules.
+
+| # | Incident | Skill | Fixed rules (before the fixes) |
+|---|---|---|---|
+| 1 | Two unrelated faults at once (coolant unit, transformer sensor) | Both, kept separate | Both, kept separate |
+| 2 | Leak, then the make-up pump fails | Both, full chain, pump stop seen as protection | Both; 2 recovery events not explained |
+| 3 | Chiller fails during a cooling data link loss | Both; pump speed alarm seen as a link effect | Both, plus a false cause: blamed the pump drive |
+| 4 | Hall sensor reads high, then the pump drive sticks | Both; found the hot alarms were false | Both |
+| 5 | Pump drive sticks during a utility loss | All 3; hot hall tied to the drive | All 3, but the hot hall was not tied to the drive |
+| 6 | Generator fails to start during a utility loss | All 3 | All 3 |
+
+| | Causes found | False causes | Effects on a wrong or unclear cause | Events not explained |
+|---|---|---|---|---|
+| Skill | 14 of 14 | 0 | 0 | 0 |
+| Fixed rules | 14 of 14 | 1 | 1 | 2 |
+
+What it led to:
+- Four rule gaps fixed; the rules now give the right answer on all six.
+- The PLC controlled on the higher of two hall sensors, so one sensor reading high ran the pumps flat out and raised false hot alarms. A third sensor now outvotes it (tested on the emulator).
+- The skill saw part of the fault definitions once, through a search of the PLC source. It now reads only the control routines.
+- Two of the written answers were wrong and one incomplete; the skill's evidence corrected them.
+
+Limits: six incidents, each analysed once. The faults were chosen by someone who knew the design. The skill always stopped before its last step, the comparison with the rules, to ask permission, so that comparison was done by hand. This is evidence that the approach works, not proof.
 
 ## Phases
 
@@ -126,7 +150,7 @@ Ask for these now, because they depend on others and phases 4 to 6 cannot start 
 - [ ] Give the agent read-only tools: alarms, history, connections, PLC logic, equipment notes.
 - [ ] The rules from phase 2 find the facts. The AI reasons over them and writes the explanation.
 - [ ] Every claim in a report points to evidence.
-- [ ] Score it on all injected faults and on past incidents.
+- [ ] Score it on all injected faults and on past incidents. Started: the scoring set above.
 
 **Done when:** it scores better than the rules alone, with no invented evidence.
 
@@ -154,7 +178,7 @@ Ask for these now, because they depend on others and phases 4 to 6 cannot start 
 - With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
 - The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). One control loop: secondary pump speed holds the data hall temperature. Valve and pressure control are later steps.
 - Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
-- Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. A sensor reading high makes the pumps run at full speed, which overcools.
+- Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. It uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 
 ## Open questions
