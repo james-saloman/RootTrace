@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"◇ NO DATA\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"▲ Tripped\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"▲ Failed\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"Closed\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"NO DATA\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"Tripped\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"Failed\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"Closed\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"pill pill-comm\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"pill pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"pill pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-normal\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
              }
             }
            }

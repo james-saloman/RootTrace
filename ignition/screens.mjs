@@ -5,8 +5,8 @@ import {ALARMS} from '../plc/src/demo.mjs';
 import {TREE} from './tags.mjs';
 
 import {PENS} from './styles/theme.mjs';
-// status kind -> [style class, shape before the word]. Normal is grey; shapes and words carry state too (docs/DESIGN.md 4)
-const KIND={ok:['pill-normal',''],warn:['pill-warn','■ '],bad:['pill-fault','▲ '],off:['pill-off',''],none:['pill-comm','◇ ']};
+// status kind -> badge class: colour and word together, no shapes (docs/DESIGN.md 4.3)
+const KIND={ok:'pill-normal',warn:'pill-warn',bad:'pill-fault',off:'pill-off',none:'pill-comm'};
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
 const ref=path=>{used.add(path);return`{[default]${path}}`};
 
@@ -25,18 +25,24 @@ const expr=expression=>({binding:{type:'expr',config:{expression}}});
 const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direct',tagPath:ref(path).slice(1,-1)},
  transforms:[{type:'map',inputType:'scalar',outputType:'scalar',fallback,mappings:Object.entries(mappings).map(([k,v])=>({input:+k,output:v}))}]}});
 
-// badge(cases, fallback): cases = [[condition expression, text, colour]], first true one wins
-function badge(paths,cases,fallback){
+// badge(cases, fallback): cases = [[condition expression, text, colour]], first true one wins.
+// The fill fits the word inside a fixed slot: align puts it at the 'start' or 'end' side, '' in the centre.
+// In rows the slot is BADGE_W wide and the fill starts at its left, so values and badges line up in columns
+const BADGE_W='110px';
+function badge(paths,cases,fallback,align='start'){
  const good=paths.map(p=>`isGood(${ref(p)})`).join(' && ');
- const part=(txt,k,i)=>i===1?`"${KIND[k][1]}${txt}"`:`"pill ${KIND[k][0]}"`;
+ const part=(txt,k,i)=>i===1?`"${txt}"`:`"${['pill',align&&`pill-${align}`,KIND[k]].filter(Boolean).join(' ')}"`;
  const pick=i=>`if(!(${good}), ${part('NO DATA','none',i)}, ${cases.reduceRight((rest,c)=>`if(${c[0]}, ${part(c[1],c[2],i)}, ${rest})`,part(fallback[0],fallback[1],i))})`;
- return label('',{},{shrink:0,basis:'100px'},{'props.text':expr(pick(1)),'props.style.classes':expr(pick(2))});
+ return label('',{},{shrink:0,basis:BADGE_W},{'props.text':expr(pick(1)),'props.style.classes':expr(pick(2))});
 }
-const number=(path,format,unit)=>label('',{classes:'value'},{shrink:0,basis:'64px'},
- {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});
+const NUMBERS=new WeakSet();
+const number=(path,format,unit)=>{const n=label('',{classes:'value'},{shrink:0,basis:'64px'},
+ {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});NUMBERS.add(n);return n};
 const NAME={grow:1,shrink:1,basis:'100px'};
 const line=(first,items)=>flex('row',[first,...items],{alignItems:'center'},{position:{shrink:0}});
-const row=(name,...items)=>line(label(name,{},NAME),items);
+// a number alone in its row takes the badge slot and starts where the badge words start, so the last column lines up
+const slot=n=>({...n,props:{...n.props,style:{classes:'value value-slot'}},position:{...n.position,basis:BADGE_W}});
+const row=(name,...items)=>line(label(name,{},NAME),items.length===1&&NUMBERS.has(items[0])?[slot(items[0])]:items);
 // equipment rows: of(component, popup title, label inside the popup, items). link=false for a second row of the same equipment
 const DETAILS=new Map();   // component -> {title, status: label -> items}
 // equipment name that opens its popup: a label, underlined on hover (class link)
@@ -92,8 +98,10 @@ const col=(order,width,sort='none')=>({enabled:true,order,width,sort,strictWidth
 const hidden={enabled:false};
 // row colour by priority while active; a cleared alarm is quiet. Classes alarm-* in styles/styles.css
 const PRIORITIES=['diagnostic','low','medium','high','critical'];
-const rows=cls=>({base:{classes:cls},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:cls}]))});
-const active={base:{classes:'alarm-active'},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{classes:p==='diagnostic'?'':`alarm-${p}`}]))};
+// Perspective fills a missing row colour with its own (blue for a cleared alarm), so each style blanks them for the class to apply
+const BLANK={backgroundColor:'',color:'',fontWeight:''};
+const rows=cls=>({base:{...BLANK,classes:cls},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{...BLANK,classes:cls}]))});
+const active={base:{...BLANK,classes:'alarm-active'},priorities:Object.fromEntries(PRIORITIES.map(p=>[p,{...BLANK,classes:p==='diagnostic'?'':`alarm-${p}`}]))};
 const PAGER={options:[10,20,50],activeOption:20};
 const alarmTable=basis=>node('ia.display.alarmstatustable',{style:{classes:'table'},refreshRate:1000,pager:PAGER,
  toolbar:{enablePreFilters:false,enableShelvedTab:false,enableConfiguration:false,enableFilter:false},
@@ -129,7 +137,9 @@ const arrow=(x,y,glyph,classes='arrow-return')=>text(x-8,y-9,glyph,classes,16,18
 const popup=(x,y,w,comp,title)=>nameLink(title,comp,at(x,y,w,20),'link link-centre');
 // at least 84 px wide, so "NO DATA" fits on one line; a narrower one widens about its centre
 const TAG_W=84;
-const tag=(x,y,w,paths,cases,fallback)=>{const b=badge(paths,cases,fallback);b.position=at(x-Math.max(0,TAG_W-w)/2,y,Math.max(w,TAG_W),18);return b};
+// align: 'start' keeps x as the left edge, 'end' keeps x+w as the right edge, '' keeps the centre
+const tag=(x,y,w,paths,cases,fallback,align='')=>{const b=badge(paths,cases,fallback,align),grow=Math.max(0,TAG_W-w);
+ b.position=at(x-(align==='start'?0:align==='end'?grow:grow/2),y,w+grow,18);return b};
 // equipment box: its name above (opens the popup)
 const eq=(cx,y,w,h,comp,title)=>[label('',{classes:'eq'},at(cx-w/2,y,w,h)),popup(cx-90,y-22,180,comp,title)];
 // round symbol: green ring when running, red on a fault; icon or letter inside
@@ -148,7 +158,7 @@ const diagram=(width,height,children)=>{
 const bkr=(x,y,comp,left)=>{const p=m=>`PLC/${comp}/BKR_${comp}/${m}`,has=m=>ref(p(m)),paths=['Tripped','FailClose','FailOpen','Discrepancy','IsClosed','IsOpen'].map(p);
  const bad=`${has('Tripped')} || ${has('FailClose')} || ${has('FailOpen')} || ${has('Discrepancy')}`;
  return[label('',{classes:'bkr-open'},at(x-9,y-9,18,18),{'props.style.classes':choose(paths,[[bad,'bkr-bad'],[has('IsClosed'),'bkr-closed']],'bkr-open','bkr-comm')}),
-  tag(left?x-16-TAG_W:x+16,y-9,TAG_W,paths,[[has('Tripped'),'Tripped','bad'],[bad,'Failed','bad'],[has('IsClosed'),'Closed','ok'],[has('IsOpen'),'Open','off']],['Moving','warn'])]};
+  tag(left?x-16-TAG_W:x+16,y-9,TAG_W,paths,[[has('Tripped'),'Tripped','bad'],[bad,'Failed','bad'],[has('IsClosed'),'Closed','ok'],[has('IsOpen'),'Open','off']],['Moving','warn'],left?'end':'start')]};
 const closed=c=>ref(`PLC/${c}/BKR_${c}/IsClosed`);
 
 const X={I:380,M:950,B:1520};   // one column per power block
@@ -159,7 +169,7 @@ const power=()=>{
  const outBus=when([...g,o,b,bat],`((${grid} || ${ref(bat)}) && ${closed(out)}) || (${grid} && ${closed(byp)})`);
  const parts=[
   ...[['UA',700,ua],['UB',1100,ub]].flatMap(([u,x,p])=>[popup(x-90,6,80,u,`Utility ${u[1]}`),
-   ...vbox(x-92,28,'',`PLC/${u}/${u}_VoltPct`,'0','%','vbox-supply'),tag(x+12,33,76,[p],[[ref(p),'Healthy','ok']],['Lost','bad']),
+   ...vbox(x-92,28,'',`PLC/${u}/${u}_VoltPct`,'0','%','vbox-supply'),tag(x+12,33,76,[p],[[ref(p),'Healthy','ok']],['Lost','bad'],'start'),
    ...wire([[x,12],[x,86]],when([p],ref(p))),arrow(x,16,'▼','arrow-supply'),dot(x,86)]),
   ...wire([[560,86],[1300,86]],when(g,grid),'wire',4),text(466,76,'UPS input','text-supply',90),
   ...wire([[950,86],[950,112]],when(g,grid)),dot(950,86),
@@ -184,7 +194,7 @@ const power=()=>{
    ...wire([[x,378],[x,470]],fed),...bkr(x,418,main,true),
    ...wire([[x-210,470],[x+130,470]],bus,'wire',5),dot(x,470),dot(x+110,470),
    popup(x-210,444,140,`SWB${k}`,what),
-   tag(x-210,478,92,[v,o2],[[`!${ref(v)}`,'Dead','bad'],[closed(own),'On generator','warn']],['On utility','ok']),
+   tag(x-210,478,92,[v,o2],[[`!${ref(v)}`,'Dead','bad'],[closed(own),'On generator','warn']],['On utility','ok'],'start'),
    // generator in its own box, behind its own breaker
    ...wire([[x+110,470],[x+110,360],[gx-50,360]],when([gr,o2],`${ref(gr)} && ${closed(own)}`),'wire-gen'),...bkr(x+110,420,own,true),
    ...eq(gx,312,100,112,`GEN${k}`,'Generator'),
@@ -198,7 +208,7 @@ const power=()=>{
  const gb=k=>`PLC/GEN${k}_SWB${k}/BKR_GEN${k}_SWB${k}/IsClosed`;
  const hallV='PLC/SWBI/I_SWBI_VoltOk',mV='PLC/SWBM/I_SWBM_VoltOk',sV='PLC/SWBB/I_SWBB_VoltOk',ch='PLC/SWBM_CH/BKR_SWBM_CH/IsClosed';
  const ups=(x,id,title,v,k)=>{const p=`PLC/${id}/I_${id}_OnBattery`;return[...load(x,v,gb(k)),popup(x-60,534,120,id,title),
-  live(x-62,556,50,18,shown(`PLC/${id}/${id}_SocPct`,'0','%'),'text-centre'),tag(x-6,556,80,[p],[[ref(p),'On battery','warn']],['On mains','ok'])]};
+  live(x-62,556,50,18,shown(`PLC/${id}/${id}_SocPct`,'0','%'),'text-centre'),tag(x-6,556,80,[p],[[ref(p),'On battery','warn']],['On mains','ok'],'start')]};
  parts.push(...load(X.I-60,hallV,gb('I')),popup(X.I-110,534,120,'HALL','Data hall racks'),
   ...load(X.M-90,mV,gb('M'),when([mV,ch,gb('M')],`${ref(mV)} && ${closed('SWBM_CH')}`,closed('GENM_SWBM'))),...bkr(X.M-90,500,'SWBM_CH'),popup(X.M-125,534,70,'CH','Chillers'),
   ...ups(X.M+50,'UPSM','Cooling UPS',mV,'M'),...ups(X.B,'UPSS','Services UPS',sV,'B'));
@@ -343,9 +353,9 @@ const reportPage=()=>{
  const chip=(expression,classes,basis)=>label('',{classes:'pill pill-off'},{shrink:0,basis},{'props.text':expr(expression),'props.style.classes':expr(classes)});
  const header=box(null,[
   flex('row',[
-   chip(`if(${field('state')} = "Active", "Still active", "Ended")`,`if(${field('state')} = "Active", "pill pill-fault", "pill pill-off")`,'100px'),
+   chip(`if(${field('state')} = "Active", "Still active", "Ended")`,`if(${field('state')} = "Active", "pill pill-fault", "pill pill-off")`,'auto'),
    chip(`"Confidence " + if(indexOf(${field('confidence')}, "HIGH") = 0, "high", if(indexOf(${field('confidence')}, "MEDIUM") = 0, "medium", "unknown"))`,
-    `if(indexOf(${field('confidence')}, "HIGH") = 0, "pill pill-normal", if(indexOf(${field('confidence')}, "MEDIUM") = 0, "pill pill-warn", "pill pill-off"))`,'150px'),
+    `if(indexOf(${field('confidence')}, "HIGH") = 0, "pill pill-normal", if(indexOf(${field('confidence')}, "MEDIUM") = 0, "pill pill-warn", "pill pill-off"))`,'auto'),
    text(`if(indexOf(${field('confidence')}, ": ") < 0, "", substring(${field('confidence')}, indexOf(${field('confidence')}, ": ") + 2))`,'text-body',{grow:1,shrink:1}),
    label('Advice from fixed rules. Not live data.',{classes:'rca-tag'},{shrink:0})],{alignItems:'center'},{position:{shrink:0}}),
   label('',{classes:'rca-headline'},{shrink:0},{'props.text':scripted(field('headline'),SHORT+'\treturn short(value).split(" | ")[0].split(" and ")[0] or "No incident to explain."')}),
@@ -384,7 +394,7 @@ const reportPage=()=>{
   text(`if({view.custom.saved} != "", {view.custom.saved}, if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')}))`,'text-body',{shrink:1,basis:'260px'})],
   {classes:'card',alignItems:'center'},{position:{shrink:0,basis:'58px'}});
 
- const stale=label('▲ The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
+ const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
   box('Incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),

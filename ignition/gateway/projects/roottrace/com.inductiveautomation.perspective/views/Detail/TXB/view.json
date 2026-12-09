@@ -108,12 +108,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "value value-slot"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -169,12 +169,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "value value-slot"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -484,14 +484,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"◇ NO DATA\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -499,7 +499,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"pill pill-comm\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -553,14 +553,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -568,7 +568,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -622,14 +622,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -637,7 +637,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -691,14 +691,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"◇ NO DATA\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -706,7 +706,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"pill pill-comm\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

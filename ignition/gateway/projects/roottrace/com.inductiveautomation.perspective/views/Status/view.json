@@ -33,14 +33,14 @@
     },
     "position": {
      "shrink": 0,
-     "basis": "100px"
+     "basis": "110px"
     },
     "propConfig": {
      "props.text": {
       "binding": {
        "type": "expr",
        "config": {
-        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"◇ NO DATA\", \"PLC data OK\")"
+        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"NO DATA\", \"PLC data OK\")"
        }
       }
      },
@@ -48,7 +48,7 @@
       "binding": {
        "type": "expr",
        "config": {
-        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-comm\", \"pill pill-normal\")"
+        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-start pill-comm\", \"pill pill-start pill-normal\")"
        }
       }
      }

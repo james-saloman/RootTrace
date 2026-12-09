@@ -26,7 +26,7 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 
 ### Principles
 1. **Quiet when normal.** Grey backgrounds, grey equipment, grey numbers. Strong colour means something needs attention.
-2. **Never colour alone.** Every state has a colour, a shape or icon, and a word.
+2. **Never colour alone.** Every state has a colour and a word. Badges have no shapes; diagram symbols (breakers, rings) keep theirs.
 3. **Priority in seconds.** An operator must see that there is a problem, how bad it is and where, within a few seconds.
 4. **Same thing, same look.** One symbol, one colour and one word per state, on every screen.
 5. **Read only by default.** Writing to a controller needs a control that follows section 6.
@@ -44,9 +44,10 @@ One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two 
 |---|---|
 | Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--value-bg`, `--border`, `--white` |
 | Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
-| Bars and controls | `--bar` (light card grey, with a `--border` line against the page; also buttons), `--off` (the pill for stopped or open), `--bar-text` (tab text at rest: grey), `--bar-hover` (tab under the pointer: black), `--bar-active` (current tab: a dark grey tab with white text), `--accent` (chosen button: the same dark grey) |
+| Bars and controls | `--bar` (light card grey, with a `--border` line against the page; also buttons), `--bar-text` (tab text at rest: grey), `--bar-hover` (tab under the pointer: black), `--bar-active` (current tab: a dark grey tab with white text), `--accent` (chosen button: the same dark grey) |
 | Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
 | States | `--ok`, `--sev-critical`, `--sev-high`, `--sev-medium`, `--state-comm` (bad data) |
+| Status badges | `--badge-ok-*`, `--badge-off-*`, `--badge-warn-*`, `--badge-fault-*` (`-bg` a pale tint, `-text` a dark word of the same hue), `--badge-comm-bg` (with `--state-comm` text) |
 | Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1, grey for now: choose a colour when it is built, since grey means normal), `--ai` (8.2) |
 | Chart pens | `--pen-1` (black) to `--pen-5`, never alarm colours |
 
@@ -74,14 +75,15 @@ Rules:
 ### 2.3 Spacing and grid
 - Base unit 4 px. Allowed gaps: 4, 8, 12, 16, 24, 32.
 - Page grid: 12 columns, 16 px gutter, 24 px page margin, at 1920x1080.
-- Corner radius, never fully round: `RADII` in `ignition/styles/theme.mjs`, used as `var(--radius-*)`.
+- Corner radius, fully round only for status badges: `RADII` in `ignition/styles/theme.mjs`, used as `var(--radius-*)`.
 
 | Variable | Size | Use |
 |---|---|---|
 | `--radius-lg` | 16 px | Popups, cards, tables |
 | `--radius-md` | 12 px | Equipment boxes, the current nav tab |
 | `--radius-sm` | 10 px | Buttons, diagram value boxes, text fields |
-| `--radius-xs` | 6 px | Boxes under about 24 px tall (row values, pills, tags), where 10 px would make a pill |
+| `--radius-xs` | 6 px | Boxes under about 24 px tall, where 10 px would make a pill |
+| `--radius-badge` | 999 px | Status badges only: fully round, so a badge never reads as a button |
 
   Breaker squares and round machine symbols keep their shapes: the shape is the symbol. Popups are rounded through Perspective's own classes (`.ia_popup`), because a popup takes no style class.
 - Touch targets: 40 px minimum on tablets. 32 px minimum with a mouse.
@@ -175,10 +177,10 @@ Notes:
 
 ### 4.3 State pill (component)
 - **Purpose:** show a state in a table cell or card header.
-- **Anatomy:** icon, word, coloured background only for faults and alarms.
+- **Anatomy:** word only (no shape or icon), a pale tint of the state's hue behind a dark word of the same hue, fully round. Values in rows beside it are plain text (class `value`, right aligned, no box), so only the badge has a fill.
 - **States:** the eight in 4.1.
 - **Use:** tables, headers. **Don't use:** as a button. A pill is not clickable.
-- **Do:** keep the width fixed (about 110 px) so lists align. **Don't:** write free text in a pill.
+- **Do:** let the fill fit the word (it is on the label's text span) inside a fixed slot: 110 px in rows, fill at the left (`pill-start`), so values and badges form straight columns; on a diagram, towards the symbol it labels (`pill-start`, `pill-end`). **Don't:** write free text in a pill.
 - **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens use `pill` with `pill-normal`, `pill-off`, `pill-warn`, `pill-fault` or `pill-comm` from `ignition/styles/styles.css` (section 9.2).
 
 ## 5. Alarms
@@ -422,11 +424,12 @@ All classes live in one file, `ignition/styles/styles.css`. `build.mjs` copies i
 
 - Perspective adds `psc-` to each name in `props.style.classes`. The file defines `.psc-card`; a view says `classes: "card"`.
 - Name: `area-element-variant`, lower case with hyphens. Groups in the file: layout, surfaces, navigation, text, controls, values, pills, diagram lines and symbols, alarm table rows, chart key, incident report.
-- Views set no inline style: `props.style` holds `classes` only, and so do alarm table `rowStyles`. Layout that repeats is a class too: `stack` (the 8px gap every flex container gets from `flex()`), `fill` (may shrink below its content), `scroll`, `panel`, `columns`, `card-dense`, `card-report`. Alignment and wrap stay as container props.
+- Views set no inline style: `props.style` holds `classes` only, and so do alarm table `rowStyles`, except that their `backgroundColor`, `color` and `fontWeight` are set to `''`: Perspective otherwise fills in its own colours (blue for a cleared alarm), which beat the classes. `build.mjs` allows only empty values beside `classes`. Layout that repeats is a class too: `stack` (the 8px gap every flex container gets from `flex()`), `fill` (may shrink below its content), `scroll`, `panel`, `columns`, `card-dense`, `card-report`. Alignment and wrap stay as container props.
 - Where a state changes a class, bind `props.style.classes` with an expression. Combined classes (`pill pill-fault`, `range range-active`) rely on order in the file: base first, variants after.
 - Hover and other states are plain CSS (`.psc-link:hover`). Shorthands such as `border` work.
 - No `!important`, except on `overflow`: Perspective writes `overflow: auto` inline on every container, and an inline style beats any class (seen on 8.3.10).
 - Alarm tables: base and priority row classes go on the same row element (`alarmTableBodyRow`), so the priority class wins where both set a property.
+- Tables (class `table`): a white sheet with a `--border` edge and `--radius-lg` corners, a `--bg-panel` header with small bold grey titles, a `--bg-raised` line between rows, 4 x 8 px cell padding, a `--bg-panel` pager and alarm toolbar with no shadow, hover in `--bg-app`, and the selected row a 14% tint of `--bar-active` instead of Perspective's blue. These rules style Perspective's own parts (`ia_table__*`, `alarmTableToolbar`, `pager`) inside class `table`.
 
 Planned names for the full design (most are not built yet; add each to `styles.css` when a screen first uses it):
 
@@ -441,7 +444,7 @@ Planned names for the full design (most are not built yet; add each to `styles.c
 
 `build.mjs` fails if a screen names a class that `styles.css` does not define, if `styles.css` defines a class no screen uses, or if a view sets any inline style.
 
-Status badges (`screens.mjs`) map the old five kinds to classes: normal and off are grey words, warn is `pill-warn` with `■`, bad is `pill-fault` with `▲`, no data is `pill-comm` with `◇`. This is a first step. A badge does not yet know the alarm's real priority, so every fault shows as High.
+Status badges (`screens.mjs` `KIND`) map five kinds to classes: normal is `pill-normal` (green), off is `pill-off` (grey), warn is `pill-warn` (amber), bad is `pill-fault` (red), no data is `pill-comm` (purple, dashed edge). Badges carry no shapes: the word says the state. This is a first step. A badge does not yet know the alarm's real priority, so every fault shows as High.
 
 ### 9.3 Views and parameters
 Folder names are the view path. PascalCase for views, camelCase for parameters.
@@ -521,7 +524,7 @@ Starting limits. Measure on the real gateway and change them if needed.
 | # | Check | Pass |
 |---|---|---|
 | 1 | Normal state is grey. Colour appears only for abnormal conditions | |
-| 2 | Every state has colour, shape or icon, and a word | |
+| 2 | Every state has a colour and a word | |
 | 3 | Greyscale screenshot still shows every state | |
 | 4 | Contrast meets 2.1 | |
 | 5 | Alarm shapes and priorities match 5.1 | |

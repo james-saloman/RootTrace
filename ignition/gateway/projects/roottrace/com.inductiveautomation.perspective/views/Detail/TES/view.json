@@ -108,12 +108,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "value value-slot"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -301,14 +301,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -316,7 +316,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -370,14 +370,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -385,7 +385,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"pill pill-comm\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -439,14 +439,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"◇ NO DATA\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -454,7 +454,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"pill pill-comm\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
              }
             }
            }
@@ -182,14 +182,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ Short\", \"Enough\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"NO DATA\", if({[default]PLC/CH/CHW_Short}, \"Short\", \"Enough\"))"
              }
             }
            },
@@ -197,7 +197,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"pill pill-comm\", if({[default]PLC/CH/CHW_Short}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"pill pill-start pill-comm\", if({[default]PLC/CH/CHW_Short}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -561,14 +561,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -576,7 +576,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -630,14 +630,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -645,7 +645,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -699,14 +699,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -714,7 +714,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -768,14 +768,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -783,7 +783,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

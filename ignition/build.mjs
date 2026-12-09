@@ -104,7 +104,8 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  // class names a view sets, fixed or chosen by an expression; and no other inline style
  const used=new Set(),add=str=>str.split(' ').filter(Boolean).forEach(c=>used.add(c));
  const walk=x=>{if(!x||typeof x!=='object')return;
-  if(typeof x.classes==='string'){add(x.classes);assert.deepEqual(Object.keys(x),['classes'],'inline style in a view, use a class from styles/styles.css: '+JSON.stringify(x))}
+  // a key set to '' clears a colour Perspective would fill in itself (alarm table rows); any other value is inline style
+  if(typeof x.classes==='string'){add(x.classes);assert.ok(Object.entries(x).every(([k,v])=>k==='classes'||v===''),'inline style in a view, use a class from styles/styles.css: '+JSON.stringify(x))}
   if(x.type&&x.props?.style)assert.ok(Object.keys(x.props.style).every(k=>k==='classes'),'inline style in a view: '+JSON.stringify(x.props.style));
   for(const [k,v] of Object.entries(x)){
    if(k.endsWith('style.classes')&&v.binding?.config?.expression){

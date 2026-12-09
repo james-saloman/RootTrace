@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"◇ NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"▲ Leak\", \"Dry\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"Leak\", \"Dry\"))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"pill pill-comm\", if({[default]PLC/LDS/I_LDS_Leak}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"pill pill-start pill-comm\", if({[default]PLC/LDS/I_LDS_Leak}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -309,14 +309,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"◇ NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -324,7 +324,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"pill pill-comm\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"pill pill-start pill-comm\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

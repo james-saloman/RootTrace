@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"▲ Tripped\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"▲ Failed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"NO DATA\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"Tripped\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"Failed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"pill pill-comm\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"pill pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"pill pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"pill pill-normal\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
              }
             }
            }

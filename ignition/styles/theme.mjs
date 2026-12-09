@@ -28,7 +28,15 @@ export const PALETTE={
  'green':'#0A9A2C',
  'teal':'#00796B',
  'plum':'#7A4E8C',
- 'purple':'#8A2A8F'};
+ 'purple':'#8A2A8F',
+ // badge tints and their text: a pale fill with a dark word of the same hue
+ 'green-tint':'#E2F3E4',
+ 'green-dark':'#1E7B34',
+ 'amber-tint':'#FFEFC6',
+ 'amber-dark':'#94570A',
+ 'crimson-tint':'#FBE0E6',
+ 'crimson-dark':'#B4183F',
+ 'purple-tint':'#F3E5F4'};
 
 // 2. ROLES: what each colour is for, as palette names. Each role becomes a variable, --bg-app and so on.
 export const ROLES={
@@ -46,7 +54,6 @@ export const ROLES={
  'text-disabled':'grey-400',
  // bars and controls
  'bar':'grey-50',            // top and bottom bars, and buttons: light, the card colour
- 'off':'grey-800',           // the "off" pill: stopped or open
  'bar-text':'grey-600',      // a tab at rest: grey text on the light bar
  'bar-hover':'black',        // a tab under the pointer: black text
  'bar-active':'grey-700',    // current tab: a dark grey tab, white text
@@ -63,6 +70,12 @@ export const ROLES={
  'sev-high':'orange',
  'sev-medium':'amber',       // warning
  'state-comm':'purple',      // no data
+ // status badges: tinted fill, dark word (docs/DESIGN.md 4.3)
+ 'badge-ok-bg':'green-tint',     'badge-ok-text':'green-dark',      // healthy, running, closed
+ 'badge-off-bg':'grey-150',      'badge-off-text':'grey-700',       // stopped, open, standby
+ 'badge-warn-bg':'amber-tint',   'badge-warn-text':'amber-dark',    // warning, on battery or generator
+ 'badge-fault-bg':'crimson-tint','badge-fault-text':'crimson-dark', // fault, lost, tripped
+ 'badge-comm-bg':'purple-tint',                                     // no data, with --state-comm text
  // planned in docs/DESIGN.md, not on a screen yet
  'battery':'leaf',           // battery lines
  'sev-low':'grey-600',       // Low alarm priority: choose a colour when it is built, grey means normal
@@ -73,12 +86,13 @@ export const ROLES={
  'pen-3':'forest',
  'pen-4':'teal',
  'pen-5':'plum'};
-// 3. RADII: corner sizes. 10 to 16 px, never fully round; 6 px only where 10 would make a short box a pill.
+// 3. RADII: corner sizes. 10 to 16 px; 6 px for short boxes. Only status badges are fully round.
 export const RADII={
  'radius-lg':'16px',         // popups, cards, tables
  'radius-md':'12px',         // equipment boxes, nav tabs
  'radius-sm':'10px',         // buttons, diagram value boxes, text fields
- 'radius-xs':'6px'};         // boxes under about 24 px tall: row values, pills, tags
+ 'radius-xs':'6px',          // boxes under about 24 px tall
+ 'radius-badge':'999px'};    // status badges only: fully round, so a badge never reads as a button
 
 export const PLANNED=new Set(['battery','sev-low','ai']);
 

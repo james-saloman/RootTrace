@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"◇ NO DATA\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"▲ Tripped\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"▲ Failed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"Closed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"NO DATA\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"Tripped\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"Failed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"Closed\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"pill pill-comm\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"pill pill-fault\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"pill pill-fault\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"pill pill-normal\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailClose} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/FailOpen} || {[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/UPSIN_UPSOUT/BKR_UPSIN_UPSOUT/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
              }
             }
            }

@@ -128,21 +128,37 @@
 }
 .psc-range-active { background-color: var(--accent); color: var(--white); border-color: var(--accent); }
 
-/* tables: round the corners, and clip the rows to them */
-.psc-table { border-radius: var(--radius-lg); overflow: hidden !important; }
+/* tables: a white sheet with a thin edge and rounded corners, a light header and pager, a line between rows.
+   Perspective's own parts (ia_table__*, alarm table toolbar and foot) are styled inside class table */
+.psc-table { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden !important; }
+.psc-table .ia_table__headContainer,
+.psc-table .ia_table__footContainer { box-shadow: none; }
+.psc-table .ia_table__head__header { background-color: var(--bg-panel); border-bottom: 1px solid var(--border); }
+.psc-table .ia_table__head__header__cell { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+.psc-table .ia_table__cell:not(.select-cell) .content { padding: 4px 8px; }
+.psc-table .ia_table__body { background-color: var(--white); }
+.psc-table .ia_table__body__rowGroup { background-color: var(--white); border-bottom: 1px solid var(--bg-raised); }
+.psc-table .ia_table__body__rowGroup:hover { background-color: var(--bg-app); }
+.psc-table .ia_tableComponent__selection { background-color: color-mix(in srgb, var(--bar-active) 14%, transparent); }
+.psc-table .alarmTableToolbar,
+.psc-table .alarmTableFoot { background-color: var(--bg-panel); box-shadow: none; }
+.psc-table .alarmTableToolbar { border-bottom: 1px solid var(--border); }
+.psc-table .pager-container,
+.psc-table .pager { background-color: var(--bg-panel); box-shadow: none; border-bottom: none; }
+.psc-table .pager-container { border-top: 1px solid var(--border); }
 /* text entry, as the note on the Report screen */
 .psc-field { border-radius: var(--radius-sm); }
 
-/* ---------- values ---------- */
+/* ---------- values: plain text in rows, boxed only on a diagram ---------- */
 .psc-value {
-  background-color: var(--white);
-  border: 1px solid var(--frame);
-  border-radius: var(--radius-xs);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 700;
-  text-align: center;
+  text-align: right;
+  white-space: nowrap;
 }
+/* a number alone in a row: in the badge slot, lined up with the badge words (badge padding 10px) */
+.psc-value-slot { text-align: left; padding-left: 10px; }
 /* boxed value on a diagram */
 .psc-vbox,
 .psc-vbox-supply {
@@ -156,21 +172,31 @@
 }
 .psc-vbox-supply { border-color: var(--supply); }
 
-/* ---------- state pills: colour, shape and word together (docs/DESIGN.md 4) ---------- */
+/* ---------- status badges: tinted fill and word together, no shapes (docs/DESIGN.md 4.3). Not clickable, so fully round ---------- */
+/* the fill is on the label's text (its span), so it is as wide as the word, whatever the label's box.
+   Perspective lays a label out as a flex column, so align-items, not text-align, places the word */
 .psc-pill {
   white-space: nowrap;
-  padding: 0 6px;
   font-size: 12px;
   font-weight: 700;
   line-height: 18px;
   text-align: center;
-  border-radius: var(--radius-xs);
+  align-items: center;
 }
-.psc-pill-normal { color: var(--white); background-color: var(--ok); }
-.psc-pill-off { color: var(--white); background-color: var(--off); }
-.psc-pill-warn { color: var(--text-primary); background-color: var(--sev-medium); }
-.psc-pill-fault { color: var(--white); background-color: var(--sev-critical); }
-.psc-pill-comm { color: var(--state-comm); border: 1px dashed var(--state-comm); }
+.psc-pill > span { display: inline-block; padding: 0 10px; border-radius: var(--radius-badge); }
+/* in a fixed box on a diagram: towards the symbol it labels */
+.psc-pill-start { align-items: flex-start; }
+.psc-pill-end { align-items: flex-end; }
+.psc-pill-normal { color: var(--badge-ok-text); }
+.psc-pill-normal > span { background-color: var(--badge-ok-bg); }
+.psc-pill-off { color: var(--badge-off-text); }
+.psc-pill-off > span { background-color: var(--badge-off-bg); }
+.psc-pill-warn { color: var(--badge-warn-text); }
+.psc-pill-warn > span { background-color: var(--badge-warn-bg); }
+.psc-pill-fault { color: var(--badge-fault-text); }
+.psc-pill-fault > span { background-color: var(--badge-fault-bg); }
+.psc-pill-comm { color: var(--state-comm); }
+.psc-pill-comm > span { background-color: var(--badge-comm-bg); border: 1px dashed var(--state-comm); line-height: 16px; }
 
 /* ---------- diagram lines ---------- */
 .psc-wire { background-color: var(--supply); }
@@ -215,10 +241,10 @@
 .psc-alarm-medium { background-color: var(--sev-medium); }
 .psc-alarm-high { background-color: var(--sev-high); }
 .psc-alarm-critical { background-color: var(--sev-critical); color: var(--white); }
-.psc-alarm-cleared { background-color: var(--bg-panel); color: var(--text-muted); }
+.psc-alarm-cleared { background-color: var(--white); color: var(--text-muted); }
 /* alarm history: an alarm still open stands out from past ones */
-.psc-alarm-open { background-color: var(--white); color: var(--text-primary); }
-.psc-alarm-past { background-color: var(--bg-panel); color: var(--text-primary); }
+.psc-alarm-open { background-color: var(--white); color: var(--text-primary); font-weight: 700; }
+.psc-alarm-past { background-color: var(--white); color: var(--text-secondary); }
 
 /* ---------- chart key: a bar in the pen's colour beside its name ---------- */
 .psc-key-1, .psc-key-2, .psc-key-3, .psc-key-4, .psc-key-5 {

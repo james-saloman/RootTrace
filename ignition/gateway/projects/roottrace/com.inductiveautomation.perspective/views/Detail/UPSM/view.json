@@ -139,14 +139,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"◇ NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"■ On battery\", \"On mains\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"On battery\", \"On mains\"))"
              }
             }
            },
@@ -154,7 +154,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-warn\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -457,14 +457,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -472,7 +472,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSM/AL_UPSM_Soc_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -526,14 +526,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"NO DATA\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -541,7 +541,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"pill pill-comm\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_OnBattery/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSM/AL_UPSM_OnBattery/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -595,14 +595,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"◇ NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"NO DATA\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -610,7 +610,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"pill pill-comm\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/AL_UPSM_Low/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSM/AL_UPSM_Low/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

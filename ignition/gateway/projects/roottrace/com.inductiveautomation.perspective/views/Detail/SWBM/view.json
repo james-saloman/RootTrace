@@ -113,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"▲ Dead\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"■ GENERATOR\", \"Utility\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"Dead\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"GENERATOR\", \"Utility\")))"
              }
             }
            },
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-warn\", \"pill pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-start pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-start pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\")))"
              }
             }
            }
@@ -513,14 +513,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"◇ NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -528,7 +528,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"pill pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -582,14 +582,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"◇ NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -597,7 +597,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"pill pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -651,14 +651,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"◇ NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -666,7 +666,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"pill pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }

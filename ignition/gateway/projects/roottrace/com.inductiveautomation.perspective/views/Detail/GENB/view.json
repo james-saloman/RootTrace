@@ -178,14 +178,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"◇ NO DATA\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"▲ No start\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"▲ STOPPED\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"Ready\", \"Standby\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"NO DATA\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"No start\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"STOPPED\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"Ready\", \"Standby\"))))"
              }
             }
            },
@@ -193,7 +193,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-normal\", \"pill pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
              }
             }
            }
@@ -242,12 +242,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "value value-slot"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
@@ -740,14 +740,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -755,7 +755,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -809,14 +809,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -824,7 +824,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -878,14 +878,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -893,7 +893,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -947,14 +947,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -962,7 +962,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -1016,14 +1016,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1031,7 +1031,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
@@ -1085,14 +1085,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1100,7 +1100,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
              }
             }
            }
