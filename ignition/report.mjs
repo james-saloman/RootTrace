@@ -83,13 +83,15 @@ if(process.argv.includes('--check')){
   const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const[name,v]of[...PLC.map(a=>[a.id,!!m.s[a.tag].Active]),...STATES.map(x=>[x.name,!!x.tag.split('.').reduce((o,k)=>o[k],m.s)])])if(v!==!!prev[name]){prev[name]=v;ev.push({ms,name,on:v})}}};
   setup(m.s,sec);sec(seconds);return sim.diagnose(records(ev))};
  const loss=(s,sec)=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1};
- for(const f of SIMS){const want=MAP[f.expect];
+ for(const f of SIMS.filter(f=>!f.slow)){const want=MAP[f.expect];
   const d=run((s,sec)=>{if(f.after){s[f.after]=1;sec(60);s[f.name]=1}else if(f.late){loss(s,sec);sec(30);s[f.name]=1}else{s[f.name]=1;if(f.outage){sec(3);loss(s,sec)}}},f.outage?60:30);
   const causes=d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind);
   assert.deepEqual(d.unknown.filter(r=>r.kind==='transfer_failed'||r.kind==='interlock'),[],f.name+': changeover alarm not explained');
   assert.ok(causes.includes(want.id+'|'+want.kind),`${f.name}: report causes are ${causes}`);
   if(!f.outage&&!f.after)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
-// a failed data hall unit is named as the reason the hall overheats
+// clogging hall filters has no alarm of its own: the rules cannot name it, only report the hot hall as unexplained
+ {const d=run(s=>{s.Sim_HALL_Filters=1},1500);assert.ok(d.unknown.length&&d.unknown.every(r=>r.id==='HALL'),'filters: '+d.unknown.map(r=>r.id+' '+r.kind))}
+ // a failed data hall unit is named as the reason the hall overheats
  for(const id of['CDU','CAHU','FWU']){const d=run(s=>{s['Sim_'+id+'_Fail']=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id===id));
   assert.ok(g?.effects.some(r=>r.kind==='hall_critical'),id+': hall temperature not traced to it');assert.deepEqual(d.unknown,[],id)}
  // a leak with a failed make-up pump: both are named, and the stopped pumps and hot hall follow from them
@@ -126,7 +128,7 @@ if(process.argv.includes('--check')){
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'utility test: effects with no cause found');
- console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.length} faults get a report naming their cause`);
+ console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault left to the trends`);
  process.exit(0)}
 
 /* ---------- the database ---------- */

@@ -97,6 +97,8 @@ sim('Leak','leak in the data hall',{expect:'LDS_Leak'});
 sim('HALL_Humid','data hall air becomes too damp',{expect:'HALL_RhHigh'});
 sim('CHEM_Fail','water treatment stops dosing',{expect:'CHEM_Quality'});
 sim('SECP_SpeedStuck','secondary pump drive sticks at low speed',{expect:'SECP_SpeedFail'});
+// no alarm of its own: the pumps speed up to hide it, then the hall warms. Only the trends show it early
+sim('HALL_Filters','data hall air filters clog over 20 min',{expect:'HALL_TempHigh',slow:true});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
 
 /* ---------- alarms: list order is the priority for first-out within one scan ---------- */
@@ -235,7 +237,7 @@ for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'
 for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
 for(const u of UPS)P(u.id+'_Soc','REAL',100);
 for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
-for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Press',100],['Speed',0],['Flow',0]])P(n,'REAL',init);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Foul',0],['Press',100],['Speed',0],['Flow',0]])P(n,'REAL',init);
 
 const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
 const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
@@ -311,6 +313,10 @@ P_Air := 0.0;
 IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;
 IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
 IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;
+// clogging filters cut every unit's air, to 40% after 20 min; new filters (fault off) restore it
+IF Sim_HALL_Filters THEN P_Foul := P_Foul + 0.1 / 1200.0; ELSE P_Foul := 0.0; END_IF;
+${clamp('P_Foul','0.0','1.0')}
+P_Air := P_Air * (1.0 - 0.6 * P_Foul);
 // secondary pump drive: it follows the command unless it is stuck. Less water flow leaves the hall warmer
 IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 25.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;
 P_Flow := P_Speed / 100.0;

@@ -31,6 +31,8 @@ IT_MW = 1.0                  # data hall load at full design; the injected surge
 SURGE = 2.2
 PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
+FOUL_S = 1200.0              # s: clogging data hall filters cut the air to FOUL_AIR after this
+FOUL_AIR = 0.4
 STUCK_SPEED = 25.0           # percent: where a stuck secondary pump drive stays
 LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
@@ -164,6 +166,7 @@ class Plant:
         self.fuel = {k: back(f'GEN{k}_Fuel', 92.0) for k in BLOCKS}
         self.soc = {u: back(f'{u}_Soc', 100.0) for u in ('BATT', 'UPSM', 'UPSS')}
         self.press = back('CHW_Press', 100.0)
+        self.foul = 0.0
         self.motor_t = {m: MOTOR_START_S[m] if s.get(f'I_{m}_Running', True) else 0.0 for m in MOTORS}
         self.oil = {k: None for k in BLOCKS}
         self.grad = {k: None for k in BLOCKS}
@@ -231,12 +234,13 @@ class Plant:
         running = {m: self.motor_t[m] >= MOTOR_START_S[m] for m in MOTORS}
         # water loop pressure
         self.press = max(0.0, min(100.0, self.press + (MAKEUP_PCT_S * running['MUW'] - LEAK_PCT_S * sim['Sim_Leak']) * dt))
+        self.foul = min(1.0, self.foul + dt / FOUL_S) if sim['Sim_HALL_Filters'] else 0.0
         # secondary pump drive: follows the PLC's 4-20 mA speed command unless it is stuck
         speed = 0.0 if not running['SECP'] else STUCK_SPEED if sim['Sim_SECP_SpeedStuck'] else (o['O_SECP_Speed_Raw'] - 4) / 16 * 100
         # cooling water and data hall air
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
         self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=speed / 100,
-                                   airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]), QIT=q_it)
+                                   airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]) * (1 - (1 - FOUL_AIR) * self.foul), QIT=q_it)
         # transformer winding hot spot
         wind = {}
         for k in BLOCKS:
@@ -445,6 +449,10 @@ def check():
     stuck = val(scenario(30, {'Sim_SECP_SpeedStuck'})[1], 'HALL_TempA')
     print('hall after 30 min at speed', {k: round(v, 1) for k, v in hall.items()}, f' drive stuck low {stuck:.1f} C')
     assert hall[100] < 23 < 25 < hall[40] and hall[100] < hall[60] < hall[40] and stuck > 27
+    # clogged hall filters overheat the hall even with the pumps flat out, so the slow fault ends in an alarm
+    clog = val(scenario(30, {'Sim_HALL_Filters'})[1], 'HALL_TempA')
+    print(f'hall after 30 min of clogging filters at full speed {clog:.1f} C')
+    assert clog > 27
 
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]

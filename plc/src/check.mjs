@@ -54,7 +54,7 @@ for(const p of PROJECTS){
   for(const r of prog.routines){assert.ok(legal(r.name));r.rungs?checkRungs(r.rungs,global,routines,r.name):checkSt(r.st,global,r.name)}}}
 
 /* ---------- fault injection and lists ---------- */
-for(const f of SIMS)assert.ok(ALARMS.some(a=>a.id===f.expect&&a.cls==='cause'),f.name+' has no cause alarm');
+for(const f of SIMS.filter(f=>!f.slow))assert.ok(ALARMS.some(a=>a.id===f.expect&&a.cls==='cause'),f.name+' has no cause alarm');
 assert.ok(!TAGS_CSV.includes('Sim_'),'tags.csv shows a fault injection tag');
 const outputs=DEMO.programs[1].routines.flatMap(r=>r.rungs).flatMap(([,t])=>[...t.matchAll(/OTE\((\w+)\)/g)].map(m=>m[1]));
 assert.deepEqual(outputs.filter((x,i)=>outputs.indexOf(x)!==i),[],'a coil is written twice');
@@ -130,14 +130,19 @@ m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_DriftB=
  assert.ok(s.AL_HALL_TempDiff.Active&&!s.AL_HALL_TempHigh.Active&&Math.abs(s.HALL_Temp-24)<0.6&&Math.abs(s.SECP_SpeedPct-speed)<10,`drifting sensor B: ${s.HALL_Temp} C at ${s.SECP_SpeedPct}%`)}
 m=normal();({s,sec}=m);s.Sim_SECP_SpeedStuck=1;sec(600);assert.equal(first(s),'SECP_SpeedFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempCrit.Active,'stuck drive overheats the hall with the pumps still running');
 reset(m,'Sim_SECP_SpeedStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck drive');
+// clogging hall filters: first only the pump speed climbs, no alarm; later the hall overheats with every unit running
+m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_Filters=1;sec(300);
+ assert.ok(s.SECP_SpeedPct>speed+5&&!active(s).length,`filters, 5 min: ${s.SECP_SpeedPct}% (was ${speed}), alarms ${active(s)}`);sec(1200);
+ assert.ok(s.AL_HALL_TempHigh.Active&&s.MTR_CAHU.Running,`filters, 25 min: ${s.HALL_Temp} C, alarms ${active(s)}`)}
+reset(m,'Sim_HALL_Filters');sec(1500);reset(m);sec(60);recovered(m,"filters");
 
 // event ring wraps
 m=normal();({s,sec}=m);for(let i=0;i<60;i++){s.Sim_Leak=1;sec(2);s.Sim_Leak=0;sec(1);s.Sim_GENI_EStop=1;sec(1);s.Sim_GENI_EStop=0;sec(1)}assert.ok(s.SOE_Total>100&&s.SOE_Next<100);
 
 // every injected fault, done exactly as the test sheet says to do it by hand, raises its own cause alarm
-const sheet=SIMS.map(f=>{m=normal();({s,sec}=m);const outage=f.outage&&!f.late,loss=()=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1},wait=outage?40:10;
+const sheet=SIMS.map(f=>{m=normal();({s,sec}=m);const outage=f.outage&&!f.late,loss=()=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1},wait=f.slow?1500:outage?40:10;
  if(f.after){s[f.after]=1;sec(60);s[f.name]=1}else if(f.late){loss();sec(30);s[f.name]=1}else{s[f.name]=1;if(outage){sec(3);loss()}}
- sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:f.after?ALARMS.find(x=>x.id===SIMS.find(y=>y.name===f.after).expect).code:a.code;
+ sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.slow?0:f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:f.after?ALARMS.find(x=>x.id===SIMS.find(y=>y.name===f.after).expect).code:a.code;
  assert.ok(s[a.tag].Active,`${f.name}: ${f.expect} is not active after ${wait} s, got ${active(s)}`);
  assert.equal(s.FO_Code,fo,`${f.name}: first-out was ${first(s)}`);
  const both='set Sim_UA_Loss then Sim_UB_Loss';

@@ -88,7 +88,7 @@ function record(id,title,seconds,plan){
 const LOSS={Sim_UA_Loss:1,Sim_UB_Loss:1},BACK={Sim_UA_Loss:0,Sim_UB_Loss:0};
 const scenarios=[record('story','Both utilities fail, then return',130,{0:[LOSS,'both utility supplies fail'],45:[BACK,'both utility supplies return']})];
 for(const f of SIMS){
- const slow=/CHWP|CH_|SECP|CDU|CAHU|FWU|MUW|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
+ const slow=f.slow?1800:/CHWP|CH_|SECP|CDU|CAHU|FWU|MUW|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
  const plan=f.after?{0:[{[f.after]:1},'a leak starts'],60:[{[f.name]:1},text]}:f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
  scenarios.push(record(f.name,text+(f.outage||f.late?' (during a utility failure)':''),slow,plan))}
 

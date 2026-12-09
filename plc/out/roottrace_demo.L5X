@@ -1880,6 +1880,9 @@
 <Tag Name="Sim_SECP_SpeedStuck" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[FAULT INJECTION: secondary pump drive sticks at low speed]]></Description>
 </Tag>
+<Tag Name="Sim_HALL_Filters" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[FAULT INJECTION: data hall air filters clog over 20 min]]></Description>
+</Tag>
 <Tag Name="Sim_Enable" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Run the plant simulation]]></Description>
 <Data Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="1"/></Data>
@@ -2927,6 +2930,10 @@
 <Description><![CDATA[Internal]]></Description>
 <Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="1.0"/></Data>
 </Tag>
+<Tag Name="P_Foul" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description><![CDATA[Internal]]></Description>
+<Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/></Data>
+</Tag>
 <Tag Name="P_Press" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
 <Description><![CDATA[Internal]]></Description>
 <Data Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="100.0"/></Data>
@@ -3153,45 +3160,50 @@
 <Line Number="204"><![CDATA[IF P_CDU_Run >= 20 THEN P_Air := P_Air + 0.4; END_IF;]]></Line>
 <Line Number="205"><![CDATA[IF P_CAHU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
 <Line Number="206"><![CDATA[IF P_FWU_Run >= 20 THEN P_Air := P_Air + 0.3; END_IF;]]></Line>
-<Line Number="207"><![CDATA[// secondary pump drive: it follows the command unless it is stuck. Less water flow leaves the hall warmer]]></Line>
-<Line Number="208"><![CDATA[IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 25.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;]]></Line>
-<Line Number="209"><![CDATA[P_Flow := P_Speed / 100.0;]]></Line>
-<Line Number="210"><![CDATA[IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;]]></Line>
-<Line Number="211"><![CDATA[IF P_Target > 60.0 THEN P_Target := 60.0; END_IF;]]></Line>
-<Line Number="212"><![CDATA[IF P_Target < 21.0 THEN P_Target := 21.0; END_IF;]]></Line>
-<Line Number="213"><![CDATA[P_Target := P_Target + (1.0 - P_Flow) * (1.0 - P_Flow) * 20.0;]]></Line>
-<Line Number="214"><![CDATA[P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;]]></Line>
-<Line Number="215"><![CDATA[// Cooling signals freeze when communication is lost]]></Line>
-<Line Number="216"><![CDATA[IF NOT Sim_COMM_Cooling THEN]]></Line>
-<Line Number="217"><![CDATA[I_COMM_Cooling_Beat := I_COMM_Cooling_Beat + 1;]]></Line>
-<Line Number="218"><![CDATA[I_CHWP_Running := P_CHWP_Run >= 20;]]></Line>
-<Line Number="219"><![CDATA[I_CHWP_Fault := Sim_CHWP_Overload;]]></Line>
-<Line Number="220"><![CDATA[I_CH_Running := P_CH_Run >= 20;]]></Line>
-<Line Number="221"><![CDATA[I_CH_Fault := Sim_CH_Overload;]]></Line>
-<Line Number="222"><![CDATA[I_SECP_Running := P_SECP_Run >= 20;]]></Line>
-<Line Number="223"><![CDATA[I_SECP_Fault := Sim_SECP_Overload;]]></Line>
-<Line Number="224"><![CDATA[I_CDU_Running := P_CDU_Run >= 20;]]></Line>
-<Line Number="225"><![CDATA[I_CDU_Fault := Sim_CDU_Overload;]]></Line>
-<Line Number="226"><![CDATA[I_CAHU_Running := P_CAHU_Run >= 20;]]></Line>
-<Line Number="227"><![CDATA[I_CAHU_Fault := Sim_CAHU_Overload;]]></Line>
-<Line Number="228"><![CDATA[I_FWU_Running := P_FWU_Run >= 20;]]></Line>
-<Line Number="229"><![CDATA[I_FWU_Fault := Sim_FWU_Overload;]]></Line>
-<Line Number="230"><![CDATA[I_AHU_Running := P_AHU_Run >= 20;]]></Line>
-<Line Number="231"><![CDATA[I_AHU_Fault := Sim_AHU_Overload;]]></Line>
-<Line Number="232"><![CDATA[I_MUW_Running := P_MUW_Run >= 20;]]></Line>
-<Line Number="233"><![CDATA[I_MUW_Fault := Sim_MUW_Overload;]]></Line>
-<Line Number="234"><![CDATA[I_TES_Level_Raw := 4.0 + (P_Level - 0.0) / 100.0 * 16.0;]]></Line>
-<Line Number="235"><![CDATA[I_CHW_Press_Raw := 4.0 + (P_Press - 0.0) / 150.0 * 16.0;]]></Line>
-<Line Number="236"><![CDATA[I_SECP_Speed_Raw := 4.0 + (P_Speed - 0.0) / 100.0 * 16.0;]]></Line>
-<Line Number="237"><![CDATA[IF Sim_CHEM_Fail THEN I_CHW_Cond_Raw := 4.0 + (150.0 - 0.0) / 200.0 * 16.0; ELSE I_CHW_Cond_Raw := 4.0 + (40.0 - 0.0) / 200.0 * 16.0; END_IF;]]></Line>
-<Line Number="238"><![CDATA[IF Sim_HALL_SensorA THEN I_HALL_TempA_Raw := 0.0; ELSE I_HALL_TempA_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
-<Line Number="239"><![CDATA[IF Sim_HALL_DriftB THEN I_HALL_TempB_Raw := 4.0 + ((P_Temp + 8.0) - 0.0) / 60.0 * 16.0; ELSE I_HALL_TempB_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
-<Line Number="240"><![CDATA[I_HALL_TempC_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0;]]></Line>
-<Line Number="241"><![CDATA[I_HALL_Load_Raw := 4.0 + (P_HallLoad - 0.0) / 300.0 * 16.0;]]></Line>
-<Line Number="242"><![CDATA[IF Sim_HALL_Humid THEN I_HALL_Rh_Raw := 4.0 + (75.0 - 0.0) / 100.0 * 16.0; ELSE I_HALL_Rh_Raw := 4.0 + (45.0 - 0.0) / 100.0 * 16.0; END_IF;]]></Line>
-<Line Number="243"><![CDATA[I_LDS_Leak := Sim_Leak;]]></Line>
-<Line Number="244"><![CDATA[END_IF;]]></Line>
-<Line Number="245"><![CDATA[END_IF;]]></Line>
+<Line Number="207"><![CDATA[// clogging filters cut every unit's air, to 40% after 20 min; new filters (fault off) restore it]]></Line>
+<Line Number="208"><![CDATA[IF Sim_HALL_Filters THEN P_Foul := P_Foul + 0.1 / 1200.0; ELSE P_Foul := 0.0; END_IF;]]></Line>
+<Line Number="209"><![CDATA[IF P_Foul > 1.0 THEN P_Foul := 1.0; END_IF;]]></Line>
+<Line Number="210"><![CDATA[IF P_Foul < 0.0 THEN P_Foul := 0.0; END_IF;]]></Line>
+<Line Number="211"><![CDATA[P_Air := P_Air * (1.0 - 0.6 * P_Foul);]]></Line>
+<Line Number="212"><![CDATA[// secondary pump drive: it follows the command unless it is stuck. Less water flow leaves the hall warmer]]></Line>
+<Line Number="213"><![CDATA[IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 25.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;]]></Line>
+<Line Number="214"><![CDATA[P_Flow := P_Speed / 100.0;]]></Line>
+<Line Number="215"><![CDATA[IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;]]></Line>
+<Line Number="216"><![CDATA[IF P_Target > 60.0 THEN P_Target := 60.0; END_IF;]]></Line>
+<Line Number="217"><![CDATA[IF P_Target < 21.0 THEN P_Target := 21.0; END_IF;]]></Line>
+<Line Number="218"><![CDATA[P_Target := P_Target + (1.0 - P_Flow) * (1.0 - P_Flow) * 20.0;]]></Line>
+<Line Number="219"><![CDATA[P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;]]></Line>
+<Line Number="220"><![CDATA[// Cooling signals freeze when communication is lost]]></Line>
+<Line Number="221"><![CDATA[IF NOT Sim_COMM_Cooling THEN]]></Line>
+<Line Number="222"><![CDATA[I_COMM_Cooling_Beat := I_COMM_Cooling_Beat + 1;]]></Line>
+<Line Number="223"><![CDATA[I_CHWP_Running := P_CHWP_Run >= 20;]]></Line>
+<Line Number="224"><![CDATA[I_CHWP_Fault := Sim_CHWP_Overload;]]></Line>
+<Line Number="225"><![CDATA[I_CH_Running := P_CH_Run >= 20;]]></Line>
+<Line Number="226"><![CDATA[I_CH_Fault := Sim_CH_Overload;]]></Line>
+<Line Number="227"><![CDATA[I_SECP_Running := P_SECP_Run >= 20;]]></Line>
+<Line Number="228"><![CDATA[I_SECP_Fault := Sim_SECP_Overload;]]></Line>
+<Line Number="229"><![CDATA[I_CDU_Running := P_CDU_Run >= 20;]]></Line>
+<Line Number="230"><![CDATA[I_CDU_Fault := Sim_CDU_Overload;]]></Line>
+<Line Number="231"><![CDATA[I_CAHU_Running := P_CAHU_Run >= 20;]]></Line>
+<Line Number="232"><![CDATA[I_CAHU_Fault := Sim_CAHU_Overload;]]></Line>
+<Line Number="233"><![CDATA[I_FWU_Running := P_FWU_Run >= 20;]]></Line>
+<Line Number="234"><![CDATA[I_FWU_Fault := Sim_FWU_Overload;]]></Line>
+<Line Number="235"><![CDATA[I_AHU_Running := P_AHU_Run >= 20;]]></Line>
+<Line Number="236"><![CDATA[I_AHU_Fault := Sim_AHU_Overload;]]></Line>
+<Line Number="237"><![CDATA[I_MUW_Running := P_MUW_Run >= 20;]]></Line>
+<Line Number="238"><![CDATA[I_MUW_Fault := Sim_MUW_Overload;]]></Line>
+<Line Number="239"><![CDATA[I_TES_Level_Raw := 4.0 + (P_Level - 0.0) / 100.0 * 16.0;]]></Line>
+<Line Number="240"><![CDATA[I_CHW_Press_Raw := 4.0 + (P_Press - 0.0) / 150.0 * 16.0;]]></Line>
+<Line Number="241"><![CDATA[I_SECP_Speed_Raw := 4.0 + (P_Speed - 0.0) / 100.0 * 16.0;]]></Line>
+<Line Number="242"><![CDATA[IF Sim_CHEM_Fail THEN I_CHW_Cond_Raw := 4.0 + (150.0 - 0.0) / 200.0 * 16.0; ELSE I_CHW_Cond_Raw := 4.0 + (40.0 - 0.0) / 200.0 * 16.0; END_IF;]]></Line>
+<Line Number="243"><![CDATA[IF Sim_HALL_SensorA THEN I_HALL_TempA_Raw := 0.0; ELSE I_HALL_TempA_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
+<Line Number="244"><![CDATA[IF Sim_HALL_DriftB THEN I_HALL_TempB_Raw := 4.0 + ((P_Temp + 8.0) - 0.0) / 60.0 * 16.0; ELSE I_HALL_TempB_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0; END_IF;]]></Line>
+<Line Number="245"><![CDATA[I_HALL_TempC_Raw := 4.0 + (P_Temp - 0.0) / 60.0 * 16.0;]]></Line>
+<Line Number="246"><![CDATA[I_HALL_Load_Raw := 4.0 + (P_HallLoad - 0.0) / 300.0 * 16.0;]]></Line>
+<Line Number="247"><![CDATA[IF Sim_HALL_Humid THEN I_HALL_Rh_Raw := 4.0 + (75.0 - 0.0) / 100.0 * 16.0; ELSE I_HALL_Rh_Raw := 4.0 + (45.0 - 0.0) / 100.0 * 16.0; END_IF;]]></Line>
+<Line Number="248"><![CDATA[I_LDS_Leak := Sim_Leak;]]></Line>
+<Line Number="249"><![CDATA[END_IF;]]></Line>
+<Line Number="250"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
 </Routines>
