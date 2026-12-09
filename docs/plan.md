@@ -45,11 +45,11 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | Scoring set: 6 hard incidents, rules and skill scored | Done (see below) |
 | AI experiment: a skill that investigates a stored incident | Done |
 | Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
-| MCP server: read-only tools for an AI agent | Not started |
+| MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it. Scoring set not yet rerun through it |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Build the MCP (Model Context Protocol) server, then rerun the scoring set through it. Score it against the skill and the fixed rules.
+1. Rerun the scoring set through the MCP (Model Context Protocol) server. Score it against the earlier skill run and the fixed rules.
 2. Grow the scoring set: a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
 3. Add valve and pressure control, if more realism is wanted.
 
