@@ -70,7 +70,8 @@ function rows(events){
    data_window:`Alarms from ${utc(at(i[0]))} to ${utc(at(i.at(-1)))} UTC`,
    summary:r.plain.join('\n'),
    advice:causes.map(c=>`${c.text}\nCause: ${c.cause}\nInspect: ${c.check}\nFix: ${c.fix.join(' ')}\nPrevent: ${c.prevent.join(' ')}`).join('\n\n')||'No advice: the cause is not identified.',
-   followed:[lines(r.groups.flatMap(g=>g.effects))||'Nothing followed.',...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
+   // effects under the cause they follow from: a flat list was read as if every effect followed every cause
+   followed:[...r.groups.flatMap(g=>[g.title,...(g.effects.length?g.effects.map(e=>`  ${e.t}  ${e.text}`):['  Nothing followed.'])]),...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
    // JSON for the screen's event table; comp is the equipment's tag folder, which names its popup
    timeline:JSON.stringify(r.timeline.slice(0,100).map(e=>({t:e.t,text:e.text,comp:e.id.replace('-','_')})))}})}
 
@@ -112,6 +113,9 @@ if(process.argv.includes('--check')){
   assert.match(d.groups.find(g=>g.effects.length).causes.map(c=>c.note).join(),/^Data hall sensors disagree$/,'the hot alarm follows the sensor that is wrong now');
   // one sensor alarm ending must not end the other
   assert.equal(rows([ev(0,'HALL_TempA_Sensor'),ev(5,'HALL_TempDiff'),ev(10,'HALL_TempDiff',false)])[0].state,'Active')}
+ // the stored effects sit under their own cause: the hot hall under the stuck drive, not the outage (scoring set, case 5)
+ {const ev=(s,name,on=true)=>({ms:ORIGIN+s*1000,name,on}),f=rows([ev(0,'UA_Lost'),ev(3,'UB_Lost'),ev(4,'BATT_OnBattery'),ev(40,'SECP_SpeedFail'),ev(400,'HALL_TempHigh')])[0].followed;
+  assert.match(f,/^Secondary pumps[^\n]*\n  \S+  Data hall[^\n]*27/m,'followed not grouped by cause:\n'+f)}
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
