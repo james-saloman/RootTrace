@@ -14,6 +14,9 @@ Optional argument: an incident id. Without one, take the newest incident.
 - **Use only the `roottrace` tools** (the MCP server in `ignition/mcp.mjs`). No shell commands, no database queries and no reading of repository files: everything you need comes through the tools. They are read only.
 - If the tools are missing, say the `roottrace` MCP server is not connected (it is registered in `.mcp.json`) and stop. If a tool says the database is not running, say so and stop.
 - **Evidence for every claim:** a time, an alarm, a stored value, a connection or a line of logic. Say what is missing. Never invent a reading.
+- **A link needs a path.** Before saying one fault caused another, name the path: a connection (`connections`), a rung (`control_logic`), or a stored value that shows the effect arriving. Timing is not a path: faults close together, or a round delay, can be chance. Without a path, report two causes and say the link is unproven.
+- **A trip or stop needs a mechanism.** A connection only shows that an effect could travel. To blame a trip or stop on something, find what made it act: a rung (`control_logic`), a protection setting or a stored value. If none is stored, report two causes.
+- **Values behind a lost data link are frozen.** A change first seen when the link returns can have happened at any time during the loss. Date it from values that kept moving, and say how sure that date is.
 
 ## 1. Pick the incident
 
@@ -38,7 +41,7 @@ Optional argument: an incident id. Without one, take the newest incident.
 Keep it short. Use words for confidence, never percentages.
 
 1. **What happened:** two or three plain sentences for a non-engineer.
-2. **Root cause:** the first thing that went wrong. Two separate problems stay separate.
+2. **Root cause:** the first thing that went wrong. Two problems stay separate unless you named a path between them.
 3. **Chain:** each step with its evidence.
 4. **Check on site / fix / prevent.**
 5. **Confidence:** high, medium or low, with what would change your mind and what data is missing.
