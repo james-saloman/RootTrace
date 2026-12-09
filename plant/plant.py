@@ -289,8 +289,25 @@ def send(plc, write, sent):
     return [r.tag for r in (res if isinstance(res, list) else [res]) if r.error]   # one tag comes back on its own
 
 
+def reconnect(plc, tries=12, wait=5):
+    """Connect again after the emulator dropped the link; give up after about a minute."""
+    for _ in range(tries):
+        time.sleep(wait)
+        try:
+            plc.close()
+        except Exception:
+            pass
+        try:
+            plc.open()
+            return
+        except Exception:
+            pass
+    sys.exit('the controller is not answering')
+
+
 def run():
     from pycomm3 import LogixDriver
+    from pycomm3.exceptions import CommError
     env = dict(l.strip().split('=', 1) for l in open(ROOT / 'ignition/.env') if l.startswith('PLC_'))
     with LogixDriver(f"{env['PLC_ADDRESS']}/{env.get('PLC_SLOT', '0')}") as plc:
         if plc.info.get('name') != 'roottrace_demo':
@@ -306,11 +323,19 @@ def run():
         sent, late, last, next_at = {}, 0, time.monotonic(), time.monotonic()
         try:
             while True:
-                values = {r.tag: r.value for r in plc.read(*outputs, *SIMS)}
-                now = time.monotonic()
-                write = plant.step(min(now - last, 1.0), values, values)
-                last = now
-                bad = send(plc, write, sent)
+                try:
+                    values = {r.tag: r.value for r in plc.read(*outputs, *SIMS)}
+                    now = time.monotonic()
+                    write = plant.step(min(now - last, 1.0), values, values)
+                    last = now
+                    bad = send(plc, write, sent)
+                except CommError:
+                    print('connection lost: connecting again', flush=True)
+                    reconnect(plc)
+                    sent.clear()   # a write may not have arrived: send every input again
+                    print('connected again', flush=True)
+                    next_at = time.monotonic()
+                    continue
                 if bad:
                     sys.exit(f'write failed: {bad[:5]}')
                 next_at += DT
@@ -323,7 +348,11 @@ def run():
         except KeyboardInterrupt:
             pass
         finally:
-            plc.write(('Sim_Enable', True))
+            try:
+                plc.write(('Sim_Enable', True))
+            except CommError:
+                reconnect(plc, tries=3)   # never leave the controller without a plant model
+                plc.write(('Sim_Enable', True))
             print('stopped: the PLC plant model is back on', flush=True)
 
 
@@ -352,6 +381,21 @@ def check():
     assert send(plc, {'a': 1, 'b': 2}, sent) == [] and plc.got == {'a': 1, 'b': 2}
     assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}
     assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}   # nothing changed: nothing written
+
+    class Flaky:   # the emulator refuses twice, then answers
+        n = 0
+        def close(self): pass
+        def open(self):
+            self.n += 1
+            if self.n < 3:
+                raise OSError('refused')
+    reconnect(f := Flaky(), wait=0)
+    assert f.n == 3
+    try:
+        reconnect(Flaky(), tries=2, wait=0)
+        raise AssertionError('gave up too late')
+    except SystemExit:
+        pass
 
     pl, w = scenario(10)
     loads = [round(val(w, f'TX{k}_Load')) for k in BLOCKS]
