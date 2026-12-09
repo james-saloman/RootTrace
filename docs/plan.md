@@ -131,6 +131,7 @@ What it showed:
 | 4 | Use real site data | Written approval and exports |
 | 5 | Add the AI agent | AI access, phase 2 |
 | 6 | Trial on a real site | Phases 3 to 5, site approval |
+| 7 | Fixes proposed by the agent, approved by a person | Phase 6, site approval |
 
 ### Phase 1: prove the PLC program
 - [x] Verify the full program in the engineering tool and fix all errors.
@@ -188,6 +189,18 @@ What it showed:
 
 **Done when:** the site agrees the reports are useful and trusted.
 
+### Phase 7: approved fixes
+The agent stays read-only. It may only propose a fix; a person approves each one. Test on the emulator first.
+- [ ] The agent proposes a fix as a report: the named cause, the exact write (tag and value), the expected result, and how to undo it.
+- [ ] Fixes come from a short allowed list (for example `Op_Reset` after the cause has cleared). Anything else is refused.
+- [ ] A person approves each fix on the SCADA screen. No approval, no write. Approval covers one fix and expires after a few minutes.
+- [ ] A separate write tool applies only an approved fix. The read-only tools in phase 5 stay unchanged.
+- [ ] Log every proposal, approval, write and result.
+- [ ] After the write, check that the alarm cleared. If not, report it and do not retry.
+- [ ] Never propose a fix while the cause is still active, or when the report's confidence is low.
+
+**Done when:** on the emulator, every approved fix clears its alarm, every refused or unapproved fix writes nothing, and the log shows each step.
+
 ## Main risks
 
 | Risk | How we handle it |
@@ -196,6 +209,7 @@ What it showed:
 | Clocks differ between devices | Check time synchronisation before trusting event order |
 | Real data is missing or poor | Report "cause not identified" and list the missing data |
 | Client does not allow cloud AI | Decide early. Rules-only reports still work on site |
+| A wrong fix is written to the controller | Allowed list, one person approval per fix, undo step, log. Never automatic |
 | Test program differs from the real site | Treat simulator results as practice. Prove on real past incidents |
 
 ## Known limits
@@ -212,3 +226,4 @@ What it showed:
 2. Who receives reports: control room screen, email or phone?
 3. Which real data can we get first?
 4. How fast must a report arrive after an event?
+5. Does the site allow any write from the agent, even with approval? If not, phase 7 stops at the proposal.
