@@ -136,11 +136,12 @@ const eq=(cx,y,w,h,comp,title)=>[label('',{classes:'eq'},at(cx-w/2,y,w,h)),popup
 const ring=(cx,cy,paths,bad,run,icon,letter)=>[label(letter??'',{classes:'ring'},at(cx-22,cy-22,44,44),{'props.style.classes':choose(paths,[[bad,'ring-bad'],[run,'ring-run']],'ring','ring-comm')}),
  ...(icon?[node('ia.display.icon',{path:icon,color:'var(--live)',style:{}},{position:at(cx-15,cy-15,30,30),propConfig:{'props.color':choose(paths,[[bad,'var(--sev-critical)'],[run,'var(--ok)']],'var(--live)','var(--state-comm)')}})]:[])];
 // drawn in pixels, stored as fractions. It is as tall as its shape allows at the page width (class diagram), shrinks when
-// the window is short, and keeps its shape (aspectRatio) so it scales evenly instead of stretching.
+// the window is short, and keeps its shape (aspectRatio) so it scales evenly instead of stretching. It takes the spare
+// height below the cards, which fit their rows, and the drawing sits centred in it.
 // The page scale (class screen) keeps text and boxes in step
 const diagram=(width,height,children)=>{
  if(width/height!==1904/580)throw new Error('styles/styles.css .psc-diagram assumes drawings of 1904 x 580');
- return node('ia.container.coord',{mode:'percent',aspectRatio:`${width}:${height}`,style:{classes:'fill diagram'}},{position:{basis:'auto',grow:0,shrink:1},
+ return node('ia.container.coord',{mode:'percent',aspectRatio:`${width}:${height}`,style:{classes:'fill diagram'}},{position:{basis:'auto',grow:1,shrink:1},
   children:children.map(c=>{const p=c.position;return{...c,position:{x:p.x/width,y:p.y/height,width:p.width/width,height:p.height/height}}})})};
 
 // breaker square centred on x,y, with its state beside it
@@ -233,7 +234,7 @@ const water=()=>{
 // the equipment rows below also fill DETAILS, so pages call this before drawing popups
 const group=(title,rows)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card card-dense'},{position:{basis:'0px',grow:1,shrink:1}});
 // bottom panel: read only status, one box per subject
-const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{classes:'panel',alignItems:'stretch'},{position:{basis:'auto',grow:1,shrink:0}});
+const panel=groups=>flex('row',groups.map(([title,rows])=>group(title,rows)),{classes:'panel',alignItems:'stretch'},{position:{basis:'auto',grow:0,shrink:0}});
 const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups('Cooling UPS','UPSM'),ups('Services UPS','UPSS'),
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),

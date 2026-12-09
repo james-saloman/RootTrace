@@ -139,7 +139,7 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 - No scrolling on levels 1 and 2. Levels 3 and 4 may scroll inside their cards, never the whole page.
 - Other screen sizes (built): each main page (class `screen`) is laid out for about 1920x1080 and scaled to the window with CSS `zoom` in steps, like a browser zoom: 0.8 and 0.9 on small screens, 1.15 to 2 on large ones; width and height must both allow a step. Popups do not scale. The top and bottom bars keep their height; on screens from 2880x1620 only their text grows. The 0.8 step puts text near 10 px: a laptop is read from closer than a control-room screen.
 - Equipment popups (built): each is as tall as its own content, worked out in `screens.mjs` `detail()` from its row counts (`POP`: 32 px per card, 28 px per row, 8 px gaps), so no popup has empty space at the bottom. The trend chart and the last card stretch so both columns end together. A popup taller than the window scrolls.
-- Diagrams keep their shape (`aspectRatio` on the coordinate container, CSS `aspect-ratio` on class `diagram`), sit at the top of the page and shrink when the window is short. The cards below take the spare height.
+- Diagrams keep their shape (`aspectRatio` on the coordinate container, CSS `aspect-ratio` on class `diagram`), sit at the top of the page and shrink when the window is short. The cards below are as tall as their rows (8 px apart); spare height goes to the diagram, which centres its drawing. Perspective's app bar toggle is hidden (session property `appBar.togglePosition`).
 - Tablet (portrait, 1024 px wide): the left rail becomes icons plus words in a menu, the side panel a bottom sheet.
 
 ## 4. Equipment symbols and states

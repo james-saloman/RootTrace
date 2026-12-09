@@ -38,7 +38,8 @@
 @media (min-width: 3360px) and (min-height: 1890px) { .psc-screen { zoom: 1.75; } }
 @media (min-width: 3840px) and (min-height: 2160px) { .psc-screen { zoom: 2; } }
 /* a drawing on a coordinate container: as tall as its shape allows (all are drawn 1904 x 580, screens.mjs diagram()),
-   at the top of the page; the cards below take the spare height. It never scrolls, it scales */
+   at the top of the page. It takes the spare height and the drawing is centred in it; the cards below fit their rows.
+   It never scrolls, it scales */
 .psc-diagram { aspect-ratio: 1904 / 580; overflow: hidden !important; }
 /* a group in the bottom panel or a popup */
 .psc-card {
@@ -49,7 +50,7 @@
   color: var(--text-primary);
 }
 /* a card of short rows, as in the bottom panel */
-.psc-card-dense { gap: 2px; }
+.psc-card-dense { gap: 8px; }
 /* a card on the Report screen */
 .psc-card-report { gap: 6px; min-height: 0; }
 .psc-card-title { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
@@ -76,7 +77,7 @@
 .psc-nav-item:hover { background-color: transparent; color: var(--bar-hover); }
 .psc-nav-item-active,
 .psc-nav-item-active:hover { background-color: var(--bar-active); color: var(--white); font-weight: 700; }
-.psc-banner { background-color: var(--bar); border-top: 1px solid var(--border); padding: 0 110px 0 16px; gap: 12px; }
+.psc-banner { background-color: var(--bar); border-top: 1px solid var(--border); padding: 0 16px; gap: 12px; }
 .psc-bar-text { color: var(--text-secondary); font-size: 13px; font-weight: 400; }
 .psc-bar-strong { color: var(--text-primary); font-size: 14px; font-weight: 700; }
 /* the bars keep their height (fixed docks), so on very large screens only their text grows */

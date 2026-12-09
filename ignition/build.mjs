@@ -75,7 +75,7 @@ out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
 const CSS=readFileSync(new URL('styles/styles.css',import.meta.url),'utf8');
 {const dir=new URL(`${PERSPECTIVE}stylesheet/`,ROOT);mkdirSync(dir,{recursive:true});writeFileSync(new URL('stylesheet.css',dir),CSS)}
 out(`${PERSPECTIVE}stylesheet/resource.json`,meta('G',['stylesheet.css']));
-out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME},custom:{}});
+out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME,appBar:{togglePosition:'hidden'}},custom:{}});
 out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
 
 /* ---------- checks ---------- */
