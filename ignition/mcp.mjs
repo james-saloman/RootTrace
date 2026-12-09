@@ -133,6 +133,44 @@ function thin(rows, every) {
   });
 }
 
+// history partitions overlapping a window (ms)
+const historyTables = (s, e) =>
+  rows(psql(`select pname from sqlth_partitions where end_time>${s} and start_time<${e}`)).filter((t) =>
+    /^\w+$/.test(t),
+  );
+
+// stretches of at least `min` s with nothing stored at all, from the stored seconds (sorted)
+function gaps(secs, s, e, min = 60) {
+  const out = [];
+  let prev = s / 1000;
+  for (const t of [...secs, e / 1000]) {
+    if (t - prev >= min) out.push([prev, t]);
+    prev = Math.max(prev, t);
+  }
+  return out;
+}
+
+// seen in scoring: the gateway stopped storing for 10 min (trial expired) and "no row" was read as "no change"
+function gapNote(s, e) {
+  const tables = historyTables(s, e);
+  const secs = tables.length
+    ? rows(
+        psql(
+          tables
+            .map((t) => `select distinct t_stamp/1000 from ${t} where t_stamp between ${s} and ${e}`)
+            .join(' union ') + ' order by 1',
+        ),
+      ).map(Number)
+    : [];
+  const at = (x) => new Date(x * 1000).toISOString().slice(0, 19).replace('T', ' ');
+  return gaps(secs, s, e)
+    .map(
+      ([a, b]) =>
+        `\nNOTHING STORED from ${at(a)} to ${at(b)} for any value: the gateway was not storing. Treat it as missing data, not as no change; alarm changes in it are stamped when storing resumed.`,
+    )
+    .join('');
+}
+
 /* ---------- Tools ---------- */
 
 const TOOLS = {
@@ -168,7 +206,10 @@ const TOOLS = {
           `"${x.desc || ''}"`,
         ].join(',');
       });
-      return ['time_utc,state,alarm,component,class,meaning', ...out].join('\n');
+      return (
+        ['time_utc,state,alarm,component,class,meaning', ...out].join('\n') +
+        gapNote(ms(a) - 30e3, ms(b) + 30e3)
+      );
     },
   },
 
@@ -215,9 +256,7 @@ const TOOLS = {
         throw new Error('the window must be positive and at most 24 hours');
       }
 
-      const tables = rows(
-        psql(`select pname from sqlth_partitions where end_time>${s} and start_time<${e}`),
-      ).filter((t) => /^\w+$/.test(t));
+      const tables = historyTables(s, e);
       if (!tables.length) return 'No history for that window';
 
       const pathList = paths.map((p) => `'${p}'`);
@@ -243,7 +282,7 @@ const TOOLS = {
         keep.length > 2000
           ? `\n(${keep.length - 2000} more rows: narrow the window or thin with every_seconds)`
           : '';
-      return ['time_utc,path,value', ...keep.slice(0, 2000)].join('\n') + more;
+      return ['time_utc,path,value', ...keep.slice(0, 2000)].join('\n') + more + gapNote(s, e);
     },
   },
 
@@ -404,6 +443,10 @@ if (process.argv.includes('--check')) {
     5,
   );
 
+  assert.deepEqual(gaps([10, 11, 200, 201], 0, 230e3), [
+    [11, 200],
+  ]);
+  assert.deepEqual(gaps([], 0, 120e3), [[0, 120]]);
   assert.match(describe('plc/hall/hall_tempc'), /used for control/);
   assert.match(describe('plc/hall/ai_hall_tempa/pv'), /sensor A.*\(pv\)/);
   assert.match(TOOLS.connections.run({component: 'CH'}), /SWBM/);

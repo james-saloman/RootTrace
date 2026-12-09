@@ -46,11 +46,13 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | AI experiment: a skill that investigates a stored incident | Done |
 | Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
 | MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it, scoring set rerun through it |
+| Rules' "followed" list grouped under each cause | Done |
+| Scoring set 2: 6 harder incidents, faults clearing one at a time | Done (see below) |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Group the rules' "followed" list under each cause: readers misread the flat list three times.
-2. Grow the scoring set: a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
+1. Teach the skill to treat close timing as a question, not a link: in set 2 it joined two unrelated faults twice.
+2. Scoring set 3: uneven fault timings, an operator reset after each fault clears, a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
 3. Add valve and pressure control, if more realism is wanted.
 
 The AI model and agent:
@@ -96,6 +98,28 @@ What it led to:
 Run 2, through the MCP (Model Context Protocol) server: again 14 of 14 causes and no false ones. It never saw the answers and needed no permission prompts. Two wrong readings, both caused by the tools and both fixed: stored values had no meanings, so a renamed temperature was misread, and thinning dropped a step that then held for minutes. Lessons: describe every value; never thin away a held value; restart the session after changing the server (`/clear` keeps it running); the tools show only the current PLC program, so an older incident can be read against newer logic. The agent also noticed two test artefacts: the step when the plant models take over, and faults all clearing at once. The next scoring set should avoid both.
 
 Limits: six incidents, each analysed once per run. The faults were chosen by someone who knew the design. The skill always stopped before its last step, the comparison with the rules, to ask permission, so that comparison was done by hand. This is evidence that the approach works, not proof.
+
+Set 2: six harder incidents, with faults clearing one at a time and utilities returning apart. Through the MCP server, with the grouped rules.
+
+| # | Incident | Skill | Fixed rules |
+|---|---|---|---|
+| 1 | Hall sensor breaks, then the room air handler stops | Both, kept separate; saw control ignore the broken sensor | Both |
+| 2 | Cooling generator runs but its breaker will not close, in a utility loss | All 3; generator shown healthy. Missed that cooling stayed dead after power returned (failed transfer locks out until reset) | All 3 |
+| 3 | Primary pumps stop during a cooling data link loss | Both; dated the hidden pump stop from the storage trend to within seconds, but leaned to the link causing it | Both, kept separate |
+| 4 | Two unrelated cooling faults overlap | Both, kept separate | Both |
+| 5 | Load surge, then the battery UPS output trips | Both, but leaned to the surge causing the trip (exactly 60 s later) | Both, kept separate |
+| 6 | Services generator stops while running, in a utility loss | All 3; two misreadings, corrected from the grouped rules | All 3 |
+
+| | Causes found | Kept separate | False causes | Wrong readings |
+|---|---|---|---|---|
+| Skill | 15 of 15 | 4 of 6 | 0 | 2, corrected by the comparison |
+| Fixed rules | 15 of 15 | 6 of 6 | 0 | 0 |
+
+What it showed:
+- The skill's weakness is linking faults by timing; the rules keep them apart. Its strength is timing: it can date a fault the alarms hid, which the rules cannot.
+- The grouped "followed" list worked: the skill corrected its own chain from it.
+- The gateway trial expired during one incident and nothing was stored for 10 minutes; the skill read the gap as "no change". The MCP tools now report any stretch with nothing stored.
+- Test artefacts: the test runner reset everything once at the end of each case, and a round 60 s gap looked like a protection delay.
 
 ## Phases
 
