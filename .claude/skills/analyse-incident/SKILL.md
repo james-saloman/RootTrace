@@ -11,7 +11,7 @@ Optional argument: a start time (UTC) or report id. Without one, take the newest
 ## Rules
 
 - **Read only.** Only `select` queries, with the command below. Never write to the database or the controller, and never start, stop or restart containers.
-- **Do not look at the answers.** The faults are injected on purpose. Until your conclusion is written, do not open: `plc/out/faults.csv`, `plc/out/test_sheet.csv`, `plc/out/walkthrough.html`, `plant/`, `plc/src/check.mjs`, `Sim_` or `P_` tags or logic, git history, past session logs or memory. Do not read the `headline`, `summary`, `advice`, `followed` or `confidence` columns either.
+- **Do not look at the answers.** The faults are injected on purpose. Until your conclusion is written, do not open: `plc/out/faults.csv`, `plc/out/test_sheet.csv`, `plc/out/walkthrough.html`, `plant/`, `plc/src/check.mjs`, `Sim_` or `P_` tags or logic, git history, past session logs or memory. Do not read the `headline`, `summary`, `advice`, `followed` or `confidence` columns either. All of these become allowed at step 6, once your conclusion is written.
 - **Evidence for every claim:** a time, an alarm, a trend value, a connection or a line of logic. Say what is missing. Never invent a reading.
 
 ## Query command
@@ -67,7 +67,7 @@ History stores changes only: no row means the value did not change. Sample or ag
 
 - **What feeds what:** `TOPOLOGY` in `sim/index.html` (`nd(...)` components, `ed(from,to)` power connections) and `WATER` (chilled water). Read only those parts: the rest of that file holds the fixed rules.
 - **Equipment knowledge:** `sim/data/componentKnowledge.js`, the `types` entries (failure modes, what to watch).
-- **Control logic and interlocks:** `plc/src/demo.mjs`, only from `control routines (Ladder)` to `plant simulation (Structured Text)`. It shows why the controller stopped or changed something.
+- **Control logic and interlocks:** `plc/src/demo.mjs`, only from `control routines (Ladder)` to `plant simulation (Structured Text)`. It shows why the controller stopped or changed something. The rest of the file defines the injected faults: never search the whole file. Find the two lines with `grep -n 'control routines (Ladder)\|plant simulation (Structured Text)' plc/src/demo.mjs`, then read only the lines between them.
 
 ## 5. Write your conclusion
 
@@ -81,7 +81,7 @@ Keep it short. Use words for confidence, never percentages.
 
 ## 6. Compare with the fixed rules
 
-Only now:
+Only now. Your conclusion is written, so reading the rules' answer is part of this task and allowed:
 
 ```sql
 select headline, confidence, followed from rca_reports where id = ID;
