@@ -55,12 +55,13 @@ const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.75;  // s: more than the PLC's 0.5 s al
 function records(events){   // events: [{ms, name, on}] in stored order
  const out=[],add=(e,name,on)=>{const m=MAP[name];out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===name).desc:undefined,cause:sim.CAUSES.has(m.kind)})};
  // full pump speed is recorded only while the hall is hot, so a long one does not join separate incidents
- let full=false,shown=false;const hot=new Set();
+ let full=false,fullAt=0,shown=false;const hot=new Set();
  for(const e of events){if(!MAP[e.name])continue;
-  if(e.name==='SECP_Saturated'){full=e.on;if(!full&&shown){add(e,e.name,false);shown=false}continue}
+  if(e.name==='SECP_Saturated'){full=e.on;if(full)fullAt=e.ms;if(!full&&shown){add(e,e.name,false);shown=false}continue}
   add(e,e.name,e.on);
   if(/^HALL_Temp(High|Crit)$/.test(e.name)){hot[e.on?'add':'delete'](e.name);
-   if(e.on&&full&&!shown){add(e,'SECP_Saturated',true);shown=true}else if(!hot.size&&shown){add(e,'SECP_Saturated',false);shown=false}}}
+   // its record sits at the alarm, but when it really began is a clue to a slow fault (scoring set 3), so it is named
+   if(e.on&&full&&!shown){add(e,'SECP_Saturated',true);if(e.ms-fullAt>=1000)out.at(-1).note='since '+utc(fullAt).slice(11);shown=true}else if(!hot.size&&shown){add(e,'SECP_Saturated',false);shown=false}}}
  // a cause raised within EARLY s of its effects is put first: the journal cannot order them closer than that
  return out.map((r,i)=>[r.t-(r.cause&&r.on?EARLY:0),i,r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([,,r])=>{delete r.cause;return r})}
 
@@ -137,7 +138,8 @@ if(process.argv.includes('--check')){
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  // full pump speed covered by another cause does not lower the confidence
  {const ev=(t,name,on=true)=>({ms:ORIGIN+t*1000,name,on});assert.match(rows([ev(0,'SECP_Saturated'),ev(5,'CDU_FailRun'),ev(60,'HALL_TempHigh')])[0].confidence,/^HIGH/,'full speed under another cause');
-  assert.match(rows([ev(0,'SECP_Saturated'),ev(60,'HALL_TempHigh')])[0].confidence,/full output/,'full speed alone')}
+  assert.match(rows([ev(0,'SECP_Saturated'),ev(60,'HALL_TempHigh')])[0].confidence,/full output/,'full speed alone');
+  assert.match(rows([ev(0,'SECP_Saturated'),ev(300,'HALL_TempHigh')])[0].followed,/full output \(since 08:00:00\)/,'when full speed began')}
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
  // seen on the emulator: "changeover failed" stored just over one alarm on-delay before the trip that caused it
  const late=sim.diagnose(records([{ms:ORIGIN,name:'SWBM_Transfer',on:true},{ms:ORIGIN+501,name:'TXM_SWBM_Trip',on:true}]));
@@ -160,8 +162,11 @@ function states(hours){
  const since=Date.now()-Number(hours)*3600e3,tables=psql(`select pname from sqlth_partitions where end_time>${Math.round(since)};`).trim().split('\n').filter(t=>/^\w+$/.test(t));
  if(!tables.length)return[];
  const last={};
- return psql(tables.map(t=>`select d.t_stamp,t.tagpath,coalesce(d.floatvalue,d.intvalue) from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and d.t_stamp>${Math.round(since)} and t.tagpath in (${STATES.map(s=>`'${s.path}'`)})`).join(' union all ')+' order by 1;')
+ return psql(tables.map(t=>`select d.t_stamp,t.tagpath,coalesce(d.floatvalue,d.intvalue) from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and t.tagpath in (${STATES.map(s=>`'${s.path}'`)}) and (d.t_stamp>${Math.round(since)}
+  or d.t_stamp=(select max(x.t_stamp) from ${t} x where x.tagid=d.tagid and x.dataintegrity=192 and x.t_stamp<=${Math.round(since)}))`).join(' union all ')+' order by 1;')
   .trim().split('\n').filter(Boolean).flatMap(l=>{const[ms,path,v]=l.split('\t'),st=STATES.find(s=>s.path===path),name=st.name,on=isOn(st,v,last[name]);
+   if(+ms<=since){last[name]=on;return on?[{ms:+ms,name,on}]:[]}   // the state at the window's start
+   // ponytail: the state at the start is looked up only in partitions overlapping the window; one set in an earlier month is missed
    if(on===!!last[name])return[];last[name]=on;return[{ms:+ms,name,on}]})}
 const journal=hours=>[...states(hours),...alarms(hours)].sort((a,b)=>a.ms-b.ms);
 const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)

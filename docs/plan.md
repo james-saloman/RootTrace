@@ -55,9 +55,9 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 
 In this order:
 1. Fixes from set 3:
-   - Skill: when no stored value separates two explanations (air side or water side), list both and keep confidence low.
-   - Skill: date a hidden fault from the trend before the first alarm, and say that an idle machine proves nothing about its health.
-   - Rules: name the pumps at full speed several minutes before the hall alarm.
+   - Done: skill: when no stored value separates two explanations (air side or water side), list both and keep confidence low.
+   - Done: skill: date a hidden fault from the trend before the first alarm, and say that an idle machine proves nothing about its health.
+   - Done: rules: the pumps at full speed are named with the time they reached it, even when that is before the report's window.
    - Decide whether to store a filter pressure drop or airflow, so the air side can be told from the water side.
 2. Add valve and pressure control, if more realism is wanted.
 

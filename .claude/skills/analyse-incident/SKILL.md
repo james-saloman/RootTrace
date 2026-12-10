@@ -17,6 +17,8 @@ Optional argument: an incident id. Without one, take the newest incident.
 - **A link needs a path.** Before saying one fault caused another, name the path: a connection (`connections`), a rung (`control_logic`), or a stored value that shows the effect arriving. Timing is not a path: faults close together, or a round delay, can be chance. Without a path, report two causes and say the link is unproven.
 - **A trip or stop needs a mechanism.** A connection only shows that an effect could travel. To blame a trip or stop on something, find what made it act: a rung (`control_logic`), a protection setting or a stored value. If none is stored, report two causes.
 - **Values behind a lost data link are frozen.** A change first seen when the link returns can have happened at any time during the loss. Date it from values that kept moving, and say how sure that date is.
+- **Keep apart what the data cannot separate.** When the evidence fits more than one place, list every place, not just the first that comes to mind. A cooling unit, for example, can lose capacity on its air side (filters, fans, coil air path) or its water side (valves, flow, coil water path). Say which stored reading would separate them, and keep confidence low until one does.
+- **Date a hidden fault from the trend.** When the first alarm comes late, find when a stored value first moved away from its steady level: a control output rising, a level or margin falling. That is the latest the fault can have started; give that time and how sure it is. A machine that was idle or on standby proves nothing about its health. If it fails when first asked to run, the failure may be older than the request.
 
 ## 1. Pick the incident
 
