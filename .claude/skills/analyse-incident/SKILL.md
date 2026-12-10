@@ -1,17 +1,17 @@
 ---
 name: analyse-incident
-description: Investigate an incident stored by the local test setup and name its root cause with evidence. Use when asked to analyse the system, an incident or alarms, to find what caused something, or why equipment stopped or the data hall got hot. Read only.
-allowed-tools: mcp__roottrace__list_incidents, mcp__roottrace__incident_alarms, mcp__roottrace__list_values, mcp__roottrace__read_values, mcp__roottrace__connections, mcp__roottrace__equipment_notes, mcp__roottrace__control_logic, mcp__roottrace__rules_answer
+description: Investigate an incident stored by the local test setup, name its root cause with evidence, and propose a controller fix for a person to approve. Use when asked to analyse the system, an incident or alarms, to find what caused something, why equipment stopped or the data hall got hot, or how to fix it. Never writes to the controller.
+allowed-tools: mcp__roottrace__list_incidents, mcp__roottrace__incident_alarms, mcp__roottrace__list_values, mcp__roottrace__read_values, mcp__roottrace__connections, mcp__roottrace__equipment_notes, mcp__roottrace__control_logic, mcp__roottrace__rules_answer, mcp__roottrace__propose_fix
 ---
 
 # Analyse an incident
 
-Find the root cause yourself, from the evidence. Then compare with the fixed rules.
+Find the root cause yourself, from the evidence. Then compare with the fixed rules, and propose a fix when the controller can make one.
 Optional argument: an incident id. Without one, take the newest incident.
 
 ## Rules
 
-- **Use only the `roottrace` tools** (the MCP server in `ignition/mcp.mjs`). No shell commands, no database queries and no reading of repository files: everything you need comes through the tools. They are read only.
+- **Use only the `roottrace` tools** (the MCP server in `ignition/mcp.mjs`). No shell commands, no database queries and no reading of repository files: everything you need comes through the tools. All are read only except `propose_fix`, which only stores a proposal: a person approves it on the Report screen, and the gateway writes it.
 - If the tools are missing, say the `roottrace` MCP server is not connected (it is registered in `.mcp.json`) and stop. If a tool says the database is not running, say so and stop.
 - **Evidence for every claim:** a time, an alarm, a stored value, a connection or a line of logic. Say what is missing. Never invent a reading.
 - **A link needs a path.** Before saying one fault caused another, name the path: a connection (`connections`), a rung (`control_logic`), or a stored value that shows the effect arriving. Timing is not a path: faults close together, or a round delay, can be chance. Without a path, report two causes and say the link is unproven.
@@ -49,3 +49,15 @@ Keep it short. Use words for confidence, never percentages.
 ## 6. Compare with the fixed rules
 
 Pass your whole conclusion to `rules_answer`: it returns the rules' report only then. Say where you agree and differ, and which the evidence supports. A difference is worth reporting: it is either a gap in the rules or a mistake of yours.
+
+## 7. Propose a fix
+
+Most root causes are hardware: a failed pump or a stuck breaker needs a technician, and step 5 says what they do. Then ask: can one operator command fix the problem, or ease it until the technician arrives? The `propose_fix` description lists the commands. For example:
+- A generator did not start or take over: its manual start, or automatic transfer back on.
+- A generator keeps failing: take it out of service.
+- The battery UPS path is lost: close the bypass.
+- The cause has cleared, but equipment is still latched off: reset, naming the cause alarm.
+
+Propose at most one at a time, and only with high or medium confidence. Give the alarm it should clear, the cause in plain words, and the evidence. Never propose a reset while the cause is active: it would not hold. If no command helps, say so; do not propose one for the sake of it.
+
+Then tell the user: the fix number, that it waits for a person to approve it on the Report screen within 5 minutes, and that nothing has been written yet. You cannot approve it, and you never write to the controller.

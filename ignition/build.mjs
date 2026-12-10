@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,CLASSES,HOVER} from './theme.mjs';
+import {FIXES,ALARM_PATH} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -60,7 +61,8 @@ const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,note:'',saved:''}:name==='Trends'?{minutes:'30'}:{},params:{},props:{defaultSize:{width,height}},root});
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
+  params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},props:{defaultSize:{width,height}},root});
  out(`${PERSPECTIVE}views/${name}/resource.json`,meta('G',['view.json']));
 }
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);
@@ -83,8 +85,11 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  const names=new Set([...JSON.stringify(views).matchAll(/classes\\?":\\?"([^"\\]*)|"pill ([a-z-]+)/g)].flatMap(m=>(m[1]??'pill '+m[2]).split(' ')));
  for(const c of names)assert.ok(CLASSES[c],'a screen uses a style class that theme.mjs does not define: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
+for(const path of[...Object.values(FIXES).map(f=>f.path),...Object.values(ALARM_PATH)])assert.ok(TAG_PATHS.has(path),'a fix names a tag that does not exist: '+path);
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
+// a controller write needs two clicks: only the confirm popup writes a tag
+assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('writeBlocking')).map(([name])=>name),['FixConfirm'],'a view writes to the controller without the confirm popup');
 console.log(`ok: ignition/gateway written (${tagCount} tags, ${alarmCount} alarms, ${views.length} views, ${used.size} tags on screens)`);

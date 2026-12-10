@@ -60,7 +60,16 @@ The screens are at http://localhost:8080/data/perspective/client/roottrace: Over
 
 The **Report** screen lists each incident from the last 7 days. It shows the first cause, what to inspect and fix for each cause (select one), a plain summary and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
-Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table. It is the only thing a screen writes, and only to the database.
+Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table.
+
+**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
+- **Approve…** only opens a popup that names the command, the expected result and the undo. Nothing is written until **Confirm and write**; **Cancel** writes nothing.
+- Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, for a reset, that the cause alarm is not active and the alarm it should clear still is. Then the gateway writes the tag. This is the only controller write any screen makes.
+- Within 2 minutes the `report` service marks it **Alarm cleared** or **Alarm not cleared**. It never retries.
+- Each row of `rca_fixes` is the log: proposal, who approved or rejected it and when, the write, and the result.
+- Unapproved fixes expire after 5 minutes.
+
+After changing `report.mjs`, run `docker compose restart report`.
 
 Click an underlined equipment name for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 

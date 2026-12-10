@@ -1,0 +1,13 @@
+// The only controller writes an agent may propose (docs/plan.md phase 7). Nothing else can be proposed or approved.
+// The agent proposes one with the propose_fix tool (mcp.mjs); a person approves it on the Report screen (screens.mjs),
+// and only then does the gateway write it. report.mjs --watch then checks that the expected alarm cleared.
+import {DEMO,ALARMS} from '../plc/src/demo.mjs';
+import {folderName} from './tags.mjs';
+
+export const EXPIRE_MIN=5;   // an unapproved proposal expires; report.mjs uses the same number
+// operator commands, except acknowledge (not a fix). Reset clears itself; the others hold until written back
+export const FIXES=Object.fromEntries(DEMO.tags.filter(t=>t.kind==='command'&&t.name!=='Op_Ack').map(t=>[t.name,{
+ path:`PLC/${folderName(t.comp)}/${t.name}`,what:t.desc.replace(/\. Clears itself$/,''),pulse:t.name==='Op_Reset',
+ values:t.name==='Op_Reset'?[true]:[true,false]}]));
+// alarm id -> its Active tag, for the live check before a reset
+export const ALARM_PATH=Object.fromEntries(ALARMS.map(a=>[a.id,`PLC/${folderName(a.comp)}/${a.tag}/Active`]));

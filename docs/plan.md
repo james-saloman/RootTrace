@@ -192,15 +192,17 @@ What it showed:
 
 ### Phase 7: approved fixes
 The agent stays read-only. It may only propose a fix; a person approves each one. Test on the emulator first.
-- [ ] The agent proposes a fix as a report: the named cause, the exact write (tag and value), the expected result, and how to undo it.
-- [ ] Fixes come from a short allowed list (for example `Op_Reset` after the cause has cleared). Anything else is refused.
-- [ ] A person approves each fix on the SCADA screen. No approval, no write. Approval covers one fix and expires after a few minutes.
-- [ ] A separate write tool applies only an approved fix. The read-only tools in phase 5 stay unchanged.
-- [ ] Log every proposal, approval, write and result.
-- [ ] After the write, check that the alarm cleared. If not, report it and do not retry.
-- [ ] Never propose a fix while the cause is still active, or when the report's confidence is low.
+- [x] The agent proposes a fix as a report: the named cause, the exact write (tag and value), the expected result, and how to undo it.
+- [x] Fixes come from a short allowed list (for example `Op_Reset` after the cause has cleared). Anything else is refused.
+- [x] A person approves each fix on the SCADA screen. No approval, no write. Approval covers one fix and expires after a few minutes.
+- [x] A separate write tool applies only an approved fix. The read-only tools in phase 5 stay unchanged.
+- [x] Log every proposal, approval, write and result.
+- [x] After the write, check that the alarm cleared. If not, report it and do not retry.
+- [x] Never propose a fix while the cause is still active, or when the report's confidence is low.
 
 **Done when:** on the emulator, every approved fix clears its alarm, every refused or unapproved fix writes nothing, and the log shows each step.
+
+Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Report screen panel, the check in `report.mjs --watch`). Not yet run on the emulator.
 
 ## Main risks
 

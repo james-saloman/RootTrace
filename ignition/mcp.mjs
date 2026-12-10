@@ -1,14 +1,16 @@
-// Read-only MCP (Model Context Protocol) server: tools an AI agent uses to investigate a stored incident.
+// MCP (Model Context Protocol) server: tools an AI agent uses to investigate a stored incident, and to propose a fix.
 //   node ignition/mcp.mjs           serve over stdio (registered in .mcp.json at the repository root)
 //   node ignition/mcp.mjs --check   no database: check the tools never show the fault simulation
 // The agent never writes SQL: each tool runs one fixed query in a read-only transaction, with checked inputs.
-// It never connects to the controller, and never shows Sim_ or P_ tags, the plant simulation or the fault list.
+// The one exception, propose_fix, only adds a row to rca_fixes, and only for a command in fixes.mjs.
+// A person approves it on the Report screen; the gateway writes it then. This server never connects to the controller, and never shows Sim_ or P_ tags, the plant simulation or the fault list.
 // ponytail: read-only by transaction setting; on a site, give it a database login that can only read.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import {DEMO, ALARMS, AOIS, tags} from '../plc/src/demo.mjs';
+import {FIXES, EXPIRE_MIN} from './fixes.mjs';
 
 /* ---------- Sources: knowledge, topology, PLC logic ---------- */
 
@@ -52,8 +54,8 @@ DESC.hall_tempc =
 
 /* ---------- Helpers ---------- */
 
-// one fixed query per call, in a read-only transaction
-function psql(sql) {
+// one fixed query per call, in a read-only transaction unless `write` (propose_fix only)
+function psql(sql, write = false) {
   return execFileSync(
     'docker',
     [
@@ -61,7 +63,7 @@ function psql(sql) {
       'exec',
       '-T',
       '-e',
-      'PGOPTIONS=-c default_transaction_read_only=on',
+      `PGOPTIONS=-c default_transaction_read_only=${write ? 'off' : 'on'}`,
       'db',
       'psql',
       '-U',
@@ -94,6 +96,48 @@ const ID = /^\d{1,16}$/;
 const TIME = /^\d{4}-\d\d-\d\d[ T]\d\d:\d\d(:\d\d(\.\d{1,3})?)?$/;
 const NAME = /^[A-Za-z0-9_-]{1,40}$/;
 const PATH = /^[a-z0-9_\/.-]{1,120}$/;
+
+// an SQL string: quotes doubled (standard_conforming_strings is on), no NUL
+const quote = (v) => `'${String(v).replace(/\0/g, '').replace(/'/g, "''")}'`;
+
+// the last stored state of an alarm: true if it is raised, false if cleared, null if never stored
+const alarmOn = (name) => {
+  const last = rows(
+    psql(
+      `select eventtype from alarm_events where eventtype in (0,1) and split_part(split_part(source,'/alm:',2),':',1)=${quote(name)} order by eventtime desc, id desc limit 1`,
+    ),
+  )[0];
+  return last === undefined ? null : last === '0';
+};
+
+// every check that needs no database: the command is allowed, and the proposal is complete
+function checkFix({command, value, clears, cause_alarm, cause, evidence, confidence}) {
+  const fix = FIXES[command];
+  if (!fix) {
+    throw new Error(`command not allowed: ${command}. Allowed: ${Object.keys(FIXES).join(', ')}`);
+  }
+  if (value === 'true' || value === 1 || value === '1') value = true;
+  if (value === 'false' || value === 0 || value === '0') value = false;
+  if (!fix.values.includes(value)) {
+    throw new Error(`value: ${command} accepts only ${fix.values.join(' or ')}`);
+  }
+  if (!ALARM[clears]) throw new Error('clears: not an alarm name: ' + clears);
+  if (fix.pulse && !ALARM[cause_alarm]) {
+    throw new Error('cause_alarm: name the alarm of the cause; a reset is refused until it has cleared');
+  }
+  if (cause_alarm !== undefined && cause_alarm !== '' && !ALARM[cause_alarm]) {
+    throw new Error('cause_alarm: not an alarm name: ' + cause_alarm);
+  }
+  if (confidence !== 'high' && confidence !== 'medium') {
+    throw new Error('no fix is proposed unless confidence is high or medium');
+  }
+  for (const [k, v] of Object.entries({cause, evidence})) {
+    if (typeof v !== 'string' || v.trim().length < 20 || v.length > 2000) {
+      throw new Error(`${k}: write 20 to 2000 characters`);
+    }
+  }
+  return {fix, value, cause_alarm: fix.pulse ? cause_alarm : null};
+}
 
 const ms = (t) => Date.parse(t.replace(' ', 'T') + 'Z');
 
@@ -358,6 +402,57 @@ const TOOLS = {
     },
   },
 
+  propose_fix: {
+    desc:
+      'Propose ONE controller command that fixes or eases the root cause, for a person to approve on the Report screen. Use it only after your conclusion, and only when a command helps; hardware faults still need a technician. Commands: ' +
+      Object.entries(FIXES)
+        .map(([k, f]) => `${k} (${f.what}; ${f.values.join(' or ')})`)
+        .join(', ') +
+      `. Refused when confidence is low, when the "clears" alarm is not active, while the same command waits for approval, and for Op_Reset while the cause alarm is still active. A person must approve within ${EXPIRE_MIN} minutes; the gateway then writes it and checks that the "clears" alarm clears. You never write to the controller.`,
+    args: {
+      id: ['string', 'Incident id'],
+      command: ['string', 'One command from the list'],
+      value: ['boolean', 'Value to write'],
+      clears: ['string', 'The alarm this should clear, such as SWBI_Dead (the name in incident_alarms)'],
+      cause_alarm: ['string', 'The alarm of the root cause. Required for Op_Reset: it must have cleared'],
+      cause: ['string', 'The root cause and why this command helps, for the operator'],
+      evidence: ['string', 'The evidence: times, alarms, values, logic'],
+      confidence: ['string', 'high or medium'],
+    },
+    required: ['id', 'command', 'value', 'clears', 'cause', 'evidence', 'confidence'],
+    run: (args) => {
+      const {fix, value, cause_alarm} = checkFix(args);
+      const id = ok(args.id, ID, 'id');
+      window(id); // the incident exists
+      // seen in testing: a fix for an alarm that was not active was reported as "cleared"
+      if (alarmOn(args.clears) !== true) {
+        throw new Error(`refused: ${args.clears} is not active, so there is nothing for this fix to clear`);
+      }
+      if (cause_alarm && alarmOn(cause_alarm) !== false) {
+        throw new Error(
+          `refused: ${cause_alarm} is still active (or was never stored). A reset would not hold: fix the cause first.`,
+        );
+      }
+      const waiting = rows(
+        psql(
+          `select id from rca_fixes where tag=${quote(args.command)} and status='proposed' and proposed_at > now() - interval '${EXPIRE_MIN} minutes'`,
+        ),
+      );
+      if (waiting.length) throw new Error(`refused: fix ${waiting[0]} for ${args.command} already waits for approval`);
+      const a = ALARM[args.clears];
+      const undo = fix.pulse
+        ? 'Nothing to undo: the command clears itself.'
+        : `Write ${value ? 0 : 1} to ${args.command}, as a new approved fix.`;
+      const fixId = rows(
+        psql(
+          `insert into rca_fixes(report_id,tag,value,action,clears,expected,cause_alarm,cause,evidence,confidence,undo) values(${id},${quote(args.command)},${value},${quote(`${fix.what}: write ${value ? 1 : 0}`)},${quote(args.clears)},${quote(`"${a.desc}" clears`)},${cause_alarm ? quote(cause_alarm) : 'null'},${quote(args.cause)},${quote(args.evidence)},${quote(args.confidence)},${quote(undo)}) returning id`,
+          true,
+        ),
+      )[0];
+      return `Fix ${fixId} waits for approval on the Report screen (expires in ${EXPIRE_MIN} minutes). Nothing has been written to the controller. The operator sees: ${fix.what}: write ${value ? 1 : 0}. Expected: "${a.desc}" clears. Undo: ${undo}`;
+    },
+  },
+
   rules_answer: {
     desc: "The fixed rules' report on an incident. Write your own conclusion first and pass it here: the answer is given only then.",
     args: {
@@ -450,6 +545,22 @@ if (process.argv.includes('--check')) {
     [11, 200],
   ]);
   assert.deepEqual(gaps([], 0, 120e3), [[0, 120]]);
+  // fixes: only the allowed commands, never a simulation tag, never on low confidence, a reset only with its cause
+  const fix = {command: 'Op_GENI_ManualStart', value: true, clears: 'SWBI_Dead', cause: 'x'.repeat(20), evidence: 'y'.repeat(20), confidence: 'high'};
+  assert.equal(checkFix(fix).value, true);
+  assert.equal(checkFix({...fix, value: 'false'}).value, false);
+  for (const command of ['Sim_Leak', 'Sim_Enable', 'Op_Ack', 'O_CH_Run', 'P_Sim']) {
+    assert.throws(() => checkFix({...fix, command}), /not allowed/);
+  }
+  assert.throws(() => checkFix({...fix, confidence: 'low'}), /confidence/);
+  assert.throws(() => checkFix({...fix, clears: 'Nothing'}), /not an alarm/);
+  assert.throws(() => checkFix({...fix, command: 'Op_Reset'}), /cause_alarm/);
+  assert.throws(() => checkFix({...fix, command: 'Op_Reset', cause_alarm: 'CHWP_FailRun', value: false}), /accepts only/);
+  assert.equal(checkFix({...fix, command: 'Op_Reset', cause_alarm: 'CHWP_FailRun'}).cause_alarm, 'CHWP_FailRun');
+  assert.throws(() => checkFix({...fix, evidence: 'short'}), /evidence/);
+  assert.equal(quote("a'b"), "'a''b'");
+  assert.ok(!HIDDEN.test(JSON.stringify(FIXES)) && !HIDDEN.test(tool('propose_fix').description));
+
   assert.match(describe('plc/hall/hall_tempc'), /used for control/);
   assert.match(describe('plc/hall/ai_hall_tempa/pv'), /sensor A.*\(pv\)/);
   assert.match(TOOLS.connections.run({component: 'CH'}), /SWBM/);

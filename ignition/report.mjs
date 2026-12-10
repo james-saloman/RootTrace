@@ -5,6 +5,8 @@
 //   node report.mjs --watch             the compose service: keeps the table behind the Report screen up to date
 // It never writes to the controller. Only --watch writes to the database, and only its own rca_* tables.
 // It creates rca_feedback for the screen's verdict buttons but never changes what is stored there.
+// It creates rca_fixes for fixes the agent proposes (fixes.mjs), expires unapproved ones after 5 minutes,
+// and after an approved write records whether the expected alarm cleared within 2 minutes. It never retries one.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -149,12 +151,21 @@ const journal=hours=>[...states(hours),...alarms(hours)].sort((a,b)=>a.ms-b.ms);
 const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)
  .trim().split('\n').filter(Boolean).map(l=>{const[ms,type,source]=l.split('\t');return{ms:+ms,on:type==='0',name:source.split('/alm:')[1]?.split(':')[0]}}).filter(e=>e.name);
 
+// the log of each fix is its row: proposed, approved or rejected (by whom, when), written, and the result. EXPIRE_MIN in fixes.mjs is the 5 minutes
+const FIX_CHECK=`update rca_fixes set status='expired',done_at=now(),result='Expired: not approved within 5 minutes. Nothing written.' where status='proposed' and proposed_at<now()-interval '5 minutes';
+update rca_fixes f set status=case when l.active then 'not cleared' else 'cleared' end,done_at=now(),
+ result=f.result||case when l.active then ' Alarm still active 2 minutes after the write. Not retried: check on site.' else ' The alarm cleared.' end
+ from rca_fixes g cross join lateral (select coalesce((select eventtype=0 from alarm_events where eventtype in (0,1) and split_part(split_part(source,'/alm:',2),':',1)=g.clears
+  order by eventtime desc,id desc limit 1),false) as active) l
+ where f.id=g.id and g.status='applied' and (not l.active or g.decided_at<now()-interval '2 minutes');`;
+
 if(process.argv.includes('--watch')){
  const save=list=>{const json=JSON.stringify(list);assert.ok(!json.includes('$rca$'));
   psql(`begin;delete from rca_reports;insert into rca_reports select * from json_populate_recordset(null::rca_reports,$rca$${json}$rca$::json);delete from rca_status;insert into rca_status values(now());commit;`)};
  let last='';
  for(;;){
-  try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);create table if not exists rca_feedback(report_id bigint,at timestamptz default now(),username text,verdict text,note text,headline text);`);
+  try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);create table if not exists rca_feedback(report_id bigint,at timestamptz default now(),username text,verdict text,note text,headline text);create table if not exists rca_fixes(id serial primary key,report_id bigint,proposed_at timestamptz default now(),tag text,value boolean,action text,clears text,expected text,cause_alarm text,cause text,evidence text,confidence text,undo text,status text default 'proposed',decided_by text,decided_at timestamptz,done_at timestamptz,result text);`);
+   psql(FIX_CHECK);
    save(rows(journal(168)));last=''}   // ponytail: rewrites the last 7 days each time; an id is the start time, so feedback stays attached
   catch(e){const why=String(e.stderr||e.message).trim();if(why!==last)console.error(last=why)}
   await new Promise(r=>setTimeout(r,5000))}}

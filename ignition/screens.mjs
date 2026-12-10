@@ -1,9 +1,11 @@
-// Operator screens (Perspective views). Read only: no screen writes to the controller.
+// Operator screens (Perspective views). The only controller write is a fix the agent proposed and a person approves
+// on the Report screen, and only for a command in fixes.mjs.
 // Every state is shown as a word as well as a colour.
 import {ALARMS} from '../plc/src/demo.mjs';
 import {TREE} from './tags.mjs';
 
 import {PENS} from './theme.mjs';
+import {FIXES,ALARM_PATH,EXPIRE_MIN} from './fixes.mjs';
 // status kind -> [style class, shape before the word]. Normal is grey; shapes and words carry state too (docs/DESIGN.md 4)
 const KIND={ok:['pill-normal',''],warn:['pill-warn','■ '],bad:['pill-fault','▲ '],off:['pill-off',''],none:['pill-comm','◇ ']};
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
@@ -313,7 +315,58 @@ const detail=(comp,{status})=>{
   column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${280+26*pens.length}px`,shrink:0})],'440px',1)],
   {classes:'page',overflow:'auto'})};
 
-/* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. Its only write is the engineer's verdict, to the database ---------- */
+/* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. It writes the engineer's verdict to the database,
+   and to the controller only a fix the agent proposed, when a person approves it (fixes.mjs) ---------- */
+// a Python literal (the scripts are Jython): only paths and booleans, so JSON needs just its booleans renamed
+const py=v=>JSON.stringify(v).replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False');
+const FIX_USER='\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n';
+// approve, in the confirm popup: check again everything the agent was checked for, then write. A second click finds the status changed
+const APPROVE=['fid = self.view.params.fix','if not fid:','\treturn',
+ `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
+ `alarms = ${py(Object.fromEntries(Object.entries(ALARM_PATH).map(([k,p])=>[k,'[default]'+p])))}`,
+ 'def close(status, result):',
+ '\tsystem.db.runPrepUpdate("update rca_fixes set status=?, decided_by=?, decided_at=coalesce(decided_at, now()), done_at=now(), result=? where id=?", [status, user, result, fid], "db")',
+ '\tself.view.custom.msg = result',
+ 'def cleared(name):',
+ '\tif name not in alarms:',
+ '\t\treturn False',
+ '\tq = system.tag.readBlocking([alarms[name]])[0]',
+ '\treturn q.quality.isGood() and not q.value',
+ 'try:',
+ `\trows = system.db.runPrepQuery("select tag, value, cause_alarm, status, proposed_at > now() - interval '${EXPIRE_MIN} minutes', clears from rca_fixes where id=?", [fid], "db")`,
+ '\tif not rows or rows[0][3] != "proposed":',
+ '\t\tself.view.custom.msg = "This fix no longer waits for approval."',
+ '\t\treturn',
+ '\ttag, value, cause = rows[0][0], bool(rows[0][1]), rows[0][2]',
+ '\tfix = allowed.get(tag)',
+ '\tif not rows[0][4]:',
+ `\t\tclose("expired", "Expired: not approved within ${EXPIRE_MIN} minutes. Nothing written.")`,
+ '\telif not fix or value not in fix["values"]:',
+ '\t\tclose("refused", "Refused: the command is not in the allowed list. Nothing written.")',
+ '\telif rows[0][5] in alarms and cleared(rows[0][5]):',
+ '\t\tclose("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is no longer active. Nothing written.")',
+ '\telif cause and not cleared(cause):',
+ '\t\tclose("refused", "Refused: the cause alarm " + cause + " is still active or cannot be read, so a reset would not hold. Nothing written.")',
+ `\telif system.db.runPrepUpdate("update rca_fixes set status='approved', decided_by=?, decided_at=now() where id=? and status='proposed'", [user, fid], "db") == 1:`,
+ '\t\tres = system.tag.writeBlocking([fix["path"]], [value])[0]',
+ '\t\tif res.isGood():',
+ `\t\t\tsystem.db.runPrepUpdate("update rca_fixes set status='applied', result=? where id=?", ["Approved and written by " + user + ".", fid], "db")`,
+ '\t\t\tsystem.perspective.closePopup("confirm")',
+ '\t\telse:',
+ '\t\t\tclose("failed", "Approved, but the write failed: " + str(res) + ". Not retried.")',
+ 'except Exception as e:',
+ '\tself.view.custom.msg = "Failed: " + str(e)'].map(l=>'\t'+l).join('\n');
+// the first step only opens the confirm popup: one click never writes to the controller
+const CONFIRM='\tself.view.custom.fixMsg = ""\n\tsystem.perspective.openPopup("confirm", "FixConfirm", params={"fix": self.view.custom.fix, "action": self.custom.action, "expected": self.custom.expected, "undo": self.custom.undo}, title="Confirm the write", modal=True, showCloseIcon=True, overlayDismiss=False, draggable=False, resizable=False, viewportBound=True)';
+const REJECT=['try:',
+ `\tn = system.db.runPrepUpdate("update rca_fixes set status='rejected', decided_by=?, decided_at=now(), done_at=now(), result=? where id=? and status='proposed'", [user, "Rejected by " + user + ". Nothing written.", self.view.custom.fix], "db")`,
+ '\tself.view.custom.fixMsg = "Rejected. Nothing written." if n == 1 else "This fix no longer waits for approval."',
+ 'except Exception as e:',
+ '\tself.view.custom.fixMsg = "Failed: " + str(e)'].map(l=>'\t'+l).join('\n');
+// status -> [word with its shape, style class]
+const FIX_STATE={proposed:['■ Waiting for approval','pill-warn'],approved:['■ Writing','pill-warn'],applied:['■ Written, checking','pill-warn'],
+ cleared:['Alarm cleared','pill-normal'],'not cleared':['▲ Alarm not cleared','pill-fault'],failed:['▲ Write failed','pill-fault'],
+ refused:['▲ Refused','pill-fault'],rejected:['Rejected','pill-off'],expired:['Expired','pill-off']};
 const reportPage=()=>{
  const list=ref('PLC/Report/List'),good=`isGood(${list})`;
  // the report picked in the list, else the newest
@@ -378,11 +431,37 @@ const reportPage=()=>{
   text(`if({view.custom.saved} != "", {view.custom.saved}, if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')}))`,'text-body',{shrink:1,basis:'260px'})],
   {classes:'card',alignItems:'center'},{position:{shrink:0,basis:'58px'}});
 
+ // fixes the agent proposed: a person reads why, the evidence and the undo, then approves or rejects one
+ const fixes=ref('PLC/Report/Fixes'),fx=name=>`coalesce(lookup(${fixes}, {view.custom.fix}, "", "id", "${name}"), "")`;
+ const fixList=table('fixes',[['proposed','Proposed (UTC)',112],['action','Command',0]],'id',0,{basis:'0px',grow:1},
+  {'props.data':{binding:{type:'tag',config:{mode:'direct',tagPath:'[default]PLC/Report/Fixes'},transforms:[{type:'script',code:
+   '\tif value is None:\n\t\treturn []\n\treturn [{"id": value.getValueAt(i, "id"), "proposed": value.getValueAt(i, "proposed"), "action": value.getValueAt(i, "action")} for i in range(value.getRowCount())]'}]}}},
+  {onRowClick:script('\tself.view.custom.fix = event.value["id"]\n\tself.view.custom.fixMsg = ""')});
+ const fixRow=(title,expression)=>flex('row',[label(title,{classes:'text-strong'},{shrink:0,basis:'80px'}),
+  text(expression,'rca-text',{grow:1,shrink:1,basis:'0px'})],{alignItems:'flex-start'},{position:{shrink:0}});
+ const stateWord=scripted(fx('status'),`\tstates = ${JSON.stringify(FIX_STATE)}\n\treturn states.get(value, ["Select a fix", ""])[0]`);
+ const fixButton=(word,code,enabled,custom={})=>node('ia.input.button',{text:word,style:{classes:'btn'}},{position:{shrink:0,basis:'150px'},
+  propConfig:{'props.enabled':expr(enabled),...custom},events:{component:{onActionPerformed:script(FIX_USER+code)}}});
+ const waiting=`${fx('status')} = "proposed"`;
+ const fixPanel=flex('row',[
+  box('Fixes proposed by the agent',[bare(fixList)],{basis:'330px',shrink:0}),
+  box(null,[
+   flex('row',[label('',{classes:'pill pill-off'},{shrink:0,basis:'190px'},{'props.text':stateWord,'props.style.classes':{binding:{type:'expr',config:{expression:fx('status')},
+     transforms:[{type:'script',code:`\tstates = ${JSON.stringify(FIX_STATE)}\n\treturn "pill " + states.get(value, ["", "pill-off"])[1]`}]}}}),
+    text(`if(${fx('action')} = "", "Select a fix to see why the agent proposes it.", ${fx('action')})`,'text-strong',{grow:1,shrink:1,basis:'0px'}),
+    fixButton('Approve…',CONFIRM,waiting,{'custom.action':expr(fx('action')),'custom.expected':expr(fx('expected')),'custom.undo':expr(fx('undo'))}),fixButton('Reject',REJECT,waiting)],{alignItems:'center'},{position:{shrink:0}}),
+   fixRow('Why',`${fx('cause')} + if(${fx('confidence')} = "", "", " (confidence " + ${fx('confidence')} + ")")`),
+   fixRow('Evidence',fx('evidence')),
+   fixRow('Expected',fx('expected')),
+   fixRow('Undo',fx('undo')),
+   fixRow('Result',`if({view.custom.fixMsg} != "", {view.custom.fixMsg}, ${fx('result')})`)],{basis:'0px',grow:1},{overflow:'auto'})],
+  {alignItems:'stretch'},{position:{basis:'190px',shrink:0}});
+
  const stale=label('▲ The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
   box('Incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
-  flex('column',[header,todo,story,feedback],{minHeight:'0'},{position:{basis:'0px',grow:1}})],
+  flex('column',[header,todo,story,fixPanel,feedback],{minHeight:'0'},{position:{basis:'0px',grow:1}})],
   {alignItems:'stretch',minHeight:'0'},{position:{basis:'0px',grow:1,shrink:1}})])};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
@@ -393,8 +472,21 @@ const nav=()=>flex('row',[label('RootTrace',{classes:'nav-title'},{shrink:0}),
  {classes:'nav',alignItems:'stretch',overflow:'hidden',gap:'16px'});
 
 // pages are built first: building them fills DETAILS
+// second step of approving a fix: names the command, the expected result and the undo, then writes
+const confirmView=()=>{
+ const button=(word,code)=>node('ia.input.button',{text:word,style:{classes:'btn'}},{position:{shrink:0,basis:'170px'},
+  events:{component:{onActionPerformed:{type:'script',scope:'G',config:{script:code}}}}});
+ const pair=(title,param)=>row(title,label('',{classes:'rca-text'},{grow:1,shrink:1,basis:'0px'},{'props.text':expr(`{view.params.${param}}`)}));
+ return flex('column',[label('Write this command to the controller?',{classes:'card-title'}),
+  label('',{classes:'text-strong'},{shrink:0},{'props.text':expr('{view.params.action}')}),
+  pair('Expected','expected'),pair('Undo','undo'),
+  label('The gateway writes it as soon as you confirm. Cancel writes nothing.',{classes:'rca-text'}),
+  label('',{classes:'rca-text'},{shrink:0},{'props.text':expr('{view.custom.msg}')}),
+  flex('row',[button('Confirm and write',FIX_USER+APPROVE),button('Cancel','\tsystem.perspective.closePopup("confirm")')],{},{position:{shrink:0}})],
+  {classes:'page',gap:'10px'})};
+
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
- return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,820]])]};
+ return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,['FixConfirm',confirmView(),[560,260]],...[...DETAILS].map(([comp,d])=>[`Detail/${comp}`,detail(comp,d),[1100,820]])]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}],
   bottom:[{anchor:'fixed',content:'push',handle:'hide',id:'status',modal:false,resizable:false,show:'visible',size:36,viewPath:'Status',viewParams:{}}]}};

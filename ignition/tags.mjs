@@ -34,5 +34,8 @@ for(const p of POINTS){
 // One row even when there is no incident, so the screen can tell whether the service is running.
 ((TREE.PLC.Report??={})._tags??=[]).push({name:'List',tagType:'AtomicTag',valueSource:'db',dataType:'DataSet',tagGroup:'Default',datasource:'db',executionMode:'FixedRate',executionRate:5000,
  query:`select coalesce(r.id,0) as id, r.started, r.state, coalesce(r.headline,'No incident to explain.') as headline, r.confidence, r.data_window, r.summary, r.advice, r.followed, r.timeline, f.verdict, extract(epoch from now()-s.checked)::int as age from rca_status s left join rca_reports r on true left join lateral (select concat(verdict, ' (', username, ', ', to_char(at at time zone 'UTC','YYYY-MM-DD HH24:MI'), ' UTC)', ' ' || nullif(note,'')) as verdict from rca_feedback where report_id=r.id order by at desc limit 1) f on true order by r.id desc`});
+// fixes the agent proposed in the last 24 hours (fixes.mjs), for the Report screen's approval panel
+TREE.PLC.Report._tags.push({name:'Fixes',tagType:'AtomicTag',valueSource:'db',dataType:'DataSet',tagGroup:'Default',datasource:'db',executionMode:'FixedRate',executionRate:2000,
+ query:`select id, to_char(proposed_at at time zone 'UTC','MM-DD HH24:MI:SS') as proposed, report_id, action, expected, cause, evidence, confidence, undo, status, coalesce(decided_by,'') as decided_by, coalesce(result,'') as result from rca_fixes where proposed_at > now() - interval '24 hours' order by id desc`});
 // path used by screens, for example PLC/UA/UA_VoltPct
-export const TAG_PATHS=new Set([...POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')),'PLC/Report/List']);
+export const TAG_PATHS=new Set([...POINTS.map(p=>['PLC',p.comp,p.tag,...(p.member?[p.member]:[])].join('/')),'PLC/Report/List','PLC/Report/Fixes']);
