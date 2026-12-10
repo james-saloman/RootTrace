@@ -32,13 +32,13 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 
 ## Next
 
-1. **Agent runs for scoring set 3:** six fresh sessions, start times (UTC, 2026-12-10) below. Score the conclusions into `scores.md` and `plan.md`. The skill now also proposes fixes (phase 7 work), so set 3 scores that version.
+1. **Agent runs for scoring set 3:** six fresh sessions, incident start times (first alarm, UTC, 2026-12-10) below. Give the skill the incident start, not the case start: the filters' first alarm comes 19 minutes after the fault. Score the conclusions into `scores.md` and `plan.md`. The skill now also proposes fixes (phase 7 work), so set 3 scores that version.
 
    | Case | Run 1 | Run 2 |
    |---|---|---|
-   | `filters_slow` | 07:29:08 | 08:26:16 |
-   | `silent_pump_then_leak` | 07:55:32 | 08:52:39 |
-   | `uneven_three` | 08:07:55 | 09:25:40 |
+   | `filters_slow` | 07:48:06 | 08:45:25 |
+   | `silent_pump_then_leak` | 07:58:33 | 08:55:41 |
+   | `uneven_three` | 08:07:56 | 09:25:40 |
 2. **Then:** valve and pressure control, and plan phase 7 (fixes proposed by the agent and approved by a person).
 
 ## Open findings
