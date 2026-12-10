@@ -22,6 +22,10 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
   - Pass check: a rise of more than 5 points before any alarm, then `HALL_TempHigh` first. The old check at 5 minutes was too early: the clog starts gently, and the pumps were still settling.
   - The script now resets alarms 30 s into settling (see open findings).
 - **Scoring set 3 (2026-12-10):** three cases, each run twice. Skill 10/12 causes, rules 10/12; both miss the clogged filters. Results in `plan.md`.
+- **Set 3 fixes:**
+  - Skill: keep apart places the data cannot separate (air and water side), date a hidden fault from the trend, and treat an idle machine as unproven.
+  - Rules: name the time the pumps reached full speed, also when that is before the report's window.
+  - The Report service was restarted to load them. It had run rules from before 12:02 UTC, so set 3's rules answers predate the full-speed rule.
   - `filters_slow`: the filters clog. The first alarm comes about 19 minutes after the fault, so the trend before it is the evidence.
   - `silent_pump_then_leak`: the make-up pump fails while idle, with no alarm then. A leak 3 minutes later drains the loop. The "missing alarm" case is this delayed alarm: a broken transformer sensor hides nothing, because a load surge reaches only 116 °C in 15 minutes, below the 130 °C limit.
   - `uneven_three`: three unrelated faults at 0, 41 and 298 s, clearing at uneven times.
@@ -32,8 +36,10 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 
 ## Next
 
-1. **Fixes from scoring set 3** (results in `plan.md`): the skill should list both sides when the data cannot separate them, and date hidden faults from the trend. The rules should name the pumps at full speed before the hall alarm. Decide on a filter pressure drop or airflow reading.
-2. **Then:** valve and pressure control, and plan phase 7 (fixes proposed by the agent and approved by a person).
+1. **Retest the set 3 fixes** (done in `ea2a90f`, see `plan.md`). Rerun the two filter incidents with the new skill: `/analyse-incident 2026-12-10 07:48:06` and `08:45:25`, each in a fresh session after restarting Claude Code. Pass: the skill names the air side as well as the water side, and dates the fault from the pump speed rise (07:29, 08:26).
+2. **Decide on a filter pressure drop reading**, with a "filters dirty" maintenance alarm. Without it, "air or water side, can't tell" is the best answer for the filter case.
+3. **Test phase 7** (fixes proposed by the agent and approved by a person). No set 3 case needed a fix; it needs one that does, such as a generator left out of service.
+4. **Then:** valve and pressure control.
 
 ## Open findings
 
