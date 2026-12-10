@@ -24,7 +24,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1208"
+     "name": "c1294"
     },
     "props": {
      "direction": "row",
@@ -41,7 +41,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1204"
+       "name": "c1290"
       },
       "props": {
        "text": "Show the last",
@@ -56,7 +56,7 @@
      {
       "type": "ia.input.button",
       "meta": {
-       "name": "c1205"
+       "name": "c1291"
       },
       "props": {
        "text": "30 minutes",
@@ -93,7 +93,7 @@
      {
       "type": "ia.input.button",
       "meta": {
-       "name": "c1206"
+       "name": "c1292"
       },
       "props": {
        "text": "2 hours",
@@ -130,7 +130,7 @@
      {
       "type": "ia.input.button",
       "meta": {
-       "name": "c1207"
+       "name": "c1293"
       },
       "props": {
        "text": "8 hours",
@@ -169,7 +169,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1239"
+     "name": "c1327"
     },
     "props": {
      "direction": "row",
@@ -187,7 +187,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1218"
+       "name": "c1306"
       },
       "props": {
        "direction": "column",
@@ -204,7 +204,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1216"
+         "name": "c1304"
         },
         "props": {
          "text": "Data hall temperature, °C",
@@ -219,7 +219,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1215"
+         "name": "c1303"
         },
         "props": {
          "direction": "row",
@@ -237,7 +237,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1209"
+           "name": "c1295"
           },
           "props": {
            "text": "Used",
@@ -252,7 +252,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1210"
+           "name": "c1296"
           },
           "props": {
            "text": "",
@@ -269,7 +269,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC}), numberFormat({[default]PLC/HALL/HALL_TempC}, \"0.0\") + \" °C\", \"-\")"
+              "expression": "if(isGood({[default]PLC/HALL/HALL_Temp}), numberFormat({[default]PLC/HALL/HALL_Temp}, \"0.0\") + \" °C\", \"-\")"
              }
             }
            }
@@ -278,7 +278,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1211"
+           "name": "c1297"
           },
           "props": {
            "text": "Sensor A",
@@ -293,7 +293,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1212"
+           "name": "c1298"
           },
           "props": {
            "text": "",
@@ -319,7 +319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1213"
+           "name": "c1299"
           },
           "props": {
            "text": "Sensor B",
@@ -334,7 +334,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1214"
+           "name": "c1300"
           },
           "props": {
            "text": "",
@@ -356,13 +356,54 @@
             }
            }
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1301"
+          },
+          "props": {
+           "text": "Sensor C",
+           "style": {
+            "classes": "key-4"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1302"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/HALL/HALL_TempC_C}), numberFormat({[default]PLC/HALL/HALL_TempC_C}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1217"
+         "name": "c1305"
         },
         "props": {
          "series": [
@@ -393,6 +434,10 @@
               {
                "key": "Sensor B",
                "color": "#3E8E41"
+              },
+              {
+               "key": "Sensor C",
+               "color": "#00796B"
               }
              ]
             }
@@ -427,7 +472,7 @@
             "tags": [
              {
               "alias": "Used",
-              "path": "[default]PLC/HALL/HALL_TempC"
+              "path": "[default]PLC/HALL/HALL_Temp"
              },
              {
               "alias": "Sensor A",
@@ -436,6 +481,10 @@
              {
               "alias": "Sensor B",
               "path": "[default]PLC/HALL/HALL_TempB_C"
+             },
+             {
+              "alias": "Sensor C",
+              "path": "[default]PLC/HALL/HALL_TempC_C"
              }
             ]
            }
@@ -448,7 +497,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1228"
+       "name": "c1316"
       },
       "props": {
        "direction": "column",
@@ -465,7 +514,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1226"
+         "name": "c1314"
         },
         "props": {
          "text": "Transformer load, %",
@@ -480,7 +529,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1225"
+         "name": "c1313"
         },
         "props": {
          "direction": "row",
@@ -498,7 +547,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1219"
+           "name": "c1307"
           },
           "props": {
            "text": "Data hall",
@@ -513,7 +562,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1220"
+           "name": "c1308"
           },
           "props": {
            "text": "",
@@ -539,7 +588,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1221"
+           "name": "c1309"
           },
           "props": {
            "text": "Cooling plant",
@@ -554,7 +603,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1222"
+           "name": "c1310"
           },
           "props": {
            "text": "",
@@ -580,7 +629,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1223"
+           "name": "c1311"
           },
           "props": {
            "text": "Building services",
@@ -595,7 +644,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1224"
+           "name": "c1312"
           },
           "props": {
            "text": "",
@@ -623,7 +672,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1227"
+         "name": "c1315"
         },
         "props": {
          "series": [
@@ -709,7 +758,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1238"
+       "name": "c1326"
       },
       "props": {
        "direction": "column",
@@ -726,7 +775,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1236"
+         "name": "c1324"
         },
         "props": {
          "text": "Transformer winding, °C",
@@ -741,7 +790,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1235"
+         "name": "c1323"
         },
         "props": {
          "direction": "row",
@@ -759,7 +808,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1229"
+           "name": "c1317"
           },
           "props": {
            "text": "Data hall",
@@ -774,7 +823,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1230"
+           "name": "c1318"
           },
           "props": {
            "text": "",
@@ -800,7 +849,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1231"
+           "name": "c1319"
           },
           "props": {
            "text": "Cooling plant",
@@ -815,7 +864,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1232"
+           "name": "c1320"
           },
           "props": {
            "text": "",
@@ -841,7 +890,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1233"
+           "name": "c1321"
           },
           "props": {
            "text": "Building services",
@@ -856,7 +905,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1234"
+           "name": "c1322"
           },
           "props": {
            "text": "",
@@ -884,7 +933,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1237"
+         "name": "c1325"
         },
         "props": {
          "series": [
@@ -972,7 +1021,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1266"
+     "name": "c1356"
     },
     "props": {
      "direction": "row",
@@ -990,7 +1039,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1249"
+       "name": "c1337"
       },
       "props": {
        "direction": "column",
@@ -1007,7 +1056,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1247"
+         "name": "c1335"
         },
         "props": {
          "text": "Battery charge, %",
@@ -1022,7 +1071,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1246"
+         "name": "c1334"
         },
         "props": {
          "direction": "row",
@@ -1040,7 +1089,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1240"
+           "name": "c1328"
           },
           "props": {
            "text": "Main",
@@ -1055,7 +1104,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1241"
+           "name": "c1329"
           },
           "props": {
            "text": "",
@@ -1081,7 +1130,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1242"
+           "name": "c1330"
           },
           "props": {
            "text": "Cooling",
@@ -1096,7 +1145,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1243"
+           "name": "c1331"
           },
           "props": {
            "text": "",
@@ -1122,7 +1171,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1244"
+           "name": "c1332"
           },
           "props": {
            "text": "Services",
@@ -1137,7 +1186,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1245"
+           "name": "c1333"
           },
           "props": {
            "text": "",
@@ -1165,7 +1214,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1248"
+         "name": "c1336"
         },
         "props": {
          "series": [
@@ -1251,7 +1300,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1255"
+       "name": "c1345"
       },
       "props": {
        "direction": "column",
@@ -1268,10 +1317,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1253"
+         "name": "c1343"
         },
         "props": {
-         "text": "Thermal storage, %",
+         "text": "Storage and loop pressure, %",
          "style": {
           "classes": "card-title"
          }
@@ -1283,7 +1332,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1252"
+         "name": "c1342"
         },
         "props": {
          "direction": "row",
@@ -1301,10 +1350,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1250"
+           "name": "c1338"
           },
           "props": {
-           "text": "Charge",
+           "text": "Storage",
            "style": {
             "classes": "key-1"
            }
@@ -1316,7 +1365,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1251"
+           "name": "c1339"
           },
           "props": {
            "text": "",
@@ -1338,13 +1387,54 @@
             }
            }
           }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1340"
+          },
+          "props": {
+           "text": "Pressure",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1341"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/ET/CHW_PressPct}), numberFormat({[default]PLC/ET/CHW_PressPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
          }
         ]
        },
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1254"
+         "name": "c1344"
         },
         "props": {
          "series": [
@@ -1365,8 +1455,12 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Charge",
+               "key": "Storage",
                "color": "#000000"
+              },
+              {
+               "key": "Pressure",
+               "color": "#B0505A"
               }
              ]
             }
@@ -1400,8 +1494,12 @@
             },
             "tags": [
              {
-              "alias": "Charge",
+              "alias": "Storage",
               "path": "[default]PLC/TES/TES_LevelPct"
+             },
+             {
+              "alias": "Pressure",
+              "path": "[default]PLC/ET/CHW_PressPct"
              }
             ]
            }
@@ -1414,7 +1512,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1265"
+       "name": "c1355"
       },
       "props": {
        "direction": "column",
@@ -1431,7 +1529,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1263"
+         "name": "c1353"
         },
         "props": {
          "text": "Generator fuel, %",
@@ -1446,7 +1544,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1262"
+         "name": "c1352"
         },
         "props": {
          "direction": "row",
@@ -1464,7 +1562,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1256"
+           "name": "c1346"
           },
           "props": {
            "text": "Data hall",
@@ -1479,7 +1577,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1257"
+           "name": "c1347"
           },
           "props": {
            "text": "",
@@ -1505,7 +1603,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1258"
+           "name": "c1348"
           },
           "props": {
            "text": "Cooling plant",
@@ -1520,7 +1618,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1259"
+           "name": "c1349"
           },
           "props": {
            "text": "",
@@ -1546,7 +1644,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1260"
+           "name": "c1350"
           },
           "props": {
            "text": "Building services",
@@ -1561,7 +1659,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1261"
+           "name": "c1351"
           },
           "props": {
            "text": "",
@@ -1589,7 +1687,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1264"
+         "name": "c1354"
         },
         "props": {
          "series": [

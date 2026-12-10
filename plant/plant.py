@@ -31,13 +31,17 @@ IT_MW = 1.0                  # data hall load at full design; the injected surge
 SURGE = 2.2
 PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
+FOUL_S = 1200.0              # s: clogging data hall filters cut the air to FOUL_AIR after this
+FOUL_AIR = 0.4
+STUCK_SPEED = 25.0           # percent: where a stuck secondary pump drive stays
+LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
 UPS_LOCAL = {'UPSM': (0.03, 0.0075), 'UPSS': (0.01, 0.01)}   # small UPS: (load MW, energy MWh)
 RECHARGE_PCT_S = 100 / (4 * 3600)   # batteries recharge in about 4 hours
 GEN_READY_S = (2.5, 4.0)     # start command to running signal: within the PLC's 5 s crank limit
 GEN_FUEL_L, GEN_L_PER_KWH = 2000, 0.25
 BREAKER_S = 0.08             # closing or opening time
-MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3}   # within the PLC's 5 s run proof
+MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'MUW': 2}   # within the PLC's 5 s run proof
 AIR_SHARE = {'CDU': 0.4, 'CAHU': 0.3, 'FWU': 0.3}   # share of the data hall air each unit moves
 # IEEE C57.91 clause 7, oil-immersed transformer, natural cooling: typical values
 AMBIENT_C, OIL_RISE, HOT_SPOT_GRADIENT, LOSS_RATIO, N, M = 30.0, 55.0, 25.0, 4.87, 0.8, 0.8
@@ -51,7 +55,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
+SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -161,6 +165,8 @@ class Plant:
         back = lambda name, default: (s[f'I_{name}_Raw'] - 4) / 16 * SCALE[name] if f'I_{name}_Raw' in s else default
         self.fuel = {k: back(f'GEN{k}_Fuel', 92.0) for k in BLOCKS}
         self.soc = {u: back(f'{u}_Soc', 100.0) for u in ('BATT', 'UPSM', 'UPSS')}
+        self.press = back('CHW_Press', 100.0)
+        self.foul = 0.0
         self.motor_t = {m: MOTOR_START_S[m] if s.get(f'I_{m}_Running', True) else 0.0 for m in MOTORS}
         self.oil = {k: None for k in BLOCKS}
         self.grad = {k: None for k in BLOCKS}
@@ -219,17 +225,22 @@ class Plant:
             self.soc[u] = max(0.0, min(100.0, self.soc[u] + (-mw / mwh / 3600 * 100 if on else RECHARGE_PCT_S) * dt))
         upsm_ok = p['volt']['M'] or on_batt['UPSM']
         # machines: the supply each needs, as in the PLC's own plant model
-        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M']}
+        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'MUW': p['volt']['M']}
         for m in MOTORS:
             if o[f'O_{m}_Run'] and supply[m] and not sim[f'Sim_{m}_Fail'] and not sim[f'Sim_{m}_Overload']:
                 self.motor_t[m] = min(MOTOR_START_S[m], self.motor_t[m] + dt)
             else:
                 self.motor_t[m] = 0.0
         running = {m: self.motor_t[m] >= MOTOR_START_S[m] for m in MOTORS}
+        # water loop pressure
+        self.press = max(0.0, min(100.0, self.press + (MAKEUP_PCT_S * running['MUW'] - LEAK_PCT_S * sim['Sim_Leak']) * dt))
+        self.foul = min(1.0, self.foul + dt / FOUL_S) if sim['Sim_HALL_Filters'] else 0.0
+        # secondary pump drive: follows the PLC's 4-20 mA speed command unless it is stuck
+        speed = 0.0 if not running['SECP'] else STUCK_SPEED if sim['Sim_SECP_SpeedStuck'] else (o['O_SECP_Speed_Raw'] - 4) / 16 * 100
         # cooling water and data hall air
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
-        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=float(running['SECP']),
-                                   airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]), QIT=q_it)
+        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=speed / 100,
+                                   airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]) * (1 - (1 - FOUL_AIR) * self.foul), QIT=q_it)
         # transformer winding hot spot
         wind = {}
         for k in BLOCKS:
@@ -254,8 +265,12 @@ class Plant:
         t = self.c['THall']
         cooling = {f'I_{m}_{x}': v for m in MOTORS for x, v in (('Running', running[m]), ('Fault', sim[f'Sim_{m}_Overload']))}
         cooling |= {'I_TES_Level_Raw': raw('TES_Level', self.c['charge']),
+                    'I_SECP_Speed_Raw': raw('SECP_Speed', speed),
+                    'I_CHW_Press_Raw': raw('CHW_Press', self.press + noise('volt')),
+                    'I_CHW_Cond_Raw': raw('CHW_Cond', 150.0 if sim['Sim_CHEM_Fail'] else 40.0),
                     'I_HALL_TempA_Raw': 0.0 if sim['Sim_HALL_SensorA'] else raw('HALL_TempA', t + noise('temp')),
                     'I_HALL_TempB_Raw': raw('HALL_TempB', t + noise('temp') + (8.0 if sim['Sim_HALL_DriftB'] else 0.0)),
+                    'I_HALL_TempC_Raw': raw('HALL_TempC', t + noise('temp')),
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
                     'I_HALL_Rh_Raw': raw('HALL_Rh', (75.0 if sim['Sim_HALL_Humid'] else 45.0) + noise('rh')),
                     'I_LDS_Leak': sim['Sim_Leak']}
@@ -269,8 +284,35 @@ class Plant:
 
 
 # ---------- the controller ----------
+def send(plc, write, sent):
+    """Write only the inputs that changed: the emulator takes about 1 ms for each tag. Returns the tags that failed."""
+    new = {t: v for t, v in write.items() if sent.get(t) != v}
+    if not new:
+        return []
+    sent.update(new)
+    res = plc.write(*new.items())
+    return [r.tag for r in (res if isinstance(res, list) else [res]) if r.error]   # one tag comes back on its own
+
+
+def reconnect(plc, tries=12, wait=5):
+    """Connect again after the emulator dropped the link; give up after about a minute."""
+    for _ in range(tries):
+        time.sleep(wait)
+        try:
+            plc.close()
+        except Exception:
+            pass
+        try:
+            plc.open()
+            return
+        except Exception:
+            pass
+    sys.exit('the controller is not answering')
+
+
 def run():
     from pycomm3 import LogixDriver
+    from pycomm3.exceptions import CommError
     env = dict(l.strip().split('=', 1) for l in open(ROOT / 'ignition/.env') if l.startswith('PLC_'))
     with LogixDriver(f"{env['PLC_ADDRESS']}/{env.get('PLC_SLOT', '0')}") as plc:
         if plc.info.get('name') != 'roottrace_demo':
@@ -283,14 +325,22 @@ def run():
         plant = Plant({r.tag: r.value for r in plc.read(*inputs)})
         assert plc.write(('Sim_Enable', False)), 'cannot turn off the PLC plant model'
         print('running: the PLC plant model is off until this stops (Ctrl+C)', flush=True)
-        late, last, next_at = 0, time.monotonic(), time.monotonic()
+        sent, late, last, next_at = {}, 0, time.monotonic(), time.monotonic()
         try:
             while True:
-                values = {r.tag: bool(r.value) for r in plc.read(*outputs, *SIMS)}
-                now = time.monotonic()
-                write = plant.step(min(now - last, 1.0), values, values)
-                last = now
-                bad = [r.tag for r in plc.write(*write.items()) if r.error]
+                try:
+                    values = {r.tag: r.value for r in plc.read(*outputs, *SIMS)}
+                    now = time.monotonic()
+                    write = plant.step(min(now - last, 1.0), values, values)
+                    last = now
+                    bad = send(plc, write, sent)
+                except CommError:
+                    print('connection lost: connecting again', flush=True)
+                    reconnect(plc)
+                    sent.clear()   # a write may not have arrived: send every input again
+                    print('connected again', flush=True)
+                    next_at = time.monotonic()
+                    continue
                 if bad:
                     sys.exit(f'write failed: {bad[:5]}')
                 next_at += DT
@@ -303,14 +353,18 @@ def run():
         except KeyboardInterrupt:
             pass
         finally:
-            plc.write(('Sim_Enable', True))
+            try:
+                plc.write(('Sim_Enable', True))
+            except CommError:
+                reconnect(plc, tries=3)   # never leave the controller without a plant model
+                plc.write(('Sim_Enable', True))
             print('stopped: the PLC plant model is back on', flush=True)
 
 
 # ---------- check: the models on their own, with a stand-in for the PLC's outputs ----------
 def check():
     normal = {f'O_{b}_Close': nc for b, nc in BREAKERS.items()} | {f'O_GEN{k}_Start': False for k in BLOCKS} \
-        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'Op_Reset': False}
+        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'Op_Reset': False}
     def scenario(minutes, faults=(), outputs=None, watch=lambda pl, w: None):
         random.seed(1)   # the same sensor noise in every run, so runs can be compared
         pl = Plant()
@@ -322,6 +376,31 @@ def check():
             watch(pl, w)
         return pl, w
     val = lambda w, name: (w[f'I_{name}_Raw'] - 4) / 16 * SCALE[name]
+
+    class FakePlc:   # answers like pycomm3: a list, or one result for one tag
+        def write(self, *tags):
+            self.got = dict(tags)
+            res = [type('R', (), dict(tag=t, error=None)) for t in self.got]
+            return res if len(res) > 1 else res[0]
+    plc, sent = FakePlc(), {}
+    assert send(plc, {'a': 1, 'b': 2}, sent) == [] and plc.got == {'a': 1, 'b': 2}
+    assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}
+    assert send(plc, {'a': 1, 'b': 3}, sent) == [] and plc.got == {'b': 3}   # nothing changed: nothing written
+
+    class Flaky:   # the emulator refuses twice, then answers
+        n = 0
+        def close(self): pass
+        def open(self):
+            self.n += 1
+            if self.n < 3:
+                raise OSError('refused')
+    reconnect(f := Flaky(), wait=0)
+    assert f.n == 3
+    try:
+        reconnect(Flaky(), tries=2, wait=0)
+        raise AssertionError('gave up too late')
+    except SystemExit:
+        pass
 
     pl, w = scenario(10)
     loads = [round(val(w, f'TX{k}_Load')) for k in BLOCKS]
@@ -359,6 +438,21 @@ def check():
     assert w['I_TXI_SWBI_Closed'], 'a stuck breaker must not open'
     pl, w = scenario(0.1, {'Sim_SWBM_CH_Trip'})
     assert w['I_SWBM_CH_Trip'] and w['I_SWBM_CH_Open'] and not w['I_CH_Running']
+
+    pl, w = scenario(3, {'Sim_Leak', 'Sim_MUW_Fail'})
+    print(f"leak with the make-up pump failed: loop pressure {val(w, 'CHW_Press'):.0f}% after 3 min")
+    assert not w['I_MUW_Running'] and val(w, 'CHW_Press') < 40
+    assert val(scenario(3, {'Sim_Leak'})[1], 'CHW_Press') > 95, 'the make-up pump must cover a leak'
+
+    # less secondary water leaves the hall warmer: what the PLC's speed control relies on
+    hall = {pct: val(scenario(30, outputs={'O_SECP_Speed_Raw': 4 + pct * 0.16})[1], 'HALL_TempA') for pct in (100, 60, 40)}
+    stuck = val(scenario(30, {'Sim_SECP_SpeedStuck'})[1], 'HALL_TempA')
+    print('hall after 30 min at speed', {k: round(v, 1) for k, v in hall.items()}, f' drive stuck low {stuck:.1f} C')
+    assert hall[100] < 23 < 25 < hall[40] and hall[100] < hall[60] < hall[40] and stuck > 27
+    # clogged hall filters overheat the hall even with the pumps flat out, so the slow fault ends in an alarm
+    clog = val(scenario(30, {'Sim_HALL_Filters'})[1], 'HALL_TempA')
+    print(f'hall after 30 min of clogging filters at full speed {clog:.1f} C')
+    assert clog > 27
 
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]

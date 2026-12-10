@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempC_Sensor.Active",
+  "documentation": "Data hall temperature sensor C, degrees C: sensor failed: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
+  "alarms": [
+   {
+    "name": "HALL_TempC_Sensor",
+    "label": "Data hall temperature sensor C, degrees C: sensor failed",
+    "displayPath": "Data hall temperature sensor C, degrees C: sensor failed",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempC_Sensor.Unacked",
+  "documentation": "Data hall temperature sensor C, degrees C: sensor failed: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_TempC_Sensor.NewAlm",
+  "documentation": "Data hall temperature sensor C, degrees C: sensor failed: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

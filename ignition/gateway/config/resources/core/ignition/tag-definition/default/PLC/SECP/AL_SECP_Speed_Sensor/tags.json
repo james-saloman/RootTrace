@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_SECP_Speed_Sensor.Active",
+  "documentation": "Secondary pump speed, percent: sensor failed: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
+  "alarms": [
+   {
+    "name": "SECP_Speed_Sensor",
+    "label": "Secondary pump speed, percent: sensor failed",
+    "displayPath": "Secondary pump speed, percent: sensor failed",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_SECP_Speed_Sensor.Unacked",
+  "documentation": "Secondary pump speed, percent: sensor failed: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_SECP_Speed_Sensor.NewAlm",
+  "documentation": "Secondary pump speed, percent: sensor failed: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

@@ -5,14 +5,14 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {DEMO,ALARMS,SIMS,AOIS} from './demo.mjs';
 import {load,parse} from './interp.mjs';
 
-const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps'],['CDU','Coolant distribution unit'],['CAHU','Room air handler'],['FWU','Fan wall'],['AHU','Electrical room air handler']];
+const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps'],['CDU','Coolant distribution unit'],['CAHU','Room air handler'],['FWU','Fan wall'],['AHU','Electrical room air handler'],['MUW','Make-up water pump']];
 const STEPS={0:'on utility',10:'waiting for the generator',20:'opening the incomer',30:'closing the generator breaker',40:'on generator',45:'dropping the generator',50:'opening the generator breaker',60:'closing the incomer',90:'locked out'};
 const STATES={0:'stopped',1:'start delay',2:'cranking',3:'resting between cranks',4:'warming up',5:'ready',6:'cooling down'};
 // the routines in the order the controller runs them, with the question each one answers
 const ROUTINES=[['Equipment','What does the simulated plant report? (P_Sim, stands in for the wiring)'],['Init','Has the controller just started?'],['Signals','What do the sensors say, and are they believable?'],
  ['Breakers','May each breaker close, and did it move?'],['Generators','Is utility power gone? Start engines and change over'],['Protection','Is a transformer too hot?'],
  ['Cooling','Run pumps and chillers in a safe order'],['Alarms','What is wrong?'],['Events','What went wrong first?'],['Housekeeping','Clear the operator buttons']];
-const HOME={A_Breaker:'Breakers',A_Transfer:'Generators',A_Generator:'Generators',A_Motor:'Cooling',A_Alarm:'Alarms'};
+const HOME={A_Breaker:'Breakers',A_Transfer:'Generators',A_Generator:'Generators',A_Motor:'Cooling',A_Loop:'Cooling',A_Alarm:'Alarms'};
 
 /* ---------- a rung in words ---------- */
 const name=x=>x.endsWith('.DN')?`timer ${x.slice(0,-3)} finished`:x;
@@ -60,7 +60,7 @@ const contact=(s,b)=>{const d=s['BKR_'+b];return d.Tripped?'tripped':d.FailClose
 const snapshot=s=>({ua:+!!s.UA_Ok,ub:+!!s.UB_Ok,batt:Math.round(s.BATT_SocPct),onBatt:+!!s.I_BATT_OnBattery,ups:contact(s,'UPSTXU_UPSOUT'),bypass:contact(s,'UPSIN_UPSOUT'),
  boards:BLOCKS.map(([k])=>({feed:contact(s,`RMU${k}_TX${k}`),main:contact(s,`TX${k}_SWB${k}`),own:contact(s,`GEN${k}_SWB${k}`),volt:+!!s[`I_SWB${k}_VoltOk`],grid:+!!s[`TX${k}_GridOk`],
   step:s[`ATS_SWB${k}`].SeqStep,gen:s[`GEN_GEN${k}`].State,bad:+!!(s[`GEN_GEN${k}`].FailStart||s[`GEN_GEN${k}`].FailRun)})),
- motors:MOTORS.map(([m])=>s[`MTR_${m}`].Faulted?'fault':s[`MTR_${m}`].Running?'running':'stopped'),tes:Math.round(s.TES_LevelPct),temp:+s.HALL_TempC.toFixed(1),
+ motors:MOTORS.map(([m])=>s[`MTR_${m}`].Faulted?'fault':s[`MTR_${m}`].Running?'running':'stopped'),tes:Math.round(s.TES_LevelPct),temp:+s.HALL_Temp.toFixed(1),
  first:s.FO_Code?ALARMS[s.FO_Code-1].desc:'',alarms:ALARMS.filter(a=>s[a.tag].Active).length});
 
 let settled;{const m=load(DEMO);for(let i=0;i<1200;i++)m.scan();settled=m.s}
@@ -88,8 +88,8 @@ function record(id,title,seconds,plan){
 const LOSS={Sim_UA_Loss:1,Sim_UB_Loss:1},BACK={Sim_UA_Loss:0,Sim_UB_Loss:0};
 const scenarios=[record('story','Both utilities fail, then return',130,{0:[LOSS,'both utility supplies fail'],45:[BACK,'both utility supplies return']})];
 for(const f of SIMS){
- const slow=/CHWP|CH_|SECP|CDU|CAHU|FWU|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
- const plan=f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
+ const slow=f.slow?1800:/CHWP|CH_|SECP|CDU|CAHU|FWU|MUW|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
+ const plan=f.after?{0:[{[f.after]:1},'a leak starts'],60:[{[f.name]:1},text]}:f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
  scenarios.push(record(f.name,text+(f.outage||f.late?' (during a utility failure)':''),slow,plan))}
 
 /* ---------- checks ---------- */

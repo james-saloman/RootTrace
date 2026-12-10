@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 374
+   "height": 464
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2326"
+     "name": "c2427"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2321"
+       "name": "c2422"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2320"
+         "name": "c2421"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2298"
+         "name": "c2388"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2297"
+           "name": "c2387"
           },
           "props": {
            "text": "State",
@@ -103,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1098"
+           "name": "c1167"
           },
           "props": {
            "text": "",
@@ -135,44 +135,11 @@
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2323"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2322"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2301"
+         "name": "c2390"
         },
         "props": {
          "direction": "row",
@@ -188,7 +155,162 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2300"
+           "name": "c2389"
+          },
+          "props": {
+           "text": "Speed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1170"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value value-slot"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2424"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2423"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2393"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2392"
+          },
+          "props": {
+           "text": "Secondary pump speed, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2391"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2396"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2395"
           },
           "props": {
            "text": "Secondary pumps running feedback",
@@ -205,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2299"
+           "name": "c2394"
           },
           "props": {
            "text": "",
@@ -233,7 +355,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2304"
+         "name": "c2399"
         },
         "props": {
          "direction": "row",
@@ -249,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2303"
+           "name": "c2398"
           },
           "props": {
            "text": "Secondary pumps fault contact",
@@ -266,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2302"
+           "name": "c2397"
           },
           "props": {
            "text": "",
@@ -294,7 +416,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2307"
+         "name": "c2402"
         },
         "props": {
          "direction": "row",
@@ -310,7 +432,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2306"
+           "name": "c2401"
           },
           "props": {
            "text": "Secondary pumps run output",
@@ -327,7 +449,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2305"
+           "name": "c2400"
           },
           "props": {
            "text": "",
@@ -357,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2325"
+       "name": "c2426"
       },
       "props": {
        "direction": "column",
@@ -373,7 +495,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2324"
+         "name": "c2425"
         },
         "props": {
          "text": "Alarms",
@@ -388,7 +510,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2310"
+         "name": "c2405"
         },
         "props": {
          "direction": "row",
@@ -404,7 +526,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2309"
+           "name": "c2404"
           },
           "props": {
            "text": "Secondary pumps fault contact",
@@ -421,7 +543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2308"
+           "name": "c2403"
           },
           "props": {
            "text": "",
@@ -457,7 +579,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2313"
+         "name": "c2408"
         },
         "props": {
          "direction": "row",
@@ -473,7 +595,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2312"
+           "name": "c2407"
           },
           "props": {
            "text": "Secondary pumps failed to start",
@@ -490,7 +612,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2311"
+           "name": "c2406"
           },
           "props": {
            "text": "",
@@ -526,7 +648,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2316"
+         "name": "c2411"
         },
         "props": {
          "direction": "row",
@@ -542,7 +664,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2315"
+           "name": "c2410"
           },
           "props": {
            "text": "Secondary pumps stopped unexpectedly",
@@ -559,7 +681,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2314"
+           "name": "c2409"
           },
           "props": {
            "text": "",
@@ -595,7 +717,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2319"
+         "name": "c2414"
         },
         "props": {
          "direction": "row",
@@ -611,7 +733,145 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2318"
+           "name": "c2413"
+          },
+          "props": {
+           "text": "Secondary pump speed does not follow its command",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2412"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2417"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2416"
+          },
+          "props": {
+           "text": "Secondary pump speed, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2415"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2420"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2419"
           },
           "props": {
            "text": "Secondary pumps not running",
@@ -628,7 +888,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2317"
+           "name": "c2418"
           },
           "props": {
            "text": "",
@@ -668,7 +928,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2334"
+     "name": "c2433"
     },
     "props": {
      "direction": "column",
@@ -685,7 +945,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2333"
+       "name": "c2432"
       },
       "props": {
        "direction": "column",
@@ -694,7 +954,7 @@
        }
       },
       "position": {
-       "basis": "358px",
+       "basis": "306px",
        "grow": 1,
        "shrink": 0
       },
@@ -702,7 +962,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2331"
+         "name": "c2430"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -717,7 +977,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2330"
+         "name": "c2429"
         },
         "props": {
          "direction": "row",
@@ -735,42 +995,12 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2327"
+           "name": "c2428"
           },
           "props": {
-           "text": "Secondary pumps running feedback",
+           "text": "Secondary pump speed  percent",
            "style": {
             "classes": "key-1"
-           }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2328"
-          },
-          "props": {
-           "text": "Secondary pumps fault contact",
-           "style": {
-            "classes": "key-2"
-           }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2329"
-          },
-          "props": {
-           "text": "Secondary pumps run output",
-           "style": {
-            "classes": "key-3"
            }
           },
           "position": {
@@ -782,7 +1012,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2332"
+         "name": "c2431"
         },
         "props": {
          "series": [
@@ -803,16 +1033,8 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Secondary pumps running feedback",
+               "key": "Secondary pump speed  percent",
                "color": "#000000"
-              },
-              {
-               "key": "Secondary pumps fault contact",
-               "color": "#B0505A"
-              },
-              {
-               "key": "Secondary pumps run output",
-               "color": "#3E8E41"
               }
              ]
             }
@@ -846,16 +1068,8 @@
             },
             "tags": [
              {
-              "alias": "Secondary pumps running feedback",
-              "path": "[default]PLC/SECP/I_SECP_Running"
-             },
-             {
-              "alias": "Secondary pumps fault contact",
-              "path": "[default]PLC/SECP/I_SECP_Fault"
-             },
-             {
-              "alias": "Secondary pumps run output",
-              "path": "[default]PLC/SECP/O_SECP_Run"
+              "alias": "Secondary pump speed  percent",
+              "path": "[default]PLC/SECP/SECP_SpeedPct"
              }
             ]
            }

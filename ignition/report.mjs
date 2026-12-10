@@ -14,7 +14,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
 const html=read('../sim/index.html');
 const sim=new Function('tokHex','getToken','toast','refresh',html.slice(html.indexOf('const TOPOLOGY=(()=>{'),html.indexOf('3. 3D SCENE BUILDER')).replace(/\/\* =+\s*$/,'')+
- ';return{NODE,EDGE,CAUSES,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
+ ';return{NODE,EDGE,CAUSES,recKey,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
 const K=globalThis.KNOWLEDGE;
 
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
@@ -25,7 +25,8 @@ const RULES=[
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
  [/^GEN._(EStop|Inhibit)$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
- [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
+ [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^CHEM_Quality$/,'water_quality'],[/^SECP_SpeedFail$/,'speed_fail'],
+ [/^CHW_PressLow$/,'pressure_low'],[/^MUW_LongRun$/,'makeup_long'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
  [/_Stopped$/,'stopped'],[/^TES_Discharging$/,'tes_discharge'],[/^TES_Empty$/,'tes_empty'],[/^HALL_TempHigh$/,'hall_hot'],[/^HALL_TempCrit$/,'hall_critical']];
 const MAP=Object.fromEntries(ALARMS.map(a=>{const r=RULES.find(([re,k,f])=>re.test(a.id)&&(f?f(a):true));
@@ -35,7 +36,7 @@ const STATES=['I','M','B'].flatMap(k=>[
  {name:'SWB'+k+'_OnGen',id:'SWB'+k,kind:'changeover',tag:`BKR_GEN${k}_SWB${k}.IsClosed`,path:`plc/gen${k}_swb${k}/bkr_gen${k}_swb${k}/isclosed`.toLowerCase()},
  {name:'GEN'+k+'_Start',id:'GEN'+k,kind:'gen_start',tag:`GEN_GEN${k}.StartOut`,path:`plc/gen${k}/gen_gen${k}/startout`.toLowerCase()}]);
 for(const s of STATES)MAP[s.name]={id:s.id,kind:s.kind};
-// causes are keyed by component and kind, so two causes sharing both would show as one (same component is fine)
+// causes are keyed by component and kind (sensor faults also by alarm), so two causes sharing both would show as one
 for(const k of ['comm_lost'])assert.equal(new Set(Object.values(MAP).filter(m=>m.kind===k).map(m=>m.id)).size,Object.values(MAP).filter(m=>m.kind===k).length,k+': two alarms share a component');
 for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id],`${name}: ${m.id} is not in the simulator`);assert.ok(K.events[m.kind],`${name}: no text for ${m.kind}`);
  assert.equal(sim.CAUSES.has(m.kind),ALARMS.find(a=>a.id===name)?.cls==='cause',`${name}: PLC class and rule kind disagree`)}
@@ -57,7 +58,7 @@ const utc=ms=>new Date(ms).toISOString().slice(0,19).replace('T',' ');
 const lines=list=>list.map(e=>`${e.t}  ${e.text}`).join('\n');
 function rows(events){
  return sim.incidents(records(events)).filter(i=>i.some(r=>r.on)).slice(-30).map(i=>{
-  const r=sim.report(i),open=new Set();for(const x of i)open[x.on?'add':'delete'](x.id+'|'+x.kind);
+  const r=sim.report(i),open=new Set();for(const x of i)open[x.on?'add':'delete'](sim.recKey(x));
   const at=x=>ORIGIN+Math.round(x.t*1000),lost=i.some(x=>x.on&&x.kind==='comm_lost');
   // words, never a percentage: nothing has been measured against past incidents (docs/DESIGN.md 8.4)
   const confidence=!r.groups.length?'NOT IDENTIFIED: no cause alarm explains these events'
@@ -69,7 +70,8 @@ function rows(events){
    data_window:`Alarms from ${utc(at(i[0]))} to ${utc(at(i.at(-1)))} UTC`,
    summary:r.plain.join('\n'),
    advice:causes.map(c=>`${c.text}\nCause: ${c.cause}\nInspect: ${c.check}\nFix: ${c.fix.join(' ')}\nPrevent: ${c.prevent.join(' ')}`).join('\n\n')||'No advice: the cause is not identified.',
-   followed:[lines(r.groups.flatMap(g=>g.effects))||'Nothing followed.',...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
+   // effects under the cause they follow from: a flat list was read as if every effect followed every cause
+   followed:[...r.groups.flatMap(g=>[g.title,...(g.effects.length?g.effects.map(e=>`  ${e.t}  ${e.text}`):['  Nothing followed.'])]),...(r.unknown.length?['','Cause not identified for:',lines(r.unknown)]:[])].join('\n'),
    // JSON for the screen's event table; comp is the equipment's tag folder, which names its popup
    timeline:JSON.stringify(r.timeline.slice(0,100).map(e=>({t:e.t,text:e.text,comp:e.id.replace('-','_')})))}})}
 
@@ -81,15 +83,41 @@ if(process.argv.includes('--check')){
   const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const[name,v]of[...PLC.map(a=>[a.id,!!m.s[a.tag].Active]),...STATES.map(x=>[x.name,!!x.tag.split('.').reduce((o,k)=>o[k],m.s)])])if(v!==!!prev[name]){prev[name]=v;ev.push({ms,name,on:v})}}};
   setup(m.s,sec);sec(seconds);return sim.diagnose(records(ev))};
  const loss=(s,sec)=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1};
- for(const f of SIMS){const want=MAP[f.expect];
-  const d=run((s,sec)=>{if(f.late){loss(s,sec);sec(30);s[f.name]=1}else{s[f.name]=1;if(f.outage){sec(3);loss(s,sec)}}},f.outage?60:30);
+ for(const f of SIMS.filter(f=>!f.slow)){const want=MAP[f.expect];
+  const d=run((s,sec)=>{if(f.after){s[f.after]=1;sec(60);s[f.name]=1}else if(f.late){loss(s,sec);sec(30);s[f.name]=1}else{s[f.name]=1;if(f.outage){sec(3);loss(s,sec)}}},f.outage?60:30);
   const causes=d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind);
   assert.deepEqual(d.unknown.filter(r=>r.kind==='transfer_failed'||r.kind==='interlock'),[],f.name+': changeover alarm not explained');
   assert.ok(causes.includes(want.id+'|'+want.kind),`${f.name}: report causes are ${causes}`);
-  if(!f.outage)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
-// a failed data hall unit is named as the reason the hall overheats
+  if(!f.outage&&!f.after)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
+// clogging hall filters has no alarm of its own: the rules cannot name it, only report the hot hall as unexplained
+ {const d=run(s=>{s.Sim_HALL_Filters=1},1500);assert.ok(d.unknown.length&&d.unknown.every(r=>r.id==='HALL'),'filters: '+d.unknown.map(r=>r.id+' '+r.kind))}
+ // a failed data hall unit is named as the reason the hall overheats
  for(const id of['CDU','CAHU','FWU']){const d=run(s=>{s['Sim_'+id+'_Fail']=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id===id));
   assert.ok(g?.effects.some(r=>r.kind==='hall_critical'),id+': hall temperature not traced to it');assert.deepEqual(d.unknown,[],id)}
+ // a leak with a failed make-up pump: both are named, and the stopped pumps and hot hall follow from them
+ {const d=run((s,sec)=>{s.Sim_Leak=1;sec(60);s.Sim_MUW_Fail=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id==='MUW'));
+  assert.ok(g?.causes.some(r=>r.kind==='leak')&&['pressure_low','stopped','hall_hot'].every(k=>g.effects.some(r=>r.kind===k)),'water loop chain not traced');assert.deepEqual(d.unknown,[],'water loop')}
+ // scoring set, case 2: the same, then both cleared and reset. The refill and the chiller restart follow from the leak
+ {const d=run((s,sec)=>{s.Sim_Leak=1;sec(60);s.Sim_MUW_Fail=1;sec(300);s.Sim_Leak=s.Sim_MUW_Fail=0;sec(1);s.Op_Reset=1},400);
+  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'water loop recovery')}
+ // case 3: a chiller fails during a cooling link loss. The pump speed alarm comes from the frozen link, not the drive
+ {const d=run((s,sec)=>{s.Sim_COMM_Cooling=1;sec(20);s.Sim_CH_Fail=1;sec(70);s.Sim_COMM_Cooling=0},120),causes=d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind);
+  assert.ok(causes.includes('CH|machine_fail')&&!causes.includes('SECP|speed_fail'),'link loss: causes are '+causes)}
+ // case 5: a drive sticks during a utility loss. The hot hall is the drive's, not the outage's
+ {const d=run((s,sec)=>{loss(s,sec);sec(37);s.Sim_SECP_SpeedStuck=1;sec(260);s.Sim_UA_Loss=s.Sim_UB_Loss=0},150),
+   g=d.groups.find(g=>g.effects.some(r=>r.kind==='hall_hot'));
+  assert.deepEqual(g?.causes.map(r=>r.kind),['speed_fail'],'drive in outage: hot hall follows '+g?.causes.map(r=>r.id+'|'+r.kind))}
+ // a stuck pump drive is named as the reason the hall overheats, although every pump still runs
+ {const d=run(s=>{s.Sim_SECP_SpeedStuck=1},600);assert.ok(d.groups[0].causes[0].kind==='speed_fail'&&d.groups[0].effects.some(r=>r.kind==='hall_critical'),'stuck drive');assert.deepEqual(d.unknown,[],'stuck drive')}
+ // seen on the emulator: sensor A fails and recovers, then sensor B reads high. The hot alarm belongs to the second, not the first
+ {const ev=(s,name,on=true)=>({ms:ORIGIN+s*1000,name,on}),d=sim.diagnose(records([ev(0,'HALL_TempA_Sensor'),ev(13,'HALL_TempA_Sensor',false),ev(30,'HALL_TempHigh'),ev(30.001,'HALL_TempDiff')]));
+  assert.equal(d.groups.length,2,'two sensor problems are two causes');assert.deepEqual(d.unknown,[]);
+  assert.match(d.groups.find(g=>g.effects.length).causes.map(c=>c.note).join(),/^Data hall sensors disagree$/,'the hot alarm follows the sensor that is wrong now');
+  // one sensor alarm ending must not end the other
+  assert.equal(rows([ev(0,'HALL_TempA_Sensor'),ev(5,'HALL_TempDiff'),ev(10,'HALL_TempDiff',false)])[0].state,'Active')}
+ // the stored effects sit under their own cause: the hot hall under the stuck drive, not the outage (scoring set, case 5)
+ {const ev=(s,name,on=true)=>({ms:ORIGIN+s*1000,name,on}),f=rows([ev(0,'UA_Lost'),ev(3,'UB_Lost'),ev(4,'BATT_OnBattery'),ev(40,'SECP_SpeedFail'),ev(400,'HALL_TempHigh')])[0].followed;
+  assert.match(f,/^Secondary pumps[^\n]*\n  \S+  Data hall[^\n]*27/m,'followed not grouped by cause:\n'+f)}
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
@@ -100,7 +128,7 @@ if(process.argv.includes('--check')){
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'utility test: effects with no cause found');
- console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.length} faults get a report naming their cause`);
+ console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault left to the trends`);
  process.exit(0)}
 
 /* ---------- the database ---------- */

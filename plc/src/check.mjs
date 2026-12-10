@@ -54,7 +54,7 @@ for(const p of PROJECTS){
   for(const r of prog.routines){assert.ok(legal(r.name));r.rungs?checkRungs(r.rungs,global,routines,r.name):checkSt(r.st,global,r.name)}}}
 
 /* ---------- fault injection and lists ---------- */
-for(const f of SIMS)assert.ok(ALARMS.some(a=>a.id===f.expect&&a.cls==='cause'),f.name+' has no cause alarm');
+for(const f of SIMS.filter(f=>!f.slow))assert.ok(ALARMS.some(a=>a.id===f.expect&&a.cls==='cause'),f.name+' has no cause alarm');
 assert.ok(!TAGS_CSV.includes('Sim_'),'tags.csv shows a fault injection tag');
 const outputs=DEMO.programs[1].routines.flatMap(r=>r.rungs).flatMap(([,t])=>[...t.matchAll(/OTE\((\w+)\)/g)].map(m=>m[1]));
 assert.deepEqual(outputs.filter((x,i)=>outputs.indexOf(x)!==i),[],'a coil is written twice');
@@ -77,7 +77,7 @@ const reset=(m,...clear)=>{for(const c of clear)m.s[c]=0;m.s.Op_Reset=1;m.sec(3)
 const recovered=(m,name)=>{assert.deepEqual(active(m.s),[],name+' did not recover: '+active(m.s));assert.equal(steps(m.s),'0,0,0',name);assert.equal(live(m.s),'111',name)};
 
 let m=normal(),{s,sec}=m;
-assert.deepEqual(active(s),[],'alarm in normal state');assert.equal(s.SOE_Total,0);assert.equal(steps(s),'0,0,0');assert.equal(live(s),'111');assert.ok(s.HALL_TempC<23);
+assert.deepEqual(active(s),[],'alarm in normal state');assert.equal(s.SOE_Total,0);assert.equal(steps(s),'0,0,0');assert.equal(live(s),'111');assert.ok(s.HALL_Temp<25);
 
 // one utility lost, then both: battery bridges, generators take over, return after the supply is stable
 s.Sim_UA_Loss=1;sec(5);assert.equal(first(s),'UA_Lost');assert.equal(steps(s),'0,0,0');
@@ -110,20 +110,43 @@ reset(m,'Sim_GENI_SWBI_Stuck','Sim_UA_Loss','Sim_UB_Loss');sec(120);reset(m);sec
 // pump failure and sensor and communication faults
 m=normal();({s,sec}=m);s.Sim_CHWP_Fail=1;sec(30);assert.equal(first(s),'CHWP_FailRun');assert.ok(s.AL_TES_Discharging.Active&&!s.MTR_CH.Running);
 reset(m,'Sim_CHWP_Fail');sec(900);reset(m);sec(60);recovered(m,'pump');
+// after a changeover gap the pumps wait for the chiller's restart delay, then prove flow for it
+m=normal();({s,sec}=m);s.Sim_UA_Loss=s.Sim_UB_Loss=1;sec(45);assert.ok(s.MTR_CH.Waiting&&!s.MTR_CHWP.Running,'pumps wait with the chiller');sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,'both back on the generator');
+// no usable chiller: the primary pumps stop, so the storage tank carries the data hall
+for(const f of['Sim_CH_Fail','Sim_SWBM_CH_Trip']){m=normal();({s,sec}=m);s[f]=1;sec(60);assert.ok(!s.MTR_CHWP.Running&&!s.MTR_CHWP.Faulted&&s.AL_TES_Discharging.Active,f);
+ reset(m,f);sec(900);reset(m);sec(60);assert.ok(s.MTR_CHWP.Running&&s.MTR_CH.Running,f+': both restart');recovered(m,f)}
 m=normal();({s,sec}=m);s.Sim_TXI_WindSensor=1;sec(30);assert.ok(!s.O_RMUI_TXI_Trip,'a broken sensor must not trip');
-m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_TempC>18&&s.HALL_TempC<24);
+// water loop: the make-up pump covers a leak; if it fails too, low pressure stops the pumps before they run dry
+m=normal();({s,sec}=m);s.Sim_Leak=1;sec(100);assert.ok(s.AL_MUW_LongRun.Active&&s.CHW_PressPct>70&&!s.AL_CHW_PressLow.Active&&s.MTR_SECP.Running,'make-up covers the leak');
+s.Sim_MUW_Fail=1;sec(300);assert.ok(s.AL_CHW_PressLow.Active&&!s.MTR_CHWP.Running&&!s.MTR_SECP.Running&&!s.MTR_SECP.Faulted,'low pressure stops the pumps');assert.ok(s.AL_HALL_TempHigh.Active);
+s.Sim_Leak=s.Sim_MUW_Fail=0;reset(m);sec(900);reset(m);sec(60);recovered(m,'water loop');
+m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_Temp>18&&s.HALL_Temp<25);
+
+// speed control: settles on the setpoint at part speed, runs full when blind, and a stuck drive is named
+m=normal();({s,sec}=m);sec(1800);assert.ok(Math.abs(s.HALL_Temp-24)<0.3&&s.SECP_SpeedPct>50&&s.SECP_SpeedPct<75,`loop settles: ${s.HALL_Temp} C at ${s.SECP_SpeedPct}%`);
+s.Sim_HALL_SensorA=1;sec(30);assert.ok(Math.abs(s.HALL_Temp-24)<0.6,'the other sensors take over');
+// scoring set, case 4: sensor B reads 8 degrees high. It is outvoted: alarmed as a disagreement, no hot alarm, the pumps hold their speed
+m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_DriftB=1;sec(300);
+ assert.ok(s.AL_HALL_TempDiff.Active&&!s.AL_HALL_TempHigh.Active&&Math.abs(s.HALL_Temp-24)<0.6&&Math.abs(s.SECP_SpeedPct-speed)<10,`drifting sensor B: ${s.HALL_Temp} C at ${s.SECP_SpeedPct}%`)}
+m=normal();({s,sec}=m);s.Sim_SECP_SpeedStuck=1;sec(600);assert.equal(first(s),'SECP_SpeedFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempCrit.Active,'stuck drive overheats the hall with the pumps still running');
+reset(m,'Sim_SECP_SpeedStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck drive');
+// clogging hall filters: first only the pump speed climbs, no alarm; later the hall overheats with every unit running
+m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_Filters=1;sec(300);
+ assert.ok(s.SECP_SpeedPct>speed+5&&!active(s).length,`filters, 5 min: ${s.SECP_SpeedPct}% (was ${speed}), alarms ${active(s)}`);sec(1200);
+ assert.ok(s.AL_HALL_TempHigh.Active&&s.MTR_CAHU.Running,`filters, 25 min: ${s.HALL_Temp} C, alarms ${active(s)}`)}
+reset(m,'Sim_HALL_Filters');sec(1500);reset(m);sec(60);recovered(m,"filters");
 
 // event ring wraps
 m=normal();({s,sec}=m);for(let i=0;i<60;i++){s.Sim_Leak=1;sec(2);s.Sim_Leak=0;sec(1);s.Sim_GENI_EStop=1;sec(1);s.Sim_GENI_EStop=0;sec(1)}assert.ok(s.SOE_Total>100&&s.SOE_Next<100);
 
 // every injected fault, done exactly as the test sheet says to do it by hand, raises its own cause alarm
-const sheet=SIMS.map(f=>{m=normal();({s,sec}=m);const outage=f.outage&&!f.late,loss=()=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1},wait=outage?40:10;
- if(f.late){loss();sec(30);s[f.name]=1}else{s[f.name]=1;if(outage){sec(3);loss()}}
- sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:a.code;
+const sheet=SIMS.map(f=>{m=normal();({s,sec}=m);const outage=f.outage&&!f.late,loss=()=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1},wait=f.slow?1500:outage?40:10;
+ if(f.after){s[f.after]=1;sec(60);s[f.name]=1}else if(f.late){loss();sec(30);s[f.name]=1}else{s[f.name]=1;if(outage){sec(3);loss()}}
+ sec(wait);const a=ALARMS.find(a=>a.id===f.expect),fo=f.slow?0:f.outage?ALARMS.find(a=>a.id==='UA_Lost').code:f.after?ALARMS.find(x=>x.id===SIMS.find(y=>y.name===f.after).expect).code:a.code;
  assert.ok(s[a.tag].Active,`${f.name}: ${f.expect} is not active after ${wait} s, got ${active(s)}`);
  assert.equal(s.FO_Code,fo,`${f.name}: first-out was ${first(s)}`);
  const both='set Sim_UA_Loss then Sim_UB_Loss';
- return[f.name,f.late?`${both}; wait 30 s; set ${f.name}`:outage?`set ${f.name}; ${both}`:`set ${f.name}`,wait,a.tag+'.Active',fo,'','','']});
+ return[f.name,f.after?`set ${f.after}; wait 60 s; set ${f.name}`:f.late?`${both}; wait 30 s; set ${f.name}`:outage?`set ${f.name}; ${both}`:`set ${f.name}`,wait,a.tag+'.Active',fo,'','','']});
 // quick faults first; those that disturb the cooling plant last
 const rank=([n])=>/COMM|Sensor|Drift|Leak|U[AB]_Loss/.test(n)?0:/GEN._(EStop|LowFuel)/.test(n)?1:/FailStart|FailRun|Stuck/.test(n)?2:3;
 writeFileSync(new URL('../out/test_sheet.csv',import.meta.url),[['fault_tag','what_to_do','then_wait_seconds','alarm_that_must_be_on','FO_Code_expected','FO_Code_seen','pass_or_fail','notes'],

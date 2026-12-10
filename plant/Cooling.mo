@@ -17,7 +17,7 @@ model Cooling "Chilled water plant and data hall air: one of each, round demonst
   // from the plant program: equipment states (1 on, 0 off) and the data hall load
   input Real priOn(start=1) "Primary pumps running";
   input Real chiOn(start=1) "Chillers running";
-  input Real secOn(start=1) "Secondary pumps running";
+  input Real secOn(start=1) "Secondary pump flow, 0 (stopped) to 1 (full speed)";
   input Real airFra(start=1) "Share of data hall air units running, 0 to 1";
   input Real QIT(start=QIT_nominal, unit="W") "Data hall heat";
 
@@ -31,7 +31,8 @@ model Cooling "Chilled water plant and data hall air: one of each, round demonst
   Buildings.Fluid.Movers.BaseClasses.IdealSource pri(redeclare package Medium = Water, m_flow_small = 1e-4*mPri, control_m_flow = true) "Ideal flow source: flow only, no pump curve";
   Buildings.Fluid.Movers.BaseClasses.IdealSource sec(redeclare package Medium = Water, m_flow_small = 1e-4*mSec, control_m_flow = true) "Ideal flow source: flow only, no pump curve";
   Buildings.Fluid.HeatExchangers.SensibleCooler_T coo(redeclare package Medium = Water, m_flow_nominal = mPri, dp_nominal = 3e4, QMin_flow = -QChi_nominal, tau = 60) "Chiller evaporator";
-  Buildings.Fluid.HeatExchangers.ConstantEffectiveness coi(redeclare package Medium1 = Air, redeclare package Medium2 = Water, m1_flow_nominal = mAir, m2_flow_nominal = mSec, dp1_nominal = 200, dp2_nominal = 2e4, eps = 0.8) "Data hall cooling coils";
+  Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU coi(redeclare package Medium1 = Air, redeclare package Medium2 = Water, m1_flow_nominal = mAir, m2_flow_nominal = mSec, dp1_nominal = 200, dp2_nominal = 2e4,
+    configuration = Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow, use_Q_flow_nominal = true, Q_flow_nominal = -QIT_nominal, T_a1_nominal = 295.15, T_a2_nominal = TSup) "Data hall cooling coils: less water flow, less heat taken";
   Buildings.Fluid.Movers.BaseClasses.IdealSource fan(redeclare package Medium = Air, m_flow_small = 1e-4*mAir, control_m_flow = true) "Ideal flow source: flow only, no pump curve";
   Buildings.Fluid.MixingVolumes.MixingVolume vol(redeclare package Medium = Air, V = 4000, m_flow_nominal = mAir, nPorts = 3, T_start = 295.15, energyDynamics = Modelica.Fluid.Types.Dynamics.FixedInitial, massDynamics = Modelica.Fluid.Types.Dynamics.SteadyState) "Data hall air";
   Buildings.Fluid.Sources.Boundary_pT watRef(redeclare package Medium = Water, nPorts = 1) "Expansion vessel";

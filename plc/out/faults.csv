@@ -37,6 +37,8 @@ Sim_FWU_Fail,Fan wall stop or do not start,FWU_FailRun,no
 Sim_FWU_Overload,Fan wall report a fault,FWU_Fault,no
 Sim_AHU_Fail,Electrical room air handler stop or do not start,AHU_FailRun,no
 Sim_AHU_Overload,Electrical room air handler report a fault,AHU_Fault,no
+Sim_MUW_Fail,Make-up water pump stop or do not start,MUW_FailRun,no
+Sim_MUW_Overload,Make-up water pump report a fault,MUW_Fault,no
 Sim_TXI_WindSensor,data hall transformer temperature sensor broken,TXI_Wind_Sensor,no
 Sim_HALL_SensorA,data hall sensor A broken,HALL_TempA_Sensor,no
 Sim_HALL_DriftB,data hall sensor B reads high,HALL_TempDiff,no
@@ -45,3 +47,6 @@ Sim_COMM_Cooling,Cooling controller gateway communication lost,COMM_Cooling_Lost
 Sim_COMM_UPS,UPS gateway communication lost,COMM_UPS_Lost,no
 Sim_Leak,leak in the data hall,LDS_Leak,no
 Sim_HALL_Humid,data hall air becomes too damp,HALL_RhHigh,no
+Sim_CHEM_Fail,water treatment stops dosing,CHEM_Quality,no
+Sim_SECP_SpeedStuck,secondary pump drive sticks at low speed,SECP_SpeedFail,no
+Sim_HALL_Filters,data hall air filters clog over 20 min,HALL_TempHigh,no

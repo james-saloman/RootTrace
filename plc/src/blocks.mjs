@@ -125,5 +125,26 @@ const watchdog={name:'A_Watchdog',desc:'Communication check: the heartbeat count
  locals:[T('Tmr'),['LastBeat','DINT']],
  rungs:[presets([['TimeoutMs','Tmr']]),['No change','EQU(Beat,LastBeat)TON(Tmr,?,?);'],['Lost','XIC(Tmr.DN)OTE(Lost);'],['Remember','MOV(Beat,LastBeat);']]};
 
-export const AOIS=[alarm,analog,breaker,motor,generator,transfer,watchdog];
+const loop={name:'A_Loop',desc:'Speed control: faster when the measured value is above the setpoint (proportional and integral)',
+ params:[inp('PV','Measured value','REAL'),inp('Run','The drive is running'),inp('PvBad','No usable measurement'),outReq('OutRaw','Speed command, 4-20 mA','REAL'),
+  set('SP','24.0','Setpoint','REAL'),set('Kp','5.0','Percent speed for each unit of error','REAL'),set('Ki','0.05','Percent speed each second for each unit of error','REAL'),
+  set('Lo','40.0','Lowest speed, percent','REAL'),set('Hi','100.0','Highest speed, percent','REAL'),
+  out('OutPct','Speed command, percent','REAL'),out('ActiveSP','Setpoint in use','REAL')],
+ locals:[['Sum','REAL'],['Err','REAL']],
+ st:`ActiveSP := SP;
+IF NOT Run OR PvBad THEN
+  // start, and run blind, at full speed: too much cooling is the safe side
+  Sum := Hi; OutPct := Hi;
+ELSE
+  Err := PV - SP;
+  Sum := Sum + Ki * Err * 0.1;
+  IF Sum > Hi THEN Sum := Hi; END_IF;
+  IF Sum < Lo THEN Sum := Lo; END_IF;
+  OutPct := Sum + Kp * Err;
+  IF OutPct > Hi THEN OutPct := Hi; END_IF;
+  IF OutPct < Lo THEN OutPct := Lo; END_IF;
+END_IF;
+OutRaw := 4.0 + OutPct * 0.16;`};
+
+export const AOIS=[alarm,analog,breaker,motor,generator,transfer,watchdog,loop];
 export const UDTS=[{name:'U_Event',desc:'One entry of the sequence of events',members:[['Code','DINT','Alarm code'],['Priority','DINT','1 critical to 4 low'],['Time','LINT','Controller time, microseconds']]}];

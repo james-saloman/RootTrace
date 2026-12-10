@@ -59,6 +59,7 @@ One periodic task, 100 ms.
 | `A_Analog` | 4-20 mA scaling, broken sensor detection, limits with deadband |
 | `A_Breaker` | Interlock, closed and open feedback, trip, fail to close or open |
 | `A_Motor` | Run proving, fail to start or run, restart delay |
+| `A_Loop` | Speed control with setpoint, speed limits and full speed when there is no measurement |
 | `A_Generator` | Start delay, three crank attempts, warm-up, cooldown |
 | `A_Transfer` | Open-transition changeover with step time limits and lockout |
 | `A_Watchdog` | Communication loss from a stopped heartbeat |
@@ -89,6 +90,7 @@ Work through `out/test_sheet.csv` from top to bottom. The check writes it after 
 | `Sim_GENI_FailStart` with both utilities lost | Three crank attempts, then alarm. That switchboard stays dead |
 | `Sim_TXM_SWBM_Trip` | No transfer onto the tripped incomer. Storage discharges, then the hall overheats |
 | `Sim_CHWP_Fail` | Pumps fail, chillers stop, storage discharges |
+| `Sim_CH_Fail` | Chillers fail, primary pumps stop, storage discharges |
 | `Sim_Overload` | Transformer heats, trips its feeder, generator takes over |
 
 **Reset:** set the `Sim_` tags back to `0`, then set `Op_Reset` to `1` (it clears itself). A tripped transformer resets only once its winding has cooled. Wait for recovery, then reset once more to clear the first-out. **Before the next fault, wait until the generators have stopped** (about a minute after the supply returns). No alarm shows this, and a "does not start" or "stuck breaker" fault cannot appear while a generator is already running.
@@ -101,7 +103,7 @@ Work through `out/test_sheet.csv` from top to bottom. The check writes it after 
 - `SOE[n].Time` and `FO_Time` are the controller clock in microseconds. Set the controller clock before testing.
 
 ## Simplified compared with a real site
-- About a third of the simulator's components are modelled: those the fault cases need. The main switchgear tie, building loads and humidity are left out.
+- About a third of the simulator's components are modelled: those the fault cases need. The main switchgear tie and building loads are left out. The water loop is one pressure value: no expansion tank or air separator faults, and the buffer tank and air separator have no signals.
 - No real input and output modules, redundancy, safety controller, operator security or hand/auto mode per device.
 - If communication is lost, signals freeze and the logic keeps using the last values.
 - Loads, drain rates and heating are round demonstration values.

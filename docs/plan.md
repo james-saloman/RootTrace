@@ -24,13 +24,103 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Running on the emulator. All 46 faults raise their expected alarm (`plc/test_results.csv`) |
+| Full PLC program | Running on the emulator: 50 faults, all passing offline. The last full live run covered 46 (`plc/test_results.csv`) |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
-| SCADA connection | Connected to the emulator: tags, history and screens work. All 46 faults tested one at a time: each alarm stored and each report naming its cause |
-| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator. All 46 faults: each alarm stored and each report naming its cause. |
-| Real site data | Not received |
-| AI agent | Not started, no AI access yet |
+| SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
+| Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator |
+| Real site data | Not received. A site-level simulation stands in for it (see below) |
+| AI agent | A skill (`/analyse-incident`) investigates a stored incident read-only. On the scoring set it found every cause, with no wrong ones (see below). Personal subscription only; no commercial AI access yet |
+
+## Next steps
+
+Real site data needs approval we do not have yet, so the simulation is made as close to a real site as we can.
+
+| Step | Status |
+|---|---|
+| Realistic plant models | Done |
+| Room cooling and humidity | Done |
+| Water circuit: loop pressure, make-up water, water treatment | Done, tested on the emulator |
+| Speed control loop: secondary pump speed holds the data hall temperature | Done, tested on the emulator |
+| Scoring set: 6 hard incidents, rules and skill scored | Done (see below) |
+| AI experiment: a skill that investigates a stored incident | Done |
+| Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
+| MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it, scoring set rerun through it |
+| Rules' "followed" list grouped under each cause | Done |
+| Scoring set 2: 6 harder incidents, faults clearing one at a time | Done (see below) |
+| Skill: close timing is a question, not a link (a causal link needs a path and a mechanism) | Done: reruns of set 2 cases 3 and 5 keep the two causes separate |
+| Slow fault: data hall air filters clog over 20 minutes | Done, tested on the emulator: pumps reach 100% with no alarm, then the hall alarm |
+| Valve and pressure control | Not started, after the AI work |
+
+In this order:
+1. Scoring set 3: uneven fault timings, an operator reset after each fault clears, a slow trend before any alarm (the clogging filters), a missing alarm, and each case run more than once.
+2. Add valve and pressure control, if more realism is wanted.
+
+The AI model and agent:
+- For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
+- Not for a site service or real data: those need approval and commercial terms.
+- No agent framework is chosen. Hermes Agent was suggested but is not decided: it can run commands and writes its own skills, which would need locking down.
+
+The MCP server:
+- Tools: list incidents, read one incident's events, read a trend, what feeds a component, equipment notes, the control logic behind an alarm.
+- Read only: a database login that can only read, and no connection to the controller.
+- The agent must never see the answers: no `Sim_` or `P_` tags, no plant simulation logic and no fault list.
+
+Ask for these now, because they depend on others and phases 4 to 6 cannot start without them:
+- Written approval to use real site data, and the exports.
+- Commercial AI access, for real data or a site service.
+- A decision on whether real data may go to a cloud AI.
+- An engineer's review of the cause text and of the demonstration limits and rates.
+
+## Scoring set results
+
+Six hard incidents were run on the emulator with the plant models, each with its correct causes written down beforehand. The answers are kept outside the repository, so the agent cannot read them. Each incident was then analysed by the skill in a fresh session, and compared with the fixed rules.
+
+| # | Incident | Skill | Fixed rules (before the fixes) |
+|---|---|---|---|
+| 1 | Two unrelated faults at once (coolant unit, transformer sensor) | Both, kept separate | Both, kept separate |
+| 2 | Leak, then the make-up pump fails | Both, full chain, pump stop seen as protection | Both; 2 recovery events not explained |
+| 3 | Chiller fails during a cooling data link loss | Both; pump speed alarm seen as a link effect | Both, plus a false cause: blamed the pump drive |
+| 4 | Hall sensor reads high, then the pump drive sticks | Both; found the hot alarms were false | Both |
+| 5 | Pump drive sticks during a utility loss | All 3; hot hall tied to the drive | All 3, but the hot hall was not tied to the drive |
+| 6 | Generator fails to start during a utility loss | All 3 | All 3 |
+
+| | Causes found | False causes | Effects on a wrong or unclear cause | Events not explained |
+|---|---|---|---|---|
+| Skill | 14 of 14 | 0 | 0 | 0 |
+| Fixed rules | 14 of 14 | 1 | 1 | 2 |
+
+What it led to:
+- Four rule gaps fixed; the rules now give the right answer on all six.
+- The PLC controlled on the higher of two hall sensors, so one sensor reading high ran the pumps flat out and raised false hot alarms. A third sensor now outvotes it (tested on the emulator).
+- The skill saw part of the fault definitions once, through a search of the PLC source. It now reads only the control routines.
+- Two of the written answers were wrong and one incomplete; the skill's evidence corrected them.
+
+Run 2, through the MCP (Model Context Protocol) server: again 14 of 14 causes and no false ones. It never saw the answers and needed no permission prompts. Two wrong readings, both caused by the tools and both fixed: stored values had no meanings, so a renamed temperature was misread, and thinning dropped a step that then held for minutes. Lessons: describe every value; never thin away a held value; restart the session after changing the server (`/clear` keeps it running); the tools show only the current PLC program, so an older incident can be read against newer logic. The agent also noticed two test artefacts: the step when the plant models take over, and faults all clearing at once. The next scoring set should avoid both.
+
+Limits: six incidents, each analysed once per run. The faults were chosen by someone who knew the design. The skill always stopped before its last step, the comparison with the rules, to ask permission, so that comparison was done by hand. This is evidence that the approach works, not proof.
+
+Set 2: six harder incidents, with faults clearing one at a time and utilities returning apart. Through the MCP server, with the grouped rules.
+
+| # | Incident | Skill | Fixed rules |
+|---|---|---|---|
+| 1 | Hall sensor breaks, then the room air handler stops | Both, kept separate; saw control ignore the broken sensor | Both |
+| 2 | Cooling generator runs but its breaker will not close, in a utility loss | All 3; generator shown healthy. Missed that cooling stayed dead after power returned (failed transfer locks out until reset) | All 3 |
+| 3 | Primary pumps stop during a cooling data link loss | Both; dated the hidden pump stop from the storage trend to within seconds, but leaned to the link causing it | Both, kept separate |
+| 4 | Two unrelated cooling faults overlap | Both, kept separate | Both |
+| 5 | Load surge, then the battery UPS output trips | Both, but leaned to the surge causing the trip (exactly 60 s later) | Both, kept separate |
+| 6 | Services generator stops while running, in a utility loss | All 3; two misreadings, corrected from the grouped rules | All 3 |
+
+| | Causes found | Kept separate | False causes | Wrong readings |
+|---|---|---|---|---|
+| Skill | 15 of 15 | 4 of 6 | 0 | 2, corrected by the comparison |
+| Fixed rules | 15 of 15 | 6 of 6 | 0 | 0 |
+
+What it showed:
+- The skill's weakness is linking faults by timing; the rules keep them apart. Its strength is timing: it can date a fault the alarms hid, which the rules cannot.
+- The grouped "followed" list worked: the skill corrected its own chain from it.
+- The gateway trial expired during one incident and nothing was stored for 10 minutes; the skill read the gap as "no change". The MCP tools now report any stretch with nothing stored.
+- Test artefacts: the test runner reset everything once at the end of each case, and a round 60 s gap looked like a protection delay.
 
 ## Phases
 
@@ -42,6 +132,7 @@ It also explains the event in simple words for non-technical people.
 | 4 | Use real site data | Written approval and exports |
 | 5 | Add the AI agent | AI access, phase 2 |
 | 6 | Trial on a real site | Phases 3 to 5, site approval |
+| 7 | Fixes proposed by the agent, approved by a person | Phase 6, site approval |
 
 ### Phase 1: prove the PLC program
 - [x] Verify the full program in the engineering tool and fix all errors.
@@ -87,7 +178,7 @@ It also explains the event in simple words for non-technical people.
 - [ ] Give the agent read-only tools: alarms, history, connections, PLC logic, equipment notes.
 - [ ] The rules from phase 2 find the facts. The AI reasons over them and writes the explanation.
 - [ ] Every claim in a report points to evidence.
-- [ ] Score it on all injected faults and on past incidents.
+- [ ] Score it on all injected faults and on past incidents. Started: the scoring set above.
 
 **Done when:** it scores better than the rules alone, with no invented evidence.
 
@@ -99,6 +190,18 @@ It also explains the event in simple words for non-technical people.
 
 **Done when:** the site agrees the reports are useful and trusted.
 
+### Phase 7: approved fixes
+The agent stays read-only. It may only propose a fix; a person approves each one. Test on the emulator first.
+- [ ] The agent proposes a fix as a report: the named cause, the exact write (tag and value), the expected result, and how to undo it.
+- [ ] Fixes come from a short allowed list (for example `Op_Reset` after the cause has cleared). Anything else is refused.
+- [ ] A person approves each fix on the SCADA screen. No approval, no write. Approval covers one fix and expires after a few minutes.
+- [ ] A separate write tool applies only an approved fix. The read-only tools in phase 5 stay unchanged.
+- [ ] Log every proposal, approval, write and result.
+- [ ] After the write, check that the alarm cleared. If not, report it and do not retry.
+- [ ] Never propose a fix while the cause is still active, or when the report's confidence is low.
+
+**Done when:** on the emulator, every approved fix clears its alarm, every refused or unapproved fix writes nothing, and the log shows each step.
+
 ## Main risks
 
 | Risk | How we handle it |
@@ -107,15 +210,16 @@ It also explains the event in simple words for non-technical people.
 | Clocks differ between devices | Check time synchronisation before trusting event order |
 | Real data is missing or poor | Report "cause not identified" and list the missing data |
 | Client does not allow cloud AI | Decide early. Rules-only reports still work on site |
+| A wrong fix is written to the controller | Allowed list, one person approval per fix, undo step, log. Never automatic |
 | Test program differs from the real site | Treat simulator results as practice. Prove on real past incidents |
 
 ## Known limits
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
-- Two failed sensors on the same component show as one cause in the report. Both stay in the timeline.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
-- With the plant models, about 4% of exchanges with the emulator take longer than 0.2 s. Cause not yet found.
-- When the chillers stop, the PLC keeps the primary pumps running, so the data hall overheats (`plant/README.md`).
-- The PLC models 25 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units and humidity. The water circuit (tanks, make-up water, treatment) and control loops are later steps.
+- With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
+- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). One control loop: secondary pump speed holds the data hall temperature. Valve and pressure control are later steps.
+- Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
+- Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. It uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 
 ## Open questions
@@ -123,3 +227,4 @@ It also explains the event in simple words for non-technical people.
 2. Who receives reports: control room screen, email or phone?
 3. Which real data can we get first?
 4. How fast must a report arrive after an event?
+5. Does the site allow any write from the agent, even with approval? If not, phase 7 stops at the proposal.
