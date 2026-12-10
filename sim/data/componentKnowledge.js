@@ -617,7 +617,7 @@ const events={
  tes_discharge:ev('stored cold water in use','The cooling machines fell behind, so stored cold water was used.'),
  tes_empty:ev('stored cold water used up','The stored cold water ran out.'),
  no_flow:ev('no water flow','The pumps stopped sending cold water to the computers.'),
- cooling_maxed:ev('pump speed control at full output'),
+ cooling_maxed:ev('at full speed, yet the hall cooling still falls short'),
  hall_hot:ev('above 27 °C','The computer room became too warm.'),
  hall_critical:ev('above 32 °C','The computer room became dangerously hot.')};
 

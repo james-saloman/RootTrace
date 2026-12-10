@@ -139,7 +139,7 @@ if(process.argv.includes('--check')){
  // full pump speed covered by another cause does not lower the confidence
  {const ev=(t,name,on=true)=>({ms:ORIGIN+t*1000,name,on});assert.match(rows([ev(0,'SECP_Saturated'),ev(5,'CDU_FailRun'),ev(60,'HALL_TempHigh')])[0].confidence,/^HIGH/,'full speed under another cause');
   assert.match(rows([ev(0,'SECP_Saturated'),ev(60,'HALL_TempHigh')])[0].confidence,/full output/,'full speed alone');
-  assert.match(rows([ev(0,'SECP_Saturated'),ev(300,'HALL_TempHigh')])[0].followed,/full output \(since 08:00:00\)/,'when full speed began')}
+  assert.match(rows([ev(0,'SECP_Saturated'),ev(300,'HALL_TempHigh')])[0].followed,/falls short \(since 08:00:00\)/,'when full speed began')}
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
  // seen on the emulator: "changeover failed" stored just over one alarm on-delay before the trip that caused it
  const late=sim.diagnose(records([{ms:ORIGIN,name:'SWBM_Transfer',on:true},{ms:ORIGIN+501,name:'TXM_SWBM_Trip',on:true}]));
