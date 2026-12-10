@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1452"
+     "name": "c1455"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1447"
+       "name": "c1450"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1446"
+         "name": "c1449"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1430"
+         "name": "c1433"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1429"
+           "name": "c1432"
           },
           "props": {
            "text": "Battery",
@@ -154,7 +154,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -167,7 +167,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1449"
+       "name": "c1452"
       },
       "props": {
        "direction": "column",
@@ -183,7 +183,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1448"
+         "name": "c1451"
         },
         "props": {
          "text": "Signals",
@@ -194,67 +194,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1433"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1432"
-          },
-          "props": {
-           "text": "Main battery charge, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1431"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/BATT/BATT_SocPct}), numberFormat({[default]PLC/BATT/BATT_SocPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -278,7 +217,7 @@
            "name": "c1435"
           },
           "props": {
-           "text": "Main battery discharging",
+           "text": "Main battery charge, percent",
            "style": {
             "classes": "text-body"
            }
@@ -309,46 +248,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/BATT/I_BATT_OnBattery}), if({[default]PLC/BATT/I_BATT_OnBattery}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/BATT/BATT_SocPct}), numberFormat({[default]PLC/BATT/BATT_SocPct}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1451"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1450"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -372,7 +278,7 @@
            "name": "c1438"
           },
           "props": {
-           "text": "Main battery charge, percent: sensor failed",
+           "text": "Main battery discharging",
            "style": {
             "classes": "text-body"
            }
@@ -391,33 +297,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"NO DATA\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/BATT/I_BATT_OnBattery}), if({[default]PLC/BATT/I_BATT_OnBattery}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1454"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1453"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -441,7 +372,7 @@
            "name": "c1441"
           },
           "props": {
-           "text": "Main battery on battery",
+           "text": "Main battery charge, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -472,7 +403,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"NO DATA\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"NO DATA\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -480,7 +411,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"pill pill-start pill-comm\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/BATT/AL_BATT_Soc_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -510,7 +441,7 @@
            "name": "c1444"
           },
           "props": {
-           "text": "Main battery charge low",
+           "text": "Main battery on battery",
            "style": {
             "classes": "text-body"
            }
@@ -541,6 +472,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"NO DATA\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_OnBattery/Active})), \"pill pill-end pill-comm\", if({[default]PLC/BATT/AL_BATT_OnBattery/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1448"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1447"
+          },
+          "props": {
+           "text": "Main battery charge low",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1446"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Low/Active})), \"NO DATA\", if({[default]PLC/BATT/AL_BATT_Low/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -549,7 +549,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Low/Active})), \"pill pill-start pill-comm\", if({[default]PLC/BATT/AL_BATT_Low/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/AL_BATT_Low/Active})), \"pill pill-end pill-comm\", if({[default]PLC/BATT/AL_BATT_Low/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -564,7 +564,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1458"
+     "name": "c1461"
     },
     "props": {
      "direction": "column",
@@ -581,7 +581,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1457"
+       "name": "c1460"
       },
       "props": {
        "direction": "column",
@@ -598,7 +598,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1455"
+         "name": "c1458"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -613,7 +613,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1454"
+         "name": "c1457"
         },
         "props": {
          "direction": "row",
@@ -631,7 +631,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1453"
+           "name": "c1456"
           },
           "props": {
            "text": "Main battery charge  percent",
@@ -648,7 +648,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1456"
+         "name": "c1459"
         },
         "props": {
          "series": [

@@ -44,9 +44,8 @@ export const ROLES={
  'bg-app':'grey-100',        // page behind everything
  'bg-panel':'grey-50',       // cards, quiet table rows
  'bg-raised':'grey-150',     // hover fill
- 'value-bg':'grey-150',      // boxed value on a diagram
  'border':'grey-200',        // card edge
- 'white':'white',            // equipment boxes, value boxes, text on dark or coloured fills
+ 'white':'white',            // equipment boxes, text on dark or coloured fills
  // text
  'text-primary':'black',
  'text-secondary':'grey-700',
@@ -89,9 +88,9 @@ export const ROLES={
 // 3. RADII: corner sizes. 10 to 16 px; 6 px for short boxes. Only status badges are fully round.
 export const RADII={
  'radius-lg':'16px',         // popups, cards, tables
- 'radius-md':'12px',         // equipment boxes, nav tabs
- 'radius-sm':'10px',         // buttons, diagram value boxes, text fields
- 'radius-xs':'6px',          // boxes under about 24 px tall
+ 'radius-md':'12px',         // equipment boxes
+ 'radius-sm':'10px',         // buttons, nav tabs
+ 'radius-xs':'6px',          // boxes under about 24 px tall, and 32 px controls (text fields, joined choices)
  'radius-badge':'999px'};    // status badges only: fully round, so a badge never reads as a button
 
 export const PLANNED=new Set(['battery','sev-low','ai']);

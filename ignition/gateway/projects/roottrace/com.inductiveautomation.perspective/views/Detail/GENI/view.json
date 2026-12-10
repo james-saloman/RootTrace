@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2187"
+     "name": "c2190"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2182"
+       "name": "c2185"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2181"
+         "name": "c2184"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2142"
+         "name": "c2145"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2141"
+           "name": "c2144"
           },
           "props": {
            "text": "Engine",
@@ -193,107 +193,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
           }
          }
         ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2144"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2143"
-          },
-          "props": {
-           "text": "Fuel",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c972"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2184"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2183"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -317,7 +223,7 @@
            "name": "c2146"
           },
           "props": {
-           "text": "Data hall generator fuel, percent",
+           "text": "Fuel",
            "style": {
             "classes": "text-body"
            }
@@ -331,7 +237,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2145"
+           "name": "c972"
           },
           "props": {
            "text": "",
@@ -341,20 +247,53 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2187"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2186"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -378,7 +317,7 @@
            "name": "c2149"
           },
           "props": {
-           "text": "Data hall generator running",
+           "text": "Data hall generator fuel, percent",
            "style": {
             "classes": "text-body"
            }
@@ -409,7 +348,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/I_GENI_Running}), if({[default]PLC/GENI/I_GENI_Running}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/GENI_FuelPct}), numberFormat({[default]PLC/GENI/GENI_FuelPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -439,7 +378,7 @@
            "name": "c2152"
           },
           "props": {
-           "text": "Data hall generator emergency stop",
+           "text": "Data hall generator running",
            "style": {
             "classes": "text-body"
            }
@@ -470,7 +409,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/I_GENI_EStop}), if({[default]PLC/GENI/I_GENI_EStop}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/I_GENI_Running}), if({[default]PLC/GENI/I_GENI_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -500,7 +439,7 @@
            "name": "c2155"
           },
           "props": {
-           "text": "Data hall generator start output",
+           "text": "Data hall generator emergency stop",
            "style": {
             "classes": "text-body"
            }
@@ -531,7 +470,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/O_GENI_Start}), if({[default]PLC/GENI/O_GENI_Start}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/I_GENI_EStop}), if({[default]PLC/GENI/I_GENI_EStop}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -561,7 +500,7 @@
            "name": "c2158"
           },
           "props": {
-           "text": "Data hall generator manual start",
+           "text": "Data hall generator start output",
            "style": {
             "classes": "text-body"
            }
@@ -592,7 +531,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_ManualStart}), if({[default]PLC/GENI/Op_GENI_ManualStart}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/O_GENI_Start}), if({[default]PLC/GENI/O_GENI_Start}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -622,7 +561,7 @@
            "name": "c2161"
           },
           "props": {
-           "text": "Data hall generator taken out of service",
+           "text": "Data hall generator manual start",
            "style": {
             "classes": "text-body"
            }
@@ -653,46 +592,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_Inhibit}), if({[default]PLC/GENI/Op_GENI_Inhibit}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_ManualStart}), if({[default]PLC/GENI/Op_GENI_ManualStart}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2186"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2185"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -716,7 +622,7 @@
            "name": "c2164"
           },
           "props": {
-           "text": "Data hall generator emergency stop",
+           "text": "Data hall generator taken out of service",
            "style": {
             "classes": "text-body"
            }
@@ -735,33 +641,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/GENI/Op_GENI_Inhibit}), if({[default]PLC/GENI/Op_GENI_Inhibit}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2189"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2188"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -785,7 +716,7 @@
            "name": "c2167"
           },
           "props": {
-           "text": "Data hall generator failed to start",
+           "text": "Data hall generator emergency stop",
            "style": {
             "classes": "text-body"
            }
@@ -816,7 +747,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -824,7 +755,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -854,7 +785,7 @@
            "name": "c2170"
           },
           "props": {
-           "text": "Data hall generator stopped unexpectedly",
+           "text": "Data hall generator failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -885,7 +816,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -893,7 +824,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -923,7 +854,7 @@
            "name": "c2173"
           },
           "props": {
-           "text": "Data hall generator out of service",
+           "text": "Data hall generator stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -954,7 +885,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -962,7 +893,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -992,7 +923,7 @@
            "name": "c2176"
           },
           "props": {
-           "text": "Data hall generator fuel low",
+           "text": "Data hall generator out of service",
            "style": {
             "classes": "text-body"
            }
@@ -1023,7 +954,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1031,7 +962,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1061,7 +992,7 @@
            "name": "c2179"
           },
           "props": {
-           "text": "Data hall generator fuel, percent: sensor failed",
+           "text": "Data hall generator fuel low",
            "style": {
             "classes": "text-body"
            }
@@ -1092,6 +1023,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2183"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2182"
+          },
+          "props": {
+           "text": "Data hall generator fuel, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2181"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -1100,7 +1100,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1115,7 +1115,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2193"
+     "name": "c2196"
     },
     "props": {
      "direction": "column",
@@ -1132,7 +1132,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2192"
+       "name": "c2195"
       },
       "props": {
        "direction": "column",
@@ -1149,7 +1149,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2190"
+         "name": "c2193"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1164,7 +1164,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2189"
+         "name": "c2192"
         },
         "props": {
          "direction": "row",
@@ -1182,7 +1182,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2188"
+           "name": "c2191"
           },
           "props": {
            "text": "Data hall generator fuel  percent",
@@ -1199,7 +1199,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2191"
+         "name": "c2194"
         },
         "props": {
          "series": [

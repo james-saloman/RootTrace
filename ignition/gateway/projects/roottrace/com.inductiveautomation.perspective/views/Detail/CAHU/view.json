@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2531"
+     "name": "c2534"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2526"
+       "name": "c2529"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2525"
+         "name": "c2528"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2503"
+         "name": "c2506"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2502"
+           "name": "c2505"
           },
           "props": {
            "text": "State",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2528"
+       "name": "c2531"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2527"
+         "name": "c2530"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2506"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2505"
-          },
-          "props": {
-           "text": "Room air handler running feedback",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2504"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/CAHU/I_CAHU_Running}), if({[default]PLC/CAHU/I_CAHU_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c2508"
           },
           "props": {
-           "text": "Room air handler fault contact",
+           "text": "Room air handler running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/CAHU/I_CAHU_Fault}), if({[default]PLC/CAHU/I_CAHU_Fault}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/CAHU/I_CAHU_Running}), if({[default]PLC/CAHU/I_CAHU_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c2511"
           },
           "props": {
-           "text": "Room air handler run output",
+           "text": "Room air handler fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,46 +283,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/CAHU/O_CAHU_Run}), if({[default]PLC/CAHU/O_CAHU_Run}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/CAHU/I_CAHU_Fault}), if({[default]PLC/CAHU/I_CAHU_Fault}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2530"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2529"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -407,7 +313,7 @@
            "name": "c2514"
           },
           "props": {
-           "text": "Room air handler fault contact",
+           "text": "Room air handler run output",
            "style": {
             "classes": "text-body"
            }
@@ -426,33 +332,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Fault/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_Fault/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Fault/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/AL_CAHU_Fault/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/CAHU/O_CAHU_Run}), if({[default]PLC/CAHU/O_CAHU_Run}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2533"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2532"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -476,7 +407,7 @@
            "name": "c2517"
           },
           "props": {
-           "text": "Room air handler failed to start",
+           "text": "Room air handler fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -507,7 +438,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailStart/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Fault/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -515,7 +446,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/AL_CAHU_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/AL_CAHU_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -545,7 +476,7 @@
            "name": "c2520"
           },
           "props": {
-           "text": "Room air handler stopped unexpectedly",
+           "text": "Room air handler failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -576,7 +507,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailRun/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailStart/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -584,7 +515,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/AL_CAHU_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/AL_CAHU_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -614,7 +545,7 @@
            "name": "c2523"
           },
           "props": {
-           "text": "Room air handler not running",
+           "text": "Room air handler stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -645,6 +576,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailRun/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/AL_CAHU_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2527"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2526"
+          },
+          "props": {
+           "text": "Room air handler not running",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2525"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Stopped/Active})), \"NO DATA\", if({[default]PLC/CAHU/AL_CAHU_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -653,7 +653,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Stopped/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/AL_CAHU_Stopped/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/AL_CAHU_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/AL_CAHU_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -668,7 +668,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2539"
+     "name": "c2542"
     },
     "props": {
      "direction": "column",
@@ -685,7 +685,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2538"
+       "name": "c2541"
       },
       "props": {
        "direction": "column",
@@ -702,7 +702,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2536"
+         "name": "c2539"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -717,7 +717,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2535"
+         "name": "c2538"
         },
         "props": {
          "direction": "row",
@@ -735,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2532"
+           "name": "c2535"
           },
           "props": {
            "text": "Room air handler running feedback",
@@ -750,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2533"
+           "name": "c2536"
           },
           "props": {
            "text": "Room air handler fault contact",
@@ -765,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2534"
+           "name": "c2537"
           },
           "props": {
            "text": "Room air handler run output",
@@ -782,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2537"
+         "name": "c2540"
         },
         "props": {
          "series": [

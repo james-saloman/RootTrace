@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1546"
+     "name": "c1549"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1541"
+       "name": "c1544"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1540"
+         "name": "c1543"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1526"
+         "name": "c1529"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1525"
+           "name": "c1528"
           },
           "props": {
            "text": "Position",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1543"
+       "name": "c1546"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1542"
+         "name": "c1545"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1529"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1528"
-          },
-          "props": {
-           "text": "Battery UPS output closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1527"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Closed}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c1531"
           },
           "props": {
-           "text": "Battery UPS output open contact",
+           "text": "Battery UPS output closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Open}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Closed}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c1534"
           },
           "props": {
-           "text": "Battery UPS output trip contact",
+           "text": "Battery UPS output open contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Trip}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Open}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c1537"
           },
           "props": {
-           "text": "Battery UPS output close output",
+           "text": "Battery UPS output trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,6 +344,67 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Trip}), if({[default]PLC/UPSTXU_UPSOUT/I_UPSTXU_UPSOUT_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1541"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1540"
+          },
+          "props": {
+           "text": "Battery UPS output close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1539"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/UPSTXU_UPSOUT/O_UPSTXU_UPSOUT_Close}), if({[default]PLC/UPSTXU_UPSOUT/O_UPSTXU_UPSOUT_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -418,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1545"
+       "name": "c1548"
       },
       "props": {
        "direction": "column",
@@ -434,7 +434,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1544"
+         "name": "c1547"
         },
         "props": {
          "text": "Alarms",
@@ -449,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1539"
+         "name": "c1542"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -468,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1555"
+     "name": "c1558"
     },
     "props": {
      "direction": "column",
@@ -485,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1554"
+       "name": "c1557"
       },
       "props": {
        "direction": "column",
@@ -502,7 +502,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1552"
+         "name": "c1555"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -517,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1551"
+         "name": "c1554"
         },
         "props": {
          "direction": "row",
@@ -535,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1547"
+           "name": "c1550"
           },
           "props": {
            "text": "Battery UPS output closed contact",
@@ -550,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1548"
+           "name": "c1551"
           },
           "props": {
            "text": "Battery UPS output open contact",
@@ -565,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1549"
+           "name": "c1552"
           },
           "props": {
            "text": "Battery UPS output trip contact",
@@ -580,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1550"
+           "name": "c1553"
           },
           "props": {
            "text": "Battery UPS output close output",
@@ -597,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1553"
+         "name": "c1556"
         },
         "props": {
          "series": [

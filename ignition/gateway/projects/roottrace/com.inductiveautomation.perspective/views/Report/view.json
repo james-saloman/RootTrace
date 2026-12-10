@@ -2,6 +2,7 @@
  "custom": {
   "id": 0,
   "cause": 0,
+  "choice": "",
   "note": "",
   "saved": ""
  },
@@ -27,7 +28,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1281"
+     "name": "c1284"
     },
     "props": {
      "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -52,7 +53,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1285"
+     "name": "c1288"
     },
     "props": {
      "direction": "row",
@@ -70,7 +71,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1283"
+       "name": "c1286"
       },
       "props": {
        "direction": "column",
@@ -86,7 +87,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1282"
+         "name": "c1285"
         },
         "props": {
          "text": "Incidents, last 7 days",
@@ -178,7 +179,7 @@
            "type": "script",
            "scope": "G",
            "config": {
-            "script": "\tself.view.custom.id = event.value[\"id\"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = \"\"\n\tself.view.custom.saved = \"\""
+            "script": "\tself.view.custom.id = event.value[\"id\"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = \"\"\n\tself.view.custom.choice = \"\"\n\tself.view.custom.saved = \"\""
            }
           }
          }
@@ -189,7 +190,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1284"
+       "name": "c1287"
       },
       "props": {
        "direction": "column",
@@ -1134,177 +1135,240 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1280"
+         "name": "c1283"
         },
         "props": {
          "direction": "row",
          "alignItems": "center",
          "style": {
-          "classes": "stack card"
+          "classes": "stack card feedback"
          }
         },
         "position": {
          "shrink": 0,
-         "basis": "58px"
+         "basis": "56px"
         },
         "children": [
          {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1274"
-          },
-          "props": {
-           "text": "Was this right?",
-           "style": {
-            "classes": "text-strong"
-           }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.input.button",
-          "meta": {
-           "name": "c1275"
-          },
-          "props": {
-           "text": "Right",
-           "style": {
-            "classes": "btn"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "130px"
-          },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
-             }
-            }
-           },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
-             }
-            }
-           }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
-         },
-         {
-          "type": "ia.input.button",
+          "type": "ia.container.flex",
           "meta": {
            "name": "c1276"
           },
           "props": {
-           "text": "Partly right",
+           "direction": "column",
+           "justify": "center",
            "style": {
-            "classes": "btn"
+            "classes": "stack tight"
            }
           },
           "position": {
-           "shrink": 0,
-           "basis": "130px"
+           "basis": "280px",
+           "shrink": 1
           },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+          "children": [
+           {
+            "type": "ia.display.label",
+            "meta": {
+             "name": "c1274"
+            },
+            "props": {
+             "text": "Was this report right?",
+             "style": {
+              "classes": "text-strong"
              }
+            },
+            "position": {
+             "shrink": 0
             }
            },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+           {
+            "type": "ia.display.label",
+            "meta": {
+             "name": "c1275"
+            },
+            "props": {
+             "text": "",
+             "style": {
+              "classes": "feedback-status"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\")))"
+               }
+              }
              }
             }
            }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Partly right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
+          ]
          },
          {
-          "type": "ia.input.button",
+          "type": "ia.container.flex",
           "meta": {
-           "name": "c1277"
+           "name": "c1280"
           },
           "props": {
-           "text": "Wrong",
+           "direction": "row",
+           "alignItems": "stretch",
            "style": {
-            "classes": "btn"
+            "classes": "stack seg"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "130px"
+           "basis": "374px"
           },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+          "children": [
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1277"
+            },
+            "props": {
+             "text": "Right",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Right\", \"✓ Right\", \"Right\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Right\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Right\"\n\tself.view.custom.saved = \"\""
+               }
+              }
              }
             }
            },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1278"
+            },
+            "props": {
+             "text": "Partly right",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Partly right\", \"✓ Partly right\", \"Partly right\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Partly right\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Partly right\"\n\tself.view.custom.saved = \"\""
+               }
+              }
+             }
+            }
+           },
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1279"
+            },
+            "props": {
+             "text": "Wrong",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Wrong\", \"✓ Wrong\", \"Wrong\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Wrong\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Wrong\"\n\tself.view.custom.saved = \"\""
+               }
+              }
              }
             }
            }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Wrong\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
+          ]
          },
          {
           "type": "ia.input.text-field",
           "meta": {
-           "name": "c1278"
+           "name": "c1281"
           },
           "props": {
-           "placeholder": "Optional note",
+           "placeholder": "Optional note: what was missed or wrong",
            "text": "",
            "style": {
             "classes": "field"
@@ -1327,26 +1391,53 @@
           }
          },
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c1279"
+           "name": "c1282"
           },
           "props": {
-           "text": "",
+           "text": "Save verdict",
            "style": {
-            "classes": "text-body"
+            "classes": "btn-primary"
            }
           },
           "position": {
-           "shrink": 1,
-           "basis": "260px"
+           "shrink": 0,
+           "basis": "136px"
           },
           "propConfig": {
-           "props.text": {
+           "custom.report": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\")))"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+             }
+            }
+           },
+           "custom.headline": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+             }
+            }
+           },
+           "props.enabled": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "{view.custom.choice} != \"\""
+             }
+            }
+           }
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "script",
+             "scope": "G",
+             "config": {
+              "script": "\tif not self.custom.report or not self.view.custom.choice:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, self.view.custom.choice, self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.saved = \"Saved: \" + self.view.custom.choice + \". Thank you.\"\n\t\tself.view.custom.choice = \"\"\n\t\tself.view.custom.note = \"\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
              }
             }
            }

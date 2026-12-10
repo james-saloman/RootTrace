@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2052"
+     "name": "c2055"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2047"
+       "name": "c2050"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2046"
+         "name": "c2049"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2022"
+         "name": "c2025"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2021"
+           "name": "c2024"
           },
           "props": {
            "text": "Load",
@@ -108,12 +108,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value value-slot"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -127,100 +127,6 @@
           }
          }
         ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2024"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2023"
-          },
-          "props": {
-           "text": "Winding temperature",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c935"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2049"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2048"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -244,7 +150,7 @@
            "name": "c2026"
           },
           "props": {
-           "text": "Data hall transformer load, percent",
+           "text": "Winding temperature",
            "style": {
             "classes": "text-body"
            }
@@ -258,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2025"
+           "name": "c935"
           },
           "props": {
            "text": "",
@@ -268,20 +174,53 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXI/TXI_LoadPct}), numberFormat({[default]PLC/TXI/TXI_LoadPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0\") + \" °C\", \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2052"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2051"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -305,7 +244,7 @@
            "name": "c2029"
           },
           "props": {
-           "text": "Data hall transformer winding temperature, degrees C",
+           "text": "Data hall transformer load, percent",
            "style": {
             "classes": "text-body"
            }
@@ -336,7 +275,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXI/TXI_LoadPct}), numberFormat({[default]PLC/TXI/TXI_LoadPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -366,7 +305,7 @@
            "name": "c2032"
           },
           "props": {
-           "text": "Data hall utility supply available",
+           "text": "Data hall transformer winding temperature, degrees C",
            "style": {
             "classes": "text-body"
            }
@@ -397,46 +336,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXI/TXI_GridOk}), if({[default]PLC/TXI/TXI_GridOk}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXI/TXI_WindingC}), numberFormat({[default]PLC/TXI/TXI_WindingC}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2051"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2050"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -460,7 +366,7 @@
            "name": "c2035"
           },
           "props": {
-           "text": "Data hall transformer overload",
+           "text": "Data hall utility supply available",
            "style": {
             "classes": "text-body"
            }
@@ -479,33 +385,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Overload/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Overload/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Overload/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXI/AL_TXI_Overload/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/TXI/TXI_GridOk}), if({[default]PLC/TXI/TXI_GridOk}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2054"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2053"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -529,7 +460,7 @@
            "name": "c2038"
           },
           "props": {
-           "text": "Data hall transformer load, percent: sensor failed",
+           "text": "Data hall transformer overload",
            "style": {
             "classes": "text-body"
            }
@@ -560,7 +491,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Overload/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Overload/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -568,7 +499,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Load_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXI/AL_TXI_Load_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Overload/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXI/AL_TXI_Overload/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -598,7 +529,7 @@
            "name": "c2041"
           },
           "props": {
-           "text": "Data hall transformer winding temperature, degrees C: sensor failed",
+           "text": "Data hall transformer load, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -629,7 +560,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -637,7 +568,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Load_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXI/AL_TXI_Load_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -667,7 +598,7 @@
            "name": "c2044"
           },
           "props": {
-           "text": "Data hall transformer winding hot",
+           "text": "Data hall transformer winding temperature, degrees C: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -698,6 +629,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXI/AL_TXI_Wind_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2048"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2047"
+          },
+          "props": {
+           "text": "Data hall transformer winding hot",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2046"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_WindingHigh/Active})), \"NO DATA\", if({[default]PLC/TXI/AL_TXI_WindingHigh/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -706,7 +706,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_WindingHigh/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXI/AL_TXI_WindingHigh/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXI/AL_TXI_WindingHigh/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXI/AL_TXI_WindingHigh/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -721,7 +721,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2059"
+     "name": "c2062"
     },
     "props": {
      "direction": "column",
@@ -738,7 +738,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2058"
+       "name": "c2061"
       },
       "props": {
        "direction": "column",
@@ -755,7 +755,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2056"
+         "name": "c2059"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -770,7 +770,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2055"
+         "name": "c2058"
         },
         "props": {
          "direction": "row",
@@ -788,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2053"
+           "name": "c2056"
           },
           "props": {
            "text": "Data hall transformer load  percent",
@@ -803,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2054"
+           "name": "c2057"
           },
           "props": {
            "text": "Data hall transformer winding temperature  degrees C",
@@ -820,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2057"
+         "name": "c2060"
         },
         "props": {
          "series": [

@@ -51,6 +51,13 @@
 }
 /* a card of short rows, as in the bottom panel */
 .psc-card-dense { gap: 8px; }
+/* a short column, as a question over its status line */
+.psc-tight { gap: 2px; }
+/* the verdict bar under a report */
+.psc-feedback { padding: 8px 16px; gap: 12px; }
+/* its status line: one line, cut with an ellipsis */
+.psc-feedback-status { color: var(--text-muted); font-size: 12px; font-weight: 400; min-width: 0; }
+.psc-feedback-status > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* a card on the Report screen */
 .psc-card-report { gap: 6px; min-height: 0; }
 .psc-card-title { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
@@ -59,14 +66,17 @@
 .psc-nav { background-color: var(--bar); border-bottom: 1px solid var(--border); padding: 8px 16px; gap: 16px; overflow: hidden !important; }
 .psc-nav-logo { padding: 2px; }
 .psc-nav-title { color: var(--text-primary); font-size: 16px; font-weight: 700; margin-right: 32px; }
-/* tabs are text only: grey at rest, black under the pointer; the current one is a dark grey tab with white text */
+/* tabs are text only: grey at rest, black under the pointer; the current one is a dark grey tab with white text.
+   32 px tall, centred in the bar (the logo and name still fill its height) */
 .psc-nav-item {
+  height: 32px;
+  align-self: center;
   background-color: transparent;
   color: var(--bar-text);
   font-size: 14px;
   font-weight: 600;
   border-style: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   box-shadow: none;
   padding: 0;
 }
@@ -109,13 +119,46 @@
 .psc-link-centre { text-align: center; }
 .psc-link-right { text-align: right; }
 .psc-link:hover { text-decoration: underline; }
-.psc-btn {
-  background-color: var(--bar);
-  border: 1px solid var(--frame);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  padding: 6px 12px;
+/* the one action of a group, as Save on the Report screen: dark grey, grey when there is nothing to do yet */
+.psc-btn-primary {
+  height: 32px;
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 16px;
 }
+.psc-btn-primary:enabled:hover { background-color: var(--live); border-color: var(--live); box-shadow: none; }
+.psc-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.psc-btn-primary:disabled { background-color: var(--bg-raised); border-color: var(--border); color: var(--text-disabled); cursor: not-allowed; }
+/* a choice of one among a few, as the verdict: joined buttons in one frame; the chosen one dark grey with a tick */
+.psc-seg {
+  height: 32px;
+  gap: 0;
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-xs);
+  overflow: hidden !important;
+}
+.psc-seg-item {
+  background-color: var(--white);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.psc-seg-item + .psc-seg-item { border-left: 1px solid var(--border); }
+.psc-seg-item:enabled:hover { background-color: var(--bg-raised); color: var(--text-primary); box-shadow: none; }
+.psc-seg-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.psc-seg-item-on,
+.psc-seg-item-on:enabled:hover { background-color: var(--accent); color: var(--white); font-weight: 700; }
 /* time range buttons on the Trends screen */
 .psc-range {
   background-color: var(--white);
@@ -138,16 +181,27 @@
 .psc-table .ia_table__cell:not(.select-cell) .content { padding: 4px 8px; }
 .psc-table .ia_table__body { background-color: var(--white); }
 .psc-table .ia_table__body__rowGroup { background-color: var(--white); border-bottom: 1px solid var(--bg-raised); }
-.psc-table .ia_table__body__rowGroup:hover { background-color: var(--bg-app); }
+.psc-table .ia_table__body__rowGroup:hover { background-color: var(--bg-app); cursor: pointer; }
 .psc-table .ia_tableComponent__selection { background-color: color-mix(in srgb, var(--bar-active) 14%, transparent); }
+.psc-table .ia_tableComponent__selection--root { border: none; }
 .psc-table .alarmTableToolbar,
 .psc-table .alarmTableFoot { background-color: var(--bg-panel); box-shadow: none; }
 .psc-table .alarmTableToolbar { border-bottom: 1px solid var(--border); }
 .psc-table .pager-container,
 .psc-table .pager { background-color: var(--bg-panel); box-shadow: none; border-bottom: none; }
 .psc-table .pager-container { border-top: 1px solid var(--border); }
-/* text entry, as the note on the Report screen */
-.psc-field { border-radius: var(--radius-sm); }
+/* text entry, as the note on the Report screen: 32 px tall, so the short radius */
+.psc-field {
+  height: 32px;
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 0 10px;
+}
+.psc-field:hover { border-color: var(--text-muted); }
+.psc-field:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
 
 /* ---------- values: plain text in rows, boxed only on a diagram ---------- */
 .psc-value {
@@ -157,22 +211,16 @@
   text-align: right;
   white-space: nowrap;
 }
-/* a number alone in a row: in the badge slot, lined up with the badge words (badge padding 10px) */
-.psc-value-slot { text-align: left; padding-left: 10px; }
-/* boxed value on a diagram */
-.psc-vbox,
-.psc-vbox-supply {
-  background-color: var(--value-bg);
-  border: 1px solid var(--frame);
-  border-radius: var(--radius-sm);
+/* a value on a diagram: plain bold text, no box, so it never reads as a button */
+.psc-vbox {
   color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
-.psc-vbox-supply { border-color: var(--supply); }
 
-/* ---------- status badges: tinted fill and word together, no shapes (docs/DESIGN.md 4.3). Not clickable, so fully round ---------- */
+/* ---------- status badges: tinted fill, a thin edge of the same hue, and the word; no shapes (docs/DESIGN.md 4.3). Not clickable, so fully round.
+   The 1 px edge sits inside the 18 px line (16 px line height), so a badge keeps its height ---------- */
 /* the fill is on the label's text (its span), so it is as wide as the word, whatever the label's box.
    Perspective lays a label out as a flex column, so align-items, not text-align, places the word */
 .psc-pill {
@@ -183,20 +231,20 @@
   text-align: center;
   align-items: center;
 }
-.psc-pill > span { display: inline-block; padding: 0 10px; border-radius: var(--radius-badge); }
+.psc-pill > span { display: inline-block; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-badge); line-height: 16px; }
 /* in a fixed box on a diagram: towards the symbol it labels */
 .psc-pill-start { align-items: flex-start; }
 .psc-pill-end { align-items: flex-end; }
 .psc-pill-normal { color: var(--badge-ok-text); }
-.psc-pill-normal > span { background-color: var(--badge-ok-bg); }
+.psc-pill-normal > span { background-color: var(--badge-ok-bg); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
 .psc-pill-off { color: var(--badge-off-text); }
-.psc-pill-off > span { background-color: var(--badge-off-bg); }
+.psc-pill-off > span { background-color: var(--badge-off-bg); border-color: color-mix(in srgb, var(--badge-off-text) 35%, transparent); }
 .psc-pill-warn { color: var(--badge-warn-text); }
-.psc-pill-warn > span { background-color: var(--badge-warn-bg); }
+.psc-pill-warn > span { background-color: var(--badge-warn-bg); border-color: color-mix(in srgb, var(--sev-medium) 60%, transparent); }
 .psc-pill-fault { color: var(--badge-fault-text); }
-.psc-pill-fault > span { background-color: var(--badge-fault-bg); }
+.psc-pill-fault > span { background-color: var(--badge-fault-bg); border-color: color-mix(in srgb, var(--sev-critical) 45%, transparent); }
 .psc-pill-comm { color: var(--state-comm); }
-.psc-pill-comm > span { background-color: var(--badge-comm-bg); border: 1px dashed var(--state-comm); line-height: 16px; }
+.psc-pill-comm > span { background-color: var(--badge-comm-bg); border: 1px dashed var(--state-comm); }
 
 /* ---------- diagram lines ---------- */
 .psc-wire { background-color: var(--supply); }

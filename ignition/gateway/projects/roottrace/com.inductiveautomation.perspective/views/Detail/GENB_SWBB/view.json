@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1978"
+     "name": "c1981"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1973"
+       "name": "c1976"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1972"
+         "name": "c1975"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1958"
+         "name": "c1961"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1957"
+           "name": "c1960"
           },
           "props": {
            "text": "Position",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailClose} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/FailOpen} || {[default]PLC/GENB_SWBB/BKR_GENB_SWBB/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1975"
+       "name": "c1978"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1974"
+         "name": "c1977"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1961"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1960"
-          },
-          "props": {
-           "text": "Building services generator breaker closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1959"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Closed}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c1963"
           },
           "props": {
-           "text": "Building services generator breaker open contact",
+           "text": "Building services generator breaker closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Open}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Closed}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c1966"
           },
           "props": {
-           "text": "Building services generator breaker trip contact",
+           "text": "Building services generator breaker open contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Trip}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Open}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c1969"
           },
           "props": {
-           "text": "Building services generator breaker close output",
+           "text": "Building services generator breaker trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,6 +344,67 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/GENB_SWBB/I_GENB_SWBB_Trip}), if({[default]PLC/GENB_SWBB/I_GENB_SWBB_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1973"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1972"
+          },
+          "props": {
+           "text": "Building services generator breaker close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1971"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/GENB_SWBB/O_GENB_SWBB_Close}), if({[default]PLC/GENB_SWBB/O_GENB_SWBB_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -418,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1977"
+       "name": "c1980"
       },
       "props": {
        "direction": "column",
@@ -434,7 +434,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1976"
+         "name": "c1979"
         },
         "props": {
          "text": "Alarms",
@@ -449,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1971"
+         "name": "c1974"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -468,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1987"
+     "name": "c1990"
     },
     "props": {
      "direction": "column",
@@ -485,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1986"
+       "name": "c1989"
       },
       "props": {
        "direction": "column",
@@ -502,7 +502,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1984"
+         "name": "c1987"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -517,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1983"
+         "name": "c1986"
         },
         "props": {
          "direction": "row",
@@ -535,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1979"
+           "name": "c1982"
           },
           "props": {
            "text": "Building services generator breaker closed contact",
@@ -550,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1980"
+           "name": "c1983"
           },
           "props": {
            "text": "Building services generator breaker open contact",
@@ -565,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1981"
+           "name": "c1984"
           },
           "props": {
            "text": "Building services generator breaker trip contact",
@@ -580,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1982"
+           "name": "c1985"
           },
           "props": {
            "text": "Building services generator breaker close output",
@@ -597,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1985"
+         "name": "c1988"
         },
         "props": {
          "series": [

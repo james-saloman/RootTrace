@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1421"
+     "name": "c1424"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1416"
+       "name": "c1419"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1415"
+         "name": "c1418"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1402"
+         "name": "c1405"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1401"
+           "name": "c1404"
           },
           "props": {
            "text": "Supply",
@@ -154,7 +154,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"pill pill-start pill-comm\", if({[default]PLC/UB/UB_Ok}, \"pill pill-start pill-normal\", \"pill pill-start pill-fault\"))"
+              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"pill pill-end pill-comm\", if({[default]PLC/UB/UB_Ok}, \"pill pill-end pill-normal\", \"pill pill-end pill-fault\"))"
              }
             }
            }
@@ -167,7 +167,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1418"
+       "name": "c1421"
       },
       "props": {
        "direction": "column",
@@ -183,7 +183,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1417"
+         "name": "c1420"
         },
         "props": {
          "text": "Signals",
@@ -194,67 +194,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1405"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1404"
-          },
-          "props": {
-           "text": "Utility voltage, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1403"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UB/UB_VoltPct}), numberFormat({[default]PLC/UB/UB_VoltPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -278,7 +217,7 @@
            "name": "c1407"
           },
           "props": {
-           "text": "Utility voltage healthy",
+           "text": "Utility voltage, percent",
            "style": {
             "classes": "text-body"
            }
@@ -309,46 +248,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UB/UB_Ok}), if({[default]PLC/UB/UB_Ok}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UB/UB_VoltPct}), numberFormat({[default]PLC/UB/UB_VoltPct}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1420"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1419"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -372,7 +278,7 @@
            "name": "c1410"
           },
           "props": {
-           "text": "Utility B lost",
+           "text": "Utility voltage healthy",
            "style": {
             "classes": "text-body"
            }
@@ -391,33 +297,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Lost/Active})), \"NO DATA\", if({[default]PLC/UB/AL_UB_Lost/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Lost/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UB/AL_UB_Lost/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/UB/UB_Ok}), if({[default]PLC/UB/UB_Ok}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1423"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1422"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -441,7 +372,7 @@
            "name": "c1413"
           },
           "props": {
-           "text": "Utility voltage, percent: sensor failed",
+           "text": "Utility B lost",
            "style": {
             "classes": "text-body"
            }
@@ -472,6 +403,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Lost/Active})), \"NO DATA\", if({[default]PLC/UB/AL_UB_Lost/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Lost/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UB/AL_UB_Lost/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1417"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1416"
+          },
+          "props": {
+           "text": "Utility voltage, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1415"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Volt_Sensor/Active})), \"NO DATA\", if({[default]PLC/UB/AL_UB_Volt_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -480,7 +480,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Volt_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UB/AL_UB_Volt_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UB/AL_UB_Volt_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UB/AL_UB_Volt_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -495,7 +495,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1427"
+     "name": "c1430"
     },
     "props": {
      "direction": "column",
@@ -512,7 +512,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1426"
+       "name": "c1429"
       },
       "props": {
        "direction": "column",
@@ -529,7 +529,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1424"
+         "name": "c1427"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -544,7 +544,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1423"
+         "name": "c1426"
         },
         "props": {
          "direction": "row",
@@ -562,7 +562,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1422"
+           "name": "c1425"
           },
           "props": {
            "text": "Utility voltage  percent",
@@ -579,7 +579,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1425"
+         "name": "c1428"
         },
         "props": {
          "series": [

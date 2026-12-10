@@ -84,7 +84,7 @@
       "props": {
        "text": "",
        "style": {
-        "classes": "vbox-supply"
+        "classes": "vbox"
        }
       },
       "position": {
@@ -251,7 +251,7 @@
       "props": {
        "text": "",
        "style": {
-        "classes": "vbox-supply"
+        "classes": "vbox"
        }
       },
       "position": {
@@ -4136,7 +4136,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"pill pill-start pill-comm\", if({[default]PLC/UA/UA_Ok}, \"pill pill-start pill-normal\", \"pill pill-start pill-fault\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"pill pill-end pill-comm\", if({[default]PLC/UA/UA_Ok}, \"pill pill-end pill-normal\", \"pill pill-end pill-fault\"))"
              }
             }
            }
@@ -4252,7 +4252,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"pill pill-start pill-comm\", if({[default]PLC/UB/UB_Ok}, \"pill pill-start pill-normal\", \"pill pill-start pill-fault\"))"
+              "expression": "if(!(isGood({[default]PLC/UB/UB_Ok})), \"pill pill-end pill-comm\", if({[default]PLC/UB/UB_Ok}, \"pill pill-end pill-normal\", \"pill pill-end pill-fault\"))"
              }
             }
            }
@@ -4368,7 +4368,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/BATT/I_BATT_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/BATT/I_BATT_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -4484,7 +4484,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -4600,7 +4600,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -5498,7 +5498,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
@@ -5547,12 +5547,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value value-slot"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -5714,7 +5714,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENM/GEN_GENM/FailStart}) && isGood({[default]PLC/GENM/GEN_GENM/FailRun}) && isGood({[default]PLC/GENM/GEN_GENM/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENM/GEN_GENM/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENM/GEN_GENM/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENM/GEN_GENM/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
@@ -5763,12 +5763,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value value-slot"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -5930,7 +5930,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
@@ -5979,12 +5979,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value value-slot"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -6115,7 +6115,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6205,7 +6205,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6295,7 +6295,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-start pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6467,7 +6467,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6557,7 +6557,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6647,7 +6647,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -6737,7 +6737,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }

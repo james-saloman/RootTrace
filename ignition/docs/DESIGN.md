@@ -42,7 +42,7 @@ One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two 
 
 | Group | Roles |
 |---|---|
-| Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--value-bg`, `--border`, `--white` |
+| Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--border`, `--white` |
 | Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
 | Bars and controls | `--bar` (light card grey, with a `--border` line against the page; also buttons), `--bar-text` (tab text at rest: grey), `--bar-hover` (tab under the pointer: black), `--bar-active` (current tab: a dark grey tab with white text), `--accent` (chosen button: the same dark grey) |
 | Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
@@ -80,9 +80,9 @@ Rules:
 | Variable | Size | Use |
 |---|---|---|
 | `--radius-lg` | 16 px | Popups, cards, tables |
-| `--radius-md` | 12 px | Equipment boxes, the current nav tab |
-| `--radius-sm` | 10 px | Buttons, diagram value boxes, text fields |
-| `--radius-xs` | 6 px | Boxes under about 24 px tall, where 10 px would make a pill |
+| `--radius-md` | 12 px | Equipment boxes |
+| `--radius-sm` | 10 px | Buttons, the current nav tab |
+| `--radius-xs` | 6 px | Boxes under about 24 px tall, where 10 px would make a pill, and 32 px controls: text fields, joined choices, the Save button |
 | `--radius-badge` | 999 px | Status badges only: fully round, so a badge never reads as a button |
 
   Breaker squares and round machine symbols keep their shapes: the shape is the symbol. Popups are rounded through Perspective's own classes (`.ia_popup`), because a popup takes no style class.
@@ -122,7 +122,7 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 ### 3.2 Navigation
 - **Top bar (docked, always visible):** title, site state word, alarm banner (section 5), UTC clock, user.
 - **Left rail (docked):** the four levels, as text with icons. The current page is marked by a bar and bold text, not only by colour.
-- **Tabs:** the `Nav` view is a docked top bar (verified). It starts with the logo, the roots of a tree in black with no tile (`styles/logo.png`, embedded in the view), and the name. Each page is a flat tab drawn as text only, no fill: grey at rest, black under the pointer, a dark grey tab with bold white text (`--radius-md` corners) when current, from `{page.props.path}`. No outline after a click; a 2 px dark grey ring outside the tab shows only for keyboard focus. Until the left rail exists, the tabs are the navigation.
+- **Tabs:** the `Nav` view is a docked top bar (verified). It starts with the logo, the roots of a tree in black with no tile (`styles/logo.png`, embedded in the view), and the name. Each page is a flat tab drawn as text only, no fill: grey at rest, black under the pointer, a dark grey tab with bold white text (32 px tall, centred in the bar, `--radius-sm` corners) when current, from `{page.props.path}`. No outline after a click; a 2 px dark grey ring outside the tab shows only for keyboard focus. Until the left rail exists, the tabs are the navigation.
 - Every equipment symbol and alarm row is a link to its equipment screen.
 
 ### 3.3 Standard page layout (1920x1080)
@@ -177,10 +177,10 @@ Notes:
 
 ### 4.3 State pill (component)
 - **Purpose:** show a state in a table cell or card header.
-- **Anatomy:** word only (no shape or icon), a pale tint of the state's hue behind a dark word of the same hue, fully round. Values in rows beside it are plain text (class `value`, right aligned, no box), so only the badge has a fill.
+- **Anatomy:** word only (no shape or icon), a pale tint of the state's hue behind a dark word of the same hue, with a thin 1 px edge of that hue, fully round. No data keeps its dashed purple edge. Values in rows beside it are plain text (class `value`, right aligned, no box), so only the badge has a fill.
 - **States:** the eight in 4.1.
 - **Use:** tables, headers. **Don't use:** as a button. A pill is not clickable.
-- **Do:** let the fill fit the word (it is on the label's text span) inside a fixed slot: 110 px in rows, fill at the left (`pill-start`), so values and badges form straight columns; on a diagram, towards the symbol it labels (`pill-start`, `pill-end`). **Don't:** write free text in a pill.
+- **Do:** let the fill fit the word (it is on the label's text span) inside a fixed slot: 110 px in rows, fill at the right (`pill-end`), so every row ends at the card's right edge, with its name on the left and right-aligned values before the badge; on a diagram, towards the symbol it labels (`pill-start`, `pill-end`). **Don't:** write free text in a pill.
 - **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens use `pill` with `pill-normal`, `pill-off`, `pill-warn`, `pill-fault` or `pill-comm` from `ignition/styles/styles.css` (section 9.2).
 
 ## 5. Alarms
@@ -404,11 +404,11 @@ Retry and Analyse again only request a new report. They never touch the process.
 
 **Feedback control**
 - **Purpose:** collect engineers' verdicts on reports (needed for phase 6 in `docs/plan.md`).
-- **Anatomy:** three buttons, a note field, "Thanks" confirmation.
-- **States:** unanswered, answered (can change), failed to save.
+- **Anatomy:** one bar: the question with a status line under it, a joined three-way choice ("Right", "Partly right", "Wrong"), a note field, a "Save verdict" button. All controls are 32 px tall with `--radius-xs` corners.
+- **States:** unanswered ("No verdict yet."), chosen (that option dark grey with a tick, Save enabled), saved ("Saved: Right. Thank you."), answered ("Last verdict: …", can change), failed to save. Save stays grey until an option is chosen. Picking another incident clears the choice and the note.
 - **Use:** on every ready report. **Don't use:** to change the report. It only records a verdict.
 - **Do:** store user, time and report id. **Don't:** write to any process tag.
-- **Build:** buttons write one row to the `rca_feedback` table by a prepared database update. It is the only write the panel makes, and it is not a process write.
+- **Build:** classes `feedback`, `seg`, `seg-item`, `seg-item-on`, `field`, `btn-primary`. The choice and note are view properties; Save writes one row to the `rca_feedback` table by a prepared database update. It is the only write the panel makes, and it is not a process write.
 
 ## 9. Ignition implementation
 
@@ -429,7 +429,7 @@ All classes live in one file, `ignition/styles/styles.css`. `build.mjs` copies i
 - Hover and other states are plain CSS (`.psc-link:hover`). Shorthands such as `border` work.
 - No `!important`, except on `overflow`: Perspective writes `overflow: auto` inline on every container, and an inline style beats any class (seen on 8.3.10).
 - Alarm tables: base and priority row classes go on the same row element (`alarmTableBodyRow`), so the priority class wins where both set a property.
-- Tables (class `table`): a white sheet with a `--border` edge and `--radius-lg` corners, a `--bg-panel` header with small bold grey titles, a `--bg-raised` line between rows, 4 x 8 px cell padding, a `--bg-panel` pager and alarm toolbar with no shadow, hover in `--bg-app`, and the selected row a 14% tint of `--bar-active` instead of Perspective's blue. These rules style Perspective's own parts (`ia_table__*`, `alarmTableToolbar`, `pager`) inside class `table`.
+- Tables (class `table`): a white sheet with a `--border` edge and `--radius-lg` corners, a `--bg-panel` header with small bold grey titles, a `--bg-raised` line between rows, 4 x 8 px cell padding, a `--bg-panel` pager and alarm toolbar with no shadow, hover in `--bg-app` with a pointer cursor for clickable rows, and the selected row a 14% tint of `--bar-active` instead of Perspective's blue. These rules style Perspective's own parts (`ia_table__*`, `alarmTableToolbar`, `pager`) inside class `table`.
 
 Planned names for the full design (most are not built yet; add each to `styles.css` when a screen first uses it):
 

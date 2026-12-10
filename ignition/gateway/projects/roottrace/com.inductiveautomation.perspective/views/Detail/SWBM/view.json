@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1881"
+     "name": "c1884"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1876"
+       "name": "c1879"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1875"
+         "name": "c1878"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1858"
+         "name": "c1861"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1857"
+           "name": "c1860"
           },
           "props": {
            "text": "Supplied by",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-start pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-start pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-end pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-end pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\")))"
              }
             }
            }
@@ -139,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1860"
+         "name": "c1863"
         },
         "props": {
          "direction": "row",
@@ -155,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1859"
+           "name": "c1862"
           },
           "props": {
            "text": "Changeover",
@@ -247,7 +247,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1862"
+         "name": "c1865"
         },
         "props": {
          "direction": "row",
@@ -263,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1861"
+           "name": "c1864"
           },
           "props": {
            "text": "Blocked by",
@@ -345,7 +345,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1878"
+       "name": "c1881"
       },
       "props": {
        "direction": "column",
@@ -361,104 +361,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1877"
+         "name": "c1880"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1865"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1864"
-          },
-          "props": {
-           "text": "Cooling plant switchboard voltage present",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1863"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}), if({[default]PLC/SWBM/I_SWBM_VoltOk}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1880"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1879"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -489,7 +395,7 @@
            "name": "c1867"
           },
           "props": {
-           "text": "Cooling plant switchboard has no voltage",
+           "text": "Cooling plant switchboard voltage present",
            "style": {
             "classes": "text-body"
            }
@@ -508,33 +414,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}), if({[default]PLC/SWBM/I_SWBM_VoltOk}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1883"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1882"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -558,7 +489,7 @@
            "name": "c1870"
           },
           "props": {
-           "text": "Cooling plant changeover failed",
+           "text": "Cooling plant switchboard has no voltage",
            "style": {
             "classes": "text-body"
            }
@@ -589,7 +520,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -597,7 +528,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Dead/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Dead/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -627,7 +558,7 @@
            "name": "c1873"
           },
           "props": {
-           "text": "Cooling plant utility and generator breakers closed together",
+           "text": "Cooling plant changeover failed",
            "style": {
             "classes": "text-body"
            }
@@ -658,6 +589,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Transfer/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Transfer/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1877"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1876"
+          },
+          "props": {
+           "text": "Cooling plant utility and generator breakers closed together",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1875"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"NO DATA\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -666,7 +666,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/AL_SWBM_Interlock/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBM/AL_SWBM_Interlock/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -681,7 +681,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1887"
+     "name": "c1890"
     },
     "props": {
      "direction": "column",
@@ -698,7 +698,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1886"
+       "name": "c1889"
       },
       "props": {
        "direction": "column",
@@ -715,7 +715,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1884"
+         "name": "c1887"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -730,7 +730,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1883"
+         "name": "c1886"
         },
         "props": {
          "direction": "row",
@@ -748,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1882"
+           "name": "c1885"
           },
           "props": {
            "text": "Cooling plant switchboard voltage present",
@@ -765,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1885"
+         "name": "c1888"
         },
         "props": {
          "series": [

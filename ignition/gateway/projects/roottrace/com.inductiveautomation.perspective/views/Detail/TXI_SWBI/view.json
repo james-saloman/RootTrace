@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1682"
+     "name": "c1685"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1677"
+       "name": "c1680"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1676"
+         "name": "c1679"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1662"
+         "name": "c1665"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1661"
+           "name": "c1664"
           },
           "props": {
            "text": "Position",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}) && isGood({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailClose} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/FailOpen} || {[default]PLC/TXI_SWBI/BKR_TXI_SWBI/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/TXI_SWBI/BKR_TXI_SWBI/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1679"
+       "name": "c1682"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1678"
+         "name": "c1681"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1665"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1664"
-          },
-          "props": {
-           "text": "Data hall incomer closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1663"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Closed}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c1667"
           },
           "props": {
-           "text": "Data hall incomer open contact",
+           "text": "Data hall incomer closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Open}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Closed}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c1670"
           },
           "props": {
-           "text": "Data hall incomer trip contact",
+           "text": "Data hall incomer open contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Trip}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Open}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c1673"
           },
           "props": {
-           "text": "Data hall incomer close output",
+           "text": "Data hall incomer trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,6 +344,67 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/TXI_SWBI/I_TXI_SWBI_Trip}), if({[default]PLC/TXI_SWBI/I_TXI_SWBI_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1677"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1676"
+          },
+          "props": {
+           "text": "Data hall incomer close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1675"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/TXI_SWBI/O_TXI_SWBI_Close}), if({[default]PLC/TXI_SWBI/O_TXI_SWBI_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -418,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1681"
+       "name": "c1684"
       },
       "props": {
        "direction": "column",
@@ -434,7 +434,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1680"
+         "name": "c1683"
         },
         "props": {
          "text": "Alarms",
@@ -449,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1675"
+         "name": "c1678"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -468,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1691"
+     "name": "c1694"
     },
     "props": {
      "direction": "column",
@@ -485,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1690"
+       "name": "c1693"
       },
       "props": {
        "direction": "column",
@@ -502,7 +502,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1688"
+         "name": "c1691"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -517,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1687"
+         "name": "c1690"
         },
         "props": {
          "direction": "row",
@@ -535,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1683"
+           "name": "c1686"
           },
           "props": {
            "text": "Data hall incomer closed contact",
@@ -550,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1684"
+           "name": "c1687"
           },
           "props": {
            "text": "Data hall incomer open contact",
@@ -565,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1685"
+           "name": "c1688"
           },
           "props": {
            "text": "Data hall incomer trip contact",
@@ -580,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1686"
+           "name": "c1689"
           },
           "props": {
            "text": "Data hall incomer close output",
@@ -597,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1689"
+         "name": "c1692"
         },
         "props": {
          "series": [

@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2295"
+     "name": "c2298"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2290"
+       "name": "c2293"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2289"
+         "name": "c2292"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2250"
+         "name": "c2253"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2249"
+           "name": "c2252"
           },
           "props": {
            "text": "Engine",
@@ -193,107 +193,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-start pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-start pill-normal\", \"pill pill-start pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
           }
          }
         ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2252"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2251"
-          },
-          "props": {
-           "text": "Fuel",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c986"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2292"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2291"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -317,7 +223,7 @@
            "name": "c2254"
           },
           "props": {
-           "text": "Building services generator fuel, percent",
+           "text": "Fuel",
            "style": {
             "classes": "text-body"
            }
@@ -331,7 +237,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2253"
+           "name": "c986"
           },
           "props": {
            "text": "",
@@ -341,20 +247,53 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2295"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2294"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -378,7 +317,7 @@
            "name": "c2257"
           },
           "props": {
-           "text": "Building services generator running",
+           "text": "Building services generator fuel, percent",
            "style": {
             "classes": "text-body"
            }
@@ -409,7 +348,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/I_GENB_Running}), if({[default]PLC/GENB/I_GENB_Running}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -439,7 +378,7 @@
            "name": "c2260"
           },
           "props": {
-           "text": "Building services generator emergency stop",
+           "text": "Building services generator running",
            "style": {
             "classes": "text-body"
            }
@@ -470,7 +409,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/I_GENB_EStop}), if({[default]PLC/GENB/I_GENB_EStop}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/I_GENB_Running}), if({[default]PLC/GENB/I_GENB_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -500,7 +439,7 @@
            "name": "c2263"
           },
           "props": {
-           "text": "Building services generator start output",
+           "text": "Building services generator emergency stop",
            "style": {
             "classes": "text-body"
            }
@@ -531,7 +470,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/O_GENB_Start}), if({[default]PLC/GENB/O_GENB_Start}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/I_GENB_EStop}), if({[default]PLC/GENB/I_GENB_EStop}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -561,7 +500,7 @@
            "name": "c2266"
           },
           "props": {
-           "text": "Building services generator manual start",
+           "text": "Building services generator start output",
            "style": {
             "classes": "text-body"
            }
@@ -592,7 +531,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_ManualStart}), if({[default]PLC/GENB/Op_GENB_ManualStart}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/O_GENB_Start}), if({[default]PLC/GENB/O_GENB_Start}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -622,7 +561,7 @@
            "name": "c2269"
           },
           "props": {
-           "text": "Building services generator taken out of service",
+           "text": "Building services generator manual start",
            "style": {
             "classes": "text-body"
            }
@@ -653,46 +592,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_Inhibit}), if({[default]PLC/GENB/Op_GENB_Inhibit}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_ManualStart}), if({[default]PLC/GENB/Op_GENB_ManualStart}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2294"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2293"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -716,7 +622,7 @@
            "name": "c2272"
           },
           "props": {
-           "text": "Building services generator emergency stop",
+           "text": "Building services generator taken out of service",
            "style": {
             "classes": "text-body"
            }
@@ -735,33 +641,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_Inhibit}), if({[default]PLC/GENB/Op_GENB_Inhibit}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2297"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2296"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -785,7 +716,7 @@
            "name": "c2275"
           },
           "props": {
-           "text": "Building services generator failed to start",
+           "text": "Building services generator emergency stop",
            "style": {
             "classes": "text-body"
            }
@@ -816,7 +747,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -824,7 +755,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -854,7 +785,7 @@
            "name": "c2278"
           },
           "props": {
-           "text": "Building services generator stopped unexpectedly",
+           "text": "Building services generator failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -885,7 +816,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -893,7 +824,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -923,7 +854,7 @@
            "name": "c2281"
           },
           "props": {
-           "text": "Building services generator out of service",
+           "text": "Building services generator stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -954,7 +885,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -962,7 +893,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -992,7 +923,7 @@
            "name": "c2284"
           },
           "props": {
-           "text": "Building services generator fuel low",
+           "text": "Building services generator out of service",
            "style": {
             "classes": "text-body"
            }
@@ -1023,7 +954,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1031,7 +962,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1061,7 +992,7 @@
            "name": "c2287"
           },
           "props": {
-           "text": "Building services generator fuel, percent: sensor failed",
+           "text": "Building services generator fuel low",
            "style": {
             "classes": "text-body"
            }
@@ -1092,6 +1023,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2291"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2290"
+          },
+          "props": {
+           "text": "Building services generator fuel, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2289"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -1100,7 +1100,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1115,7 +1115,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2301"
+     "name": "c2304"
     },
     "props": {
      "direction": "column",
@@ -1132,7 +1132,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2300"
+       "name": "c2303"
       },
       "props": {
        "direction": "column",
@@ -1149,7 +1149,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2298"
+         "name": "c2301"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1164,7 +1164,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2297"
+         "name": "c2300"
         },
         "props": {
          "direction": "row",
@@ -1182,7 +1182,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2296"
+           "name": "c2299"
           },
           "props": {
            "text": "Building services generator fuel  percent",
@@ -1199,7 +1199,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2299"
+         "name": "c2302"
         },
         "props": {
          "series": [

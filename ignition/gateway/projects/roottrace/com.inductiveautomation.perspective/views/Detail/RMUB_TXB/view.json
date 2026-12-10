@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1913"
+     "name": "c1916"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1908"
+       "name": "c1911"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1907"
+         "name": "c1910"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1890"
+         "name": "c1893"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1889"
+           "name": "c1892"
           },
           "props": {
            "text": "Position",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}) && isGood({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailClose} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/FailOpen} || {[default]PLC/RMUB_TXB/BKR_RMUB_TXB/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/RMUB_TXB/BKR_RMUB_TXB/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1910"
+       "name": "c1913"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1909"
+         "name": "c1912"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1893"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1892"
-          },
-          "props": {
-           "text": "Building services transformer feeder closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1891"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Closed}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c1895"
           },
           "props": {
-           "text": "Building services transformer feeder open contact",
+           "text": "Building services transformer feeder closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Open}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Closed}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c1898"
           },
           "props": {
-           "text": "Building services transformer feeder trip contact",
+           "text": "Building services transformer feeder open contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Trip}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Open}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c1901"
           },
           "props": {
-           "text": "Building services transformer feeder close output",
+           "text": "Building services transformer feeder trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,7 +344,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUB_TXB/O_RMUB_TXB_Close}), if({[default]PLC/RMUB_TXB/O_RMUB_TXB_Close}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUB_TXB/I_RMUB_TXB_Trip}), if({[default]PLC/RMUB_TXB/I_RMUB_TXB_Trip}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -435,7 +374,7 @@
            "name": "c1904"
           },
           "props": {
-           "text": "Building services transformer protection trip output",
+           "text": "Building services transformer feeder close output",
            "style": {
             "classes": "text-body"
            }
@@ -466,6 +405,67 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/RMUB_TXB/O_RMUB_TXB_Close}), if({[default]PLC/RMUB_TXB/O_RMUB_TXB_Close}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1908"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1907"
+          },
+          "props": {
+           "text": "Building services transformer protection trip output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1906"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/RMUB_TXB/O_RMUB_TXB_Trip}), if({[default]PLC/RMUB_TXB/O_RMUB_TXB_Trip}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -479,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1912"
+       "name": "c1915"
       },
       "props": {
        "direction": "column",
@@ -495,7 +495,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1911"
+         "name": "c1914"
         },
         "props": {
          "text": "Alarms",
@@ -510,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1906"
+         "name": "c1909"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -529,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1923"
+     "name": "c1926"
     },
     "props": {
      "direction": "column",
@@ -546,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1922"
+       "name": "c1925"
       },
       "props": {
        "direction": "column",
@@ -563,7 +563,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1920"
+         "name": "c1923"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -578,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1919"
+         "name": "c1922"
         },
         "props": {
          "direction": "row",
@@ -596,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1914"
+           "name": "c1917"
           },
           "props": {
            "text": "Building services transformer feeder closed contact",
@@ -611,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1915"
+           "name": "c1918"
           },
           "props": {
            "text": "Building services transformer feeder open contact",
@@ -626,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1916"
+           "name": "c1919"
           },
           "props": {
            "text": "Building services transformer feeder trip contact",
@@ -641,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1917"
+           "name": "c1920"
           },
           "props": {
            "text": "Building services transformer feeder close output",
@@ -656,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1918"
+           "name": "c1921"
           },
           "props": {
            "text": "Building services transformer protection trip output",
@@ -673,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1921"
+         "name": "c1924"
         },
         "props": {
          "series": [

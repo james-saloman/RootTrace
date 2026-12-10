@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1517"
+     "name": "c1520"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1512"
+       "name": "c1515"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1511"
+         "name": "c1514"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1495"
+         "name": "c1498"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1494"
+           "name": "c1497"
           },
           "props": {
            "text": "Battery",
@@ -154,7 +154,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"pill pill-start pill-comm\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSS/I_UPSS_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -167,7 +167,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1514"
+       "name": "c1517"
       },
       "props": {
        "direction": "column",
@@ -183,7 +183,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1513"
+         "name": "c1516"
         },
         "props": {
          "text": "Signals",
@@ -194,67 +194,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1498"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1497"
-          },
-          "props": {
-           "text": "Services UPS charge, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1496"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UPSS/UPSS_SocPct}), numberFormat({[default]PLC/UPSS/UPSS_SocPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -278,7 +217,7 @@
            "name": "c1500"
           },
           "props": {
-           "text": "Services UPS discharging",
+           "text": "Services UPS charge, percent",
            "style": {
             "classes": "text-body"
            }
@@ -309,46 +248,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UPSS/I_UPSS_OnBattery}), if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UPSS/UPSS_SocPct}), numberFormat({[default]PLC/UPSS/UPSS_SocPct}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1516"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1515"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -372,7 +278,7 @@
            "name": "c1503"
           },
           "props": {
-           "text": "Services UPS charge, percent: sensor failed",
+           "text": "Services UPS discharging",
            "style": {
             "classes": "text-body"
            }
@@ -391,33 +297,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active})), \"NO DATA\", if({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/UPSS/I_UPSS_OnBattery}), if({[default]PLC/UPSS/I_UPSS_OnBattery}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1519"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1518"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -441,7 +372,7 @@
            "name": "c1506"
           },
           "props": {
-           "text": "Services UPS on battery",
+           "text": "Services UPS charge, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -472,7 +403,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_OnBattery/Active})), \"NO DATA\", if({[default]PLC/UPSS/AL_UPSS_OnBattery/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active})), \"NO DATA\", if({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -480,7 +411,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_OnBattery/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSS/AL_UPSS_OnBattery/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UPSS/AL_UPSS_Soc_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -510,7 +441,7 @@
            "name": "c1509"
           },
           "props": {
-           "text": "Services UPS charge low",
+           "text": "Services UPS on battery",
            "style": {
             "classes": "text-body"
            }
@@ -541,6 +472,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_OnBattery/Active})), \"NO DATA\", if({[default]PLC/UPSS/AL_UPSS_OnBattery/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_OnBattery/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UPSS/AL_UPSS_OnBattery/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1513"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1512"
+          },
+          "props": {
+           "text": "Services UPS charge low",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1511"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Low/Active})), \"NO DATA\", if({[default]PLC/UPSS/AL_UPSS_Low/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -549,7 +549,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Low/Active})), \"pill pill-start pill-comm\", if({[default]PLC/UPSS/AL_UPSS_Low/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSS/AL_UPSS_Low/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UPSS/AL_UPSS_Low/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -564,7 +564,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1523"
+     "name": "c1526"
     },
     "props": {
      "direction": "column",
@@ -581,7 +581,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1522"
+       "name": "c1525"
       },
       "props": {
        "direction": "column",
@@ -598,7 +598,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1520"
+         "name": "c1523"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -613,7 +613,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1519"
+         "name": "c1522"
         },
         "props": {
          "direction": "row",
@@ -631,7 +631,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1518"
+           "name": "c1521"
           },
           "props": {
            "text": "Services UPS charge  percent",
@@ -648,7 +648,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1521"
+         "name": "c1524"
         },
         "props": {
          "series": [

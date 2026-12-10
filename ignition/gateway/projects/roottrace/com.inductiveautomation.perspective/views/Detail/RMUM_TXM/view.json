@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1781"
+     "name": "c1784"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1776"
+       "name": "c1779"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1775"
+         "name": "c1778"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1758"
+         "name": "c1761"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1757"
+           "name": "c1760"
           },
           "props": {
            "text": "Position",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"pill pill-start pill-comm\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"pill pill-start pill-fault\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"pill pill-start pill-fault\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"pill pill-start pill-normal\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"pill pill-start pill-off\", \"pill pill-start pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}) && isGood({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailClose} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/FailOpen} || {[default]PLC/RMUM_TXM/BKR_RMUM_TXM/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/RMUM_TXM/BKR_RMUM_TXM/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1778"
+       "name": "c1781"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1777"
+         "name": "c1780"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1761"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1760"
-          },
-          "props": {
-           "text": "Cooling plant transformer feeder closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1759"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Closed}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c1763"
           },
           "props": {
-           "text": "Cooling plant transformer feeder open contact",
+           "text": "Cooling plant transformer feeder closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Open}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Closed}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c1766"
           },
           "props": {
-           "text": "Cooling plant transformer feeder trip contact",
+           "text": "Cooling plant transformer feeder open contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Trip}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Open}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c1769"
           },
           "props": {
-           "text": "Cooling plant transformer feeder close output",
+           "text": "Cooling plant transformer feeder trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,7 +344,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUM_TXM/O_RMUM_TXM_Close}), if({[default]PLC/RMUM_TXM/O_RMUM_TXM_Close}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUM_TXM/I_RMUM_TXM_Trip}), if({[default]PLC/RMUM_TXM/I_RMUM_TXM_Trip}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -435,7 +374,7 @@
            "name": "c1772"
           },
           "props": {
-           "text": "Cooling plant transformer protection trip output",
+           "text": "Cooling plant transformer feeder close output",
            "style": {
             "classes": "text-body"
            }
@@ -466,6 +405,67 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/RMUM_TXM/O_RMUM_TXM_Close}), if({[default]PLC/RMUM_TXM/O_RMUM_TXM_Close}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1776"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1775"
+          },
+          "props": {
+           "text": "Cooling plant transformer protection trip output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1774"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/RMUM_TXM/O_RMUM_TXM_Trip}), if({[default]PLC/RMUM_TXM/O_RMUM_TXM_Trip}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -479,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1780"
+       "name": "c1783"
       },
       "props": {
        "direction": "column",
@@ -495,7 +495,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1779"
+         "name": "c1782"
         },
         "props": {
          "text": "Alarms",
@@ -510,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1774"
+         "name": "c1777"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -529,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1791"
+     "name": "c1794"
     },
     "props": {
      "direction": "column",
@@ -546,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1790"
+       "name": "c1793"
       },
       "props": {
        "direction": "column",
@@ -563,7 +563,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1788"
+         "name": "c1791"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -578,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1787"
+         "name": "c1790"
         },
         "props": {
          "direction": "row",
@@ -596,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1782"
+           "name": "c1785"
           },
           "props": {
            "text": "Cooling plant transformer feeder closed contact",
@@ -611,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1783"
+           "name": "c1786"
           },
           "props": {
            "text": "Cooling plant transformer feeder open contact",
@@ -626,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1784"
+           "name": "c1787"
           },
           "props": {
            "text": "Cooling plant transformer feeder trip contact",
@@ -641,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1785"
+           "name": "c1788"
           },
           "props": {
            "text": "Cooling plant transformer feeder close output",
@@ -656,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1786"
+           "name": "c1789"
           },
           "props": {
            "text": "Cooling plant transformer protection trip output",
@@ -673,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1789"
+         "name": "c1792"
         },
         "props": {
          "series": [

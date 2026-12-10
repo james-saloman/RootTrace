@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2132"
+     "name": "c2135"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2127"
+       "name": "c2130"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2126"
+         "name": "c2129"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2102"
+         "name": "c2105"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2101"
+           "name": "c2104"
           },
           "props": {
            "text": "Load",
@@ -108,12 +108,12 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value value-slot"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
@@ -127,100 +127,6 @@
           }
          }
         ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2104"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2103"
-          },
-          "props": {
-           "text": "Winding temperature",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c947"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2129"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2128"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -244,7 +150,7 @@
            "name": "c2106"
           },
           "props": {
-           "text": "Building services transformer load, percent",
+           "text": "Winding temperature",
            "style": {
             "classes": "text-body"
            }
@@ -258,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2105"
+           "name": "c947"
           },
           "props": {
            "text": "",
@@ -268,20 +174,53 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0\") + \" °C\", \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2132"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2131"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -305,7 +244,7 @@
            "name": "c2109"
           },
           "props": {
-           "text": "Building services transformer winding temperature, degrees C",
+           "text": "Building services transformer load, percent",
            "style": {
             "classes": "text-body"
            }
@@ -336,7 +275,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXB/TXB_LoadPct}), numberFormat({[default]PLC/TXB/TXB_LoadPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -366,7 +305,7 @@
            "name": "c2112"
           },
           "props": {
-           "text": "Building services utility supply available",
+           "text": "Building services transformer winding temperature, degrees C",
            "style": {
             "classes": "text-body"
            }
@@ -397,46 +336,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TXB/TXB_GridOk}), if({[default]PLC/TXB/TXB_GridOk}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TXB/TXB_WindingC}), numberFormat({[default]PLC/TXB/TXB_WindingC}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2131"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2130"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -460,7 +366,7 @@
            "name": "c2115"
           },
           "props": {
-           "text": "Building services transformer overload",
+           "text": "Building services utility supply available",
            "style": {
             "classes": "text-body"
            }
@@ -479,33 +385,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/TXB/TXB_GridOk}), if({[default]PLC/TXB/TXB_GridOk}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2134"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2133"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -529,7 +460,7 @@
            "name": "c2118"
           },
           "props": {
-           "text": "Building services transformer load, percent: sensor failed",
+           "text": "Building services transformer overload",
            "style": {
             "classes": "text-body"
            }
@@ -560,7 +491,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -568,7 +499,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Overload/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXB/AL_TXB_Overload/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -598,7 +529,7 @@
            "name": "c2121"
           },
           "props": {
-           "text": "Building services transformer winding temperature, degrees C: sensor failed",
+           "text": "Building services transformer load, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -629,7 +560,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -637,7 +568,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Load_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXB/AL_TXB_Load_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -667,7 +598,7 @@
            "name": "c2124"
           },
           "props": {
-           "text": "Building services transformer winding hot",
+           "text": "Building services transformer winding temperature, degrees C: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -698,6 +629,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXB/AL_TXB_Wind_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2128"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2127"
+          },
+          "props": {
+           "text": "Building services transformer winding hot",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2126"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"NO DATA\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -706,7 +706,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXB/AL_TXB_WindingHigh/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXB/AL_TXB_WindingHigh/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -721,7 +721,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2139"
+     "name": "c2142"
     },
     "props": {
      "direction": "column",
@@ -738,7 +738,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2138"
+       "name": "c2141"
       },
       "props": {
        "direction": "column",
@@ -755,7 +755,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2136"
+         "name": "c2139"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -770,7 +770,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2135"
+         "name": "c2138"
         },
         "props": {
          "direction": "row",
@@ -788,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2133"
+           "name": "c2136"
           },
           "props": {
            "text": "Building services transformer load  percent",
@@ -803,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2134"
+           "name": "c2137"
           },
           "props": {
            "text": "Building services transformer winding temperature  degrees C",
@@ -820,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2137"
+         "name": "c2140"
         },
         "props": {
          "series": [

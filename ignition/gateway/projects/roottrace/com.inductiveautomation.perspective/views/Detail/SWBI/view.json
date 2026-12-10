@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1749"
+     "name": "c1752"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1744"
+       "name": "c1747"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1743"
+         "name": "c1746"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1726"
+         "name": "c1729"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1725"
+           "name": "c1728"
           },
           "props": {
            "text": "Supplied by",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"pill pill-start pill-comm\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"pill pill-start pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"pill pill-end pill-comm\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"pill pill-end pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\")))"
              }
             }
            }
@@ -139,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1728"
+         "name": "c1731"
         },
         "props": {
          "direction": "row",
@@ -155,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1727"
+           "name": "c1730"
           },
           "props": {
            "text": "Changeover",
@@ -247,7 +247,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1730"
+         "name": "c1733"
         },
         "props": {
          "direction": "row",
@@ -263,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1729"
+           "name": "c1732"
           },
           "props": {
            "text": "Blocked by",
@@ -345,7 +345,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1746"
+       "name": "c1749"
       },
       "props": {
        "direction": "column",
@@ -361,104 +361,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1745"
+         "name": "c1748"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1733"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1732"
-          },
-          "props": {
-           "text": "Data hall switchboard voltage present",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1731"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}), if({[default]PLC/SWBI/I_SWBI_VoltOk}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1748"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1747"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -489,7 +395,7 @@
            "name": "c1735"
           },
           "props": {
-           "text": "Data hall switchboard has no voltage",
+           "text": "Data hall switchboard voltage present",
            "style": {
             "classes": "text-body"
            }
@@ -508,33 +414,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}), if({[default]PLC/SWBI/I_SWBI_VoltOk}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1751"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1750"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -558,7 +489,7 @@
            "name": "c1738"
           },
           "props": {
-           "text": "Data hall changeover failed",
+           "text": "Data hall switchboard has no voltage",
            "style": {
             "classes": "text-body"
            }
@@ -589,7 +520,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -597,7 +528,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -627,7 +558,7 @@
            "name": "c1741"
           },
           "props": {
-           "text": "Data hall utility and generator breakers closed together",
+           "text": "Data hall changeover failed",
            "style": {
             "classes": "text-body"
            }
@@ -658,6 +589,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1745"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1744"
+          },
+          "props": {
+           "text": "Data hall utility and generator breakers closed together",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1743"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -666,7 +666,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -681,7 +681,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1755"
+     "name": "c1758"
     },
     "props": {
      "direction": "column",
@@ -698,7 +698,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1754"
+       "name": "c1757"
       },
       "props": {
        "direction": "column",
@@ -715,7 +715,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1752"
+         "name": "c1755"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -730,7 +730,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1751"
+         "name": "c1754"
         },
         "props": {
          "direction": "row",
@@ -748,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1750"
+           "name": "c1753"
           },
           "props": {
            "text": "Data hall switchboard voltage present",
@@ -765,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1753"
+         "name": "c1756"
         },
         "props": {
          "series": [

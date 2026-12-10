@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2427"
+     "name": "c2430"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2422"
+       "name": "c2425"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2421"
+         "name": "c2424"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2388"
+         "name": "c2391"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2387"
+           "name": "c2390"
           },
           "props": {
            "text": "State",
@@ -128,107 +128,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-start pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
           }
          }
         ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2390"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2389"
-          },
-          "props": {
-           "text": "Speed",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1170"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2424"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2423"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +158,7 @@
            "name": "c2392"
           },
           "props": {
-           "text": "Secondary pump speed, percent",
+           "text": "Speed",
            "style": {
             "classes": "text-body"
            }
@@ -266,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2391"
+           "name": "c1170"
           },
           "props": {
            "text": "",
@@ -276,20 +182,53 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2427"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2426"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -313,7 +252,7 @@
            "name": "c2395"
           },
           "props": {
-           "text": "Secondary pumps running feedback",
+           "text": "Secondary pump speed, percent",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/SECP/I_SECP_Running}), if({[default]PLC/SECP/I_SECP_Running}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/SECP/SECP_SpeedPct}), numberFormat({[default]PLC/SECP/SECP_SpeedPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -374,7 +313,7 @@
            "name": "c2398"
           },
           "props": {
-           "text": "Secondary pumps fault contact",
+           "text": "Secondary pumps running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -405,7 +344,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/SECP/I_SECP_Fault}), if({[default]PLC/SECP/I_SECP_Fault}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/SECP/I_SECP_Running}), if({[default]PLC/SECP/I_SECP_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -435,7 +374,7 @@
            "name": "c2401"
           },
           "props": {
-           "text": "Secondary pumps run output",
+           "text": "Secondary pumps fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -466,46 +405,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/SECP/O_SECP_Run}), if({[default]PLC/SECP/O_SECP_Run}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/SECP/I_SECP_Fault}), if({[default]PLC/SECP/I_SECP_Fault}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2426"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2425"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -529,7 +435,7 @@
            "name": "c2404"
           },
           "props": {
-           "text": "Secondary pumps fault contact",
+           "text": "Secondary pumps run output",
            "style": {
             "classes": "text-body"
            }
@@ -548,33 +454,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Fault/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Fault/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Fault/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_Fault/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/SECP/O_SECP_Run}), if({[default]PLC/SECP/O_SECP_Run}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2429"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2428"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -598,7 +529,7 @@
            "name": "c2407"
           },
           "props": {
-           "text": "Secondary pumps failed to start",
+           "text": "Secondary pumps fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -629,7 +560,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailStart/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Fault/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -637,7 +568,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -667,7 +598,7 @@
            "name": "c2410"
           },
           "props": {
-           "text": "Secondary pumps stopped unexpectedly",
+           "text": "Secondary pumps failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -698,7 +629,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailRun/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailStart/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -706,7 +637,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -736,7 +667,7 @@
            "name": "c2413"
           },
           "props": {
-           "text": "Secondary pump speed does not follow its command",
+           "text": "Secondary pumps stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -767,7 +698,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailRun/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -775,7 +706,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -805,7 +736,7 @@
            "name": "c2416"
           },
           "props": {
-           "text": "Secondary pump speed, percent: sensor failed",
+           "text": "Secondary pump speed does not follow its command",
            "style": {
             "classes": "text-body"
            }
@@ -836,7 +767,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -844,7 +775,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_SpeedFail/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_SpeedFail/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -874,7 +805,7 @@
            "name": "c2419"
           },
           "props": {
-           "text": "Secondary pumps not running",
+           "text": "Secondary pump speed, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -905,6 +836,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_Speed_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2423"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2422"
+          },
+          "props": {
+           "text": "Secondary pumps not running",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2421"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Stopped/Active})), \"NO DATA\", if({[default]PLC/SECP/AL_SECP_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -913,7 +913,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Stopped/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SECP/AL_SECP_Stopped/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SECP/AL_SECP_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/AL_SECP_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -928,7 +928,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2433"
+     "name": "c2436"
     },
     "props": {
      "direction": "column",
@@ -945,7 +945,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2432"
+       "name": "c2435"
       },
       "props": {
        "direction": "column",
@@ -962,7 +962,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2430"
+         "name": "c2433"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -977,7 +977,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2429"
+         "name": "c2432"
         },
         "props": {
          "direction": "row",
@@ -995,7 +995,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2428"
+           "name": "c2431"
           },
           "props": {
            "text": "Secondary pump speed  percent",
@@ -1012,7 +1012,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2431"
+         "name": "c2434"
         },
         "props": {
          "series": [

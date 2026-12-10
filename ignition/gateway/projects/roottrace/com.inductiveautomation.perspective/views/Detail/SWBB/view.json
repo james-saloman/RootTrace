@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2013"
+     "name": "c2016"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2008"
+       "name": "c2011"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2007"
+         "name": "c2010"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1990"
+         "name": "c1993"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1989"
+           "name": "c1992"
           },
           "props": {
            "text": "Supplied by",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"pill pill-start pill-comm\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"pill pill-start pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}) && isGood({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed})), \"pill pill-end pill-comm\", if(!{[default]PLC/SWBB/I_SWBB_VoltOk}, \"pill pill-end pill-fault\", if({[default]PLC/GENB_SWBB/BKR_GENB_SWBB/IsClosed}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\")))"
              }
             }
            }
@@ -139,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1992"
+         "name": "c1995"
         },
         "props": {
          "direction": "row",
@@ -155,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1991"
+           "name": "c1994"
           },
           "props": {
            "text": "Changeover",
@@ -247,7 +247,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1994"
+         "name": "c1997"
         },
         "props": {
          "direction": "row",
@@ -263,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1993"
+           "name": "c1996"
           },
           "props": {
            "text": "Blocked by",
@@ -345,7 +345,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2010"
+       "name": "c2013"
       },
       "props": {
        "direction": "column",
@@ -361,104 +361,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2009"
+         "name": "c2012"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1997"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1996"
-          },
-          "props": {
-           "text": "Building services switchboard voltage present",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1995"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}), if({[default]PLC/SWBB/I_SWBB_VoltOk}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2012"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2011"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -489,7 +395,7 @@
            "name": "c1999"
           },
           "props": {
-           "text": "Building services switchboard has no voltage",
+           "text": "Building services switchboard voltage present",
            "style": {
             "classes": "text-body"
            }
@@ -508,33 +414,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/SWBB/I_SWBB_VoltOk}), if({[default]PLC/SWBB/I_SWBB_VoltOk}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2015"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2014"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -558,7 +489,7 @@
            "name": "c2002"
           },
           "props": {
-           "text": "Building services changeover failed",
+           "text": "Building services switchboard has no voltage",
            "style": {
             "classes": "text-body"
            }
@@ -589,7 +520,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -597,7 +528,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Dead/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Dead/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -627,7 +558,7 @@
            "name": "c2005"
           },
           "props": {
-           "text": "Building services utility and generator breakers closed together",
+           "text": "Building services changeover failed",
            "style": {
             "classes": "text-body"
            }
@@ -658,6 +589,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Transfer/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Transfer/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2009"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2008"
+          },
+          "props": {
+           "text": "Building services utility and generator breakers closed together",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2007"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Interlock/Active})), \"NO DATA\", if({[default]PLC/SWBB/AL_SWBB_Interlock/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -666,7 +666,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Interlock/Active})), \"pill pill-start pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Interlock/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBB/AL_SWBB_Interlock/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBB/AL_SWBB_Interlock/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -681,7 +681,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2019"
+     "name": "c2022"
     },
     "props": {
      "direction": "column",
@@ -698,7 +698,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2018"
+       "name": "c2021"
       },
       "props": {
        "direction": "column",
@@ -715,7 +715,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2016"
+         "name": "c2019"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -730,7 +730,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2015"
+         "name": "c2018"
         },
         "props": {
          "direction": "row",
@@ -748,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2014"
+           "name": "c2017"
           },
           "props": {
            "text": "Building services switchboard voltage present",
@@ -765,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2017"
+         "name": "c2020"
         },
         "props": {
          "series": [

@@ -27,22 +27,20 @@ const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direc
 
 // badge(cases, fallback): cases = [[condition expression, text, colour]], first true one wins.
 // The fill fits the word inside a fixed slot: align puts it at the 'start' or 'end' side, '' in the centre.
-// In rows the slot is BADGE_W wide and the fill starts at its left, so values and badges line up in columns
+// In rows the slot is BADGE_W wide and the fill ends at its right, so every row ends at the card's right edge
 const BADGE_W='110px';
-function badge(paths,cases,fallback,align='start'){
+function badge(paths,cases,fallback,align='end'){
  const good=paths.map(p=>`isGood(${ref(p)})`).join(' && ');
  const part=(txt,k,i)=>i===1?`"${txt}"`:`"${['pill',align&&`pill-${align}`,KIND[k]].filter(Boolean).join(' ')}"`;
  const pick=i=>`if(!(${good}), ${part('NO DATA','none',i)}, ${cases.reduceRight((rest,c)=>`if(${c[0]}, ${part(c[1],c[2],i)}, ${rest})`,part(fallback[0],fallback[1],i))})`;
  return label('',{},{shrink:0,basis:BADGE_W},{'props.text':expr(pick(1)),'props.style.classes':expr(pick(2))});
 }
-const NUMBERS=new WeakSet();
 const number=(path,format,unit)=>{const n=label('',{classes:'value'},{shrink:0,basis:'64px'},
- {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});NUMBERS.add(n);return n};
+ {'props.text':expr(`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "-")`)});return n};
 const NAME={grow:1,shrink:1,basis:'100px'};
 const line=(first,items)=>flex('row',[first,...items],{alignItems:'center'},{position:{shrink:0}});
-// a number alone in its row takes the badge slot and starts where the badge words start, so the last column lines up
-const slot=n=>({...n,props:{...n.props,style:{classes:'value value-slot'}},position:{...n.position,basis:BADGE_W}});
-const row=(name,...items)=>line(label(name,{},NAME),items.length===1&&NUMBERS.has(items[0])?[slot(items[0])]:items);
+// a row: the name on the left, its values and badges against the right edge (values right-aligned, badges pill-end)
+const row=(name,...items)=>line(label(name,{},NAME),items);
 // equipment rows: of(component, popup title, label inside the popup, items). link=false for a second row of the same equipment
 const DETAILS=new Map();   // component -> {title, status: label -> items}
 // equipment name that opens its popup: a label, underlined on hover (class link)
@@ -116,7 +114,7 @@ const alarmTable=basis=>node('ia.display.alarmstatustable',{style:{classes:'tabl
 // the bar docked under every page
 const banner=()=>{const fo='PLC/Site/FO_Code';
  return flex('row',[
-  badge([fo],[],['PLC data OK','ok']),
+  badge([fo],[],['PLC data OK','ok'],'start'),
   label('First cause:',{classes:'bar-text'}),
   label('',{classes:'bar-strong'},{grow:1,shrink:1},{'props.text':mapped(fo,{0:'None recorded',...Object.fromEntries(ALARMS.map(a=>[a.code,a.desc]))},'No data from the PLC')}),
   label('',{classes:'bar-strong'},{shrink:0},{'props.text':expr('dateFormat(now(1000), "HH:mm:ss")')})
@@ -127,7 +125,7 @@ const at=(x,y,width,height)=>({x,y,width,height});
 const text=(x,y,str,classes='text-body',w=200,h=20)=>label(str,{classes},at(x,y,w,h));
 const live=(x,y,w,h,expression,classes)=>label('',{classes},at(x,y,w,h),{'props.text':expr(expression)});
 const shown=(path,format,unit)=>`if(isGood(${ref(path)}), numberFormat(${ref(path)}, "${format}") + " ${unit}", "---")`;
-// boxed value with its name above
+// a value on a diagram (plain bold text), with its name above
 const vbox=(x,y,title,path,format,unit,classes='vbox')=>[...(title?[text(x-20,y-20,title,'text-centre',120)]:[]),live(x,y,80,28,shown(path,format,unit),classes)];
 // paths are the tags an expression reads, for the bad-quality case; cases = [[condition, class]]
 const choose=(paths,cases,fallback,comm)=>expr(`if(!(${paths.map(p=>`isGood(${ref(p)})`).join(' && ')}), "${comm}", ${cases.reduceRight((rest,[c,k])=>`if(${c}, "${k}", ${rest})`,`"${fallback}"`)})`);
@@ -173,7 +171,7 @@ const power=()=>{
  const outBus=when([...g,o,b,bat],`((${grid} || ${ref(bat)}) && ${closed(out)}) || (${grid} && ${closed(byp)})`);
  const parts=[
   ...[['UA',700,ua],['UB',1100,ub]].flatMap(([u,x,p])=>[popup(x-90,6,80,u,`Utility ${u[1]}`),
-   ...vbox(x-92,28,'',`PLC/${u}/${u}_VoltPct`,'0','%','vbox-supply'),tag(x+12,33,76,[p],[[ref(p),'Healthy','ok']],['Lost','bad'],'start'),
+   ...vbox(x-92,28,'',`PLC/${u}/${u}_VoltPct`,'0','%'),tag(x+12,33,76,[p],[[ref(p),'Healthy','ok']],['Lost','bad'],'start'),
    ...wire([[x,12],[x,86]],when([p],ref(p))),arrow(x,16,'▼','arrow-supply'),dot(x,86)]),
   ...wire([[560,86],[1300,86]],when(g,grid),'wire',4),text(466,76,'UPS input','text-supply',90),
   ...wire([[950,86],[950,112]],when(g,grid)),dot(950,86),
@@ -363,7 +361,7 @@ const reportPage=()=>{
  const incidents=table('list',[['when','Started (UTC)',112],['first','First cause',0],['state','State',72]],'id',20,{basis:'0px',grow:1},
   {'props.data':{binding:{type:'tag',config:{mode:'direct',tagPath:'[default]PLC/Report/List'},transforms:[{type:'script',code:
    SHORT+'\tif value is None:\n\t\treturn []\n\trows = []\n\tfor i in range(value.getRowCount()):\n\t\tif not value.getValueAt(i, "id"):\n\t\t\tcontinue\n\t\thead = short(value.getValueAt(i, "headline"))\n\t\trows.append({"id": value.getValueAt(i, "id"), "when": (value.getValueAt(i, "started") or "")[5:16], "first": head.split(" | ")[0].split(" and ")[0], "state": value.getValueAt(i, "state")})\n\treturn rows'}]}}},
-  {onRowClick:script('\tself.view.custom.id = event.value["id"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = ""\n\tself.view.custom.saved = ""')});
+  {onRowClick:script('\tself.view.custom.id = event.value["id"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = ""\n\tself.view.custom.choice = ""\n\tself.view.custom.saved = ""')});
 
  const chip=(expression,classes,basis)=>label('',{classes:'pill pill-off'},{shrink:0,basis},{'props.text':expr(expression),'props.style.classes':expr(classes)});
  const header=box(null,[
@@ -401,13 +399,23 @@ const reportPage=()=>{
   box('In plain words',[flex('row',[half(0),half(1)],{classes:'columns',alignItems:'flex-start'},{position:{shrink:0}})],{basis:'0px',grow:1},'scroll'),
   box('Timeline (select an event to see its equipment)',[events],{basis:'0px',grow:1})],{classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}});
 
- const verdict=word=>node('ia.input.button',{text:word,style:{classes:'btn'}},{position:{shrink:0,basis:'130px'},
-  propConfig:{'custom.report':expr(field('id')),'custom.headline':expr(field('headline'))},
-  events:{component:{onActionPerformed:script(`\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n\ttry:\n\t\tsystem.db.runPrepUpdate("insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)", [self.custom.report, user, "${word}", self.view.custom.note, self.custom.headline], "db")\n\t\tself.view.custom.note = ""\n\t\tself.view.custom.saved = "Saved. Thank you."\n\texcept:\n\t\tself.view.custom.saved = "Failed to save. Try again."`)}}});
- const feedback=flex('row',[label('Was this right?',{classes:'text-strong'}),verdict('Right'),verdict('Partly right'),verdict('Wrong'),
-  node('ia.input.text-field',{placeholder:'Optional note',text:'',style:{classes:'field'}},{position:{basis:'200px',grow:1},propConfig:{'props.text':{binding:{type:'property',config:{path:'view.custom.note',bidirectional:true}}}}}),
-  text(`if({view.custom.saved} != "", {view.custom.saved}, if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')}))`,'text-body',{shrink:1,basis:'260px'})],
-  {classes:'card',alignItems:'center'},{position:{shrink:0,basis:'58px'}});
+ // feedback (docs/DESIGN.md 8.6): pick a verdict in a joined three-way choice, add a note, then Save writes one row
+ const SAVE=`\tif not self.custom.report or not self.view.custom.choice:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n\ttry:\n\t\tsystem.db.runPrepUpdate("insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)", [self.custom.report, user, self.view.custom.choice, self.view.custom.note, self.custom.headline], "db")\n\t\tself.view.custom.saved = "Saved: " + self.view.custom.choice + ". Thank you."\n\t\tself.view.custom.choice = ""\n\t\tself.view.custom.note = ""\n\texcept:\n\t\tself.view.custom.saved = "Failed to save. Try again."`;
+ const option=word=>node('ia.input.button',{text:word,style:{classes:'seg-item'}},{position:{shrink:0,basis:'124px'},
+  propConfig:{'props.text':expr(`if({view.custom.choice} = "${word}", "✓ ${word}", "${word}")`),
+   'props.style.classes':expr(`if({view.custom.choice} = "${word}", "seg-item seg-item-on", "seg-item")`)},
+  events:{component:{onActionPerformed:script(`\tself.view.custom.choice = "${word}"\n\tself.view.custom.saved = ""`)}}});
+ const feedback=flex('row',[
+  flex('column',[label('Was this report right?',{classes:'text-strong'}),
+   text(`if({view.custom.saved} != "", {view.custom.saved}, if(${field('verdict')} = "", "No verdict yet.", "Last verdict: " + ${field('verdict')}))`,'feedback-status',{shrink:0})],
+   {classes:'tight',justifyContent:'center'},{position:{basis:'280px',shrink:1}}),
+  flex('row',[option('Right'),option('Partly right'),option('Wrong')],{classes:'seg',alignItems:'stretch'},{position:{shrink:0,basis:'374px'}}),
+  node('ia.input.text-field',{placeholder:'Optional note: what was missed or wrong',text:'',style:{classes:'field'}},{position:{basis:'200px',grow:1},
+   propConfig:{'props.text':{binding:{type:'property',config:{path:'view.custom.note',bidirectional:true}}}}}),
+  node('ia.input.button',{text:'Save verdict',style:{classes:'btn-primary'}},{position:{shrink:0,basis:'136px'},
+   propConfig:{'custom.report':expr(field('id')),'custom.headline':expr(field('headline')),'props.enabled':expr(`{view.custom.choice} != ""`)},
+   events:{component:{onActionPerformed:script(SAVE)}}})],
+  {classes:'card feedback',alignItems:'center'},{position:{shrink:0,basis:'56px'}});
 
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});

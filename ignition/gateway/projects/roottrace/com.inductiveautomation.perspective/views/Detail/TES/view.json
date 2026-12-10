@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2455"
+     "name": "c2458"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2450"
+       "name": "c2453"
       },
       "props": {
        "direction": "column",
@@ -55,104 +55,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2449"
+         "name": "c2452"
         },
         "props": {
          "text": "Status",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2436"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2435"
-          },
-          "props": {
-           "text": "Level",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1173"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value value-slot"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "110px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2452"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2451"
-        },
-        "props": {
-         "text": "Signals",
          "style": {
           "classes": "card-title"
          }
@@ -183,7 +89,7 @@
            "name": "c2438"
           },
           "props": {
-           "text": "Thermal storage charge, percent",
+           "text": "Level",
            "style": {
             "classes": "text-body"
            }
@@ -197,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2437"
+           "name": "c1173"
           },
           "props": {
            "text": "",
@@ -207,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "80px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
@@ -227,7 +133,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2454"
+       "name": "c2455"
       },
       "props": {
        "direction": "column",
@@ -237,16 +143,16 @@
       },
       "position": {
        "shrink": 0,
-       "grow": 1
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2453"
+         "name": "c2454"
         },
         "props": {
-         "text": "Alarms",
+         "text": "Signals",
          "style": {
           "classes": "card-title"
          }
@@ -277,7 +183,7 @@
            "name": "c2441"
           },
           "props": {
-           "text": "Thermal storage charge, percent: sensor failed",
+           "text": "Thermal storage charge, percent",
            "style": {
             "classes": "text-body"
            }
@@ -296,33 +202,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/TES/TES_LevelPct}), numberFormat({[default]PLC/TES/TES_LevelPct}, \"0.#\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2457"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2456"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -346,7 +277,7 @@
            "name": "c2444"
           },
           "props": {
-           "text": "Thermal storage discharging",
+           "text": "Thermal storage charge, percent: sensor failed",
            "style": {
             "classes": "text-body"
            }
@@ -377,7 +308,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -385,7 +316,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Level_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TES/AL_TES_Level_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -415,7 +346,7 @@
            "name": "c2447"
           },
           "props": {
-           "text": "Thermal storage used up",
+           "text": "Thermal storage discharging",
            "style": {
             "classes": "text-body"
            }
@@ -446,6 +377,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Discharging/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TES/AL_TES_Discharging/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2451"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2450"
+          },
+          "props": {
+           "text": "Thermal storage used up",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2449"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"NO DATA\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -454,7 +454,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"pill pill-start pill-comm\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TES/AL_TES_Empty/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TES/AL_TES_Empty/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -469,7 +469,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2461"
+     "name": "c2464"
     },
     "props": {
      "direction": "column",
@@ -486,7 +486,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2460"
+       "name": "c2463"
       },
       "props": {
        "direction": "column",
@@ -503,7 +503,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2458"
+         "name": "c2461"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -518,7 +518,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2457"
+         "name": "c2460"
         },
         "props": {
          "direction": "row",
@@ -536,7 +536,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2456"
+           "name": "c2459"
           },
           "props": {
            "text": "Thermal storage charge  percent",
@@ -553,7 +553,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2459"
+         "name": "c2462"
         },
         "props": {
          "series": [

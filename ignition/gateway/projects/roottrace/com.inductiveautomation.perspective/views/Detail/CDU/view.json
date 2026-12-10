@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2492"
+     "name": "c2495"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2487"
+       "name": "c2490"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2486"
+         "name": "c2489"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2464"
+         "name": "c2467"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2463"
+           "name": "c2466"
           },
           "props": {
            "text": "State",
@@ -128,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-start pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-start pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-start pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-start pill-warn\", \"pill pill-start pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2489"
+       "name": "c2492"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2488"
+         "name": "c2491"
         },
         "props": {
          "text": "Signals",
@@ -168,67 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2467"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2466"
-          },
-          "props": {
-           "text": "Coolant distribution unit running feedback",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2465"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/CDU/I_CDU_Running}), if({[default]PLC/CDU/I_CDU_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -252,7 +191,7 @@
            "name": "c2469"
           },
           "props": {
-           "text": "Coolant distribution unit fault contact",
+           "text": "Coolant distribution unit running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -283,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/CDU/I_CDU_Fault}), if({[default]PLC/CDU/I_CDU_Fault}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/CDU/I_CDU_Running}), if({[default]PLC/CDU/I_CDU_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -313,7 +252,7 @@
            "name": "c2472"
           },
           "props": {
-           "text": "Coolant distribution unit run output",
+           "text": "Coolant distribution unit fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,46 +283,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/CDU/O_CDU_Run}), if({[default]PLC/CDU/O_CDU_Run}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/CDU/I_CDU_Fault}), if({[default]PLC/CDU/I_CDU_Fault}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2491"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2490"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -407,7 +313,7 @@
            "name": "c2475"
           },
           "props": {
-           "text": "Coolant distribution unit fault contact",
+           "text": "Coolant distribution unit run output",
            "style": {
             "classes": "text-body"
            }
@@ -426,33 +332,58 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "80px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"ACTIVE\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/CDU/O_CDU_Run}), if({[default]PLC/CDU/O_CDU_Run}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2494"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2493"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -476,7 +407,7 @@
            "name": "c2478"
           },
           "props": {
-           "text": "Coolant distribution unit failed to start",
+           "text": "Coolant distribution unit fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -507,7 +438,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -515,7 +446,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/AL_CDU_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -545,7 +476,7 @@
            "name": "c2481"
           },
           "props": {
-           "text": "Coolant distribution unit stopped unexpectedly",
+           "text": "Coolant distribution unit failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -576,7 +507,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -584,7 +515,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/AL_CDU_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -614,7 +545,7 @@
            "name": "c2484"
           },
           "props": {
-           "text": "Coolant distribution unit not running",
+           "text": "Coolant distribution unit stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -645,6 +576,75 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/AL_CDU_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2488"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2487"
+          },
+          "props": {
+           "text": "Coolant distribution unit not running",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2486"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Stopped/Active})), \"NO DATA\", if({[default]PLC/CDU/AL_CDU_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
@@ -653,7 +653,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Stopped/Active})), \"pill pill-start pill-comm\", if({[default]PLC/CDU/AL_CDU_Stopped/Active}, \"pill pill-start pill-fault\", \"pill pill-start pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CDU/AL_CDU_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/AL_CDU_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -668,7 +668,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2500"
+     "name": "c2503"
     },
     "props": {
      "direction": "column",
@@ -685,7 +685,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2499"
+       "name": "c2502"
       },
       "props": {
        "direction": "column",
@@ -702,7 +702,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2497"
+         "name": "c2500"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -717,7 +717,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2496"
+         "name": "c2499"
         },
         "props": {
          "direction": "row",
@@ -735,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2493"
+           "name": "c2496"
           },
           "props": {
            "text": "Coolant distribution unit running feedback",
@@ -750,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2494"
+           "name": "c2497"
           },
           "props": {
            "text": "Coolant distribution unit fault contact",
@@ -765,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2495"
+           "name": "c2498"
           },
           "props": {
            "text": "Coolant distribution unit run output",
@@ -782,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2498"
+         "name": "c2501"
         },
         "props": {
          "series": [
