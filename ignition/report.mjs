@@ -37,11 +37,15 @@ const MAP=Object.fromEntries(ALARMS.map(a=>{const r=RULES.find(([re,k,f])=>re.te
 const STATES=['I','M','B'].flatMap(k=>[
  {name:'SWB'+k+'_OnGen',id:'SWB'+k,kind:'changeover',tag:`BKR_GEN${k}_SWB${k}.IsClosed`,path:`plc/gen${k}_swb${k}/bkr_gen${k}_swb${k}/isclosed`.toLowerCase()},
  {name:'GEN'+k+'_Start',id:'GEN'+k,kind:'gen_start',tag:`GEN_GEN${k}.StartOut`,path:`plc/gen${k}/gen_gen${k}/startout`.toLowerCase()}]);
+// the secondary pump speed control held at full output: the cooling is at its limit. A REAL: on at min, off below off,
+// as it hovers just under 100 and an off and on within EARLY s would be reordered
+STATES.push({name:'SECP_Saturated',id:'SECP',kind:'cooling_maxed',tag:'LOOP_SECP.OutPct',path:'plc/secp/loop_secp/outpct',min:99.9,off:95});
+const isOn=(s,v,was)=>+v>=((was?s.off:s.min)??1);
 for(const s of STATES)MAP[s.name]={id:s.id,kind:s.kind};
 // causes are keyed by component and kind (sensor faults also by alarm), so two causes sharing both would show as one
 for(const k of ['comm_lost'])assert.equal(new Set(Object.values(MAP).filter(m=>m.kind===k).map(m=>m.id)).size,Object.values(MAP).filter(m=>m.kind===k).length,k+': two alarms share a component');
 for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id],`${name}: ${m.id} is not in the simulator`);assert.ok(K.events[m.kind],`${name}: no text for ${m.kind}`);
- assert.equal(sim.CAUSES.has(m.kind),ALARMS.find(a=>a.id===name)?.cls==='cause',`${name}: PLC class and rule kind disagree`)}
+ const a=ALARMS.find(a=>a.id===name);if(a)assert.equal(sim.CAUSES.has(m.kind),a.cls==='cause',`${name}: PLC class and rule kind disagree`)}
 
 // alarms -> records. Times: t is seconds since the simulator's clock origin, so its clock shows the real UTC time of day.
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
@@ -49,9 +53,14 @@ for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id
 const VAGUE=new Set(['comm_lost','sensor_bad','gen_inhibit','machine_fail','breaker_fail']);
 const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.75;  // s: more than the PLC's 0.5 s alarm on-delay ("changeover failed" has none), plus storage jitter
 function records(events){   // events: [{ms, name, on}] in stored order
- const out=[];
- for(const e of events){const m=MAP[e.name];if(!m)continue;
-  out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on:e.on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===e.name).desc:undefined,cause:sim.CAUSES.has(m.kind)})}
+ const out=[],add=(e,name,on)=>{const m=MAP[name];out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===name).desc:undefined,cause:sim.CAUSES.has(m.kind)})};
+ // full pump speed is recorded only while the hall is hot, so a long one does not join separate incidents
+ let full=false,shown=false;const hot=new Set();
+ for(const e of events){if(!MAP[e.name])continue;
+  if(e.name==='SECP_Saturated'){full=e.on;if(!full&&shown){add(e,e.name,false);shown=false}continue}
+  add(e,e.name,e.on);
+  if(/^HALL_Temp(High|Crit)$/.test(e.name)){hot[e.on?'add':'delete'](e.name);
+   if(e.on&&full&&!shown){add(e,'SECP_Saturated',true);shown=true}else if(!hot.size&&shown){add(e,'SECP_Saturated',false);shown=false}}}
  // a cause raised within EARLY s of its effects is put first: the journal cannot order them closer than that
  return out.map((r,i)=>[r.t-(r.cause&&r.on?EARLY:0),i,r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([,,r])=>{delete r.cause;return r})}
 
@@ -65,7 +74,8 @@ function rows(events){
   // words, never a percentage: nothing has been measured against past incidents (docs/DESIGN.md 8.4)
   const confidence=!r.groups.length?'NOT IDENTIFIED: no cause alarm explains these events'
    :r.unknown.length?`MEDIUM: ${r.unknown.length} event(s) not explained`
-   :lost?'MEDIUM: a data link was lost, so events may be missing':'HIGH: every event is explained';
+   :lost?'MEDIUM: a data link was lost, so events may be missing'
+   :i.some(x=>x.kind==='cooling_maxed')?'MEDIUM: the cooling was at full output, and what limits it is not stored':'HIGH: every event is explained';
   const causes=r.groups.flatMap(g=>g.causes).filter((c,n,all)=>all.findIndex(x=>x.cause===c.cause)===n);
   return{id:at(i[0]),started:utc(at(i[0])),state:open.size?'Active':'Ended',
    headline:r.groups.map(g=>g.title).join(' | ')||'Cause not identified',confidence,
@@ -82,7 +92,7 @@ if(process.argv.includes('--check')){
  const {DEMO,ALARMS:PLC,SIMS}=await import('../plc/src/demo.mjs'),{load}=await import('../plc/src/interp.mjs');
  const base=load(DEMO);for(let i=0;i<1200;i++)base.scan();
  const run=(setup,seconds)=>{const m=load(DEMO,{saved:base.s}),prev={},ev=[];let ms=ORIGIN;
-  const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const[name,v]of[...PLC.map(a=>[a.id,!!m.s[a.tag].Active]),...STATES.map(x=>[x.name,!!x.tag.split('.').reduce((o,k)=>o[k],m.s)])])if(v!==!!prev[name]){prev[name]=v;ev.push({ms,name,on:v})}}};
+  const sec=n=>{for(let i=0;i<n*10;i++){m.scan();ms+=100;for(const[name,v]of[...PLC.map(a=>[a.id,!!m.s[a.tag].Active]),...STATES.map(x=>[x.name,isOn(x,x.tag.split('.').reduce((o,k)=>o[k],m.s),prev[x.name])])])if(v!==!!prev[name]){prev[name]=v;ev.push({ms,name,on:v})}}};
   setup(m.s,sec);sec(seconds);return sim.diagnose(records(ev))};
  const loss=(s,sec)=>{s.Sim_UA_Loss=1;sec(3);s.Sim_UB_Loss=1};
  for(const f of SIMS.filter(f=>!f.slow)){const want=MAP[f.expect];
@@ -91,8 +101,11 @@ if(process.argv.includes('--check')){
   assert.deepEqual(d.unknown.filter(r=>r.kind==='transfer_failed'||r.kind==='interlock'),[],f.name+': changeover alarm not explained');
   assert.ok(causes.includes(want.id+'|'+want.kind),`${f.name}: report causes are ${causes}`);
   if(!f.outage&&!f.after)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
-// clogging hall filters has no alarm of its own: the rules cannot name it, only report the hot hall as unexplained
- {const d=run(s=>{s.Sim_HALL_Filters=1},1500);assert.ok(d.unknown.length&&d.unknown.every(r=>r.id==='HALL'),'filters: '+d.unknown.map(r=>r.id+' '+r.kind))}
+// clogging hall filters has no alarm of its own: the hot hall is traced to the pump speed control at full output
+ {const d=run(s=>{s.Sim_HALL_Filters=1},1500),g=d.groups.find(g=>g.causes.some(r=>r.kind==='cooling_maxed'));
+  assert.ok(g?.effects.some(r=>r.kind==='hall_hot'),'filters: hot hall not traced to full pump speed');assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'filters')}
+ // full pump speed with nothing else is not stored as an incident
+ assert.deepEqual(rows([{ms:ORIGIN,name:'SECP_Saturated',on:true}]),[],'full pump speed alone');
  // a failed data hall unit is named as the reason the hall overheats
  for(const id of['CDU','CAHU','FWU']){const d=run(s=>{s['Sim_'+id+'_Fail']=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id===id));
   assert.ok(g?.effects.some(r=>r.kind==='hall_critical'),id+': hall temperature not traced to it');assert.deepEqual(d.unknown,[],id)}
@@ -130,7 +143,7 @@ if(process.argv.includes('--check')){
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'utility test: effects with no cause found');
- console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault left to the trends`);
+ console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault traced through the pump speed control`);
  process.exit(0)}
 
 /* ---------- the database ---------- */
@@ -144,8 +157,8 @@ function states(hours){
  const since=Date.now()-Number(hours)*3600e3,tables=psql(`select pname from sqlth_partitions where end_time>${Math.round(since)};`).trim().split('\n').filter(t=>/^\w+$/.test(t));
  if(!tables.length)return[];
  const last={};
- return psql(tables.map(t=>`select d.t_stamp,t.tagpath,d.intvalue from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and d.t_stamp>${Math.round(since)} and t.tagpath in (${STATES.map(s=>`'${s.path}'`)})`).join(' union all ')+' order by 1;')
-  .trim().split('\n').filter(Boolean).flatMap(l=>{const[ms,path,v]=l.split('\t'),name=STATES.find(s=>s.path===path).name,on=v==='1';
+ return psql(tables.map(t=>`select d.t_stamp,t.tagpath,coalesce(d.floatvalue,d.intvalue) from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and d.t_stamp>${Math.round(since)} and t.tagpath in (${STATES.map(s=>`'${s.path}'`)})`).join(' union all ')+' order by 1;')
+  .trim().split('\n').filter(Boolean).flatMap(l=>{const[ms,path,v]=l.split('\t'),st=STATES.find(s=>s.path===path),name=st.name,on=isOn(st,v,last[name]);
    if(on===!!last[name])return[];last[name]=on;return[{ms:+ms,name,on}]})}
 const journal=hours=>[...states(hours),...alarms(hours)].sort((a,b)=>a.ms-b.ms);
 const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, eventtype, source from alarm_events where eventtype in (0,1) and eventtime > now() - interval '${Number(hours)} hours' order by eventtime, id;`)
