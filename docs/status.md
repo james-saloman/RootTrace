@@ -21,14 +21,24 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
   - `HALL_TempHigh` came at 19.5 minutes, the first alarm, with the hall at 27.3 °C.
   - Pass check: a rise of more than 5 points before any alarm, then `HALL_TempHigh` first. The old check at 5 minutes was too early: the clog starts gently, and the pumps were still settling.
   - The script now resets alarms 30 s into settling (see open findings).
+- **Scoring set 3 runs (2026-12-10):** three cases, each run twice, all stored in full. Not yet analysed or scored.
+  - `filters_slow`: the filters clog. The first alarm comes about 19 minutes after the fault, so the trend before it is the evidence.
+  - `silent_pump_then_leak`: the make-up pump fails while idle, with no alarm then. A leak 3 minutes later drains the loop. The "missing alarm" case is this delayed alarm: a broken transformer sensor hides nothing, because a load surge reaches only 116 °C in 15 minutes, below the 130 °C limit.
+  - `uneven_three`: three unrelated faults at 0, 41 and 298 s, clearing at uneven times.
+  - Runner fixes:
+    - It reads a tag every 20 s while waiting, because the controller drops a connection idle for 23 minutes. That idle drop cost two passes.
+    - It reconnects and repeats a call after a dropped connection.
+  - A gateway restart does not give a fresh trial: it keeps the time left. The trial expired mid-case once, so that case was rerun. Reset the trial on the gateway web page before every long run.
 
 ## Next
 
-1. **Scoring set 3:**
-   - Cases: the slow fault, a missing alarm, uneven fault timings, each case run twice.
-   - Reset the gateway trial first. It lasts 2 hours, so check the time before starting.
-   - The runner already resets latched alarms 23 s after each fault clears.
-   - It must also reset alarms after the plant model starts (see open findings).
+1. **Agent runs for scoring set 3:** six fresh sessions, start times (UTC, 2026-12-10) below. Score the conclusions into `scores.md` and `plan.md`. The skill now also proposes fixes (phase 7 work), so set 3 scores that version.
+
+   | Case | Run 1 | Run 2 |
+   |---|---|---|
+   | `filters_slow` | 07:29:08 | 08:26:16 |
+   | `silent_pump_then_leak` | 07:55:32 | 08:52:39 |
+   | `uneven_three` | 08:07:55 | 09:25:40 |
 2. **Then:** valve and pressure control, and plan phase 7 (fixes proposed by the agent and approved by a person).
 
 ## Open findings
@@ -36,7 +46,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 - **A chiller alarm latches when the plant model takes over** from the PLC's own model (`CH_FailStart` or `CH_FailRun`). The chiller also stays stopped when control goes back to the PLC's model until an `Op_Reset`. A reset clears both.
   - Not reproduced: two logged handovers on 2026-12-10 were clean, one plain and one with 3 minutes of clogging filters plus a reset. The plant model's log shows no dropped connection in the failing run.
   - Likely chain at the end of the run: the primary pump feedback drops briefly, the flow timer resets and the chiller stops. Its 60 s restart delay then blocks the primary pump permit.
-  - Next time a long run ends, log the chiller and pump tags every 100 ms through the handback (`../epms-scoring/tools/handover_log.py`).
+  - Not seen in scoring set 3 either: a watcher logged about 10 handovers with no chiller or pump fault. Run `../epms-scoring/tools/handover_log.py watch` beside any long run to catch it.
 - **Model mismatch:** losing one data hall air unit overheats the hall in the PLC's own model, but not in the plant model (about 24.8 °C).
 - **The agent dates a hidden fault only roughly:** it named the window, but did not narrow it from the storage trend.
 - **The agent trusts the rules over the data at times:** it accepted the generator starts from the rules without reading the generator values.
@@ -46,12 +56,13 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 ## Where things are
 
 - **Scoring answers and scores:** `../epms-scoring/`, outside the repository. The analysing session must never read it.
-  - Answers: `answers.json` (set 1) and `answers2.json` (set 2).
+  - Answers: `answers.json` (set 1), `answers2.json` (set 2), `set3_pass1.json`, `set3_pass2.json` and `set3_pass2b.json` (set 3; the `uneven_three` run in pass 2 was cut and rerun in `2b`).
   - Scores: `scores.md`.
 - **Test scripts:** `../epms-scoring/tools/`.
-  - `scoring_run2.py` and `scoring_all2.sh`: run a scoring set.
+  - `scoring_run3.py` and `scoring_all3.sh`: run a scoring set (set 2: `scoring_run2.py`, `scoring_all2.sh`).
   - `restore.py`: clears every fault and switches the PLC's own model back on.
   - `foul_live.py`: the live test of the slow fault.
+  - `handover_log.py`: logs chiller and pump tags through a handover, or with `watch`, beside another run.
   - They use the repository's `.venv` (see `plant/README.md`).
 - **Running an agent test:**
   - Restart Claude Code first (`/clear` keeps the old MCP server).
