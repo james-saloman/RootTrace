@@ -75,7 +75,7 @@ function rows(events){
   const confidence=!r.groups.length?'NOT IDENTIFIED: no cause alarm explains these events'
    :r.unknown.length?`MEDIUM: ${r.unknown.length} event(s) not explained`
    :lost?'MEDIUM: a data link was lost, so events may be missing'
-   :i.some(x=>x.kind==='cooling_maxed')?'MEDIUM: the cooling was at full output, and what limits it is not stored':'HIGH: every event is explained';
+   :r.groups.some(g=>g.causes.some(c=>c.cause===K.causes.cooling_maxed.cause))?'MEDIUM: the cooling was at full output, and what limits it is not stored':'HIGH: every event is explained';
   const causes=r.groups.flatMap(g=>g.causes).filter((c,n,all)=>all.findIndex(x=>x.cause===c.cause)===n);
   return{id:at(i[0]),started:utc(at(i[0])),state:open.size?'Active':'Ended',
    headline:r.groups.map(g=>g.title).join(' | ')||'Cause not identified',confidence,
@@ -135,6 +135,9 @@ if(process.argv.includes('--check')){
   assert.match(f,/^Secondary pumps[^\n]*\n  \S+  Data hall[^\n]*27/m,'followed not grouped by cause:\n'+f)}
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
+ // full pump speed covered by another cause does not lower the confidence
+ {const ev=(t,name,on=true)=>({ms:ORIGIN+t*1000,name,on});assert.match(rows([ev(0,'SECP_Saturated'),ev(5,'CDU_FailRun'),ev(60,'HALL_TempHigh')])[0].confidence,/^HIGH/,'full speed under another cause');
+  assert.match(rows([ev(0,'SECP_Saturated'),ev(60,'HALL_TempHigh')])[0].confidence,/full output/,'full speed alone')}
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
  // seen on the emulator: "changeover failed" stored just over one alarm on-delay before the trip that caused it
  const late=sim.diagnose(records([{ms:ORIGIN,name:'SWBM_Transfer',on:true},{ms:ORIGIN+501,name:'TXM_SWBM_Trip',on:true}]));
