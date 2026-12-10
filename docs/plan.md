@@ -48,12 +48,13 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | MCP server: read-only tools for an AI agent | Done (`ignition/mcp.mjs`); the skill uses it, scoring set rerun through it |
 | Rules' "followed" list grouped under each cause | Done |
 | Scoring set 2: 6 harder incidents, faults clearing one at a time | Done (see below) |
+| Skill: close timing is a question, not a link (a causal link needs a path and a mechanism) | Done: reruns of set 2 cases 3 and 5 keep the two causes separate |
+| Slow fault: data hall air filters clog over 20 minutes | Done, tested on the emulator: pumps reach 100% with no alarm, then the hall alarm |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Teach the skill to treat close timing as a question, not a link: in set 2 it joined two unrelated faults twice.
-2. Scoring set 3: uneven fault timings, an operator reset after each fault clears, a slow trend before any alarm (needs a new slow fault, such as a fouling coil), a missing alarm, and each case run more than once.
-3. Add valve and pressure control, if more realism is wanted.
+1. Scoring set 3: uneven fault timings, an operator reset after each fault clears, a slow trend before any alarm (the clogging filters), a missing alarm, and each case run more than once.
+2. Add valve and pressure control, if more realism is wanted.
 
 The AI model and agent:
 - For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
