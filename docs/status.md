@@ -21,7 +21,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
   - `HALL_TempHigh` came at 19.5 minutes, the first alarm, with the hall at 27.3 °C.
   - Pass check: a rise of more than 5 points before any alarm, then `HALL_TempHigh` first. The old check at 5 minutes was too early: the clog starts gently, and the pumps were still settling.
   - The script now resets alarms 30 s into settling (see open findings).
-- **Scoring set 3 runs (2026-12-10):** three cases, each run twice, all stored in full. Not yet analysed or scored.
+- **Scoring set 3 (2026-12-10):** three cases, each run twice. Skill 10/12 causes, rules 10/12; both miss the clogged filters. Results in `plan.md`.
   - `filters_slow`: the filters clog. The first alarm comes about 19 minutes after the fault, so the trend before it is the evidence.
   - `silent_pump_then_leak`: the make-up pump fails while idle, with no alarm then. A leak 3 minutes later drains the loop. The "missing alarm" case is this delayed alarm: a broken transformer sensor hides nothing, because a load surge reaches only 116 °C in 15 minutes, below the 130 °C limit.
   - `uneven_three`: three unrelated faults at 0, 41 and 298 s, clearing at uneven times.
@@ -32,13 +32,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 
 ## Next
 
-1. **Agent runs for scoring set 3:** six fresh sessions, incident start times (first alarm, UTC, 2026-12-10) below. Give the skill the incident start, not the case start: the filters' first alarm comes 19 minutes after the fault. Score the conclusions into `scores.md` and `plan.md`. The skill now also proposes fixes (phase 7 work), so set 3 scores that version.
-
-   | Case | Run 1 | Run 2 |
-   |---|---|---|
-   | `filters_slow` | 07:48:06 | 08:45:25 |
-   | `silent_pump_then_leak` | 07:58:33 | 08:55:41 |
-   | `uneven_three` | 08:07:56 | 09:25:40 |
+1. **Fixes from scoring set 3** (results in `plan.md`): the skill should list both sides when the data cannot separate them, and date hidden faults from the trend. The rules should name the pumps at full speed before the hall alarm. Decide on a filter pressure drop or airflow reading.
 2. **Then:** valve and pressure control, and plan phase 7 (fixes proposed by the agent and approved by a person).
 
 ## Open findings
@@ -56,7 +50,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 ## Where things are
 
 - **Scoring answers and scores:** `../epms-scoring/`, outside the repository. The analysing session must never read it.
-  - Answers: `answers.json` (set 1), `answers2.json` (set 2), `set3_pass1.json`, `set3_pass2.json` and `set3_pass2b.json` (set 3; the `uneven_three` run in pass 2 was cut and rerun in `2b`).
+  - Answers: `answers.json` (set 1), `answers2.json` (set 2), `set3_pass1.json`, `set3_pass2.json` and `set3_pass2b.json` (set 3; the `uneven_three` run in pass 2 was cut and rerun in `2b`). Give the skill the incident start (first alarm), not the case start.
   - Scores: `scores.md`.
 - **Test scripts:** `../epms-scoring/tools/`.
   - `scoring_run3.py` and `scoring_all3.sh`: run a scoring set (set 2: `scoring_run2.py`, `scoring_all2.sh`).

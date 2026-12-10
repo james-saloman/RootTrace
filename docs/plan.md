@@ -50,10 +50,15 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | Scoring set 2: 6 harder incidents, faults clearing one at a time | Done (see below) |
 | Skill: close timing is a question, not a link (a causal link needs a path and a mechanism) | Done: reruns of set 2 cases 3 and 5 keep the two causes separate |
 | Slow fault: data hall air filters clog over 20 minutes | Done, tested on the emulator: pumps reach 100% with no alarm, then the hall alarm |
+| Scoring set 3: slow fault, silent pump, uneven timings, each run twice | Done (see below) |
 | Valve and pressure control | Not started, after the AI work |
 
 In this order:
-1. Scoring set 3: uneven fault timings, an operator reset after each fault clears, a slow trend before any alarm (the clogging filters), a missing alarm, and each case run more than once.
+1. Fixes from set 3:
+   - Skill: when no stored value separates two explanations (air side or water side), list both and keep confidence low.
+   - Skill: date a hidden fault from the trend before the first alarm, and say that an idle machine proves nothing about its health.
+   - Rules: name the pumps at full speed several minutes before the hall alarm.
+   - Decide whether to store a filter pressure drop or airflow, so the air side can be told from the water side.
 2. Add valve and pressure control, if more realism is wanted.
 
 The AI model and agent:
@@ -121,6 +126,25 @@ What it showed:
 - The grouped "followed" list worked: the skill corrected its own chain from it.
 - The gateway trial expired during one incident and nothing was stored for 10 minutes; the skill read the gap as "no change". The MCP tools now report any stretch with nothing stored.
 - Test artefacts: the test runner reset everything once at the end of each case, and a round 60 s gap looked like a protection delay.
+
+Set 3: three cases, each run twice, so 6 analyses. The runner resets latched alarms 23 s after each fault clears, as an operator would.
+
+| Case | Skill, run 1 | Skill, run 2 | Fixed rules |
+|---|---|---|---|
+| Hall air filters clog over 20 min; the first alarm comes 19 min after the fault | Missed: blamed the water side, at medium confidence | Missed the part: placed it "after storage" (true), but named water-side parts, with low confidence | Cause not identified |
+| Make-up pump fails while idle, then a leak 3 min later | Both, kept separate | Both, kept separate; advised a periodic test run | Both |
+| Three unrelated faults at 0, 41 and 298 s | All 3, kept separate; missed the operator reset | All 3, kept separate; inferred the reset | All 3 |
+
+| | Causes found | Kept separate | False causes |
+|---|---|---|---|
+| Skill | 10 of 12 | 4 of 4 | 0 (the filters runs named a wrong side, not a false fault) |
+| Fixed rules | 10 of 12 | 4 of 4 | 0 |
+
+What it showed:
+- The timing rule from set 2 holds: two faults 41 s apart were not linked, in either run. Each link was checked for a path.
+- A hidden air-side fault is out of reach: nothing stored can tell it from the water side, and the skill never raised the air side.
+- The skill still does not date a hidden fault from the trend before the first alarm. It never said that the make-up pump may have failed while idle.
+- No case needed a fix, and none was proposed. The fix proposals (phase 7) are still untested.
 
 ## Phases
 
