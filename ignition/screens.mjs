@@ -53,7 +53,9 @@ const of=(comp,title,as,items,name,link=true)=>{
 const card=(title,rows,basis='360px')=>flex('column',[label(title,{classes:'card-title'}),...rows],
  {classes:'card'},{position:{basis,grow:1,shrink:0}});
 // a main page (not a popup): class screen scales it to the window size, styles/styles.css
-const page=children=>flex('column',children,{classes:'page screen'});
+const page=(children,title)=>flex('column',[
+ ...(title?[node('ia.display.label',{text:title,style:{classes:'text-title'}},{name:'page-title',position:{shrink:0}})]:[]),
+ ...children],{classes:'page screen'});
 const cards=items=>flex('row',items,{alignItems:'stretch'},{wrap:true,position:{shrink:0}});
 
 /* ---------- equipment rows ---------- */
@@ -271,19 +273,19 @@ const supplies=()=>['Utility and battery',[utility('UA'),utility('UB'),ups('Main
 const overview=()=>{equipment();return page([power(),panel([supplies(),
  ['Changeover',BLOCKS.flatMap(transfer)],['Generators',BLOCKS.flatMap(generator)],
  ['Cooling',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),storage(),...roomUnits().slice(0,4)]],
- ['Data hall',[hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])])};
+ ['Data hall',[hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])],'Overview')};
 const powerPage=()=>{equipment();return page([power(),panel([supplies(),
  ['Changeover',BLOCKS.flatMap(transfer)],['Generators',BLOCKS.flatMap(generator)],['Transformers',BLOCKS.flatMap(transformer)],
- ['UPS breakers',[breaker('Output','UPSTXU_UPSOUT'),breaker('Bypass','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH')]]])])};
+ ['UPS breakers',[breaker('Output','UPSTXU_UPSOUT'),breaker('Bypass','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH')]]])],'Power')};
 const cooling=()=>{equipment();return page([water(),panel([
  ['Chilled water',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),storage()]],
  ['Room cooling',roomUnits()],
  ['Water circuit',waterCircuit()],
  ['Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM'),breaker('Chiller feeder','SWBM_CH')]],
- ['Data hall',[hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Sensor C','Sensor C','HALL_TempC_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])])};
+ ['Data hall',[hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Sensor C','Sensor C','HALL_TempC_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])],'Cooling')};
 
-const alarms=()=>page([label('Active alarms',{classes:'text-heading'}),alarmTable('300px')]);
-const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-heading'}),
+const alarms=()=>page([label('Active alarms',{classes:'text-title'}),alarmTable('300px')]);
+const journal=()=>page([label('Alarm history (stored in the database)',{classes:'text-title'}),
  node('ia.display.alarmjournaltable',{style:{classes:'table'},name:'journal',refreshRate:5000,pager:PAGER,
   toolbar:{enablePreFilters:false,enableConfiguration:false},
   columns:{eventTime:col(0,170,'descending'),displayPath:col(1,''),label:hidden,eventState:col(2,140),priority:col(3,110),eventId:hidden,source:hidden,name:hidden},
@@ -315,7 +317,7 @@ const trends=()=>{
    c('Transformer winding, °C',BLOCKS.map(([k,what])=>[what,`PLC/TX${k}/TX${k}_WindingC`]),'°C')]),
   line3([c('Battery charge, %',[['Main','PLC/BATT/BATT_SocPct'],['Cooling','PLC/UPSM/UPSM_SocPct'],['Services','PLC/UPSS/UPSS_SocPct']],'%'),
    c('Storage and loop pressure, %',[['Storage','PLC/TES/TES_LevelPct'],['Pressure','PLC/ET/CHW_PressPct']],'%'),
-   c('Generator fuel, %',BLOCKS.map(([k,what])=>[what,`PLC/GEN${k}/GEN${k}_FuelPct`]),'%')])])};
+   c('Generator fuel, %',BLOCKS.map(([k,what])=>[what,`PLC/GEN${k}/GEN${k}_FuelPct`]),'%')])],'Trends')};
 
 /* ---------- equipment popup (read only) ---------- */
 const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
@@ -422,7 +424,7 @@ const reportPage=()=>{
  return page([stale,flex('row',[
   box('Incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
   flex('column',[header,todo,story,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
-  {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})])};
+  {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})],'Incident reports')};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
 // the logo is embedded in the view, so the gateway needs no image upload
