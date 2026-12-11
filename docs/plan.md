@@ -1,7 +1,7 @@
 # Future plan
 
 ## Goal
-An AI agent that watches a data-center site. When something happens, it tells site engineers:
+An AI agent that watches a data-center site, proven on simulated data. When something happens, it tells site engineers:
 
 1. What happened, and in what order.
 2. The root cause, and the evidence for it.
@@ -15,7 +15,8 @@ It also explains the event in simple words for non-technical people.
 - **Read only.** The agent never writes to a controller or operates equipment.
 - **No cheating.** The agent never reads the injected fault tags (`Sim_`) or plant simulation tags (`P_`).
 - **Honest answers.** If the evidence is not enough, it says "cause not identified".
-- **Private data stays private.** Real project files go only in `confidentials/`, with written approval.
+- **Simulated data only.** Real site data will not be available (decided 2026-12-11). The emulator, plant models and scoring sets stand in for a site.
+- **Private data stays private.** Real project files go only in `confidentials/`.
 - **A person decides.** The agent advises. Engineers confirm and act.
 
 ## Where we are
@@ -29,12 +30,12 @@ It also explains the event in simple words for non-technical people.
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
 | SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
 | Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator |
-| Real site data | Not received. A site-level simulation stands in for it (see below) |
-| AI agent | A skill (`/analyse-incident`) investigates a stored incident read-only. On the scoring set it found every cause, with no wrong ones (see below). Personal subscription only; no commercial AI access yet |
+| Site data | Simulated only: real site data will not be available (2026-12-11). The emulator with the plant models is the site |
+| AI agent | A skill (`/analyse-incident`) investigates a stored incident read-only. On the scoring set it found every cause, with no wrong ones (see below). Personal subscription, which is enough for simulated data |
 
 ## Next steps
 
-Real site data needs approval we do not have yet, so the simulation is made as close to a real site as we can.
+Real site data will not be available, so the simulation is made as close to a real site as we can.
 
 | Step | Status |
 |---|---|
@@ -64,8 +65,8 @@ In this order:
 2. Done: valve and pressure control. Tested on the emulator. Next: a scoring rerun of the filter case, where the valve position now separates air side from water side.
 
 The AI model and agent:
-- For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
-- Not for a site service or real data: those need approval and commercial terms.
+- Claude, on a personal Pro subscription. It shares its usage limits with other work, so turn model training off.
+- Only simulated data goes to it.
 - No agent framework is chosen. Hermes Agent was suggested but is not decided: it can run commands and writes its own skills, which would need locking down.
 
 The MCP server:
@@ -73,11 +74,7 @@ The MCP server:
 - Read only: a database login that can only read, and no connection to the controller.
 - The agent must never see the answers: no `Sim_` or `P_` tags, no plant simulation logic and no fault list.
 
-Ask for these now, because they depend on others and phases 4 to 6 cannot start without them:
-- Written approval to use real site data, and the exports.
-- Commercial AI access, for real data or a site service.
-- A decision on whether real data may go to a cloud AI.
-- An engineer's review of the cause text and of the demonstration limits and rates.
+Still worth asking for: an engineer's review of the cause text and of the demonstration limits and rates.
 
 ## Scoring set results
 
@@ -155,10 +152,10 @@ What it showed:
 | 1 | Prove the PLC program on the emulator | Fault test results |
 | 2 | Incident report using fixed rules | Nothing: can start now |
 | 3 | Connect the SCADA platform | Phase 1 |
-| 4 | Use real site data | Written approval and exports |
-| 5 | Add the AI agent | AI access, phase 2 |
-| 6 | Trial on a real site | Phases 3 to 5, site approval |
-| 7 | Fixes proposed by the agent, approved by a person | Phase 6, site approval |
+| 4 | Simulated site data | Phase 3 |
+| 5 | Add the AI agent | Phase 2 |
+| 6 | Soak trial on the test setup | Phases 3 to 5 |
+| 7 | Fixes proposed by the agent, approved by a person | Phase 5 |
 
 ### Phase 1: prove the PLC program
 - [x] Verify the full program in the engineering tool and fix all errors.
@@ -190,31 +187,29 @@ What it showed:
 
 **Done when:** a fault on the emulator produces a correct report with no manual steps.
 
-### Phase 4: real site data
-- [ ] Get written approval to use the data.
-- [ ] Synchronise every device clock to one time source, and check it before trusting event order.
-- [ ] Collect: PLC program export, alarm and history export, tag and input/output lists, data from protection relays and monitoring devices through the OPC server.
-- [ ] Map real tags to components and connections: what feeds what.
-- [ ] Replay past incidents and compare our result with what engineers found.
+### Phase 4: simulated site data
+Real site data will not be available (decided 2026-12-11). The plant models play the site instead.
+- [x] Realistic plant models drive the emulator in place of the PLC's own model.
+- [x] Map tags to components and connections: what feeds what.
+- [x] Scoring sets with known answers stand in for past incidents.
 
-**Done when:** engineers agree with the cause on a reviewed set of past incidents.
+**Done when:** the rules and the agent name the right cause on every scoring set.
 
 ### Phase 5: AI agent
-- [ ] Get AI access, and approval before any real data leaves the site.
+- [x] AI access: personal subscription, simulated data only.
 - [ ] Give the agent read-only tools: alarms, history, connections, PLC logic, equipment notes.
 - [ ] The rules from phase 2 find the facts. The AI reasons over them and writes the explanation.
 - [ ] Every claim in a report points to evidence.
-- [ ] Score it on all injected faults and on past incidents. Started: the scoring set above.
+- [ ] Score it on all injected faults and on the scoring sets. Started: the scoring sets above.
 
 **Done when:** it scores better than the rules alone, with no invented evidence.
 
-### Phase 6: site trial
-- [ ] Run beside the existing system, read only.
-- [ ] Engineers mark each report right or wrong.
-- [ ] Agree who gets reports, how fast, and through which channel.
-- [ ] Complete a security review.
+### Phase 6: soak trial on the test setup
+- [ ] Run the emulator and plant models for days, with faults injected at random times by a script the agent cannot see.
+- [ ] Each report is scored right or wrong against the script's log.
+- [ ] Decide who gets reports, how fast, and through which channel.
 
-**Done when:** the site agrees the reports are useful and trusted.
+**Done when:** the reports stay right over the whole run, with no invented evidence.
 
 ### Phase 7: approved fixes
 The agent stays read-only. It may only propose a fix; a person approves each one. Test on the emulator first.
@@ -236,10 +231,9 @@ Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Repor
 |---|---|
 | The agent names a wrong cause | Show evidence and confidence. Engineers confirm |
 | Clocks differ between devices | Check time synchronisation before trusting event order |
-| Real data is missing or poor | Report "cause not identified" and list the missing data |
-| Client does not allow cloud AI | Decide early. Rules-only reports still work on site |
+| Stored data is missing or poor | Report "cause not identified" and list the missing data |
 | A wrong fix is written to the controller | Allowed list, one person approval per fix, undo step, log. Never automatic |
-| Test program differs from the real site | Treat simulator results as practice. Prove on real past incidents |
+| Simulation differs from a real site | Plant models as realistic as we can make them; state this limit in every result |
 
 ## Known limits
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
@@ -251,8 +245,5 @@ Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Repor
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
 
 ## Open questions
-1. Can real data go to a cloud AI, or must everything stay on site?
-2. Who receives reports: control room screen, email or phone?
-3. Which real data can we get first?
-4. How fast must a report arrive after an event?
-5. Does the site allow any write from the agent, even with approval? If not, phase 7 stops at the proposal.
+1. Who receives reports: control room screen, email or phone?
+2. How fast must a report arrive after an event?
