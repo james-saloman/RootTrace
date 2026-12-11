@@ -311,10 +311,14 @@ const TOOLS = {
               `select d.t_stamp, t.tagpath, coalesce(d.floatvalue, d.intvalue) as v from ${t} d join sqlth_te t on t.id=d.tagid where d.dataintegrity=192 and d.t_stamp between ${s} and ${e} and t.tagpath in (${pathList})`,
           )
           .join(' union all ') + ' order by 1';
-      const got = rows(psql(query));
+      // the gateway stores every value again when its controller link returns: drop rows that repeat the last value, they are not changes
+      const prev = {};
+      const got = rows(psql(query))
+        .map((l) => l.split(','))
+        .filter(([, p, v]) => prev[p] !== (prev[p] = v));
 
       const keep = thin(
-        got.map((l) => l.split(',')),
+        got,
         every_seconds * 1000,
       ).map(([t, p, v]) => {
         const time = new Date(+t).toISOString().slice(0, 23).replace('T', ' ');
@@ -414,7 +418,7 @@ const TOOLS = {
       command: ['string', 'One command from the list'],
       value: ['boolean', 'Value to write'],
       clears: ['string', 'The alarm this should clear, such as SWBI_Dead (the name in incident_alarms)'],
-      cause_alarm: ['string', 'The alarm of the root cause. Required for Op_Reset: it must have cleared'],
+      cause_alarm: ['string', 'The alarm of the root cause. Required for Op_Reset: it must have cleared, unless it is the "clears" alarm itself (a latch such as FailRun that only a reset clears, with no other alarm for its cause)'],
       cause: ['string', 'The root cause and why this command helps, for the operator'],
       evidence: ['string', 'The evidence: times, alarms, values, logic'],
       confidence: ['string', 'high or medium'],
@@ -428,7 +432,8 @@ const TOOLS = {
       if (alarmOn(args.clears) !== true) {
         throw new Error(`refused: ${args.clears} is not active, so there is nothing for this fix to clear`);
       }
-      if (cause_alarm && alarmOn(cause_alarm) !== false) {
+      // the latch alarm itself (FailRun, FailStart) clears only on reset: it cannot be the cause that must clear first
+      if (cause_alarm && cause_alarm !== args.clears && alarmOn(cause_alarm) !== false) {
         throw new Error(
           `refused: ${cause_alarm} is still active (or was never stored). A reset would not hold: fix the cause first.`,
         );

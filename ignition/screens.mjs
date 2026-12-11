@@ -321,7 +321,7 @@ const detail=(comp,{status})=>{
 const py=v=>JSON.stringify(v).replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False');
 const FIX_USER='\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n';
 // approve, in the confirm popup: check again everything the agent was checked for, then write. A second click finds the status changed
-const APPROVE=['fid = self.view.params.fix','if not fid:','\treturn',
+const APPROVE=['fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
  `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
  `alarms = ${py(Object.fromEntries(Object.entries(ALARM_PATH).map(([k,p])=>[k,'[default]'+p])))}`,
  'def close(status, result):',
@@ -345,7 +345,7 @@ const APPROVE=['fid = self.view.params.fix','if not fid:','\treturn',
  '\t\tclose("refused", "Refused: the command is not in the allowed list. Nothing written.")',
  '\telif rows[0][5] in alarms and cleared(rows[0][5]):',
  '\t\tclose("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is no longer active. Nothing written.")',
- '\telif cause and not cleared(cause):',
+ '\telif cause and cause != rows[0][5] and not cleared(cause):',
  '\t\tclose("refused", "Refused: the cause alarm " + cause + " is still active or cannot be read, so a reset would not hold. Nothing written.")',
  `\telif system.db.runPrepUpdate("update rca_fixes set status='approved', decided_by=?, decided_at=now() where id=? and status='proposed'", [user, fid], "db") == 1:`,
  '\t\tres = system.tag.writeBlocking([fix["path"]], [value])[0]',
