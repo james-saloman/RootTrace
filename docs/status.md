@@ -40,8 +40,8 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 ## Next
 
 1. **Retest the set 3 fixes** (done in `ea2a90f`, see `plan.md`). Rerun the two filter incidents with the new skill: `/analyse-incident 2026-12-10 07:48:06` and `08:45:25`, each in a fresh session after restarting Claude Code. Pass: the skill names the air side as well as the water side, and dates the fault from the pump speed rise (07:29, 08:26).
-2. **Deploy the filter pressure drop reading** (added 2026-12-11): download `plc/out/roottrace_demo.L5X`, and restart the gateway stack so it loads the new tags and screens. Then a live run of `filters_slow`: the "filters need changing" alarm should come at about 18 min, before the hall alarm at about 19.5 min.
-3. **Test phase 7** (fixes proposed by the agent and approved by a person). No set 3 case needed a fix; it needs one that does, such as a generator left out of service.
+2. **Deploy the filter pressure drop reading:** the controller already has `AI_HALL_FilterDp` and a live `filters_slow` run was logged on 2026-12-11 05:18 (`../epms-scoring/tools/filters_dp_live.log`). Not rechecked: the alarm came about 18 min in, before the hall alarm.
+3. **Phase 7 tested live (2026-12-11), passed** on the main stack (8080) and the preview: approve popup passes the fix id, a generator inhibit fix and a latched `CHWP_FailRun` reset were each proposed by the agent, approved by a person, written and marked cleared. The latch reset needs `cause_alarm` equal to `clears`.
 4. **Then:** valve and pressure control.
 
 ## Open findings
