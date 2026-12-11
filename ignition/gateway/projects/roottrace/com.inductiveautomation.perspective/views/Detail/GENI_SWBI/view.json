@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1749"
+     "name": "c1755"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1731"
+       "name": "c1750"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1730"
+         "name": "c1749"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1729"
+         "name": "c1735"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1728"
+           "name": "c1734"
           },
           "props": {
            "text": "Position",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c900"
+           "name": "c902"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"◇ NO DATA\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"▲ Tripped\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"▲ Failed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"NO DATA\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"Tripped\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"Failed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"Closed\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"pill pill-comm\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"pill pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"pill pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-normal\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailClose} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/FailOpen} || {[default]PLC/GENI_SWBI/BKR_GENI_SWBI/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1745"
+       "name": "c1752"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1744"
+         "name": "c1751"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1734"
+         "name": "c1738"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1733"
+           "name": "c1737"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1732"
+           "name": "c1736"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1737"
+         "name": "c1741"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1736"
+           "name": "c1740"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1735"
+           "name": "c1739"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1740"
+         "name": "c1744"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1739"
+           "name": "c1743"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1738"
+           "name": "c1742"
           },
           "props": {
            "text": "",
@@ -361,15 +355,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1743"
+         "name": "c1747"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -378,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1742"
+           "name": "c1746"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -395,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1741"
+           "name": "c1745"
           },
           "props": {
            "text": "",
@@ -425,23 +418,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1748"
+       "name": "c1754"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1747"
+         "name": "c1753"
         },
         "props": {
          "text": "Alarms",
@@ -456,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1746"
+         "name": "c1748"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -475,12 +468,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1758"
+     "name": "c1764"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -492,25 +485,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1757"
+       "name": "c1763"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1755"
+         "name": "c1761"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -525,17 +517,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1754"
+         "name": "c1760"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -544,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1750"
+           "name": "c1756"
           },
           "props": {
            "text": "Data hall generator breaker closed contact",
@@ -559,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1751"
+           "name": "c1757"
           },
           "props": {
            "text": "Data hall generator breaker open contact",
@@ -574,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1752"
+           "name": "c1758"
           },
           "props": {
            "text": "Data hall generator breaker trip contact",
@@ -589,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1753"
+           "name": "c1759"
           },
           "props": {
            "text": "Data hall generator breaker close output",
@@ -606,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1756"
+         "name": "c1762"
         },
         "props": {
          "series": [
@@ -628,7 +619,7 @@
              "columns": [
               {
                "key": "Data hall generator breaker closed contact",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Data hall generator breaker open contact",

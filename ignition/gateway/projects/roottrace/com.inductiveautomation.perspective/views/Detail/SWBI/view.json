@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 324
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1784"
+     "name": "c1790"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1767"
+       "name": "c1785"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1766"
+         "name": "c1784"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1761"
+         "name": "c1767"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1760"
+           "name": "c1766"
           },
           "props": {
            "text": "Supplied by",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c903"
+           "name": "c905"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"▲ Dead\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"■ GENERATOR\", \"Utility\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"Dead\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"GENERATOR\", \"Utility\")))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"pill pill-comm\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"pill pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-warn\", \"pill pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/I_SWBI_VoltOk}) && isGood({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed})), \"pill pill-end pill-comm\", if(!{[default]PLC/SWBI/I_SWBI_VoltOk}, \"pill pill-end pill-fault\", if({[default]PLC/GENI_SWBI/BKR_GENI_SWBI/IsClosed}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\")))"
              }
             }
            }
@@ -142,15 +139,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1763"
+         "name": "c1769"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -159,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1762"
+           "name": "c1768"
           },
           "props": {
            "text": "Changeover",
@@ -176,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c948"
+           "name": "c950"
           },
           "props": {
            "text": "",
@@ -251,15 +247,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1765"
+         "name": "c1771"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -268,7 +263,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1764"
+           "name": "c1770"
           },
           "props": {
            "text": "Blocked by",
@@ -285,7 +280,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c951"
+           "name": "c953"
           },
           "props": {
            "text": "",
@@ -350,23 +345,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1772"
+       "name": "c1787"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1771"
+         "name": "c1786"
         },
         "props": {
          "text": "Signals",
@@ -381,15 +376,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1770"
+         "name": "c1774"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -398,7 +392,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1769"
+           "name": "c1773"
           },
           "props": {
            "text": "Data hall switchboard voltage present",
@@ -415,7 +409,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1768"
+           "name": "c1772"
           },
           "props": {
            "text": "",
@@ -445,23 +439,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1783"
+       "name": "c1789"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1782"
+         "name": "c1788"
         },
         "props": {
          "text": "Alarms",
@@ -476,15 +470,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1775"
+         "name": "c1777"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -493,7 +486,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1774"
+           "name": "c1776"
           },
           "props": {
            "text": "Data hall switchboard has no voltage",
@@ -510,7 +503,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1773"
+           "name": "c1775"
           },
           "props": {
            "text": "",
@@ -520,14 +513,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"◇ NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -535,7 +528,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"pill pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Dead/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Dead/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -546,15 +539,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1778"
+         "name": "c1780"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -563,7 +555,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1777"
+           "name": "c1779"
           },
           "props": {
            "text": "Data hall changeover failed",
@@ -580,7 +572,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1776"
+           "name": "c1778"
           },
           "props": {
            "text": "",
@@ -590,14 +582,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"◇ NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -605,7 +597,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"pill pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Transfer/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Transfer/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -616,15 +608,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1781"
+         "name": "c1783"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -633,7 +624,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1780"
+           "name": "c1782"
           },
           "props": {
            "text": "Data hall utility and generator breakers closed together",
@@ -650,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1779"
+           "name": "c1781"
           },
           "props": {
            "text": "",
@@ -660,14 +651,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"◇ NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"NO DATA\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -675,7 +666,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"pill pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/SWBI/AL_SWBI_Interlock/Active})), \"pill pill-end pill-comm\", if({[default]PLC/SWBI/AL_SWBI_Interlock/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -690,12 +681,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1790"
+     "name": "c1796"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -707,25 +698,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1789"
+       "name": "c1795"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1787"
+         "name": "c1793"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -740,17 +730,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1786"
+         "name": "c1792"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -759,7 +748,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1785"
+           "name": "c1791"
           },
           "props": {
            "text": "Data hall switchboard voltage present",
@@ -776,7 +765,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1788"
+         "name": "c1794"
         },
         "props": {
          "series": [
@@ -798,7 +787,7 @@
              "columns": [
               {
                "key": "Data hall switchboard voltage present",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 520
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2222"
+     "name": "c2228"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2181"
+       "name": "c2223"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2180"
+         "name": "c2222"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2177"
+         "name": "c2183"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2176"
+           "name": "c2182"
           },
           "props": {
            "text": "Engine",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c966"
+           "name": "c968"
           },
           "props": {
            "text": "",
@@ -171,7 +168,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c967"
+           "name": "c969"
           },
           "props": {
            "text": "",
@@ -181,14 +178,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"◇ NO DATA\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"▲ No start\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"▲ STOPPED\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"Ready\", \"Standby\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"NO DATA\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"No start\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"STOPPED\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"Ready\", \"Standby\"))))"
              }
             }
            },
@@ -196,7 +193,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-normal\", \"pill pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENI/GEN_GENI/FailStart}) && isGood({[default]PLC/GENI/GEN_GENI/FailRun}) && isGood({[default]PLC/GENI/GEN_GENI/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/GEN_GENI/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENI/GEN_GENI/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
@@ -207,15 +204,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2179"
+         "name": "c2185"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -224,7 +220,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2178"
+           "name": "c2184"
           },
           "props": {
            "text": "Fuel",
@@ -241,7 +237,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c970"
+           "name": "c972"
           },
           "props": {
            "text": "",
@@ -271,23 +267,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2201"
+       "name": "c2225"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2200"
+         "name": "c2224"
         },
         "props": {
          "text": "Signals",
@@ -302,15 +298,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2184"
+         "name": "c2188"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -319,7 +314,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2183"
+           "name": "c2187"
           },
           "props": {
            "text": "Data hall generator fuel, percent",
@@ -336,7 +331,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2182"
+           "name": "c2186"
           },
           "props": {
            "text": "",
@@ -364,15 +359,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2187"
+         "name": "c2191"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -381,7 +375,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2186"
+           "name": "c2190"
           },
           "props": {
            "text": "Data hall generator running",
@@ -398,7 +392,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2185"
+           "name": "c2189"
           },
           "props": {
            "text": "",
@@ -426,15 +420,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2190"
+         "name": "c2194"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -443,7 +436,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2189"
+           "name": "c2193"
           },
           "props": {
            "text": "Data hall generator emergency stop",
@@ -460,7 +453,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2188"
+           "name": "c2192"
           },
           "props": {
            "text": "",
@@ -488,15 +481,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2193"
+         "name": "c2197"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -505,7 +497,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2192"
+           "name": "c2196"
           },
           "props": {
            "text": "Data hall generator start output",
@@ -522,7 +514,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2191"
+           "name": "c2195"
           },
           "props": {
            "text": "",
@@ -550,15 +542,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2196"
+         "name": "c2200"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -567,7 +558,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2195"
+           "name": "c2199"
           },
           "props": {
            "text": "Data hall generator manual start",
@@ -584,7 +575,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2194"
+           "name": "c2198"
           },
           "props": {
            "text": "",
@@ -612,15 +603,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2199"
+         "name": "c2203"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -629,7 +619,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2198"
+           "name": "c2202"
           },
           "props": {
            "text": "Data hall generator taken out of service",
@@ -646,7 +636,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2197"
+           "name": "c2201"
           },
           "props": {
            "text": "",
@@ -676,23 +666,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2221"
+       "name": "c2227"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2220"
+         "name": "c2226"
         },
         "props": {
          "text": "Alarms",
@@ -707,15 +697,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2204"
+         "name": "c2206"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -724,7 +713,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2203"
+           "name": "c2205"
           },
           "props": {
            "text": "Data hall generator emergency stop",
@@ -741,7 +730,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2202"
+           "name": "c2204"
           },
           "props": {
            "text": "",
@@ -751,14 +740,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -766,7 +755,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_EStop/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_EStop/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -777,15 +766,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2207"
+         "name": "c2209"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -794,7 +782,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2206"
+           "name": "c2208"
           },
           "props": {
            "text": "Data hall generator failed to start",
@@ -811,7 +799,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2205"
+           "name": "c2207"
           },
           "props": {
            "text": "",
@@ -821,14 +809,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -836,7 +824,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -847,15 +835,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2210"
+         "name": "c2212"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -864,7 +851,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2209"
+           "name": "c2211"
           },
           "props": {
            "text": "Data hall generator stopped unexpectedly",
@@ -881,7 +868,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2208"
+           "name": "c2210"
           },
           "props": {
            "text": "",
@@ -891,14 +878,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -906,7 +893,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -917,15 +904,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2213"
+         "name": "c2215"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -934,7 +920,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2212"
+           "name": "c2214"
           },
           "props": {
            "text": "Data hall generator out of service",
@@ -951,7 +937,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2211"
+           "name": "c2213"
           },
           "props": {
            "text": "",
@@ -961,14 +947,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -976,7 +962,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Inhibit/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_Inhibit/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -987,15 +973,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2216"
+         "name": "c2218"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1004,7 +989,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2215"
+           "name": "c2217"
           },
           "props": {
            "text": "Data hall generator fuel low",
@@ -1021,7 +1006,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2214"
+           "name": "c2216"
           },
           "props": {
            "text": "",
@@ -1031,14 +1016,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1046,7 +1031,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_LowFuel/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_LowFuel/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1057,15 +1042,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2219"
+         "name": "c2221"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1074,7 +1058,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2218"
+           "name": "c2220"
           },
           "props": {
            "text": "Data hall generator fuel, percent: sensor failed",
@@ -1091,7 +1075,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2217"
+           "name": "c2219"
           },
           "props": {
            "text": "",
@@ -1101,14 +1085,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"NO DATA\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1116,7 +1100,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENI/AL_GENI_Fuel_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1131,12 +1115,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2228"
+     "name": "c2234"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -1148,25 +1132,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2227"
+       "name": "c2233"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2225"
+         "name": "c2231"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1181,17 +1164,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2224"
+         "name": "c2230"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1200,7 +1182,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2223"
+           "name": "c2229"
           },
           "props": {
            "text": "Data hall generator fuel  percent",
@@ -1217,7 +1199,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2226"
+         "name": "c2232"
         },
         "props": {
          "series": [
@@ -1239,7 +1221,7 @@
              "columns": [
               {
                "key": "Data hall generator fuel  percent",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2735"
+     "name": "c2741"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2721"
+       "name": "c2736"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2720"
+         "name": "c2735"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2719"
+         "name": "c2725"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2718"
+           "name": "c2724"
           },
           "props": {
            "text": "Conductivity",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1192"
+           "name": "c1194"
           },
           "props": {
            "text": "",
@@ -136,23 +133,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2726"
+       "name": "c2738"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2725"
+         "name": "c2737"
         },
         "props": {
          "text": "Signals",
@@ -167,15 +164,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2724"
+         "name": "c2728"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -184,7 +180,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2723"
+           "name": "c2727"
           },
           "props": {
            "text": "Chilled water conductivity, percent of limit",
@@ -201,7 +197,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2722"
+           "name": "c2726"
           },
           "props": {
            "text": "",
@@ -231,23 +227,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2734"
+       "name": "c2740"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2733"
+         "name": "c2739"
         },
         "props": {
          "text": "Alarms",
@@ -262,15 +258,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2729"
+         "name": "c2731"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -279,7 +274,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2728"
+           "name": "c2730"
           },
           "props": {
            "text": "Chilled water conductivity, percent of limit: sensor failed",
@@ -296,7 +291,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2727"
+           "name": "c2729"
           },
           "props": {
            "text": "",
@@ -306,14 +301,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active})), \"NO DATA\", if({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -321,7 +316,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHEM/AL_CHW_Cond_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -332,15 +327,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2732"
+         "name": "c2734"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -349,7 +343,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2731"
+           "name": "c2733"
           },
           "props": {
            "text": "Chilled water quality outside limits",
@@ -366,7 +360,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2730"
+           "name": "c2732"
           },
           "props": {
            "text": "",
@@ -376,14 +370,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHEM_Quality/Active})), \"◇ NO DATA\", if({[default]PLC/CHEM/AL_CHEM_Quality/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHEM_Quality/Active})), \"NO DATA\", if({[default]PLC/CHEM/AL_CHEM_Quality/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -391,7 +385,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHEM_Quality/Active})), \"pill pill-comm\", if({[default]PLC/CHEM/AL_CHEM_Quality/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHEM/AL_CHEM_Quality/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHEM/AL_CHEM_Quality/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -406,12 +400,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2741"
+     "name": "c2747"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -423,25 +417,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2740"
+       "name": "c2746"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2738"
+         "name": "c2744"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -456,17 +449,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2737"
+         "name": "c2743"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -475,7 +467,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2736"
+           "name": "c2742"
           },
           "props": {
            "text": "Chilled water conductivity  percent of limit",
@@ -492,7 +484,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2739"
+         "name": "c2745"
         },
         "props": {
          "series": [
@@ -514,7 +506,7 @@
              "columns": [
               {
                "key": "Chilled water conductivity  percent of limit",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

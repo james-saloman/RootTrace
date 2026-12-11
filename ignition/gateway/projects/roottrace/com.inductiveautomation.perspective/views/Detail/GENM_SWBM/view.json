@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1881"
+     "name": "c1887"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1863"
+       "name": "c1882"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1862"
+         "name": "c1881"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1861"
+         "name": "c1867"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1860"
+           "name": "c1866"
           },
           "props": {
            "text": "Position",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c912"
+           "name": "c914"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"◇ NO DATA\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"▲ Tripped\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"▲ Failed\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"Closed\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"NO DATA\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"Tripped\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"Failed\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"Closed\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"pill pill-comm\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"pill pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"pill pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-normal\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailClose} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/FailOpen} || {[default]PLC/GENM_SWBM/BKR_GENM_SWBM/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1877"
+       "name": "c1884"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1876"
+         "name": "c1883"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1866"
+         "name": "c1870"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1865"
+           "name": "c1869"
           },
           "props": {
            "text": "Cooling plant generator breaker closed contact",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1864"
+           "name": "c1868"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1869"
+         "name": "c1873"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1868"
+           "name": "c1872"
           },
           "props": {
            "text": "Cooling plant generator breaker open contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1867"
+           "name": "c1871"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1872"
+         "name": "c1876"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1871"
+           "name": "c1875"
           },
           "props": {
            "text": "Cooling plant generator breaker trip contact",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1870"
+           "name": "c1874"
           },
           "props": {
            "text": "",
@@ -361,15 +355,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1875"
+         "name": "c1879"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -378,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1874"
+           "name": "c1878"
           },
           "props": {
            "text": "Cooling plant generator breaker close output",
@@ -395,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1873"
+           "name": "c1877"
           },
           "props": {
            "text": "",
@@ -425,23 +418,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1880"
+       "name": "c1886"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1879"
+         "name": "c1885"
         },
         "props": {
          "text": "Alarms",
@@ -456,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1878"
+         "name": "c1880"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -475,12 +468,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1890"
+     "name": "c1896"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -492,25 +485,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1889"
+       "name": "c1895"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1887"
+         "name": "c1893"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -525,17 +517,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1886"
+         "name": "c1892"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -544,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1882"
+           "name": "c1888"
           },
           "props": {
            "text": "Cooling plant generator breaker closed contact",
@@ -559,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1883"
+           "name": "c1889"
           },
           "props": {
            "text": "Cooling plant generator breaker open contact",
@@ -574,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1884"
+           "name": "c1890"
           },
           "props": {
            "text": "Cooling plant generator breaker trip contact",
@@ -589,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1885"
+           "name": "c1891"
           },
           "props": {
            "text": "Cooling plant generator breaker close output",
@@ -606,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1888"
+         "name": "c1894"
         },
         "props": {
          "series": [
@@ -628,7 +619,7 @@
              "columns": [
               {
                "key": "Cooling plant generator breaker closed contact",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Cooling plant generator breaker open contact",

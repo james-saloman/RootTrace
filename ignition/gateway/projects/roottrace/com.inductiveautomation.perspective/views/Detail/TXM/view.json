@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 380
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2127"
+     "name": "c2133"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2101"
+       "name": "c2128"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2100"
+         "name": "c2127"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2097"
+         "name": "c2103"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2096"
+           "name": "c2102"
           },
           "props": {
            "text": "Load",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c936"
+           "name": "c938"
           },
           "props": {
            "text": "",
@@ -134,15 +131,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2099"
+         "name": "c2105"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -151,7 +147,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2098"
+           "name": "c2104"
           },
           "props": {
            "text": "Winding temperature",
@@ -168,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c939"
+           "name": "c941"
           },
           "props": {
            "text": "",
@@ -198,23 +194,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2112"
+       "name": "c2130"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2111"
+         "name": "c2129"
         },
         "props": {
          "text": "Signals",
@@ -229,15 +225,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2104"
+         "name": "c2108"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -246,7 +241,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2103"
+           "name": "c2107"
           },
           "props": {
            "text": "Cooling plant transformer load, percent",
@@ -263,7 +258,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2102"
+           "name": "c2106"
           },
           "props": {
            "text": "",
@@ -291,15 +286,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2107"
+         "name": "c2111"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -308,7 +302,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2106"
+           "name": "c2110"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature, degrees C",
@@ -325,7 +319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2105"
+           "name": "c2109"
           },
           "props": {
            "text": "",
@@ -353,15 +347,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2110"
+         "name": "c2114"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -370,7 +363,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2109"
+           "name": "c2113"
           },
           "props": {
            "text": "Cooling plant utility supply available",
@@ -387,7 +380,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2108"
+           "name": "c2112"
           },
           "props": {
            "text": "",
@@ -417,23 +410,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2126"
+       "name": "c2132"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2125"
+         "name": "c2131"
         },
         "props": {
          "text": "Alarms",
@@ -448,15 +441,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2115"
+         "name": "c2117"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -465,7 +457,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2114"
+           "name": "c2116"
           },
           "props": {
            "text": "Cooling plant transformer overload",
@@ -482,7 +474,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2113"
+           "name": "c2115"
           },
           "props": {
            "text": "",
@@ -492,14 +484,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Overload/Active})), \"◇ NO DATA\", if({[default]PLC/TXM/AL_TXM_Overload/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Overload/Active})), \"NO DATA\", if({[default]PLC/TXM/AL_TXM_Overload/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -507,7 +499,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Overload/Active})), \"pill pill-comm\", if({[default]PLC/TXM/AL_TXM_Overload/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Overload/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXM/AL_TXM_Overload/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -518,15 +510,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2118"
+         "name": "c2120"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -535,7 +526,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2117"
+           "name": "c2119"
           },
           "props": {
            "text": "Cooling plant transformer load, percent: sensor failed",
@@ -552,7 +543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2116"
+           "name": "c2118"
           },
           "props": {
            "text": "",
@@ -562,14 +553,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Load_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TXM/AL_TXM_Load_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Load_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXM/AL_TXM_Load_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -577,7 +568,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Load_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/TXM/AL_TXM_Load_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Load_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXM/AL_TXM_Load_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -588,15 +579,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2121"
+         "name": "c2123"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -605,7 +595,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2120"
+           "name": "c2122"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature, degrees C: sensor failed",
@@ -622,7 +612,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2119"
+           "name": "c2121"
           },
           "props": {
            "text": "",
@@ -632,14 +622,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active})), \"NO DATA\", if({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -647,7 +637,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXM/AL_TXM_Wind_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -658,15 +648,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2124"
+         "name": "c2126"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -675,7 +664,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2123"
+           "name": "c2125"
           },
           "props": {
            "text": "Cooling plant transformer winding hot",
@@ -692,7 +681,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2122"
+           "name": "c2124"
           },
           "props": {
            "text": "",
@@ -702,14 +691,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_WindingHigh/Active})), \"◇ NO DATA\", if({[default]PLC/TXM/AL_TXM_WindingHigh/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_WindingHigh/Active})), \"NO DATA\", if({[default]PLC/TXM/AL_TXM_WindingHigh/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -717,7 +706,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_WindingHigh/Active})), \"pill pill-comm\", if({[default]PLC/TXM/AL_TXM_WindingHigh/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/TXM/AL_TXM_WindingHigh/Active})), \"pill pill-end pill-comm\", if({[default]PLC/TXM/AL_TXM_WindingHigh/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -732,12 +721,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2134"
+     "name": "c2140"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -749,25 +738,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2133"
+       "name": "c2139"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "332px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2131"
+         "name": "c2137"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -782,17 +770,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2130"
+         "name": "c2136"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -801,7 +788,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2128"
+           "name": "c2134"
           },
           "props": {
            "text": "Cooling plant transformer load  percent",
@@ -816,7 +803,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2129"
+           "name": "c2135"
           },
           "props": {
            "text": "Cooling plant transformer winding temperature  degrees C",
@@ -833,7 +820,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2132"
+         "name": "c2138"
         },
         "props": {
          "series": [
@@ -855,7 +842,7 @@
              "columns": [
               {
                "key": "Cooling plant transformer load  percent",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Cooling plant transformer winding temperature  degrees C",

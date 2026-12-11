@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 374
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2605"
+     "name": "c2611"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2579"
+       "name": "c2606"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2578"
+         "name": "c2605"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2577"
+         "name": "c2583"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2576"
+           "name": "c2582"
           },
           "props": {
            "text": "State",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1180"
+           "name": "c1182"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"◇ NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"▲ Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"■ Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2590"
+       "name": "c2608"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2589"
+         "name": "c2607"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2582"
+         "name": "c2586"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2581"
+           "name": "c2585"
           },
           "props": {
            "text": "Fan wall running feedback",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2580"
+           "name": "c2584"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2585"
+         "name": "c2589"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2584"
+           "name": "c2588"
           },
           "props": {
            "text": "Fan wall fault contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2583"
+           "name": "c2587"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2588"
+         "name": "c2592"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2587"
+           "name": "c2591"
           },
           "props": {
            "text": "Fan wall run output",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2586"
+           "name": "c2590"
           },
           "props": {
            "text": "",
@@ -363,23 +357,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2604"
+       "name": "c2610"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2603"
+         "name": "c2609"
         },
         "props": {
          "text": "Alarms",
@@ -394,15 +388,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2593"
+         "name": "c2595"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -411,7 +404,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2592"
+           "name": "c2594"
           },
           "props": {
            "text": "Fan wall fault contact",
@@ -428,7 +421,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2591"
+           "name": "c2593"
           },
           "props": {
            "text": "",
@@ -438,14 +431,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/FWU/AL_FWU_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Fault/Active})), \"NO DATA\", if({[default]PLC/FWU/AL_FWU_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -453,7 +446,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Fault/Active})), \"pill pill-comm\", if({[default]PLC/FWU/AL_FWU_Fault/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/AL_FWU_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -464,15 +457,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2596"
+         "name": "c2598"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -481,7 +473,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2595"
+           "name": "c2597"
           },
           "props": {
            "text": "Fan wall failed to start",
@@ -498,7 +490,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2594"
+           "name": "c2596"
           },
           "props": {
            "text": "",
@@ -508,14 +500,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/FWU/AL_FWU_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailStart/Active})), \"NO DATA\", if({[default]PLC/FWU/AL_FWU_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -523,7 +515,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/FWU/AL_FWU_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/AL_FWU_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -534,15 +526,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2599"
+         "name": "c2601"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -551,7 +542,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2598"
+           "name": "c2600"
           },
           "props": {
            "text": "Fan wall stopped unexpectedly",
@@ -568,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2597"
+           "name": "c2599"
           },
           "props": {
            "text": "",
@@ -578,14 +569,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/FWU/AL_FWU_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailRun/Active})), \"NO DATA\", if({[default]PLC/FWU/AL_FWU_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -593,7 +584,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/FWU/AL_FWU_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/AL_FWU_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -604,15 +595,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2602"
+         "name": "c2604"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -621,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2601"
+           "name": "c2603"
           },
           "props": {
            "text": "Fan wall not running",
@@ -638,7 +628,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2600"
+           "name": "c2602"
           },
           "props": {
            "text": "",
@@ -648,14 +638,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/FWU/AL_FWU_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Stopped/Active})), \"NO DATA\", if({[default]PLC/FWU/AL_FWU_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -663,7 +653,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Stopped/Active})), \"pill pill-comm\", if({[default]PLC/FWU/AL_FWU_Stopped/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/FWU/AL_FWU_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/AL_FWU_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -678,12 +668,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2613"
+     "name": "c2619"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -695,25 +685,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2612"
+       "name": "c2618"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "358px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2610"
+         "name": "c2616"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -728,17 +717,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2609"
+         "name": "c2615"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -747,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2606"
+           "name": "c2612"
           },
           "props": {
            "text": "Fan wall running feedback",
@@ -762,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2607"
+           "name": "c2613"
           },
           "props": {
            "text": "Fan wall fault contact",
@@ -777,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2608"
+           "name": "c2614"
           },
           "props": {
            "text": "Fan wall run output",
@@ -794,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2611"
+         "name": "c2617"
         },
         "props": {
          "series": [
@@ -816,7 +804,7 @@
              "columns": [
               {
                "key": "Fan wall running feedback",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Fan wall fault contact",

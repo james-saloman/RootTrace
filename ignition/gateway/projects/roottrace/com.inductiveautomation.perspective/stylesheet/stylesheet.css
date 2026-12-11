@@ -1,0 +1,321 @@
+/* Every style class of the operator screens. Rules: docs/DESIGN.md 9.2.
+   build.mjs copies this file into the project as its stylesheet. Edit here, not in gateway/.
+
+   - Perspective adds "psc-" to each name in props.style.classes, so a view that says
+     classes: "card" gets the rule .psc-card below. Name classes in views without the prefix.
+   - Colours come only from the theme's variables (theme.mjs TOKENS): var(--token), never hex.
+   - Views set no inline style. Layout that repeats (gap, overflow, shrinking) is a class here too.
+   - Classes that combine ("pill pill-fault") rely on order: the base comes first, its variants after.
+   - No !important, except on overflow: Perspective writes overflow inline on every container,
+     and an inline style beats any class. build.mjs rejects !important anywhere else. */
+
+/* ---------- layout ---------- */
+/* every flex container gets it (screens.mjs flex()); the classes below override the gap */
+.psc-stack { gap: 8px; }
+/* a flex child that may shrink below its content, so the page does not scroll */
+.psc-fill { min-height: 0; }
+.psc-scroll { overflow: auto !important; }
+/* bottom panel: one card per subject */
+.psc-panel { gap: 12px; }
+/* two text columns side by side */
+.psc-columns { gap: 16px; }
+
+/* ---------- surfaces ---------- */
+.psc-page {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  padding: 8px;
+  overflow: auto !important;
+  font-variant-numeric: tabular-nums;
+}
+/* a main page scales with the window, like a browser zoom: laid out for about 1920x1080, then enlarged on bigger
+   screens and reduced on small ones. Width and height must both allow a step. Popups and the top and bottom bars do not scale */
+@media (max-width: 1679px), (max-height: 939px) { .psc-screen { zoom: 0.9; } }
+@media (max-width: 1439px), (max-height: 819px) { .psc-screen { zoom: 0.8; } }
+@media (min-width: 2240px) and (min-height: 1260px) { .psc-screen { zoom: 1.15; } }
+@media (min-width: 2400px) and (min-height: 1350px) { .psc-screen { zoom: 1.25; } }
+@media (min-width: 2880px) and (min-height: 1620px) { .psc-screen { zoom: 1.5; } }
+@media (min-width: 3360px) and (min-height: 1890px) { .psc-screen { zoom: 1.75; } }
+@media (min-width: 3840px) and (min-height: 2160px) { .psc-screen { zoom: 2; } }
+/* a drawing on a coordinate container: as tall as its shape allows (all are drawn 1904 x 580, screens.mjs diagram()),
+   at the top of the page. It takes the spare height and the drawing is centred in it; the cards below fit their rows.
+   It never scrolls, it scales */
+.psc-diagram { aspect-ratio: 1904 / 580; overflow: hidden !important; }
+/* a group in the bottom panel or a popup */
+.psc-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 6px 12px;
+  color: var(--text-primary);
+}
+/* a card of short rows, as in the bottom panel */
+.psc-card-dense { gap: 8px; }
+/* a short column, as a question over its status line */
+.psc-tight { gap: 2px; }
+/* the verdict bar under a report */
+.psc-feedback { padding: 8px 16px; gap: 12px; }
+/* its status line: one line, cut with an ellipsis */
+.psc-feedback-status { color: var(--text-muted); font-size: 12px; font-weight: 400; min-width: 0; }
+.psc-feedback-status > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a card on the Report screen */
+.psc-card-report { gap: 6px; min-height: 0; }
+.psc-card-title { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
+
+/* ---------- top navigation and status bar ---------- */
+.psc-nav { background-color: var(--bar); border-bottom: 1px solid var(--border); padding: 8px 16px; gap: 16px; overflow: hidden !important; }
+.psc-nav-logo { padding: 2px; }
+.psc-nav-title { color: var(--text-primary); font-size: 16px; font-weight: 700; margin-right: 32px; }
+/* tabs are text only: grey at rest, black under the pointer; the current one is a dark grey tab with white text.
+   32 px tall, centred in the bar (the logo and name still fill its height) */
+.psc-nav-item {
+  height: 32px;
+  align-self: center;
+  background-color: transparent;
+  color: var(--bar-text);
+  font-size: 14px;
+  font-weight: 600;
+  border-style: none;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  padding: 0;
+}
+/* no box after a click; a white ring only when moving through the tabs with the keyboard */
+.psc-nav-item.psc-nav-item:focus,
+.psc-nav-item.psc-nav-item:hover { outline: none; box-shadow: none; }
+.psc-nav-item.psc-nav-item:focus-visible { outline: 2px solid var(--bar-active); outline-offset: 2px; }
+.psc-nav-item:hover { background-color: transparent; color: var(--bar-hover); }
+.psc-nav-item-active,
+.psc-nav-item-active:hover { background-color: var(--bar-active); color: var(--white); font-weight: 700; }
+.psc-banner { background-color: var(--bar); border-top: 1px solid var(--border); padding: 0 16px; gap: 12px; }
+.psc-bar-text { color: var(--text-secondary); font-size: 13px; font-weight: 400; }
+.psc-bar-strong { color: var(--text-primary); font-size: 14px; font-weight: 700; }
+/* the bars keep their height (fixed docks), so on very large screens only their text grows */
+@media (min-width: 2880px) and (min-height: 1620px) {
+  .psc-nav-title { font-size: 22px; }
+  .psc-nav-item { font-size: 19px; }
+  .psc-bar-text { font-size: 16px; }
+  .psc-bar-strong { font-size: 17px; }
+}
+
+/* ---------- text ---------- */
+.psc-text-body { color: var(--text-primary); font-size: 13px; font-weight: 400; }
+.psc-text-strong { color: var(--text-primary); font-size: 13px; font-weight: 700; }
+.psc-text-title { color: var(--text-primary); font-size: 22px; font-weight: 700; text-align: center; }
+.psc-text-centre { color: var(--text-secondary); font-size: 13px; font-weight: 700; text-align: center; }
+.psc-text-supply { color: var(--supply); font-size: 13px; font-weight: 700; }
+.psc-text-return { color: var(--return); font-size: 13px; font-weight: 700; }
+
+/* ---------- controls ---------- */
+/* equipment name that opens its popup: a label, underlined on hover */
+.psc-link {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* the name above an equipment box on a diagram */
+.psc-link-centre { text-align: center; }
+.psc-link-right { text-align: right; }
+.psc-link:hover { text-decoration: underline; }
+/* the one action of a group, as Save on the Report screen: dark grey, grey when there is nothing to do yet */
+.psc-btn-primary {
+  height: 32px;
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 16px;
+}
+.psc-btn-primary:enabled:hover { background-color: var(--live); border-color: var(--live); box-shadow: none; }
+.psc-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.psc-btn-primary:disabled { background-color: var(--bg-raised); border-color: var(--border); color: var(--text-disabled); cursor: not-allowed; }
+/* a choice of one among a few, as the verdict: joined buttons in one frame; the chosen one dark grey with a tick */
+.psc-seg {
+  height: 32px;
+  gap: 0;
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-xs);
+  overflow: hidden !important;
+}
+.psc-seg-item {
+  background-color: var(--white);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.psc-seg-item + .psc-seg-item { border-left: 1px solid var(--border); }
+.psc-seg-item:enabled:hover { background-color: var(--bg-raised); color: var(--text-primary); box-shadow: none; }
+.psc-seg-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.psc-seg-item-on,
+.psc-seg-item-on:enabled:hover { background-color: var(--accent); color: var(--white); font-weight: 700; }
+/* time range buttons on the Trends screen */
+.psc-range {
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+}
+.psc-range-active { background-color: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* tables: a white sheet with a thin edge and rounded corners, a light header and pager, a line between rows.
+   Perspective's own parts (ia_table__*, alarm table toolbar and foot) are styled inside class table */
+.psc-table { background-color: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden !important; }
+.psc-table .ia_table__headContainer,
+.psc-table .ia_table__footContainer { box-shadow: none; }
+.psc-table .ia_table__head__header { background-color: var(--bg-panel); border-bottom: 1px solid var(--border); }
+.psc-table .ia_table__head__header__cell { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+.psc-table .ia_table__cell:not(.select-cell) .content { padding: 4px 8px; }
+.psc-table .ia_table__body { background-color: var(--white); }
+.psc-table .ia_table__body__rowGroup { background-color: var(--white); border-bottom: 1px solid var(--bg-raised); }
+.psc-table .ia_table__body__rowGroup:hover { background-color: var(--bg-app); cursor: pointer; }
+.psc-table .ia_tableComponent__selection { background-color: color-mix(in srgb, var(--bar-active) 14%, transparent); }
+.psc-table .ia_tableComponent__selection--root { border: none; }
+.psc-table .alarmTableToolbar,
+.psc-table .alarmTableFoot { background-color: var(--bg-panel); box-shadow: none; }
+.psc-table .alarmTableToolbar { border-bottom: 1px solid var(--border); }
+.psc-table .pager-container,
+.psc-table .pager { background-color: var(--bg-panel); box-shadow: none; border-bottom: none; }
+.psc-table .pager-container { border-top: 1px solid var(--border); }
+/* text entry, as the note on the Report screen: 32 px tall, so the short radius */
+.psc-field {
+  height: 32px;
+  background-color: var(--white);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 0 10px;
+}
+.psc-field:hover { border-color: var(--text-muted); }
+.psc-field:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+
+/* ---------- values: plain text in rows, boxed only on a diagram ---------- */
+.psc-value {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+/* a value on a diagram: plain bold text, no box, so it never reads as a button */
+.psc-vbox {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- status badges: tinted fill, a thin edge of the same hue, and the word; no shapes (docs/DESIGN.md 4.3). Not clickable, so fully round.
+   The 1 px edge sits inside the 18 px line (16 px line height), so a badge keeps its height ---------- */
+/* the fill is on the label's text (its span), so it is as wide as the word, whatever the label's box.
+   Perspective lays a label out as a flex column, so align-items, not text-align, places the word */
+.psc-pill {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  align-items: center;
+}
+.psc-pill > span { display: inline-block; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-badge); line-height: 16px; }
+/* in a fixed box on a diagram: towards the symbol it labels */
+.psc-pill-start { align-items: flex-start; }
+.psc-pill-end { align-items: flex-end; }
+.psc-pill-normal { color: var(--badge-ok-text); }
+.psc-pill-normal > span { background-color: var(--badge-ok-bg); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.psc-pill-off { color: var(--badge-off-text); }
+.psc-pill-off > span { background-color: var(--badge-off-bg); border-color: color-mix(in srgb, var(--badge-off-text) 35%, transparent); }
+.psc-pill-warn { color: var(--badge-warn-text); }
+.psc-pill-warn > span { background-color: var(--badge-warn-bg); border-color: color-mix(in srgb, var(--sev-medium) 60%, transparent); }
+.psc-pill-fault { color: var(--badge-fault-text); }
+.psc-pill-fault > span { background-color: var(--badge-fault-bg); border-color: color-mix(in srgb, var(--sev-critical) 45%, transparent); }
+.psc-pill-comm { color: var(--state-comm); }
+.psc-pill-comm > span { background-color: var(--badge-comm-bg); border: 1px dashed var(--state-comm); }
+
+/* ---------- diagram lines ---------- */
+.psc-wire { background-color: var(--supply); }
+.psc-wire-gen { background-color: var(--return); }
+.psc-wire-dead { background-color: var(--dead); }
+.psc-wire-comm { background-color: var(--state-comm); }
+.psc-dot { background-color: var(--frame); border-radius: 50%; }
+.psc-dot-supply { background-color: var(--supply); border-radius: 50%; }
+.psc-arrow-supply { color: var(--supply); font-size: 13px; font-weight: 400; text-align: center; }
+.psc-arrow-return { color: var(--return); font-size: 13px; font-weight: 400; text-align: center; }
+
+/* ---------- diagram symbols ---------- */
+/* breaker: closed = filled, open = hollow, tripped = red. Square on purpose: its shape is the symbol */
+.psc-bkr-closed { background-color: var(--live); border: 2px solid var(--live); border-radius: 2px; }
+.psc-bkr-open { background-color: var(--white); border: 2px solid var(--live); border-radius: 2px; }
+.psc-bkr-bad { background-color: var(--sev-critical); border: 2px solid var(--sev-critical); border-radius: 2px; }
+.psc-bkr-comm { background-color: var(--white); border: 2px dashed var(--state-comm); border-radius: 2px; }
+/* equipment box */
+.psc-eq { background-color: var(--white); border: 1px solid var(--frame); border-radius: var(--radius-md); }
+/* round machine symbol: a coloured ring round its icon */
+.psc-ring,
+.psc-ring-run,
+.psc-ring-bad,
+.psc-ring-comm {
+  background-color: var(--white);
+  border: 2px solid var(--live);
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.psc-ring-run { border-width: 3px; border-color: var(--ok); color: var(--ok); }
+.psc-ring-bad { border-width: 3px; border-color: var(--sev-critical); color: var(--sev-critical); }
+.psc-ring-comm { border-style: dashed; border-color: var(--state-comm); color: var(--state-comm); }
+/* transformer winding */
+.psc-winding { background-color: var(--white); border: 2px solid var(--supply); border-radius: 50%; }
+
+/* ---------- alarm tables: row colour by priority while active; a cleared alarm is quiet (docs/DESIGN.md 5) ---------- */
+.psc-alarm-active { color: var(--text-primary); font-weight: 700; }
+.psc-alarm-low { background-color: var(--bg-panel); }
+.psc-alarm-medium { background-color: var(--sev-medium); }
+.psc-alarm-high { background-color: var(--sev-high); }
+.psc-alarm-critical { background-color: var(--sev-critical); color: var(--white); }
+.psc-alarm-cleared { background-color: var(--white); color: var(--text-muted); }
+/* alarm history: an alarm still open stands out from past ones */
+.psc-alarm-open { background-color: var(--white); color: var(--text-primary); font-weight: 700; }
+.psc-alarm-past { background-color: var(--white); color: var(--text-secondary); }
+
+/* ---------- chart key: a bar in the pen's colour beside its name ---------- */
+.psc-key-1, .psc-key-2, .psc-key-3, .psc-key-4, .psc-key-5 {
+  color: var(--text-secondary);
+  font-size: 13px;
+  border-left: 12px solid;
+  padding-left: 6px;
+}
+.psc-key-1 { border-left-color: var(--pen-1); }
+.psc-key-2 { border-left-color: var(--pen-2); }
+.psc-key-3 { border-left-color: var(--pen-3); }
+.psc-key-4 { border-left-color: var(--pen-4); }
+.psc-key-5 { border-left-color: var(--pen-5); }
+
+/* ---------- incident report: stored advice, not live data (docs/DESIGN.md 8.2) ---------- */
+.psc-rca-tag { color: var(--text-primary); font-size: 13px; font-weight: 700; border: 1px solid var(--frame); border-radius: var(--radius-xs); padding: 1px 6px; }
+.psc-rca-headline { color: var(--text-primary); font-size: 20px; font-weight: 700; white-space: normal; }
+.psc-rca-sub { color: var(--text-muted); font-size: 13px; font-weight: 400; white-space: normal; }
+.psc-rca-text { color: var(--text-primary); font-size: 13px; font-weight: 400; white-space: pre-wrap; line-height: 1.4; }
+
+/* ---------- popups: Perspective's own theme classes, as views cannot style a popup ---------- */
+/* round the popup, its header's top corners and its body's bottom corners. The popup itself is not
+   clipped, so its resize handles stay usable */
+.ia_popup { border-radius: var(--radius-lg); }
+.ia_popup__header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.ia_popup > .body-wrapper { border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow: hidden; }

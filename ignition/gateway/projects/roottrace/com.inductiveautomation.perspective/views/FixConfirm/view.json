@@ -40,15 +40,14 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "10px",
-    "classes": "page"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1394"
+     "name": "c1400"
     },
     "props": {
      "text": "Write this command to the controller?",
@@ -63,7 +62,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1395"
+     "name": "c1401"
     },
     "props": {
      "text": "",
@@ -88,15 +87,14 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1398"
+     "name": "c1404"
     },
     "props": {
      "direction": "row",
+     "alignItems": "center",
      "style": {
-      "gap": "8px",
-      "alignItems": "center"
-     },
-     "alignItems": "center"
+      "classes": "stack"
+     }
     },
     "position": {
      "shrink": 0
@@ -105,7 +103,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1397"
+       "name": "c1403"
       },
       "props": {
        "text": "Expected",
@@ -122,7 +120,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1396"
+       "name": "c1402"
       },
       "props": {
        "text": "",
@@ -151,15 +149,14 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1401"
+     "name": "c1407"
     },
     "props": {
      "direction": "row",
+     "alignItems": "center",
      "style": {
-      "gap": "8px",
-      "alignItems": "center"
-     },
-     "alignItems": "center"
+      "classes": "stack"
+     }
     },
     "position": {
      "shrink": 0
@@ -168,7 +165,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1400"
+       "name": "c1406"
       },
       "props": {
        "text": "Undo",
@@ -185,7 +182,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1399"
+       "name": "c1405"
       },
       "props": {
        "text": "",
@@ -214,7 +211,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1402"
+     "name": "c1408"
     },
     "props": {
      "text": "The gateway writes it as soon as you confirm. Cancel writes nothing.",
@@ -229,7 +226,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1403"
+     "name": "c1409"
     },
     "props": {
      "text": "",
@@ -254,12 +251,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1406"
+     "name": "c1412"
     },
     "props": {
      "direction": "row",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -269,12 +266,12 @@
      {
       "type": "ia.input.button",
       "meta": {
-       "name": "c1404"
+       "name": "c1410"
       },
       "props": {
        "text": "Confirm and write",
        "style": {
-        "classes": "btn"
+        "classes": "btn-primary"
        }
       },
       "position": {
@@ -296,12 +293,12 @@
      {
       "type": "ia.input.button",
       "meta": {
-       "name": "c1405"
+       "name": "c1411"
       },
       "props": {
        "text": "Cancel",
        "style": {
-        "classes": "btn"
+        "classes": "btn-primary"
        }
       },
       "position": {

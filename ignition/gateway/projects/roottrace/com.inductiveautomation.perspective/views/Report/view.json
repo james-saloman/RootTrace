@@ -2,6 +2,7 @@
  "custom": {
   "id": 0,
   "cause": 0,
+  "choice": "",
   "note": "",
   "saved": "",
   "fix": 0,
@@ -22,19 +23,32 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page screen"
    }
   },
   "children": [
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1303"
+     "name": "page-title"
     },
     "props": {
-     "text": "▲ The report service is not running, or its data cannot be read. This page may be out of date.",
+     "text": "Incident reports",
+     "style": {
+      "classes": "text-title"
+     }
+    },
+    "position": {
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c1308"
+    },
+    "props": {
+     "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
      "style": {
       "classes": "pill pill-warn"
      }
@@ -56,16 +70,14 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1307"
+     "name": "c1312"
     },
     "props": {
      "direction": "row",
+     "alignItems": "stretch",
      "style": {
-      "gap": "8px",
-      "alignItems": "stretch",
-      "minHeight": "0"
-     },
-     "alignItems": "stretch"
+      "classes": "stack fill"
+     }
     },
     "position": {
      "basis": "0px",
@@ -76,14 +88,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1305"
+       "name": "c1310"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "6px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card card-report"
        }
       },
       "position": {
@@ -94,7 +104,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1304"
+         "name": "c1309"
         },
         "props": {
          "text": "Incidents, last 7 days",
@@ -155,7 +165,9 @@
            20
           ]
          },
-         "style": {}
+         "style": {
+          "classes": "table"
+         }
         },
         "position": {
          "basis": "0px",
@@ -184,7 +196,7 @@
            "type": "script",
            "scope": "G",
            "config": {
-            "script": "\tself.view.custom.id = event.value[\"id\"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = \"\"\n\tself.view.custom.saved = \"\""
+            "script": "\tself.view.custom.id = event.value[\"id\"]\n\tself.view.custom.cause = 0\n\tself.view.custom.note = \"\"\n\tself.view.custom.choice = \"\"\n\tself.view.custom.saved = \"\""
            }
           }
          }
@@ -195,13 +207,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1306"
+       "name": "c1311"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "minHeight": "0"
+        "classes": "stack fill"
        }
       },
       "position": {
@@ -212,14 +223,12 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1246"
+         "name": "c1248"
         },
         "props": {
          "direction": "column",
          "style": {
-          "gap": "6px",
-          "classes": "card",
-          "minHeight": "0"
+          "classes": "stack card card-report"
          }
         },
         "position": {
@@ -229,15 +238,14 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1242"
+           "name": "c1244"
           },
           "props": {
            "direction": "row",
+           "alignItems": "center",
            "style": {
-            "gap": "8px",
-            "alignItems": "center"
-           },
-           "alignItems": "center"
+            "classes": "stack"
+           }
           },
           "position": {
            "shrink": 0
@@ -246,7 +254,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1238"
+             "name": "c1240"
             },
             "props": {
              "text": "",
@@ -256,7 +264,7 @@
             },
             "position": {
              "shrink": 0,
-             "basis": "100px"
+             "basis": "auto"
             },
             "propConfig": {
              "props.text": {
@@ -280,7 +288,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1239"
+             "name": "c1241"
             },
             "props": {
              "text": "",
@@ -290,7 +298,7 @@
             },
             "position": {
              "shrink": 0,
-             "basis": "150px"
+             "basis": "auto"
             },
             "propConfig": {
              "props.text": {
@@ -314,7 +322,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1240"
+             "name": "c1242"
             },
             "props": {
              "text": "",
@@ -340,7 +348,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1241"
+             "name": "c1243"
             },
             "props": {
              "text": "Advice from fixed rules. Not live data.",
@@ -357,7 +365,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1243"
+           "name": "c1245"
           },
           "props": {
            "text": "",
@@ -388,7 +396,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1244"
+           "name": "c1246"
           },
           "props": {
            "text": "",
@@ -419,7 +427,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1245"
+           "name": "c1247"
           },
           "props": {
            "text": "",
@@ -446,15 +454,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1263"
+         "name": "c1265"
         },
         "props": {
          "direction": "row",
+         "alignItems": "stretch",
          "style": {
-          "gap": "8px",
-          "alignItems": "stretch"
-         },
-         "alignItems": "stretch"
+          "classes": "stack"
+         }
         },
         "position": {
          "basis": "170px",
@@ -464,14 +471,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1248"
+           "name": "c1250"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0"
+            "classes": "stack card card-report"
            }
           },
           "position": {
@@ -482,7 +487,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1247"
+             "name": "c1249"
             },
             "props": {
              "text": "Causes (select one)",
@@ -523,7 +528,9 @@
                0
               ]
              },
-             "style": {},
+             "style": {
+              "classes": "table"
+             },
              "enableHeader": false
             },
             "position": {
@@ -563,15 +570,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1262"
+           "name": "c1264"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0",
-            "overflow": "auto"
+            "classes": "stack card card-report scroll"
            }
           },
           "position": {
@@ -582,7 +586,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1261"
+             "name": "c1263"
             },
             "props": {
              "text": "What to do",
@@ -597,15 +601,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1251"
+             "name": "c1253"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -614,7 +617,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1249"
+               "name": "c1251"
               },
               "props": {
                "text": "Cause",
@@ -630,7 +633,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1250"
+               "name": "c1252"
               },
               "props": {
                "text": "",
@@ -669,15 +672,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1254"
+             "name": "c1256"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -686,7 +688,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1252"
+               "name": "c1254"
               },
               "props": {
                "text": "Inspect",
@@ -702,7 +704,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1253"
+               "name": "c1255"
               },
               "props": {
                "text": "",
@@ -741,15 +743,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1257"
+             "name": "c1259"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -758,7 +759,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1255"
+               "name": "c1257"
               },
               "props": {
                "text": "Fix",
@@ -774,7 +775,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1256"
+               "name": "c1258"
               },
               "props": {
                "text": "",
@@ -813,15 +814,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1260"
+             "name": "c1262"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -830,7 +830,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1258"
+               "name": "c1260"
               },
               "props": {
                "text": "Prevent",
@@ -846,7 +846,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1259"
+               "name": "c1261"
               },
               "props": {
                "text": "",
@@ -889,16 +889,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1271"
+         "name": "c1273"
         },
         "props": {
          "direction": "row",
+         "alignItems": "stretch",
          "style": {
-          "gap": "8px",
-          "alignItems": "stretch",
-          "minHeight": "0"
-         },
-         "alignItems": "stretch"
+          "classes": "stack fill"
+         }
         },
         "position": {
          "basis": "0px",
@@ -909,15 +907,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1268"
+           "name": "c1270"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0",
-            "overflow": "auto"
+            "classes": "stack card card-report scroll"
            }
           },
           "position": {
@@ -928,7 +923,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1267"
+             "name": "c1269"
             },
             "props": {
              "text": "In plain words",
@@ -943,15 +938,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1266"
+             "name": "c1268"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "16px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack columns"
+             }
             },
             "position": {
              "shrink": 0
@@ -960,7 +954,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1264"
+               "name": "c1266"
               },
               "props": {
                "text": "",
@@ -997,7 +991,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1265"
+               "name": "c1267"
               },
               "props": {
                "text": "",
@@ -1038,14 +1032,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1270"
+           "name": "c1272"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0"
+            "classes": "stack card card-report"
            }
           },
           "position": {
@@ -1056,7 +1048,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1269"
+             "name": "c1271"
             },
             "props": {
              "text": "Timeline (select an event to see its equipment)",
@@ -1117,7 +1109,9 @@
                8
               ]
              },
-             "style": {}
+             "style": {
+              "classes": "table"
+             }
             },
             "position": {
              "basis": "0px",
@@ -1158,15 +1152,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1302"
+         "name": "c1307"
         },
         "props": {
          "direction": "row",
+         "alignItems": "stretch",
          "style": {
-          "gap": "8px",
-          "alignItems": "stretch"
-         },
-         "alignItems": "stretch"
+          "classes": "stack"
+         }
         },
         "position": {
          "basis": "190px",
@@ -1176,14 +1169,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1280"
+           "name": "c1285"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0"
+            "classes": "stack card card-report"
            }
           },
           "position": {
@@ -1194,7 +1185,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1279"
+             "name": "c1284"
             },
             "props": {
              "text": "Fixes proposed by the agent",
@@ -1245,7 +1236,9 @@
                0
               ]
              },
-             "style": {},
+             "style": {
+              "classes": "table"
+             },
              "enableHeader": false
             },
             "position": {
@@ -1286,15 +1279,12 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1301"
+           "name": "c1306"
           },
           "props": {
            "direction": "column",
            "style": {
-            "gap": "6px",
-            "classes": "card",
-            "minHeight": "0",
-            "overflow": "auto"
+            "classes": "stack card card-report scroll"
            }
           },
           "position": {
@@ -1305,15 +1295,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1285"
+             "name": "c1290"
             },
             "props": {
              "direction": "row",
+             "alignItems": "center",
              "style": {
-              "gap": "8px",
-              "alignItems": "center"
-             },
-             "alignItems": "center"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1322,7 +1311,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1281"
+               "name": "c1286"
               },
               "props": {
                "text": "",
@@ -1344,7 +1333,7 @@
                  "transforms": [
                   {
                    "type": "script",
-                   "code": "\tstates = {\"proposed\":[\"■ Waiting for approval\",\"pill-warn\"],\"approved\":[\"■ Writing\",\"pill-warn\"],\"applied\":[\"■ Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"▲ Alarm not cleared\",\"pill-fault\"],\"failed\":[\"▲ Write failed\",\"pill-fault\"],\"refused\":[\"▲ Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn states.get(value, [\"Select a fix\", \"\"])[0]"
+                   "code": "\tstates = {\"proposed\":[\"Waiting for approval\",\"pill-warn\"],\"approved\":[\"Writing\",\"pill-warn\"],\"applied\":[\"Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"Alarm not cleared\",\"pill-fault\"],\"failed\":[\"Write failed\",\"pill-fault\"],\"refused\":[\"Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn states.get(value, [\"Select a fix\", \"\"])[0]"
                   }
                  ]
                 }
@@ -1358,7 +1347,7 @@
                  "transforms": [
                   {
                    "type": "script",
-                   "code": "\tstates = {\"proposed\":[\"■ Waiting for approval\",\"pill-warn\"],\"approved\":[\"■ Writing\",\"pill-warn\"],\"applied\":[\"■ Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"▲ Alarm not cleared\",\"pill-fault\"],\"failed\":[\"▲ Write failed\",\"pill-fault\"],\"refused\":[\"▲ Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn \"pill \" + states.get(value, [\"\", \"pill-off\"])[1]"
+                   "code": "\tstates = {\"proposed\":[\"Waiting for approval\",\"pill-warn\"],\"approved\":[\"Writing\",\"pill-warn\"],\"applied\":[\"Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"Alarm not cleared\",\"pill-fault\"],\"failed\":[\"Write failed\",\"pill-fault\"],\"refused\":[\"Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn \"pill \" + states.get(value, [\"\", \"pill-off\"])[1]"
                   }
                  ]
                 }
@@ -1368,7 +1357,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1282"
+               "name": "c1287"
               },
               "props": {
                "text": "",
@@ -1395,12 +1384,12 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1283"
+               "name": "c1288"
               },
               "props": {
                "text": "Approve…",
                "style": {
-                "classes": "btn"
+                "classes": "btn-primary"
                }
               },
               "position": {
@@ -1456,12 +1445,12 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1284"
+               "name": "c1289"
               },
               "props": {
                "text": "Reject",
                "style": {
-                "classes": "btn"
+                "classes": "btn-primary"
                }
               },
               "position": {
@@ -1495,15 +1484,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1288"
+             "name": "c1293"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1512,7 +1500,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1286"
+               "name": "c1291"
               },
               "props": {
                "text": "Why",
@@ -1528,7 +1516,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1287"
+               "name": "c1292"
               },
               "props": {
                "text": "",
@@ -1557,15 +1545,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1291"
+             "name": "c1296"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1574,7 +1561,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1289"
+               "name": "c1294"
               },
               "props": {
                "text": "Evidence",
@@ -1590,7 +1577,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1290"
+               "name": "c1295"
               },
               "props": {
                "text": "",
@@ -1619,15 +1606,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1294"
+             "name": "c1299"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1636,7 +1622,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1292"
+               "name": "c1297"
               },
               "props": {
                "text": "Expected",
@@ -1652,7 +1638,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1293"
+               "name": "c1298"
               },
               "props": {
                "text": "",
@@ -1681,15 +1667,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1297"
+             "name": "c1302"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1698,7 +1683,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1295"
+               "name": "c1300"
               },
               "props": {
                "text": "Undo",
@@ -1714,7 +1699,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1296"
+               "name": "c1301"
               },
               "props": {
                "text": "",
@@ -1743,15 +1728,14 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1300"
+             "name": "c1305"
             },
             "props": {
              "direction": "row",
+             "alignItems": "flex-start",
              "style": {
-              "gap": "8px",
-              "alignItems": "flex-start"
-             },
-             "alignItems": "flex-start"
+              "classes": "stack"
+             }
             },
             "position": {
              "shrink": 0
@@ -1760,7 +1744,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1298"
+               "name": "c1303"
               },
               "props": {
                "text": "Result",
@@ -1776,7 +1760,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1299"
+               "name": "c1304"
               },
               "props": {
                "text": "",
@@ -1809,180 +1793,244 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1278"
+         "name": "c1283"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "classes": "card",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack card feedback"
+         }
         },
         "position": {
          "shrink": 0,
-         "basis": "58px"
+         "basis": "56px"
         },
         "children": [
          {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1272"
-          },
-          "props": {
-           "text": "Was this right?",
-           "style": {
-            "classes": "text-strong"
-           }
-          },
-          "position": {
-           "shrink": 0
-          }
-         },
-         {
-          "type": "ia.input.button",
-          "meta": {
-           "name": "c1273"
-          },
-          "props": {
-           "text": "Right",
-           "style": {
-            "classes": "btn"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "130px"
-          },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
-             }
-            }
-           },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
-             }
-            }
-           }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
-         },
-         {
-          "type": "ia.input.button",
-          "meta": {
-           "name": "c1274"
-          },
-          "props": {
-           "text": "Partly right",
-           "style": {
-            "classes": "btn"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "130px"
-          },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
-             }
-            }
-           },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
-             }
-            }
-           }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Partly right\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
-         },
-         {
-          "type": "ia.input.button",
-          "meta": {
-           "name": "c1275"
-          },
-          "props": {
-           "text": "Wrong",
-           "style": {
-            "classes": "btn"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "130px"
-          },
-          "propConfig": {
-           "custom.report": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
-             }
-            }
-           },
-           "custom.headline": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
-             }
-            }
-           }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tif not self.custom.report:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, \"Wrong\", self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.note = \"\"\n\t\tself.view.custom.saved = \"Saved. Thank you.\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
-             }
-            }
-           }
-          }
-         },
-         {
-          "type": "ia.input.text-field",
+          "type": "ia.container.flex",
           "meta": {
            "name": "c1276"
           },
           "props": {
-           "placeholder": "Optional note",
-           "text": ""
+           "direction": "column",
+           "justify": "center",
+           "style": {
+            "classes": "stack tight"
+           }
+          },
+          "position": {
+           "basis": "280px",
+           "shrink": 1
+          },
+          "children": [
+           {
+            "type": "ia.display.label",
+            "meta": {
+             "name": "c1274"
+            },
+            "props": {
+             "text": "Was this report right?",
+             "style": {
+              "classes": "text-strong"
+             }
+            },
+            "position": {
+             "shrink": 0
+            }
+           },
+           {
+            "type": "ia.display.label",
+            "meta": {
+             "name": "c1275"
+            },
+            "props": {
+             "text": "",
+             "style": {
+              "classes": "feedback-status"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\")))"
+               }
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "type": "ia.container.flex",
+          "meta": {
+           "name": "c1280"
+          },
+          "props": {
+           "direction": "row",
+           "alignItems": "stretch",
+           "style": {
+            "classes": "stack seg"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "374px"
+          },
+          "children": [
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1277"
+            },
+            "props": {
+             "text": "Right",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Right\", \"✓ Right\", \"Right\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Right\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Right\"\n\tself.view.custom.saved = \"\""
+               }
+              }
+             }
+            }
+           },
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1278"
+            },
+            "props": {
+             "text": "Partly right",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Partly right\", \"✓ Partly right\", \"Partly right\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Partly right\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Partly right\"\n\tself.view.custom.saved = \"\""
+               }
+              }
+             }
+            }
+           },
+           {
+            "type": "ia.input.button",
+            "meta": {
+             "name": "c1279"
+            },
+            "props": {
+             "text": "Wrong",
+             "style": {
+              "classes": "seg-item"
+             }
+            },
+            "position": {
+             "shrink": 0,
+             "basis": "124px"
+            },
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Wrong\", \"✓ Wrong\", \"Wrong\")"
+               }
+              }
+             },
+             "props.style.classes": {
+              "binding": {
+               "type": "expr",
+               "config": {
+                "expression": "if({view.custom.choice} = \"Wrong\", \"seg-item seg-item-on\", \"seg-item\")"
+               }
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onActionPerformed": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.choice = \"Wrong\"\n\tself.view.custom.saved = \"\""
+               }
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "type": "ia.input.text-field",
+          "meta": {
+           "name": "c1281"
+          },
+          "props": {
+           "placeholder": "Optional note: what was missed or wrong",
+           "text": "",
+           "style": {
+            "classes": "field"
+           }
           },
           "position": {
            "basis": "200px",
@@ -2001,26 +2049,53 @@
           }
          },
          {
-          "type": "ia.display.label",
+          "type": "ia.input.button",
           "meta": {
-           "name": "c1277"
+           "name": "c1282"
           },
           "props": {
-           "text": "",
+           "text": "Save verdict",
            "style": {
-            "classes": "text-body"
+            "classes": "btn-primary"
            }
           },
           "position": {
-           "shrink": 1,
-           "basis": "260px"
+           "shrink": 0,
+           "basis": "136px"
           },
           "propConfig": {
-           "props.text": {
+           "custom.report": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\")))"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+             }
+            }
+           },
+           "custom.headline": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+             }
+            }
+           },
+           "props.enabled": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "{view.custom.choice} != \"\""
+             }
+            }
+           }
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "script",
+             "scope": "G",
+             "config": {
+              "script": "\tif not self.custom.report or not self.view.custom.choice:\n\t\treturn\n\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tsystem.db.runPrepUpdate(\"insert into rca_feedback(report_id,username,verdict,note,headline) values(?,?,?,?,?)\", [self.custom.report, user, self.view.custom.choice, self.view.custom.note, self.custom.headline], \"db\")\n\t\tself.view.custom.saved = \"Saved: \" + self.view.custom.choice + \". Thank you.\"\n\t\tself.view.custom.choice = \"\"\n\t\tself.view.custom.note = \"\"\n\texcept:\n\t\tself.view.custom.saved = \"Failed to save. Try again.\""
              }
             }
            }

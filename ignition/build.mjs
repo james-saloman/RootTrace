@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
-import {THEME_NAME,THEME_FILES,CLASSES,HOVER} from './theme.mjs';
+import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
 import {FIXES,ALARM_PATH} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
@@ -61,7 +61,7 @@ const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
   params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},
   // a parameter without a direction is not filled by openPopup (seen live: the confirm popup got no fix id)
   ...(name==='FixConfirm'?{propConfig:Object.fromEntries(['fix','action','expected','undo'].map(p=>[`params.${p}`,{paramDirection:'input',persistent:true}]))}:{}),props:{defaultSize:{width,height}},root});
@@ -70,22 +70,56 @@ for(const [name,root,[width,height]] of views){
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);
 out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
 
-/* ---------- theme and style classes (docs/DESIGN.md 9) ---------- */
+/* ---------- theme and stylesheet (docs/DESIGN.md 9) ---------- */
 {const dir=`config/resources/core/com.inductiveautomation.perspective/themes/${THEME_NAME}/`;
  for(const [file,body] of Object.entries(THEME_FILES)){const url=new URL(dir+file,ROOT);mkdirSync(new URL('./',url),{recursive:true});
   writeFileSync(url,typeof body==='string'?body:JSON.stringify(body,null,1)+'\n')}
  out(dir+'resource.json',meta('G',Object.keys(THEME_FILES),{uuid:uuid('theme/'+THEME_NAME)}))}
-for(const [name,declarations] of Object.entries(CLASSES)){
- out(`${PERSPECTIVE}style-classes/${name}/style.json`,{base:{style:declarations},...(HOVER[name]?{variants:[{pseudo:'hover',style:HOVER[name]}]}:{})});
- out(`${PERSPECTIVE}style-classes/${name}/resource.json`,meta('G',['style.json']))}
-out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME},custom:{}});
+// every style class lives in styles/styles.css, copied as the project stylesheet
+const CSS=readFileSync(new URL('styles/styles.css',import.meta.url),'utf8');
+{const dir=new URL(`${PERSPECTIVE}stylesheet/`,ROOT);mkdirSync(dir,{recursive:true});writeFileSync(new URL('stylesheet.css',dir),CSS)}
+out(`${PERSPECTIVE}stylesheet/resource.json`,meta('G',['stylesheet.css']));
+out(`${PERSPECTIVE}session-props/props.json`,{props:{theme:THEME_NAME,appBar:{togglePosition:'hidden'}},custom:{}});
 out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
 
 /* ---------- checks ---------- */
 {const screens=readFileSync(new URL('screens.mjs',import.meta.url),'utf8');
- assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(screens),'screens.mjs has a hex colour: use a style class from theme.mjs');
- const names=new Set([...JSON.stringify(views).matchAll(/classes\\?":\\?"([^"\\]*)|"pill ([a-z-]+)/g)].flatMap(m=>(m[1]??'pill '+m[2]).split(' ')));
- for(const c of names)assert.ok(CLASSES[c],'a screen uses a style class that theme.mjs does not define: '+c)}
+ // colour values are written only in styles/theme.mjs
+ for(const f of['screens.mjs','tags.mjs','report.mjs','build.mjs'])
+  assert.ok(!/['"`]#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(readFileSync(new URL(f,import.meta.url),'utf8')),f+' has a colour value: use a style class from styles/styles.css');
+ const css=CSS.replace(/\/\*[\s\S]*?\*\//g,'');
+ assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css),'styles/styles.css has a hex colour: use var(--token) from styles/theme.mjs');
+ // Perspective writes overflow inline on containers, so only overflow may be !important
+ for(const [d] of css.matchAll(/[a-z-]+:[^;{}]*!important/g))assert.ok(d.startsWith('overflow:'),'styles/styles.css uses !important outside overflow: '+d);
+ assert.ok(!/rgba?\(|hsla?\(/.test(css),'styles/styles.css has a colour value: use var(--token) from styles/theme.mjs');
+ const vars=new Set([...(css+screens).matchAll(/var\(--([a-z0-9-]+)\)/g)].map(m=>m[1]));
+ for(const k of vars)assert.ok(k in TOKENS||k in RADII,'var(--'+k+') is not a role or radius in styles/theme.mjs');
+ for(const k of Object.keys(RADII))assert.ok(vars.has(k),'a radius nothing uses: '+k);
+ // the palette: each colour once, each used by a role; each role used on a screen, unless planned
+ const hexes=Object.values(PALETTE);
+ assert.ok(hexes.every(h=>/^#[0-9A-F]{6}$/.test(h)),'PALETTE values must be 6-digit upper-case hex');
+ assert.equal(new Set(hexes).size,hexes.length,'PALETTE has the same colour twice: give the role the existing name');
+ for(const name of Object.values(BUILT_IN))assert.ok(name in PALETTE,'BUILT_IN names a colour that PALETTE does not have: '+name);
+ for(const name of Object.keys(PALETTE))assert.ok([...Object.values(ROLES),...Object.values(BUILT_IN)].includes(name),'PALETTE has a colour no role uses: '+name);
+ const roles=new Set([...vars,...Object.values(NEUTRAL),...PEN_ROLES]);
+ for(const role of Object.keys(ROLES))assert.ok(roles.has(role)!==PLANNED.has(role),
+  PLANNED.has(role)?'a planned role is now used, take it out of PLANNED: '+role:'a role nothing uses: '+role);
+ const defined=new Set([...css.matchAll(/\.psc-([a-z0-9-]+)/g)].map(m=>m[1]));
+ // class names a view sets, fixed or chosen by an expression; and no other inline style
+ const used=new Set(),add=str=>str.split(' ').filter(Boolean).forEach(c=>used.add(c));
+ const walk=x=>{if(!x||typeof x!=='object')return;
+  // a key set to '' clears a colour Perspective would fill in itself (alarm table rows); any other value is inline style
+  if(typeof x.classes==='string'){add(x.classes);assert.ok(Object.entries(x).every(([k,v])=>k==='classes'||v===''),'inline style in a view, use a class from styles/styles.css: '+JSON.stringify(x))}
+  if(x.type&&x.props?.style)assert.ok(Object.keys(x.props.style).every(k=>k==='classes'),'inline style in a view: '+JSON.stringify(x.props.style));
+  for(const [k,v] of Object.entries(x)){
+   if(k.endsWith('style.classes')&&v.binding?.config?.expression){
+    // skip what is not a result: dataset column names ([0,"name"], "id", "name") and compared values (= "30")
+    const e=v.binding.config.expression.replace(/\[0,"[a-z_]+"\]|"id", "[a-z_]+"|= "[^"]*"/g,'');
+    for(const [,q] of e.matchAll(/"([a-z0-9 -]*)"/g))add(q)}
+   walk(v)}};
+ walk(views);
+ for(const c of used)assert.ok(defined.has(c),'a screen uses a style class that styles/styles.css does not define: '+c);
+ for(const c of defined)assert.ok(used.has(c),'styles/styles.css defines a class no screen uses: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
 for(const path of[...Object.values(FIXES).map(f=>f.path),...Object.values(ALARM_PATH)])assert.ok(TAG_PATHS.has(path),'a fix names a tag that does not exist: '+path);
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);

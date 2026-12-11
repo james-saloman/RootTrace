@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 400
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1581"
+     "name": "c1587"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1563"
+       "name": "c1582"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1562"
+         "name": "c1581"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1561"
+         "name": "c1567"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1560"
+           "name": "c1566"
           },
           "props": {
            "text": "Position",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c885"
+           "name": "c887"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"◇ NO DATA\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"▲ Tripped\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"▲ Failed\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"Closed\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"NO DATA\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"Tripped\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"Failed\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"Closed\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"pill pill-comm\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"pill pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"pill pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"pill pill-normal\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}) && isGood({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailClose} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/FailOpen} || {[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/UPSTXU_UPSOUT/BKR_UPSTXU_UPSOUT/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1577"
+       "name": "c1584"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1576"
+         "name": "c1583"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1566"
+         "name": "c1570"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1565"
+           "name": "c1569"
           },
           "props": {
            "text": "Battery UPS output closed contact",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1564"
+           "name": "c1568"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1569"
+         "name": "c1573"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1568"
+           "name": "c1572"
           },
           "props": {
            "text": "Battery UPS output open contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1567"
+           "name": "c1571"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1572"
+         "name": "c1576"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1571"
+           "name": "c1575"
           },
           "props": {
            "text": "Battery UPS output trip contact",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1570"
+           "name": "c1574"
           },
           "props": {
            "text": "",
@@ -361,15 +355,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1575"
+         "name": "c1579"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -378,7 +371,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1574"
+           "name": "c1578"
           },
           "props": {
            "text": "Battery UPS output close output",
@@ -395,7 +388,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1573"
+           "name": "c1577"
           },
           "props": {
            "text": "",
@@ -425,23 +418,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1580"
+       "name": "c1586"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1579"
+         "name": "c1585"
         },
         "props": {
          "text": "Alarms",
@@ -456,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1578"
+         "name": "c1580"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -475,12 +468,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1590"
+     "name": "c1596"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -492,25 +485,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1589"
+       "name": "c1595"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1587"
+         "name": "c1593"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -525,17 +517,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1586"
+         "name": "c1592"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -544,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1582"
+           "name": "c1588"
           },
           "props": {
            "text": "Battery UPS output closed contact",
@@ -559,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1583"
+           "name": "c1589"
           },
           "props": {
            "text": "Battery UPS output open contact",
@@ -574,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1584"
+           "name": "c1590"
           },
           "props": {
            "text": "Battery UPS output trip contact",
@@ -589,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1585"
+           "name": "c1591"
           },
           "props": {
            "text": "Battery UPS output close output",
@@ -606,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1588"
+         "name": "c1594"
         },
         "props": {
          "series": [
@@ -628,7 +619,7 @@
              "columns": [
               {
                "key": "Battery UPS output closed contact",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Battery UPS output open contact",

@@ -26,7 +26,7 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 
 ### Principles
 1. **Quiet when normal.** Grey backgrounds, grey equipment, grey numbers. Strong colour means something needs attention.
-2. **Never colour alone.** Every state has a colour, a shape or icon, and a word.
+2. **Never colour alone.** Every state has a colour and a word. Badges have no shapes; diagram symbols (breakers, rings) keep theirs.
 3. **Priority in seconds.** An operator must see that there is a problem, how bad it is and where, within a few seconds.
 4. **Same thing, same look.** One symbol, one colour and one word per state, on every screen.
 5. **Read only by default.** Writing to a controller needs a control that follows section 6.
@@ -35,15 +35,23 @@ Design rules for the Ignition Perspective screens in `ignition/`. A new develope
 ## 2. Foundations
 
 ### 2.1 Colour tokens (light process-diagram style)
-One theme. Values live in `ignition/theme.mjs` (`TOKENS`).
+One theme. Every colour is defined once, in `ignition/styles/theme.mjs`, in two steps:
+1. `PALETTE`: each colour value once: black, white and neutral greys from light to dark, then the hues round the colour wheel. No blue: controls, edges and lines that need no state colour are black or grey. No other file holds a colour value.
+2. `ROLES`: what each colour is for, as a palette name. Each role becomes a variable (`--bg-app`), and `styles.css` uses only these. Two roles may share a palette colour (`--frame` and `--return` are both `grey-500`).
+3. `BUILT_IN`: Perspective's own blue variables (`--callToAction…`, `--info…`: checkboxes, toggles, focus, pager, selected rows) mapped to palette greys, as `NEUTRAL` maps its grey scale. Perspective's session-status panel keeps its fixed blue; it is not a theme variable.
 
-| Token | Use |
+| Group | Roles |
 |---|---|
-| `--bar`, `--bar-btn`, `--accent` | Top and bottom bars, tabs, current tab |
-| `--supply`, `--return`, `--battery` | Lines: utility power and warm water; generator power and chilled water; battery |
-| `--dead` | A line with no power or no flow |
-| `--ok`, `--bar-btn` | Status tags: healthy or running (green), stopped or open (dark) |
-| `--sev-critical`, `--sev-medium`, `--state-comm` | Fault, warning, bad data |
+| Surfaces | `--bg-app`, `--bg-panel`, `--bg-raised`, `--border`, `--white` |
+| Text | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-disabled` |
+| Bars and controls | `--bar` (light card grey, with a `--border` line against the page; also buttons), `--bar-text` (tab text at rest: grey), `--bar-hover` (tab under the pointer: black), `--bar-active` (current tab: a dark grey tab with white text), `--accent` (chosen button: the same dark grey) |
+| Diagram | `--frame`, `--live`, `--dead` (no power or no flow), `--supply` (utility power, warm water), `--return` (generator power, chilled water) |
+| States | `--ok`, `--sev-critical`, `--sev-high`, `--sev-medium`, `--state-comm` (bad data) |
+| Status badges | `--badge-ok-*`, `--badge-off-*`, `--badge-warn-*`, `--badge-fault-*` (`-bg` a pale tint, `-text` a dark word of the same hue), `--badge-comm-bg` (with `--state-comm` text) |
+| Planned, not on a screen yet | `--battery` (battery lines), `--sev-low` (5.1, grey for now: choose a colour when it is built, since grey means normal), `--ai` (8.2) |
+| Chart pens | `--pen-1` (black) to `--pen-5`, never alarm colours |
+
+`build.mjs` fails if a palette colour appears twice or no role uses it, if a role is not used (unless it is in `PLANNED`), or if a colour value appears in any other source file.
 
 Rules:
 - Every state has a word as well as a colour.
@@ -67,7 +75,17 @@ Rules:
 ### 2.3 Spacing and grid
 - Base unit 4 px. Allowed gaps: 4, 8, 12, 16, 24, 32.
 - Page grid: 12 columns, 16 px gutter, 24 px page margin, at 1920x1080.
-- Corner radius: 4 px controls, 8 px cards.
+- Corner radius, fully round only for status badges: `RADII` in `ignition/styles/theme.mjs`, used as `var(--radius-*)`.
+
+| Variable | Size | Use |
+|---|---|---|
+| `--radius-lg` | 16 px | Popups, cards, tables |
+| `--radius-md` | 12 px | Equipment boxes |
+| `--radius-sm` | 10 px | Buttons, the current nav tab |
+| `--radius-xs` | 6 px | Boxes under about 24 px tall, where 10 px would make a pill, and 32 px controls: text fields, joined choices, the Save button |
+| `--radius-badge` | 999 px | Status badges only: fully round, so a badge never reads as a button |
+
+  Breaker squares and round machine symbols keep their shapes: the shape is the symbol. Popups are rounded through Perspective's own classes (`.ia_popup`), because a popup takes no style class.
 - Touch targets: 40 px minimum on tablets. 32 px minimum with a mouse.
 
 ### 2.4 Icons
@@ -104,7 +122,7 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 ### 3.2 Navigation
 - **Top bar (docked, always visible):** title, site state word, alarm banner (section 5), UTC clock, user.
 - **Left rail (docked):** the four levels, as text with icons. The current page is marked by a bar and bold text, not only by colour.
-- **Tabs:** the `Nav` view is a docked top bar (verified). Each page is a flat tab. The current page gets brighter, bolder text, a `--bg-panel` fill and a 3 px `--accent` bar underneath, from `{page.props.path}`. Hover lightens the tab. Until the left rail exists, the tabs are the navigation.
+- **Tabs:** the `Nav` view is a docked top bar (verified). It starts with the logo, the roots of a tree in black with no tile (`styles/logo.png`, embedded in the view), and the name. Each page is a flat tab drawn as text only, no fill: grey at rest, black under the pointer, a dark grey tab with bold white text (32 px tall, centred in the bar, `--radius-sm` corners) when current, from `{page.props.path}`. No outline after a click; a 2 px dark grey ring outside the tab shows only for keyboard focus. Until the left rail exists, the tabs are the navigation.
 - Every equipment symbol and alarm row is a link to its equipment screen.
 
 ### 3.3 Standard page layout (1920x1080)
@@ -121,6 +139,9 @@ Rule: from any screen, an operator reaches any alarm's equipment screen in at mo
 ```
 - Main area gets all spare width. The side panel closes on tablets and opens as a bottom sheet.
 - No scrolling on levels 1 and 2. Levels 3 and 4 may scroll inside their cards, never the whole page.
+- Other screen sizes (built): each main page (class `screen`) is laid out for about 1920x1080 and scaled to the window with CSS `zoom` in steps, like a browser zoom: 0.8 and 0.9 on small screens, 1.15 to 2 on large ones; width and height must both allow a step. Popups do not scale. The top and bottom bars keep their height; on screens from 2880x1620 only their text grows. The 0.8 step puts text near 10 px: a laptop is read from closer than a control-room screen.
+- Equipment popups (built): each is as tall as its own content, worked out in `screens.mjs` `detail()` from its row counts (`POP`: 32 px per card, 28 px per row, 8 px gaps), so no popup has empty space at the bottom. The trend chart and the last card stretch so both columns end together. A popup taller than the window scrolls.
+- Diagrams keep their shape (`aspectRatio` on the coordinate container, CSS `aspect-ratio` on class `diagram`), sit at the top of the page and shrink when the window is short. The cards below are as tall as their rows (8 px apart); spare height goes to the diagram, which centres its drawing. Perspective's app bar toggle is hidden (session property `appBar.togglePosition`).
 - Tablet (portrait, 1024 px wide): the left rail becomes icons plus words in a menu, the side panel a bottom sheet.
 
 ## 4. Equipment symbols and states
@@ -156,11 +177,11 @@ Notes:
 
 ### 4.3 State pill (component)
 - **Purpose:** show a state in a table cell or card header.
-- **Anatomy:** icon, word, coloured background only for faults and alarms.
+- **Anatomy:** word only (no shape or icon), a pale tint of the state's hue behind a dark word of the same hue, with a thin 1 px edge of that hue, fully round. No data keeps its dashed purple edge. Values in rows beside it are plain text (class `value`, right aligned, no box), so only the badge has a fill.
 - **States:** the eight in 4.1.
 - **Use:** tables, headers. **Don't use:** as a button. A pill is not clickable.
-- **Do:** keep the width fixed (about 110 px) so lists align. **Don't:** write free text in a pill.
-- **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens hardcode hex colours in this label (`ignition/screens.mjs`). Move them to theme variables (section 9).
+- **Do:** let the fill fit the word (it is on the label's text span) inside a fixed slot: 110 px in rows, fill at the right (`pill-end`), so every row ends at the card's right edge, with its name on the left and right-aligned values before the badge; on a diagram, towards the symbol it labels (`pill-start`, `pill-end`). **Don't:** write free text in a pill.
+- **Build:** a Label with a style class per state (`pill-running`, `pill-fault-high` and so on) and a text binding from a map transform. The current screens use `pill` with `pill-normal`, `pill-off`, `pill-warn`, `pill-fault` or `pill-comm` from `ignition/styles/styles.css` (section 9.2).
 
 ## 5. Alarms
 
@@ -383,23 +404,34 @@ Retry and Analyse again only request a new report. They never touch the process.
 
 **Feedback control**
 - **Purpose:** collect engineers' verdicts on reports (needed for phase 6 in `docs/plan.md`).
-- **Anatomy:** three buttons, a note field, "Thanks" confirmation.
-- **States:** unanswered, answered (can change), failed to save.
+- **Anatomy:** one bar: the question with a status line under it, a joined three-way choice ("Right", "Partly right", "Wrong"), a note field, a "Save verdict" button. All controls are 32 px tall with `--radius-xs` corners.
+- **States:** unanswered ("No verdict yet."), chosen (that option dark grey with a tick, Save enabled), saved ("Saved: Right. Thank you."), answered ("Last verdict: …", can change), failed to save. Save stays grey until an option is chosen. Picking another incident clears the choice and the note.
 - **Use:** on every ready report. **Don't use:** to change the report. It only records a verdict.
 - **Do:** store user, time and report id. **Don't:** write to any process tag.
-- **Build:** buttons write one row to the `rca_feedback` table by a prepared database update. It is the only write the panel makes, and it is not a process write.
+- **Build:** classes `feedback`, `seg`, `seg-item`, `seg-item-on`, `field`, `btn-primary`. The choice and note are view properties; Save writes one row to the `rca_feedback` table by a prepared database update. It is the only write the panel makes, and it is not a process write.
 
 ## 9. Ignition implementation
 
 ### 9.1 Theme and variables
-- Tokens live in `ignition/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in light theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes use `var(--token)`.
+- Tokens live in `ignition/styles/theme.mjs` (`TOKENS`). `node ignition/build.mjs` writes them as the theme `roottrace`: `gateway/config/resources/core/com.inductiveautomation.perspective/themes/roottrace/` with `config.json`, `index.css` and `variables.css`. The theme imports the built-in light theme, then overrides its `--neutral-10..100` scale and adds our tokens. Style classes (`ignition/styles/styles.css`) use `var(--token)`.
 - The project sets `session-props/props.json` to `{"props":{"theme":"roottrace"},"custom":{}}`. The `props` wrapper is required: without it the session silently stays on `light`. Seen working in a browser. The served page links `light.css` first, then switches.
 - Verified on a running 8.3.10 gateway: the theme file is served and contains our variables after the built-in ones.
-- No hex colours in views. `ignition/screens.mjs` uses class names only, and `build.mjs` fails if a hex value appears in it or if a screen names a class that `theme.mjs` does not define. Chart pen colours are the one exception: they are component properties, so they take the `--pen-*` hex values from `theme.mjs`.
+- No hex colours in views or classes. `ignition/screens.mjs` uses class names only. `build.mjs` fails if a hex value appears in it or in `styles.css`, or if a `var(--…)` names a variable that `TOKENS` does not define. Chart pen colours are the one exception: they are component properties, so they take the `--pen-*` hex values from `theme.mjs`.
 - Light grey is the only theme now. A second theme means a second token file with the same variable names.
 
 ### 9.2 Style classes
-Name: `area-element-variant`, lower case with hyphens.
+All classes live in one file, `ignition/styles/styles.css`. `build.mjs` copies it as the project stylesheet (`projects/roottrace/com.inductiveautomation.perspective/stylesheet/stylesheet.css`), and the gateway serves it after the theme. There are no `style-classes/` resources.
+
+- Perspective adds `psc-` to each name in `props.style.classes`. The file defines `.psc-card`; a view says `classes: "card"`.
+- Name: `area-element-variant`, lower case with hyphens. Groups in the file: layout, surfaces, navigation, text, controls, values, pills, diagram lines and symbols, alarm table rows, chart key, incident report.
+- Views set no inline style: `props.style` holds `classes` only, and so do alarm table `rowStyles`, except that their `backgroundColor`, `color` and `fontWeight` are set to `''`: Perspective otherwise fills in its own colours (blue for a cleared alarm), which beat the classes. `build.mjs` allows only empty values beside `classes`. Layout that repeats is a class too: `stack` (the 8px gap every flex container gets from `flex()`), `fill` (may shrink below its content), `scroll`, `panel`, `columns`, `card-dense`, `card-report`. Alignment and wrap stay as container props.
+- Where a state changes a class, bind `props.style.classes` with an expression. Combined classes (`pill pill-fault`, `range range-active`) rely on order in the file: base first, variants after.
+- Hover and other states are plain CSS (`.psc-link:hover`). Shorthands such as `border` work.
+- No `!important`, except on `overflow`: Perspective writes `overflow: auto` inline on every container, and an inline style beats any class (seen on 8.3.10).
+- Alarm tables: base and priority row classes go on the same row element (`alarmTableBodyRow`), so the priority class wins where both set a property.
+- Tables (class `table`): a white sheet with a `--border` edge and `--radius-lg` corners, a `--bg-panel` header with small bold grey titles, a `--bg-raised` line between rows, 4 x 8 px cell padding, a `--bg-panel` pager and alarm toolbar with no shadow, hover in `--bg-app` with a pointer cursor for clickable rows, and the selected row a 14% tint of `--bar-active` instead of Perspective's blue. These rules style Perspective's own parts (`ia_table__*`, `alarmTableToolbar`, `pager`) inside class `table`.
+
+Planned names for the full design (most are not built yet; add each to `styles.css` when a screen first uses it):
 
 | Class | Use |
 |---|---|
@@ -407,14 +439,12 @@ Name: `area-element-variant`, lower case with hyphens.
 | `text-title`, `text-heading`, `text-body`, `text-label`, `text-value`, `text-small` | Type styles (2.2) |
 | `pill`, `pill-running`, `pill-stopped`, `pill-standby`, `pill-manual`, `pill-maint`, `pill-fault-critical`, `pill-fault-high`, `pill-fault-medium`, `pill-fault-low`, `pill-comm`, `pill-bad-data` | State pill (4.3) |
 | `btn`, `btn-primary`, `btn-quiet`, `btn-busy` | Buttons |
-| `alarm-row-critical` and so on | Alarm table rows |
+| `alarm-critical` and so on (built) | Alarm table rows |
 | `rca-frame`, `rca-header`, `rca-evidence-row` | AI panel |
 
-Rules: one class per job, no `!important`. Colour, type and borders are classes. Layout (gap, size, alignment, wrap) may stay inline in the view. Where a state changes a class, bind `props.style.classes` with an expression.
+`build.mjs` fails if a screen names a class that `styles.css` does not define, if `styles.css` defines a class no screen uses, or if a view sets any inline style.
 
-Verified file format (8.3.10): `style-classes/<name>/style.json` is `{"base":{"style":{…}},"variants":[{"pseudo":"hover","style":{…}}]}`, with camelCase keys. Shorthands such as `border` and `minWidth` are silently dropped. Write `borderWidth`, `borderStyle` and `borderColor` separately (`line()` in `theme.mjs` does this).
-
-Status badges (`screens.mjs`) map the old five kinds to classes: normal and off are grey words, warn is `pill-warn` with `■`, bad is `pill-fault` with `▲`, no data is `pill-comm` with `◇`. This is a first step. A badge does not yet know the alarm's real priority, so every fault shows as High.
+Status badges (`screens.mjs` `KIND`) map five kinds to classes: normal is `pill-normal` (green), off is `pill-off` (grey), warn is `pill-warn` (amber), bad is `pill-fault` (red), no data is `pill-comm` (purple, dashed edge). Badges carry no shapes: the word says the state. This is a first step. A badge does not yet know the alarm's real priority, so every fault shows as High.
 
 ### 9.3 Views and parameters
 Folder names are the view path. PascalCase for views, camelCase for parameters.
@@ -494,7 +524,7 @@ Starting limits. Measure on the real gateway and change them if needed.
 | # | Check | Pass |
 |---|---|---|
 | 1 | Normal state is grey. Colour appears only for abnormal conditions | |
-| 2 | Every state has colour, shape or icon, and a word | |
+| 2 | Every state has a colour and a word | |
 | 3 | Greyscale screenshot still shows every state | |
 | 4 | Contrast meets 2.1 | |
 | 5 | Alarm shapes and priorities match 5.1 | |
@@ -534,7 +564,7 @@ Not verified in this session. Confirm each in the Designer before building.
 | 15 | UDT definition format and parameters | 9.4 |
 | 16 | Indirect tag path syntax in expression bindings | 9.4 |
 | 17 | Accessibility properties on components | 10.1 |
-| 18 | ~~How generated files store style classes and themes~~ Done (see 9.1, 9.2) | 9 |
+| 18 | ~~How generated files store style classes and themes~~ Done: one project stylesheet (see 9.1, 9.2) | 9 |
 
 ## Next steps
 1. Confirm the open items in section 11.

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 374
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2708"
+     "name": "c2714"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2682"
+       "name": "c2709"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2681"
+         "name": "c2708"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2680"
+         "name": "c2686"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2679"
+           "name": "c2685"
           },
           "props": {
            "text": "State",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1189"
+           "name": "c1191"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"◇ NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"▲ Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"■ Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"pill pill-comm\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"pill pill-fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"pill pill-normal\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"pill pill-warn\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"pill pill-end pill-normal\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2693"
+       "name": "c2711"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2692"
+         "name": "c2710"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2685"
+         "name": "c2689"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2684"
+           "name": "c2688"
           },
           "props": {
            "text": "Make-up water pump running feedback",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2683"
+           "name": "c2687"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2688"
+         "name": "c2692"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2687"
+           "name": "c2691"
           },
           "props": {
            "text": "Make-up water pump fault contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2686"
+           "name": "c2690"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2691"
+         "name": "c2695"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2690"
+           "name": "c2694"
           },
           "props": {
            "text": "Make-up water pump run output",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2689"
+           "name": "c2693"
           },
           "props": {
            "text": "",
@@ -363,23 +357,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2707"
+       "name": "c2713"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2706"
+         "name": "c2712"
         },
         "props": {
          "text": "Alarms",
@@ -394,15 +388,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2696"
+         "name": "c2698"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -411,7 +404,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2695"
+           "name": "c2697"
           },
           "props": {
            "text": "Make-up water pump fault contact",
@@ -428,7 +421,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2694"
+           "name": "c2696"
           },
           "props": {
            "text": "",
@@ -438,14 +431,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/MUW/AL_MUW_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_Fault/Active})), \"NO DATA\", if({[default]PLC/MUW/AL_MUW_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -453,7 +446,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_Fault/Active})), \"pill pill-comm\", if({[default]PLC/MUW/AL_MUW_Fault/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/AL_MUW_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -464,15 +457,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2699"
+         "name": "c2701"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -481,7 +473,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2698"
+           "name": "c2700"
           },
           "props": {
            "text": "Make-up water pump failed to start",
@@ -498,7 +490,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2697"
+           "name": "c2699"
           },
           "props": {
            "text": "",
@@ -508,14 +500,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/MUW/AL_MUW_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailStart/Active})), \"NO DATA\", if({[default]PLC/MUW/AL_MUW_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -523,7 +515,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/MUW/AL_MUW_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/AL_MUW_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -534,15 +526,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2702"
+         "name": "c2704"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -551,7 +542,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2701"
+           "name": "c2703"
           },
           "props": {
            "text": "Make-up water pump stopped unexpectedly",
@@ -568,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2700"
+           "name": "c2702"
           },
           "props": {
            "text": "",
@@ -578,14 +569,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/MUW/AL_MUW_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailRun/Active})), \"NO DATA\", if({[default]PLC/MUW/AL_MUW_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -593,7 +584,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/MUW/AL_MUW_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/AL_MUW_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -604,15 +595,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2705"
+         "name": "c2707"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -621,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2704"
+           "name": "c2706"
           },
           "props": {
            "text": "Make-up water pump running for a long time",
@@ -638,7 +628,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2703"
+           "name": "c2705"
           },
           "props": {
            "text": "",
@@ -648,14 +638,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_LongRun/Active})), \"◇ NO DATA\", if({[default]PLC/MUW/AL_MUW_LongRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_LongRun/Active})), \"NO DATA\", if({[default]PLC/MUW/AL_MUW_LongRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -663,7 +653,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_LongRun/Active})), \"pill pill-comm\", if({[default]PLC/MUW/AL_MUW_LongRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/MUW/AL_MUW_LongRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/AL_MUW_LongRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -678,12 +668,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2716"
+     "name": "c2722"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -695,25 +685,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2715"
+       "name": "c2721"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "358px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2713"
+         "name": "c2719"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -728,17 +717,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2712"
+         "name": "c2718"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -747,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2709"
+           "name": "c2715"
           },
           "props": {
            "text": "Make up water pump running feedback",
@@ -762,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2710"
+           "name": "c2716"
           },
           "props": {
            "text": "Make up water pump fault contact",
@@ -777,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2711"
+           "name": "c2717"
           },
           "props": {
            "text": "Make up water pump run output",
@@ -794,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2714"
+         "name": "c2720"
         },
         "props": {
          "series": [
@@ -816,7 +804,7 @@
              "columns": [
               {
                "key": "Make up water pump running feedback",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Make up water pump fault contact",

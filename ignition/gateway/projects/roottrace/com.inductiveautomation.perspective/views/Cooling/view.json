@@ -15,33 +15,47 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page screen"
    }
   },
   "children": [
    {
-    "type": "ia.container.coord",
+    "type": "ia.display.label",
     "meta": {
-     "name": "c1158"
+     "name": "page-title"
     },
     "props": {
-     "mode": "percent",
+     "text": "Cooling",
      "style": {
-      "minHeight": "0"
+      "classes": "text-title"
      }
     },
     "position": {
-     "basis": "580px",
-     "grow": 0,
+     "shrink": 0
+    }
+   },
+   {
+    "type": "ia.container.coord",
+    "meta": {
+     "name": "c1160"
+    },
+    "props": {
+     "mode": "percent",
+     "aspectRatio": "1904:580",
+     "style": {
+      "classes": "fill diagram"
+     }
+    },
+    "position": {
+     "basis": "auto",
+     "grow": 1,
      "shrink": 1
     },
     "children": [
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1047"
+       "name": "c1049"
       },
       "props": {
        "text": "",
@@ -59,7 +73,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1048"
+       "name": "c1050"
       },
       "props": {
        "text": "",
@@ -77,7 +91,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1049"
+       "name": "c1051"
       },
       "props": {
        "text": "",
@@ -95,7 +109,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1050"
+       "name": "c1052"
       },
       "props": {
        "text": "",
@@ -113,7 +127,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1051"
+       "name": "c1053"
       },
       "props": {
        "text": "◀",
@@ -131,7 +145,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1052"
+       "name": "c1054"
       },
       "props": {
        "text": "▶",
@@ -149,7 +163,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1053"
+       "name": "c1055"
       },
       "props": {
        "text": "return",
@@ -167,7 +181,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1054"
+       "name": "c1056"
       },
       "props": {
        "text": "",
@@ -195,7 +209,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1055"
+       "name": "c1057"
       },
       "props": {
        "text": "",
@@ -211,14 +225,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1056"
+       "name": "c1058"
       },
       "props": {
        "text": "Primary pumps",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -228,8 +242,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -252,7 +266,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1057"
+       "name": "c1059"
       },
       "props": {
        "text": "",
@@ -280,7 +294,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1058"
+       "name": "c1060"
       },
       "props": {
        "path": "material/toys",
@@ -307,7 +321,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1059"
+       "name": "c1061"
       },
       "props": {
        "text": "",
@@ -316,9 +330,9 @@
        }
       },
       "position": {
-       "x": 0.09453781512605042,
+       "x": 0.0934873949579832,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -326,7 +340,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"◇ NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"▲ Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"■ Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -343,7 +357,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1060"
+       "name": "c1062"
       },
       "props": {
        "text": "▶",
@@ -361,7 +375,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1061"
+       "name": "c1063"
       },
       "props": {
        "text": "",
@@ -389,7 +403,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1062"
+       "name": "c1064"
       },
       "props": {
        "text": "",
@@ -405,14 +419,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1063"
+       "name": "c1065"
       },
       "props": {
        "text": "Chillers",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -422,8 +436,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -446,7 +460,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1064"
+       "name": "c1066"
       },
       "props": {
        "text": "",
@@ -474,7 +488,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1065"
+       "name": "c1067"
       },
       "props": {
        "path": "material/ac_unit",
@@ -501,7 +515,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1066"
+       "name": "c1068"
       },
       "props": {
        "text": "",
@@ -510,9 +524,9 @@
        }
       },
       "position": {
-       "x": 0.20483193277310924,
+       "x": 0.20378151260504201,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -520,7 +534,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -537,7 +551,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1067"
+       "name": "c1069"
       },
       "props": {
        "text": "",
@@ -556,7 +570,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ Short\", \"Capacity OK\"))"
+          "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"NO DATA\", if({[default]PLC/CH/CHW_Short}, \"Short\", \"Capacity OK\"))"
          }
         }
        },
@@ -573,7 +587,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1068"
+       "name": "c1070"
       },
       "props": {
        "text": "",
@@ -601,7 +615,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1069"
+       "name": "c1071"
       },
       "props": {
        "text": "",
@@ -617,14 +631,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1070"
+       "name": "c1072"
       },
       "props": {
        "text": "Secondary pumps",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -634,8 +648,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -658,7 +672,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1071"
+       "name": "c1073"
       },
       "props": {
        "text": "",
@@ -686,7 +700,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1072"
+       "name": "c1074"
       },
       "props": {
        "path": "material/toys",
@@ -713,7 +727,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1073"
+       "name": "c1075"
       },
       "props": {
        "text": "",
@@ -722,9 +736,9 @@
        }
       },
       "position": {
-       "x": 0.32563025210084034,
+       "x": 0.3245798319327731,
        "y": 0.4793103448275862,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -732,7 +746,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"◇ NO DATA\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"▲ Fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"Running\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"■ Starting\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"NO DATA\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"Fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"Running\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"Starting\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -749,7 +763,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1074"
+       "name": "c1076"
       },
       "props": {
        "text": "▶",
@@ -767,7 +781,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1075"
+       "name": "c1077"
       },
       "props": {
        "text": "supply",
@@ -785,7 +799,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1076"
+       "name": "c1078"
       },
       "props": {
        "text": "",
@@ -813,7 +827,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1077"
+       "name": "c1079"
       },
       "props": {
        "text": "speed",
@@ -831,7 +845,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1078"
+       "name": "c1080"
       },
       "props": {
        "text": "",
@@ -859,7 +873,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1079"
+       "name": "c1081"
       },
       "props": {
        "text": "",
@@ -875,14 +889,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1080"
+       "name": "c1082"
       },
       "props": {
        "text": "Thermal storage",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -892,8 +906,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -916,7 +930,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1081"
+       "name": "c1083"
       },
       "props": {
        "text": "",
@@ -944,7 +958,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1082"
+       "name": "c1084"
       },
       "props": {
        "text": "charge",
@@ -962,7 +976,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1083"
+       "name": "c1085"
       },
       "props": {
        "text": "",
@@ -990,7 +1004,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1084"
+       "name": "c1086"
       },
       "props": {
        "text": "",
@@ -1008,7 +1022,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1085"
+       "name": "c1087"
       },
       "props": {
        "text": "",
@@ -1036,7 +1050,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1086"
+       "name": "c1088"
       },
       "props": {
        "text": "▶",
@@ -1054,7 +1068,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1087"
+       "name": "c1089"
       },
       "props": {
        "text": "",
@@ -1072,7 +1086,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1088"
+       "name": "c1090"
       },
       "props": {
        "text": "",
@@ -1088,14 +1102,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1089"
+       "name": "c1091"
       },
       "props": {
        "text": "Coolant distribution",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -1105,8 +1119,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -1129,7 +1143,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1090"
+       "name": "c1092"
       },
       "props": {
        "text": "",
@@ -1157,7 +1171,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1091"
+       "name": "c1093"
       },
       "props": {
        "path": "material/toys",
@@ -1184,7 +1198,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1092"
+       "name": "c1094"
       },
       "props": {
        "text": "",
@@ -1193,9 +1207,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.15172413793103448,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1203,7 +1217,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"▲ Fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"Running\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"■ Starting\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"Fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"Running\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"Starting\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -1220,7 +1234,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1093"
+       "name": "c1095"
       },
       "props": {
        "text": "",
@@ -1248,7 +1262,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1094"
+       "name": "c1096"
       },
       "props": {
        "text": "▶",
@@ -1266,7 +1280,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1095"
+       "name": "c1097"
       },
       "props": {
        "text": "",
@@ -1294,7 +1308,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1096"
+       "name": "c1098"
       },
       "props": {
        "text": "▶",
@@ -1312,7 +1326,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1097"
+       "name": "c1099"
       },
       "props": {
        "text": "",
@@ -1330,7 +1344,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1098"
+       "name": "c1100"
       },
       "props": {
        "text": "",
@@ -1346,14 +1360,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1099"
+       "name": "c1101"
       },
       "props": {
        "text": "Room air handler",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -1363,8 +1377,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -1387,7 +1401,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1100"
+       "name": "c1102"
       },
       "props": {
        "text": "",
@@ -1415,7 +1429,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1101"
+       "name": "c1103"
       },
       "props": {
        "path": "material/toys",
@@ -1442,7 +1456,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1102"
+       "name": "c1104"
       },
       "props": {
        "text": "",
@@ -1451,9 +1465,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.3586206896551724,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1461,7 +1475,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"▲ Fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"Running\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"■ Starting\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"NO DATA\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"Fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"Running\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"Starting\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -1478,7 +1492,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1103"
+       "name": "c1105"
       },
       "props": {
        "text": "",
@@ -1506,7 +1520,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1104"
+       "name": "c1106"
       },
       "props": {
        "text": "▶",
@@ -1524,7 +1538,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1105"
+       "name": "c1107"
       },
       "props": {
        "text": "",
@@ -1552,7 +1566,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1106"
+       "name": "c1108"
       },
       "props": {
        "text": "▶",
@@ -1570,7 +1584,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1107"
+       "name": "c1109"
       },
       "props": {
        "text": "",
@@ -1588,7 +1602,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1108"
+       "name": "c1110"
       },
       "props": {
        "text": "",
@@ -1604,14 +1618,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1109"
+       "name": "c1111"
       },
       "props": {
        "text": "Fan wall",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -1621,8 +1635,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -1645,7 +1659,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1110"
+       "name": "c1112"
       },
       "props": {
        "text": "",
@@ -1673,7 +1687,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1111"
+       "name": "c1113"
       },
       "props": {
        "path": "material/toys",
@@ -1700,7 +1714,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1112"
+       "name": "c1114"
       },
       "props": {
        "text": "",
@@ -1709,9 +1723,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.5655172413793104,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1719,7 +1733,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"◇ NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"▲ Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"■ Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -1736,7 +1750,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1113"
+       "name": "c1115"
       },
       "props": {
        "text": "",
@@ -1764,7 +1778,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1114"
+       "name": "c1116"
       },
       "props": {
        "text": "▶",
@@ -1782,7 +1796,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1115"
+       "name": "c1117"
       },
       "props": {
        "text": "",
@@ -1810,7 +1824,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1116"
+       "name": "c1118"
       },
       "props": {
        "text": "▶",
@@ -1828,7 +1842,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1117"
+       "name": "c1119"
       },
       "props": {
        "text": "",
@@ -1846,7 +1860,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1118"
+       "name": "c1120"
       },
       "props": {
        "text": "",
@@ -1862,14 +1876,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1119"
+       "name": "c1121"
       },
       "props": {
        "text": "Electrical room AHU",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -1879,8 +1893,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -1903,7 +1917,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1120"
+       "name": "c1122"
       },
       "props": {
        "text": "",
@@ -1931,7 +1945,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1121"
+       "name": "c1123"
       },
       "props": {
        "path": "material/toys",
@@ -1958,7 +1972,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1122"
+       "name": "c1124"
       },
       "props": {
        "text": "",
@@ -1967,9 +1981,9 @@
        }
       },
       "position": {
-       "x": 0.6355042016806722,
+       "x": 0.634453781512605,
        "y": 0.7724137931034483,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -1977,7 +1991,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"◇ NO DATA\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"▲ Fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"Running\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"■ Starting\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"NO DATA\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"Fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"Running\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"Starting\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -1994,7 +2008,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1123"
+       "name": "c1125"
       },
       "props": {
        "text": "",
@@ -2012,7 +2026,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1124"
+       "name": "c1126"
       },
       "props": {
        "text": "",
@@ -2030,7 +2044,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1125"
+       "name": "c1127"
       },
       "props": {
        "text": "",
@@ -2048,7 +2062,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1126"
+       "name": "c1128"
       },
       "props": {
        "text": "",
@@ -2066,7 +2080,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1127"
+       "name": "c1129"
       },
       "props": {
        "text": "",
@@ -2084,7 +2098,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1128"
+       "name": "c1130"
       },
       "props": {
        "text": "",
@@ -2102,7 +2116,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1129"
+       "name": "c1131"
       },
       "props": {
        "text": "",
@@ -2118,14 +2132,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1130"
+       "name": "c1132"
       },
       "props": {
        "text": "Expansion tank",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -2135,8 +2149,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -2159,7 +2173,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1131"
+       "name": "c1133"
       },
       "props": {
        "text": "",
@@ -2187,7 +2201,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1132"
+       "name": "c1134"
       },
       "props": {
        "text": "pressure",
@@ -2205,7 +2219,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1133"
+       "name": "c1135"
       },
       "props": {
        "text": "",
@@ -2221,14 +2235,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1134"
+       "name": "c1136"
       },
       "props": {
        "text": "Make-up water",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -2238,8 +2252,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -2262,7 +2276,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1135"
+       "name": "c1137"
       },
       "props": {
        "text": "",
@@ -2290,7 +2304,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1136"
+       "name": "c1138"
       },
       "props": {
        "path": "material/toys",
@@ -2317,7 +2331,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1137"
+       "name": "c1139"
       },
       "props": {
        "text": "",
@@ -2326,9 +2340,9 @@
        }
       },
       "position": {
-       "x": 0.30462184873949577,
+       "x": 0.30357142857142855,
        "y": 0.8275862068965517,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2336,7 +2350,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"◇ NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"▲ Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"■ Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+          "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"Waiting\", \"Stopped\")))))"
          }
         }
        },
@@ -2353,7 +2367,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1138"
+       "name": "c1140"
       },
       "props": {
        "text": "",
@@ -2369,14 +2383,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1139"
+       "name": "c1141"
       },
       "props": {
        "text": "Water treatment",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -2386,8 +2400,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -2410,7 +2424,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1140"
+       "name": "c1142"
       },
       "props": {
        "text": "",
@@ -2438,7 +2452,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1141"
+       "name": "c1143"
       },
       "props": {
        "text": "conductivity",
@@ -2456,7 +2470,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1142"
+       "name": "c1144"
       },
       "props": {
        "text": "",
@@ -2472,14 +2486,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1143"
+       "name": "c1145"
       },
       "props": {
        "text": "Data hall",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -2489,8 +2503,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -2513,7 +2527,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1144"
+       "name": "c1146"
       },
       "props": {
        "text": "Temperature",
@@ -2531,7 +2545,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1145"
+       "name": "c1147"
       },
       "props": {
        "text": "",
@@ -2559,7 +2573,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1146"
+       "name": "c1148"
       },
       "props": {
        "text": "Sensor A",
@@ -2577,7 +2591,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1147"
+       "name": "c1149"
       },
       "props": {
        "text": "",
@@ -2605,7 +2619,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1148"
+       "name": "c1150"
       },
       "props": {
        "text": "Sensor B",
@@ -2623,7 +2637,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1149"
+       "name": "c1151"
       },
       "props": {
        "text": "",
@@ -2651,7 +2665,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1150"
+       "name": "c1152"
       },
       "props": {
        "text": "Sensor C",
@@ -2669,7 +2683,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1151"
+       "name": "c1153"
       },
       "props": {
        "text": "",
@@ -2697,7 +2711,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1152"
+       "name": "c1154"
       },
       "props": {
        "text": "Cooling demand",
@@ -2715,7 +2729,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1153"
+       "name": "c1155"
       },
       "props": {
        "text": "",
@@ -2743,7 +2757,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1154"
+       "name": "c1156"
       },
       "props": {
        "text": "Humidity",
@@ -2761,7 +2775,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1155"
+       "name": "c1157"
       },
       "props": {
        "text": "",
@@ -2787,14 +2801,14 @@
       }
      },
      {
-      "type": "ia.input.button",
+      "type": "ia.display.label",
       "meta": {
-       "name": "c1156"
+       "name": "c1158"
       },
       "props": {
        "text": "Leak sensor",
        "style": {
-        "classes": "link"
+        "classes": "link link-centre"
        }
       },
       "position": {
@@ -2804,8 +2818,8 @@
        "height": 0.034482758620689655
       },
       "events": {
-       "component": {
-        "onActionPerformed": {
+       "dom": {
+        "onClick": {
          "type": "popup",
          "scope": "C",
          "config": {
@@ -2828,7 +2842,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1157"
+       "name": "c1159"
       },
       "props": {
        "text": "",
@@ -2837,9 +2851,9 @@
        }
       },
       "position": {
-       "x": 0.9086134453781513,
+       "x": 0.907563025210084,
        "y": 0.5948275862068966,
-       "width": 0.04201680672268908,
+       "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -2847,7 +2861,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"◇ NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"▲ Leak\", \"Dry\"))"
+          "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"Leak\", \"Dry\"))"
          }
         }
        },
@@ -2866,31 +2880,30 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1233"
+     "name": "c1235"
     },
     "props": {
      "direction": "row",
+     "alignItems": "stretch",
      "style": {
-      "gap": "12px",
-      "alignItems": "stretch"
-     },
-     "alignItems": "stretch"
+      "classes": "stack panel"
+     }
     },
     "position": {
-     "basis": "264px",
+     "basis": "auto",
+     "grow": 0,
      "shrink": 0
     },
     "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1224"
+       "name": "c1226"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "2px",
-        "classes": "card"
+        "classes": "stack card card-dense"
        }
       },
       "position": {
@@ -2902,7 +2915,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1223"
+         "name": "c1225"
         },
         "props": {
          "text": "Chilled water",
@@ -2917,28 +2930,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1161"
+         "name": "c1163"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1160"
+           "name": "c1162"
           },
           "props": {
            "text": "Primary pumps",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -2949,8 +2960,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -2973,7 +2984,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1159"
+           "name": "c1161"
           },
           "props": {
            "text": "",
@@ -2983,14 +2994,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"◇ NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"▲ Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"■ Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -2998,7 +3009,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3009,28 +3020,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1164"
+         "name": "c1166"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1163"
+           "name": "c1165"
           },
           "props": {
            "text": "Chillers",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3041,8 +3050,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3065,7 +3074,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1162"
+           "name": "c1164"
           },
           "props": {
            "text": "",
@@ -3075,14 +3084,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3090,7 +3099,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3101,28 +3110,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1167"
+         "name": "c1169"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1166"
+           "name": "c1168"
           },
           "props": {
            "text": "Secondary pumps",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3133,8 +3140,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3157,7 +3164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1165"
+           "name": "c1167"
           },
           "props": {
            "text": "",
@@ -3167,14 +3174,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"◇ NO DATA\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"▲ Fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"Running\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"■ Starting\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"NO DATA\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"Fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"Running\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"Starting\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3182,7 +3189,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/SECP/MTR_SECP/Faulted}) && isGood({[default]PLC/SECP/MTR_SECP/Running}) && isGood({[default]PLC/SECP/MTR_SECP/Waiting}) && isGood({[default]PLC/SECP/MTR_SECP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/SECP/MTR_SECP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/SECP/MTR_SECP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/SECP/MTR_SECP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/SECP/MTR_SECP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3193,15 +3200,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1170"
+         "name": "c1172"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -3210,7 +3216,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1169"
+           "name": "c1171"
           },
           "props": {
            "text": "Pump speed",
@@ -3227,7 +3233,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1168"
+           "name": "c1170"
           },
           "props": {
            "text": "",
@@ -3255,28 +3261,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1173"
+         "name": "c1175"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1172"
+           "name": "c1174"
           },
           "props": {
            "text": "Thermal storage",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3287,8 +3291,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3311,7 +3315,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1171"
+           "name": "c1173"
           },
           "props": {
            "text": "",
@@ -3341,13 +3345,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1226"
+       "name": "c1228"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "2px",
-        "classes": "card"
+        "classes": "stack card card-dense"
        }
       },
       "position": {
@@ -3359,7 +3362,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1225"
+         "name": "c1227"
         },
         "props": {
          "text": "Room cooling",
@@ -3374,28 +3377,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1176"
+         "name": "c1178"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1175"
+           "name": "c1177"
           },
           "props": {
            "text": "Coolant distribution unit",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3406,8 +3407,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3430,7 +3431,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1174"
+           "name": "c1176"
           },
           "props": {
            "text": "",
@@ -3440,14 +3441,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"▲ Fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"Running\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"■ Starting\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"NO DATA\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"Fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"Running\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"Starting\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3455,7 +3456,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CDU/MTR_CDU/Faulted}) && isGood({[default]PLC/CDU/MTR_CDU/Running}) && isGood({[default]PLC/CDU/MTR_CDU/Waiting}) && isGood({[default]PLC/CDU/MTR_CDU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CDU/MTR_CDU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CDU/MTR_CDU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CDU/MTR_CDU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CDU/MTR_CDU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3466,28 +3467,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1179"
+         "name": "c1181"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1178"
+           "name": "c1180"
           },
           "props": {
            "text": "Room air handler",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3498,8 +3497,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3522,7 +3521,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1177"
+           "name": "c1179"
           },
           "props": {
            "text": "",
@@ -3532,14 +3531,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"◇ NO DATA\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"▲ Fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"Running\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"■ Starting\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"NO DATA\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"Fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"Running\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"Starting\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3547,7 +3546,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CAHU/MTR_CAHU/Faulted}) && isGood({[default]PLC/CAHU/MTR_CAHU/Running}) && isGood({[default]PLC/CAHU/MTR_CAHU/Waiting}) && isGood({[default]PLC/CAHU/MTR_CAHU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CAHU/MTR_CAHU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CAHU/MTR_CAHU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CAHU/MTR_CAHU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CAHU/MTR_CAHU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3558,28 +3557,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1182"
+         "name": "c1184"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1181"
+           "name": "c1183"
           },
           "props": {
            "text": "Fan wall",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3590,8 +3587,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3614,7 +3611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1180"
+           "name": "c1182"
           },
           "props": {
            "text": "",
@@ -3624,14 +3621,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"◇ NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"▲ Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"■ Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"NO DATA\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"Fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"Running\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"Starting\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3639,7 +3636,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/FWU/MTR_FWU/Faulted}) && isGood({[default]PLC/FWU/MTR_FWU/Running}) && isGood({[default]PLC/FWU/MTR_FWU/Waiting}) && isGood({[default]PLC/FWU/MTR_FWU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/FWU/MTR_FWU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/FWU/MTR_FWU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/FWU/MTR_FWU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/FWU/MTR_FWU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3650,28 +3647,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1185"
+         "name": "c1187"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1184"
+           "name": "c1186"
           },
           "props": {
            "text": "Electrical room air handler",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3682,8 +3677,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3706,7 +3701,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1183"
+           "name": "c1185"
           },
           "props": {
            "text": "",
@@ -3716,14 +3711,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"◇ NO DATA\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"▲ Fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"Running\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"■ Starting\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"NO DATA\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"Fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"Running\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"Starting\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3731,7 +3726,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"pill pill-comm\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"pill pill-fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"pill pill-normal\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"pill pill-warn\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Faulted}) && isGood({[default]PLC/AHU/MTR_AHU/Running}) && isGood({[default]PLC/AHU/MTR_AHU/Waiting}) && isGood({[default]PLC/AHU/MTR_AHU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/MTR_AHU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/AHU/MTR_AHU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/AHU/MTR_AHU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/AHU/MTR_AHU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3744,13 +3739,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1228"
+       "name": "c1230"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "2px",
-        "classes": "card"
+        "classes": "stack card card-dense"
        }
       },
       "position": {
@@ -3762,7 +3756,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1227"
+         "name": "c1229"
         },
         "props": {
          "text": "Water circuit",
@@ -3777,28 +3771,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1188"
+         "name": "c1190"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1187"
+           "name": "c1189"
           },
           "props": {
            "text": "Loop pressure",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3809,8 +3801,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3833,7 +3825,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1186"
+           "name": "c1188"
           },
           "props": {
            "text": "",
@@ -3861,28 +3853,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1191"
+         "name": "c1193"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1190"
+           "name": "c1192"
           },
           "props": {
            "text": "Make-up water pump",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3893,8 +3883,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -3917,7 +3907,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1189"
+           "name": "c1191"
           },
           "props": {
            "text": "",
@@ -3927,14 +3917,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"◇ NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"▲ Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"■ Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"NO DATA\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"Fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"Running\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"Starting\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -3942,7 +3932,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"pill pill-comm\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"pill pill-fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"pill pill-normal\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"pill pill-warn\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/MUW/MTR_MUW/Faulted}) && isGood({[default]PLC/MUW/MTR_MUW/Running}) && isGood({[default]PLC/MUW/MTR_MUW/Waiting}) && isGood({[default]PLC/MUW/MTR_MUW/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/MUW/MTR_MUW/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/MUW/MTR_MUW/Running}, \"pill pill-end pill-normal\", if({[default]PLC/MUW/MTR_MUW/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/MUW/MTR_MUW/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -3953,28 +3943,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1194"
+         "name": "c1196"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1193"
+           "name": "c1195"
           },
           "props": {
            "text": "Conductivity",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -3985,8 +3973,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4009,7 +3997,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1192"
+           "name": "c1194"
           },
           "props": {
            "text": "",
@@ -4039,13 +4027,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1230"
+       "name": "c1232"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "2px",
-        "classes": "card"
+        "classes": "stack card card-dense"
        }
       },
       "position": {
@@ -4057,7 +4044,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1229"
+         "name": "c1231"
         },
         "props": {
          "text": "Supplies",
@@ -4072,28 +4059,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1197"
+         "name": "c1199"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1196"
+           "name": "c1198"
           },
           "props": {
            "text": "Cooling plant",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4104,8 +4089,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4128,7 +4113,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1195"
+           "name": "c1197"
           },
           "props": {
            "text": "",
@@ -4138,14 +4123,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"◇ NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"▲ Dead\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"■ GENERATOR\", \"Utility\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"NO DATA\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"Dead\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"GENERATOR\", \"Utility\")))"
              }
             }
            },
@@ -4153,7 +4138,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-warn\", \"pill pill-normal\")))"
+              "expression": "if(!(isGood({[default]PLC/SWBM/I_SWBM_VoltOk}) && isGood({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed})), \"pill pill-end pill-comm\", if(!{[default]PLC/SWBM/I_SWBM_VoltOk}, \"pill pill-end pill-fault\", if({[default]PLC/GENM_SWBM/BKR_GENM_SWBM/IsClosed}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\")))"
              }
             }
            }
@@ -4164,28 +4149,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1201"
+         "name": "c1203"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1200"
+           "name": "c1202"
           },
           "props": {
            "text": "Cooling UPS",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4196,8 +4179,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4220,7 +4203,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1198"
+           "name": "c1200"
           },
           "props": {
            "text": "",
@@ -4246,7 +4229,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1199"
+           "name": "c1201"
           },
           "props": {
            "text": "",
@@ -4256,14 +4239,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"◇ NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"■ On battery\", \"On mains\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"NO DATA\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"On battery\", \"On mains\"))"
              }
             }
            },
@@ -4271,7 +4254,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-warn\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UPSM/I_UPSM_OnBattery})), \"pill pill-end pill-comm\", if({[default]PLC/UPSM/I_UPSM_OnBattery}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -4282,28 +4265,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1204"
+         "name": "c1206"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1203"
+           "name": "c1205"
           },
           "props": {
            "text": "Chiller feeder",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4314,8 +4295,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4338,7 +4319,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1202"
+           "name": "c1204"
           },
           "props": {
            "text": "",
@@ -4348,14 +4329,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"◇ NO DATA\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"▲ Tripped\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"▲ Failed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"Closed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"Open\", \"■ MOVING\")))))"
+              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"NO DATA\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"Tripped\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"Failed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"Closed\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"Open\", \"MOVING\")))))"
              }
             }
            },
@@ -4363,7 +4344,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"pill pill-comm\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"pill pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"pill pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"pill pill-normal\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"pill pill-off\", \"pill pill-warn\")))))"
+              "expression": "if(!(isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}) && isGood({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen})), \"pill pill-end pill-comm\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/Tripped}, \"pill pill-end pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/FailClose} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/FailOpen} || {[default]PLC/SWBM_CH/BKR_SWBM_CH/Discrepancy}, \"pill pill-end pill-fault\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsClosed}, \"pill pill-end pill-normal\", if({[default]PLC/SWBM_CH/BKR_SWBM_CH/IsOpen}, \"pill pill-end pill-off\", \"pill pill-end pill-warn\")))))"
              }
             }
            }
@@ -4376,13 +4357,12 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1232"
+       "name": "c1234"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "2px",
-        "classes": "card"
+        "classes": "stack card card-dense"
        }
       },
       "position": {
@@ -4394,7 +4374,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1231"
+         "name": "c1233"
         },
         "props": {
          "text": "Data hall",
@@ -4409,28 +4389,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1207"
+         "name": "c1209"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1206"
+           "name": "c1208"
           },
           "props": {
            "text": "Temperature",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4441,8 +4419,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4465,7 +4443,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1205"
+           "name": "c1207"
           },
           "props": {
            "text": "",
@@ -4493,28 +4471,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1210"
+         "name": "c1212"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1209"
+           "name": "c1211"
           },
           "props": {
            "text": "Sensor A",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4525,8 +4501,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4549,7 +4525,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1208"
+           "name": "c1210"
           },
           "props": {
            "text": "",
@@ -4577,28 +4553,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1213"
+         "name": "c1215"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1212"
+           "name": "c1214"
           },
           "props": {
            "text": "Sensor B",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4609,8 +4583,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4633,7 +4607,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1211"
+           "name": "c1213"
           },
           "props": {
            "text": "",
@@ -4661,28 +4635,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1216"
+         "name": "c1218"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1215"
+           "name": "c1217"
           },
           "props": {
            "text": "Sensor C",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4693,8 +4665,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4717,7 +4689,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1214"
+           "name": "c1216"
           },
           "props": {
            "text": "",
@@ -4745,28 +4717,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1219"
+         "name": "c1221"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1218"
+           "name": "c1220"
           },
           "props": {
            "text": "Cooling demand",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4777,8 +4747,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4801,7 +4771,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1217"
+           "name": "c1219"
           },
           "props": {
            "text": "",
@@ -4829,28 +4799,26 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1222"
+         "name": "c1224"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
         },
         "children": [
          {
-          "type": "ia.input.button",
+          "type": "ia.display.label",
           "meta": {
-           "name": "c1221"
+           "name": "c1223"
           },
           "props": {
            "text": "Humidity",
-           "justify": "start",
            "style": {
             "classes": "link"
            }
@@ -4861,8 +4829,8 @@
            "basis": "100px"
           },
           "events": {
-           "component": {
-            "onActionPerformed": {
+           "dom": {
+            "onClick": {
              "type": "popup",
              "scope": "C",
              "config": {
@@ -4885,7 +4853,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1220"
+           "name": "c1222"
           },
           "props": {
            "text": "",

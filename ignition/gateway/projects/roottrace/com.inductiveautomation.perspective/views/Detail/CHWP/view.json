@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 374
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2367"
+     "name": "c2373"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2341"
+       "name": "c2368"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2340"
+         "name": "c2367"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2339"
+         "name": "c2345"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2338"
+           "name": "c2344"
           },
           "props": {
            "text": "State",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1159"
+           "name": "c1161"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"◇ NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"▲ Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"■ Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"NO DATA\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"Fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"Running\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"Starting\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/MTR_CHWP/Faulted}) && isGood({[default]PLC/CHWP/MTR_CHWP/Running}) && isGood({[default]PLC/CHWP/MTR_CHWP/Waiting}) && isGood({[default]PLC/CHWP/MTR_CHWP/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/MTR_CHWP/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CHWP/MTR_CHWP/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CHWP/MTR_CHWP/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CHWP/MTR_CHWP/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2352"
+       "name": "c2370"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2351"
+         "name": "c2369"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2344"
+         "name": "c2348"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2343"
+           "name": "c2347"
           },
           "props": {
            "text": "Primary pumps running feedback",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2342"
+           "name": "c2346"
           },
           "props": {
            "text": "",
@@ -237,15 +233,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2347"
+         "name": "c2351"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -254,7 +249,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2346"
+           "name": "c2350"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -271,7 +266,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2345"
+           "name": "c2349"
           },
           "props": {
            "text": "",
@@ -299,15 +294,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2350"
+         "name": "c2354"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -316,7 +310,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2349"
+           "name": "c2353"
           },
           "props": {
            "text": "Primary pumps run output",
@@ -333,7 +327,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2348"
+           "name": "c2352"
           },
           "props": {
            "text": "",
@@ -363,23 +357,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2366"
+       "name": "c2372"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2365"
+         "name": "c2371"
         },
         "props": {
          "text": "Alarms",
@@ -394,15 +388,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2355"
+         "name": "c2357"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -411,7 +404,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2354"
+           "name": "c2356"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -428,7 +421,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2353"
+           "name": "c2355"
           },
           "props": {
            "text": "",
@@ -438,14 +431,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CHWP/AL_CHWP_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Fault/Active})), \"NO DATA\", if({[default]PLC/CHWP/AL_CHWP_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -453,7 +446,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Fault/Active})), \"pill pill-comm\", if({[default]PLC/CHWP/AL_CHWP_Fault/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/AL_CHWP_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -464,15 +457,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2358"
+         "name": "c2360"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -481,7 +473,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2357"
+           "name": "c2359"
           },
           "props": {
            "text": "Primary pumps failed to start",
@@ -498,7 +490,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2356"
+           "name": "c2358"
           },
           "props": {
            "text": "",
@@ -508,14 +500,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CHWP/AL_CHWP_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailStart/Active})), \"NO DATA\", if({[default]PLC/CHWP/AL_CHWP_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -523,7 +515,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/CHWP/AL_CHWP_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/AL_CHWP_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -534,15 +526,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2361"
+         "name": "c2363"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -551,7 +542,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2360"
+           "name": "c2362"
           },
           "props": {
            "text": "Primary pumps stopped unexpectedly",
@@ -568,7 +559,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2359"
+           "name": "c2361"
           },
           "props": {
            "text": "",
@@ -578,14 +569,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CHWP/AL_CHWP_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailRun/Active})), \"NO DATA\", if({[default]PLC/CHWP/AL_CHWP_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -593,7 +584,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/CHWP/AL_CHWP_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/AL_CHWP_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -604,15 +595,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2364"
+         "name": "c2366"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -621,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2363"
+           "name": "c2365"
           },
           "props": {
            "text": "Primary pumps not running",
@@ -638,7 +628,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2362"
+           "name": "c2364"
           },
           "props": {
            "text": "",
@@ -648,14 +638,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CHWP/AL_CHWP_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Stopped/Active})), \"NO DATA\", if({[default]PLC/CHWP/AL_CHWP_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -663,7 +653,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Stopped/Active})), \"pill pill-comm\", if({[default]PLC/CHWP/AL_CHWP_Stopped/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CHWP/AL_CHWP_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CHWP/AL_CHWP_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -678,12 +668,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2375"
+     "name": "c2381"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -695,25 +685,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2374"
+       "name": "c2380"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "358px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2372"
+         "name": "c2378"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -728,17 +717,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2371"
+         "name": "c2377"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -747,7 +735,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2368"
+           "name": "c2374"
           },
           "props": {
            "text": "Primary pumps running feedback",
@@ -762,7 +750,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2369"
+           "name": "c2375"
           },
           "props": {
            "text": "Primary pumps fault contact",
@@ -777,7 +765,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2370"
+           "name": "c2376"
           },
           "props": {
            "text": "Primary pumps run output",
@@ -794,7 +782,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2373"
+         "name": "c2379"
         },
         "props": {
          "series": [
@@ -816,7 +804,7 @@
              "columns": [
               {
                "key": "Primary pumps running feedback",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Primary pumps fault contact",

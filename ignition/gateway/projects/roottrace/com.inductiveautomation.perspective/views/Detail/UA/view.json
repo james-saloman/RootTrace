@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1428"
+     "name": "c1434"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1411"
+       "name": "c1429"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1410"
+         "name": "c1428"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1409"
+         "name": "c1415"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1408"
+           "name": "c1414"
           },
           "props": {
            "text": "Supply",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c865"
+           "name": "c867"
           },
           "props": {
            "text": "",
@@ -132,7 +129,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c866"
+           "name": "c868"
           },
           "props": {
            "text": "",
@@ -142,14 +139,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"◇ NO DATA\", if({[default]PLC/UA/UA_Ok}, \"Healthy\", \"▲ Lost\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"NO DATA\", if({[default]PLC/UA/UA_Ok}, \"Healthy\", \"Lost\"))"
              }
             }
            },
@@ -157,7 +154,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"pill pill-comm\", if({[default]PLC/UA/UA_Ok}, \"pill pill-normal\", \"pill pill-fault\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/UA_Ok})), \"pill pill-end pill-comm\", if({[default]PLC/UA/UA_Ok}, \"pill pill-end pill-normal\", \"pill pill-end pill-fault\"))"
              }
             }
            }
@@ -170,23 +167,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1419"
+       "name": "c1431"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1418"
+         "name": "c1430"
         },
         "props": {
          "text": "Signals",
@@ -201,15 +198,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1414"
+         "name": "c1418"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -218,7 +214,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1413"
+           "name": "c1417"
           },
           "props": {
            "text": "Utility voltage, percent",
@@ -235,7 +231,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1412"
+           "name": "c1416"
           },
           "props": {
            "text": "",
@@ -263,15 +259,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1417"
+         "name": "c1421"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -280,7 +275,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1416"
+           "name": "c1420"
           },
           "props": {
            "text": "Utility voltage healthy",
@@ -297,7 +292,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1415"
+           "name": "c1419"
           },
           "props": {
            "text": "",
@@ -327,23 +322,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1427"
+       "name": "c1433"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1426"
+         "name": "c1432"
         },
         "props": {
          "text": "Alarms",
@@ -358,15 +353,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1422"
+         "name": "c1424"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -375,7 +369,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1421"
+           "name": "c1423"
           },
           "props": {
            "text": "Utility A lost",
@@ -392,7 +386,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1420"
+           "name": "c1422"
           },
           "props": {
            "text": "",
@@ -402,14 +396,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Lost/Active})), \"◇ NO DATA\", if({[default]PLC/UA/AL_UA_Lost/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Lost/Active})), \"NO DATA\", if({[default]PLC/UA/AL_UA_Lost/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -417,7 +411,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Lost/Active})), \"pill pill-comm\", if({[default]PLC/UA/AL_UA_Lost/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Lost/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UA/AL_UA_Lost/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -428,15 +422,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1425"
+         "name": "c1427"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -445,7 +438,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1424"
+           "name": "c1426"
           },
           "props": {
            "text": "Utility voltage, percent: sensor failed",
@@ -462,7 +455,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1423"
+           "name": "c1425"
           },
           "props": {
            "text": "",
@@ -472,14 +465,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Volt_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/UA/AL_UA_Volt_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Volt_Sensor/Active})), \"NO DATA\", if({[default]PLC/UA/AL_UA_Volt_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -487,7 +480,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Volt_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/UA/AL_UA_Volt_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/UA/AL_UA_Volt_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/UA/AL_UA_Volt_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -502,12 +495,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1434"
+     "name": "c1440"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -519,25 +512,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1433"
+       "name": "c1439"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1431"
+         "name": "c1437"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -552,17 +544,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1430"
+         "name": "c1436"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -571,7 +562,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1429"
+           "name": "c1435"
           },
           "props": {
            "text": "Utility voltage  percent",
@@ -588,7 +579,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1432"
+         "name": "c1438"
         },
         "props": {
          "series": [
@@ -610,7 +601,7 @@
              "columns": [
               {
                "key": "Utility voltage  percent",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

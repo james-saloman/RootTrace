@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 520
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2330"
+     "name": "c2336"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2289"
+       "name": "c2331"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2288"
+         "name": "c2330"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2285"
+         "name": "c2291"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2284"
+           "name": "c2290"
           },
           "props": {
            "text": "Engine",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c980"
+           "name": "c982"
           },
           "props": {
            "text": "",
@@ -171,7 +168,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c981"
+           "name": "c983"
           },
           "props": {
            "text": "",
@@ -181,14 +178,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"◇ NO DATA\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"▲ No start\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"▲ STOPPED\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"Ready\", \"Standby\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"NO DATA\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"No start\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"STOPPED\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"Ready\", \"Standby\"))))"
              }
             }
            },
@@ -196,7 +193,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-normal\", \"pill pill-off\"))))"
+              "expression": "if(!(isGood({[default]PLC/GENB/GEN_GENB/FailStart}) && isGood({[default]PLC/GENB/GEN_GENB/FailRun}) && isGood({[default]PLC/GENB/GEN_GENB/Ready})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/GEN_GENB/FailStart}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/FailRun}, \"pill pill-end pill-fault\", if({[default]PLC/GENB/GEN_GENB/Ready}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))))"
              }
             }
            }
@@ -207,15 +204,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2287"
+         "name": "c2293"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -224,7 +220,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2286"
+           "name": "c2292"
           },
           "props": {
            "text": "Fuel",
@@ -241,7 +237,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c984"
+           "name": "c986"
           },
           "props": {
            "text": "",
@@ -271,23 +267,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2309"
+       "name": "c2333"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2308"
+         "name": "c2332"
         },
         "props": {
          "text": "Signals",
@@ -302,15 +298,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2292"
+         "name": "c2296"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -319,7 +314,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2291"
+           "name": "c2295"
           },
           "props": {
            "text": "Building services generator fuel, percent",
@@ -336,7 +331,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2290"
+           "name": "c2294"
           },
           "props": {
            "text": "",
@@ -364,15 +359,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2295"
+         "name": "c2299"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -381,7 +375,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2294"
+           "name": "c2298"
           },
           "props": {
            "text": "Building services generator running",
@@ -398,7 +392,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2293"
+           "name": "c2297"
           },
           "props": {
            "text": "",
@@ -426,15 +420,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2298"
+         "name": "c2302"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -443,7 +436,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2297"
+           "name": "c2301"
           },
           "props": {
            "text": "Building services generator emergency stop",
@@ -460,7 +453,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2296"
+           "name": "c2300"
           },
           "props": {
            "text": "",
@@ -488,15 +481,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2301"
+         "name": "c2305"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -505,7 +497,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2300"
+           "name": "c2304"
           },
           "props": {
            "text": "Building services generator start output",
@@ -522,7 +514,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2299"
+           "name": "c2303"
           },
           "props": {
            "text": "",
@@ -550,15 +542,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2304"
+         "name": "c2308"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -567,7 +558,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2303"
+           "name": "c2307"
           },
           "props": {
            "text": "Building services generator manual start",
@@ -584,7 +575,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2302"
+           "name": "c2306"
           },
           "props": {
            "text": "",
@@ -612,15 +603,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2307"
+         "name": "c2311"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -629,7 +619,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2306"
+           "name": "c2310"
           },
           "props": {
            "text": "Building services generator taken out of service",
@@ -646,7 +636,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2305"
+           "name": "c2309"
           },
           "props": {
            "text": "",
@@ -676,23 +666,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2329"
+       "name": "c2335"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2328"
+         "name": "c2334"
         },
         "props": {
          "text": "Alarms",
@@ -707,15 +697,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2312"
+         "name": "c2314"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -724,7 +713,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2311"
+           "name": "c2313"
           },
           "props": {
            "text": "Building services generator emergency stop",
@@ -741,7 +730,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2310"
+           "name": "c2312"
           },
           "props": {
            "text": "",
@@ -751,14 +740,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -766,7 +755,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_EStop/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_EStop/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -777,15 +766,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2315"
+         "name": "c2317"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -794,7 +782,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2314"
+           "name": "c2316"
           },
           "props": {
            "text": "Building services generator failed to start",
@@ -811,7 +799,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2313"
+           "name": "c2315"
           },
           "props": {
            "text": "",
@@ -821,14 +809,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -836,7 +824,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -847,15 +835,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2318"
+         "name": "c2320"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -864,7 +851,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2317"
+           "name": "c2319"
           },
           "props": {
            "text": "Building services generator stopped unexpectedly",
@@ -881,7 +868,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2316"
+           "name": "c2318"
           },
           "props": {
            "text": "",
@@ -891,14 +878,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -906,7 +893,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -917,15 +904,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2321"
+         "name": "c2323"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -934,7 +920,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2320"
+           "name": "c2322"
           },
           "props": {
            "text": "Building services generator out of service",
@@ -951,7 +937,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2319"
+           "name": "c2321"
           },
           "props": {
            "text": "",
@@ -961,14 +947,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -976,7 +962,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Inhibit/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_Inhibit/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -987,15 +973,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2324"
+         "name": "c2326"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1004,7 +989,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2323"
+           "name": "c2325"
           },
           "props": {
            "text": "Building services generator fuel low",
@@ -1021,7 +1006,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2322"
+           "name": "c2324"
           },
           "props": {
            "text": "",
@@ -1031,14 +1016,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1046,7 +1031,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_LowFuel/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_LowFuel/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1057,15 +1042,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2327"
+         "name": "c2329"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1074,7 +1058,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2326"
+           "name": "c2328"
           },
           "props": {
            "text": "Building services generator fuel, percent: sensor failed",
@@ -1091,7 +1075,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2325"
+           "name": "c2327"
           },
           "props": {
            "text": "",
@@ -1101,14 +1085,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"NO DATA\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1116,7 +1100,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/GENB/AL_GENB_Fuel_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1131,12 +1115,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2336"
+     "name": "c2342"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -1148,25 +1132,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2335"
+       "name": "c2341"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2333"
+         "name": "c2339"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1181,17 +1164,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2332"
+         "name": "c2338"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -1200,7 +1182,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2331"
+           "name": "c2337"
           },
           "props": {
            "text": "Building services generator fuel  percent",
@@ -1217,7 +1199,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2334"
+         "name": "c2340"
         },
         "props": {
          "series": [
@@ -1239,7 +1221,7 @@
              "columns": [
               {
                "key": "Building services generator fuel  percent",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2671"
+     "name": "c2677"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2657"
+       "name": "c2672"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2656"
+         "name": "c2671"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2655"
+         "name": "c2661"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2654"
+           "name": "c2660"
           },
           "props": {
            "text": "Loop pressure",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1186"
+           "name": "c1188"
           },
           "props": {
            "text": "",
@@ -136,23 +133,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2662"
+       "name": "c2674"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2661"
+         "name": "c2673"
         },
         "props": {
          "text": "Signals",
@@ -167,15 +164,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2660"
+         "name": "c2664"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -184,7 +180,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2659"
+           "name": "c2663"
           },
           "props": {
            "text": "Chilled water loop pressure, percent of fill pressure",
@@ -201,7 +197,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2658"
+           "name": "c2662"
           },
           "props": {
            "text": "",
@@ -231,23 +227,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2670"
+       "name": "c2676"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2669"
+         "name": "c2675"
         },
         "props": {
          "text": "Alarms",
@@ -262,15 +258,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2665"
+         "name": "c2667"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -279,7 +274,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2664"
+           "name": "c2666"
           },
           "props": {
            "text": "Chilled water loop pressure, percent of fill pressure: sensor failed",
@@ -296,7 +291,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2663"
+           "name": "c2665"
           },
           "props": {
            "text": "",
@@ -306,14 +301,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_Press_Sensor/Active})), \"◇ NO DATA\", if({[default]PLC/ET/AL_CHW_Press_Sensor/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_Press_Sensor/Active})), \"NO DATA\", if({[default]PLC/ET/AL_CHW_Press_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -321,7 +316,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_Press_Sensor/Active})), \"pill pill-comm\", if({[default]PLC/ET/AL_CHW_Press_Sensor/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_Press_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/ET/AL_CHW_Press_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -332,15 +327,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2668"
+         "name": "c2670"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -349,7 +343,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2667"
+           "name": "c2669"
           },
           "props": {
            "text": "Chilled water loop pressure low",
@@ -366,7 +360,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2666"
+           "name": "c2668"
           },
           "props": {
            "text": "",
@@ -376,14 +370,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_PressLow/Active})), \"◇ NO DATA\", if({[default]PLC/ET/AL_CHW_PressLow/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_PressLow/Active})), \"NO DATA\", if({[default]PLC/ET/AL_CHW_PressLow/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -391,7 +385,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_PressLow/Active})), \"pill pill-comm\", if({[default]PLC/ET/AL_CHW_PressLow/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/ET/AL_CHW_PressLow/Active})), \"pill pill-end pill-comm\", if({[default]PLC/ET/AL_CHW_PressLow/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -406,12 +400,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2677"
+     "name": "c2683"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -423,25 +417,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2676"
+       "name": "c2682"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2674"
+         "name": "c2680"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -456,17 +449,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2673"
+         "name": "c2679"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -475,7 +467,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2672"
+           "name": "c2678"
           },
           "props": {
            "text": "Chilled water loop pressure  percent of fill pressure",
@@ -492,7 +484,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2675"
+         "name": "c2681"
         },
         "props": {
          "series": [
@@ -514,7 +506,7 @@
              "columns": [
               {
                "key": "Chilled water loop pressure  percent of fill pressure",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

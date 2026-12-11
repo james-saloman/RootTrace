@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 322
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2841"
+     "name": "c2847"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2830"
+       "name": "c2842"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2829"
+         "name": "c2841"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2828"
+         "name": "c2834"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2827"
+           "name": "c2833"
           },
           "props": {
            "text": "State",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1041"
+           "name": "c1043"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"◇ NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"▲ Leak\", \"Dry\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"NO DATA\", if({[default]PLC/LDS/I_LDS_Leak}, \"Leak\", \"Dry\"))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"pill pill-comm\", if({[default]PLC/LDS/I_LDS_Leak}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/I_LDS_Leak})), \"pill pill-end pill-comm\", if({[default]PLC/LDS/I_LDS_Leak}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -144,23 +141,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2835"
+       "name": "c2844"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2834"
+         "name": "c2843"
         },
         "props": {
          "text": "Signals",
@@ -175,15 +172,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2833"
+         "name": "c2837"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -192,7 +188,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2832"
+           "name": "c2836"
           },
           "props": {
            "text": "Leak sensor",
@@ -209,7 +205,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2831"
+           "name": "c2835"
           },
           "props": {
            "text": "",
@@ -239,23 +235,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2840"
+       "name": "c2846"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2839"
+         "name": "c2845"
         },
         "props": {
          "text": "Alarms",
@@ -270,15 +266,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2838"
+         "name": "c2840"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -287,7 +282,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2837"
+           "name": "c2839"
           },
           "props": {
            "text": "Leak detected in the data hall",
@@ -304,7 +299,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2836"
+           "name": "c2838"
           },
           "props": {
            "text": "",
@@ -314,14 +309,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"◇ NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"NO DATA\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -329,7 +324,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"pill pill-comm\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/LDS/AL_LDS_Leak/Active})), \"pill pill-end pill-comm\", if({[default]PLC/LDS/AL_LDS_Leak/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -344,12 +339,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2847"
+     "name": "c2853"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -361,25 +356,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2846"
+       "name": "c2852"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "306px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2844"
+         "name": "c2850"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -394,17 +388,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2843"
+         "name": "c2849"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -413,7 +406,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2842"
+           "name": "c2848"
           },
           "props": {
            "text": "Leak sensor",
@@ -430,7 +423,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2845"
+         "name": "c2851"
         },
         "props": {
          "series": [
@@ -452,7 +445,7 @@
              "columns": [
               {
                "key": "Leak sensor",
-               "color": "#2563C9"
+               "color": "#000000"
               }
              ]
             }

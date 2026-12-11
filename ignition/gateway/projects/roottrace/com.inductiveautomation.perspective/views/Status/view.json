@@ -14,18 +14,16 @@
   },
   "props": {
    "direction": "row",
+   "alignItems": "center",
    "style": {
-    "gap": "12px",
-    "classes": "banner",
-    "alignItems": "center"
-   },
-   "alignItems": "center"
+    "classes": "stack banner"
+   }
   },
   "children": [
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1389"
+     "name": "c1395"
     },
     "props": {
      "text": "",
@@ -35,14 +33,14 @@
     },
     "position": {
      "shrink": 0,
-     "basis": "100px"
+     "basis": "110px"
     },
     "propConfig": {
      "props.text": {
       "binding": {
        "type": "expr",
        "config": {
-        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"◇ NO DATA\", \"PLC data OK\")"
+        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"NO DATA\", \"PLC data OK\")"
        }
       }
      },
@@ -50,7 +48,7 @@
       "binding": {
        "type": "expr",
        "config": {
-        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-comm\", \"pill pill-normal\")"
+        "expression": "if(!(isGood({[default]PLC/Site/FO_Code})), \"pill pill-start pill-comm\", \"pill pill-start pill-normal\")"
        }
       }
      }
@@ -59,7 +57,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1390"
+     "name": "c1396"
     },
     "props": {
      "text": "First cause:",
@@ -74,7 +72,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1391"
+     "name": "c1397"
     },
     "props": {
      "text": "",
@@ -643,7 +641,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1392"
+     "name": "c1398"
     },
     "props": {
      "text": "",

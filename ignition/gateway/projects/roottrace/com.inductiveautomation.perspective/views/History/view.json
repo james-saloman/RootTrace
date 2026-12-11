@@ -15,21 +15,19 @@
   "props": {
    "direction": "column",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page screen"
    }
   },
   "children": [
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1309"
+     "name": "c1314"
     },
     "props": {
      "text": "Alarm history (stored in the database)",
      "style": {
-      "classes": "text-heading"
+      "classes": "text-title"
      }
     },
     "position": {
@@ -39,9 +37,12 @@
    {
     "type": "ia.display.alarmjournaltable",
     "meta": {
-     "name": "c1310"
+     "name": "c1315"
     },
     "props": {
+     "style": {
+      "classes": "table"
+     },
      "name": "journal",
      "refreshRate": 5000,
      "pager": {
@@ -101,139 +102,241 @@
      "rowStyles": {
       "active": {
        "base": {
-        "backgroundColor": "var(--open)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-open"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--open)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-open"
         },
         "low": {
-         "backgroundColor": "var(--open)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-open"
         },
         "medium": {
-         "backgroundColor": "var(--open)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-open"
         },
         "high": {
-         "backgroundColor": "var(--open)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-open"
         },
         "critical": {
-         "backgroundColor": "var(--open)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-open"
         }
        }
       },
       "acked": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-past"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         }
        }
       },
       "cleared": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-past"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         }
        }
       },
       "enabled": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-past"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         }
        }
       },
       "disabled": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-past"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         }
        }
       },
       "system": {
        "base": {
-        "backgroundColor": "var(--bg-panel)",
-        "color": "var(--text-primary)"
+        "backgroundColor": "",
+        "color": "",
+        "fontWeight": "",
+        "classes": "alarm-past"
        },
        "priorities": {
         "diagnostic": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "low": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "medium": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "high": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         },
         "critical": {
-         "backgroundColor": "var(--bg-panel)"
+         "backgroundColor": "",
+         "color": "",
+         "fontWeight": "",
+         "classes": "alarm-past"
         }
        }
       }

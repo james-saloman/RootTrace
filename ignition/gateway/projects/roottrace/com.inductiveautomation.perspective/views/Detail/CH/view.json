@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 820
+   "height": 408
   }
  },
  "root": {
@@ -15,21 +15,19 @@
   "props": {
    "direction": "row",
    "style": {
-    "gap": "8px",
-    "classes": "page",
-    "overflow": "auto"
+    "classes": "stack page"
    }
   },
   "children": [
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2411"
+     "name": "c2417"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -41,23 +39,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2382"
+       "name": "c2412"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2381"
+         "name": "c2411"
         },
         "props": {
          "text": "Status",
@@ -72,15 +70,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2378"
+         "name": "c2384"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -89,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2377"
+           "name": "c2383"
           },
           "props": {
            "text": "State",
@@ -106,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1162"
+           "name": "c1164"
           },
           "props": {
            "text": "",
@@ -116,14 +113,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"◇ NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"▲ Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"■ Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"■ Waiting\", \"Stopped\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"NO DATA\", if({[default]PLC/CH/MTR_CH/Faulted}, \"Fault\", if({[default]PLC/CH/MTR_CH/Running}, \"Running\", if({[default]PLC/CH/MTR_CH/RunOut}, \"Starting\", if({[default]PLC/CH/MTR_CH/Waiting}, \"Waiting\", \"Stopped\")))))"
              }
             }
            },
@@ -131,7 +128,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+              "expression": "if(!(isGood({[default]PLC/CH/MTR_CH/Faulted}) && isGood({[default]PLC/CH/MTR_CH/Running}) && isGood({[default]PLC/CH/MTR_CH/Waiting}) && isGood({[default]PLC/CH/MTR_CH/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/CH/MTR_CH/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/CH/MTR_CH/Running}, \"pill pill-end pill-normal\", if({[default]PLC/CH/MTR_CH/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/CH/MTR_CH/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
@@ -142,15 +139,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2380"
+         "name": "c2386"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -159,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2379"
+           "name": "c2385"
           },
           "props": {
            "text": "Capacity",
@@ -176,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1044"
+           "name": "c1046"
           },
           "props": {
            "text": "",
@@ -186,14 +182,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"◇ NO DATA\", if({[default]PLC/CH/CHW_Short}, \"▲ Short\", \"Enough\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"NO DATA\", if({[default]PLC/CH/CHW_Short}, \"Short\", \"Enough\"))"
              }
             }
            },
@@ -201,7 +197,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"pill pill-comm\", if({[default]PLC/CH/CHW_Short}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/CHW_Short})), \"pill pill-end pill-comm\", if({[default]PLC/CH/CHW_Short}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -214,23 +210,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2396"
+       "name": "c2414"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2395"
+         "name": "c2413"
         },
         "props": {
          "text": "Signals",
@@ -245,15 +241,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2385"
+         "name": "c2389"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -262,7 +257,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2384"
+           "name": "c2388"
           },
           "props": {
            "text": "Chillers running feedback",
@@ -279,7 +274,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2383"
+           "name": "c2387"
           },
           "props": {
            "text": "",
@@ -307,15 +302,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2388"
+         "name": "c2392"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -324,7 +318,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2387"
+           "name": "c2391"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -341,7 +335,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2386"
+           "name": "c2390"
           },
           "props": {
            "text": "",
@@ -369,15 +363,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2391"
+         "name": "c2395"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -386,7 +379,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2390"
+           "name": "c2394"
           },
           "props": {
            "text": "Chillers run output",
@@ -403,7 +396,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2389"
+           "name": "c2393"
           },
           "props": {
            "text": "",
@@ -431,15 +424,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2394"
+         "name": "c2398"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -448,7 +440,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2393"
+           "name": "c2397"
           },
           "props": {
            "text": "Chiller capacity below demand",
@@ -465,7 +457,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2392"
+           "name": "c2396"
           },
           "props": {
            "text": "",
@@ -495,23 +487,23 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2410"
+       "name": "c2416"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card"
+        "classes": "stack card"
        }
       },
       "position": {
-       "shrink": 0
+       "shrink": 0,
+       "grow": 1
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2409"
+         "name": "c2415"
         },
         "props": {
          "text": "Alarms",
@@ -526,15 +518,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2399"
+         "name": "c2401"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -543,7 +534,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2398"
+           "name": "c2400"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -560,7 +551,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2397"
+           "name": "c2399"
           },
           "props": {
            "text": "",
@@ -570,14 +561,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -585,7 +576,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CH/AL_CH_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -596,15 +587,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2402"
+         "name": "c2404"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -613,7 +603,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2401"
+           "name": "c2403"
           },
           "props": {
            "text": "Chillers failed to start",
@@ -630,7 +620,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2400"
+           "name": "c2402"
           },
           "props": {
            "text": "",
@@ -640,14 +630,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -655,7 +645,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CH/AL_CH_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -666,15 +656,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2405"
+         "name": "c2407"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -683,7 +672,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2404"
+           "name": "c2406"
           },
           "props": {
            "text": "Chillers stopped unexpectedly",
@@ -700,7 +689,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2403"
+           "name": "c2405"
           },
           "props": {
            "text": "",
@@ -710,14 +699,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -725,7 +714,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CH/AL_CH_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -736,15 +725,14 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2408"
+         "name": "c2410"
         },
         "props": {
          "direction": "row",
+         "alignItems": "center",
          "style": {
-          "gap": "8px",
-          "alignItems": "center"
-         },
-         "alignItems": "center"
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -753,7 +741,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2407"
+           "name": "c2409"
           },
           "props": {
            "text": "Chillers not running",
@@ -770,7 +758,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2406"
+           "name": "c2408"
           },
           "props": {
            "text": "",
@@ -780,14 +768,14 @@
           },
           "position": {
            "shrink": 0,
-           "basis": "100px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"◇ NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"▲ ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"NO DATA\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -795,7 +783,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"pill pill-comm\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"pill pill-fault\", \"pill pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/CH/AL_CH_Stopped/Active})), \"pill pill-end pill-comm\", if({[default]PLC/CH/AL_CH_Stopped/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -810,12 +798,12 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2420"
+     "name": "c2426"
     },
     "props": {
      "direction": "column",
      "style": {
-      "gap": "8px"
+      "classes": "stack"
      }
     },
     "position": {
@@ -827,25 +815,24 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2419"
+       "name": "c2425"
       },
       "props": {
        "direction": "column",
        "style": {
-        "gap": "8px",
-        "classes": "card",
-        "minHeight": "0"
+        "classes": "stack card fill"
        }
       },
       "position": {
        "basis": "384px",
+       "grow": 1,
        "shrink": 0
       },
       "children": [
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2417"
+         "name": "c2423"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -860,17 +847,16 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2416"
+         "name": "c2422"
         },
         "props": {
          "direction": "row",
-         "style": {
-          "gap": "8px",
-          "alignItems": "center",
-          "justifyContent": "center"
-         },
          "alignItems": "center",
-         "wrap": "wrap"
+         "justify": "center",
+         "wrap": "wrap",
+         "style": {
+          "classes": "stack"
+         }
         },
         "position": {
          "shrink": 0
@@ -879,7 +865,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2412"
+           "name": "c2418"
           },
           "props": {
            "text": "Chillers running feedback",
@@ -894,7 +880,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2413"
+           "name": "c2419"
           },
           "props": {
            "text": "Chillers fault contact",
@@ -909,7 +895,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2414"
+           "name": "c2420"
           },
           "props": {
            "text": "Chillers run output",
@@ -924,7 +910,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2415"
+           "name": "c2421"
           },
           "props": {
            "text": "Chiller capacity below demand",
@@ -941,7 +927,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2418"
+         "name": "c2424"
         },
         "props": {
          "series": [
@@ -963,7 +949,7 @@
              "columns": [
               {
                "key": "Chillers running feedback",
-               "color": "#2563C9"
+               "color": "#000000"
               },
               {
                "key": "Chillers fault contact",
