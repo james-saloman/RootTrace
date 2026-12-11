@@ -40,7 +40,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 ## Next
 
 1. **Retest the set 3 fixes** (done in `ea2a90f`, see `plan.md`). Rerun the two filter incidents with the new skill: `/analyse-incident 2026-12-10 07:48:06` and `08:45:25`, each in a fresh session after restarting Claude Code. Pass: the skill names the air side as well as the water side, and dates the fault from the pump speed rise (07:29, 08:26).
-2. **Deploy the filter pressure drop reading:** the controller already has `AI_HALL_FilterDp` and a live `filters_slow` run was logged on 2026-12-11 05:18 (`../epms-scoring/tools/filters_dp_live.log`). Not rechecked: the alarm came about 18 min in, before the hall alarm.
+2. **Filter pressure drop reading deployed (2026-12-11), passed** on the main stack (8080). Live `filters_slow` run at 05:18:39: `HALL_FiltersDirty` at 05:36:48 (18.1 min), then `HALL_TempHigh` at 05:37:43. The Report screen names "air filters need changing" at high confidence, with the hot hall following from it. The preview stack (8081) was started before the tags existed and does not have them yet.
 3. **Phase 7 tested live (2026-12-11), passed** on the main stack (8080) and the preview: approve popup passes the fix id, a generator inhibit fix and a latched `CHWP_FailRun` reset were each proposed by the agent, approved by a person, written and marked cleared. The latch reset needs `cause_alarm` equal to `clears`.
 4. **Then:** valve and pressure control.
 
