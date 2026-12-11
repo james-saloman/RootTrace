@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_ValveFail.Active",
+  "documentation": "Data hall cooling coil valve does not follow its command: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
+  "alarms": [
+   {
+    "name": "HALL_ValveFail",
+    "label": "Data hall cooling coil valve does not follow its command",
+    "displayPath": "Data hall cooling coil valve does not follow its command",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "High"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_ValveFail.Unacked",
+  "documentation": "Data hall cooling coil valve does not follow its command: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_HALL_ValveFail.NewAlm",
+  "documentation": "Data hall cooling coil valve does not follow its command: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

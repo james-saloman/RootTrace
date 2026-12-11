@@ -51,15 +51,17 @@ Real site data needs approval we do not have yet, so the simulation is made as c
 | Skill: close timing is a question, not a link (a causal link needs a path and a mechanism) | Done: reruns of set 2 cases 3 and 5 keep the two causes separate |
 | Slow fault: data hall air filters clog over 20 minutes | Done, tested on the emulator: pumps reach 100% with no alarm, then the hall alarm |
 | Scoring set 3: slow fault, silent pump, uneven timings, each run twice | Done (see below) |
-| Valve and pressure control | Not started, after the AI work |
+| Filter pressure drop reading and alarm | Done, tested on the emulator |
+| Valve and pressure control: the coil valve holds the hall temperature, pump speed holds the loop pressure | Done, tested on the emulator with clogging filters |
 
 In this order:
 1. Fixes from set 3:
    - Done: skill: when no stored value separates two explanations (air side or water side), list both and keep confidence low.
    - Done: skill: date a hidden fault from the trend before the first alarm, and say that an idle machine proves nothing about its health.
    - Done: rules: the pumps at full speed are named with the time they reached it, even when that is before the report's window.
-   - Decide whether to store a filter pressure drop or airflow, so the air side can be told from the water side.
-2. Add valve and pressure control, if more realism is wanted.
+   - Done: filter pressure drop `HALL_FilterDp` stored, with a "filters need changing" alarm; tested live 2026-12-11.
+   - Done: retest of both filter incidents (2026-12-11): the skill named air and water side both times. It dated the fault 1 to 3 min late (07:30 to 07:33 for 07:29, 08:29 for 08:26), from where the rise became clear. The skill now takes the turning point. The 08:45 run was not in a fresh session.
+2. Done: valve and pressure control. Tested on the emulator. Next: a scoring rerun of the filter case, where the valve position now separates air side from water side.
 
 The AI model and agent:
 - For experiments on simulated data: Claude, on a personal Pro subscription. It shares its usage limits with other work, so check Anthropic's current terms and turn model training off.
@@ -243,7 +245,7 @@ Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Repor
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
 - With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
-- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). One control loop: secondary pump speed holds the data hall temperature. Valve and pressure control are later steps.
+- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). Two control loops: the data hall coil valve holds the hall temperature, and secondary pump speed holds the loop pressure. The valve's opening is the cooling margin, so a fully open valve shows the cooling at its limit.
 - Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
 - Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. It uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
 - Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.

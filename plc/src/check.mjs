@@ -122,17 +122,20 @@ s.Sim_MUW_Fail=1;sec(300);assert.ok(s.AL_CHW_PressLow.Active&&!s.MTR_CHWP.Runnin
 s.Sim_Leak=s.Sim_MUW_Fail=0;reset(m);sec(900);reset(m);sec(60);recovered(m,'water loop');
 m=normal();({s,sec}=m);s.Sim_HALL_SensorA=1;sec(30);assert.ok(s.HALL_Temp>18&&s.HALL_Temp<25);
 
-// speed control: settles on the setpoint at part speed, runs full when blind, and a stuck drive is named
-m=normal();({s,sec}=m);sec(1800);assert.ok(Math.abs(s.HALL_Temp-24)<0.3&&s.SECP_SpeedPct>50&&s.SECP_SpeedPct<75,`loop settles: ${s.HALL_Temp} C at ${s.SECP_SpeedPct}%`);
+// the coil valve holds the hall on its setpoint part open, the pumps hold the loop pressure at part speed; a stuck drive or valve is named
+m=normal();({s,sec}=m);sec(1800);assert.ok(Math.abs(s.HALL_Temp-24)<0.3&&s.HALL_ValvePct>45&&s.HALL_ValvePct<80&&Math.abs(s.SECP_DpPct-100)<3&&s.SECP_SpeedPct>55&&s.SECP_SpeedPct<80,
+ `loops settle: ${s.HALL_Temp} C, valve ${s.HALL_ValvePct}%, pressure ${s.SECP_DpPct}%, speed ${s.SECP_SpeedPct}%`);
 s.Sim_HALL_SensorA=1;sec(30);assert.ok(Math.abs(s.HALL_Temp-24)<0.6,'the other sensors take over');
-// scoring set, case 4: sensor B reads 8 degrees high. It is outvoted: alarmed as a disagreement, no hot alarm, the pumps hold their speed
-m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_DriftB=1;sec(300);
- assert.ok(s.AL_HALL_TempDiff.Active&&!s.AL_HALL_TempHigh.Active&&Math.abs(s.HALL_Temp-24)<0.6&&Math.abs(s.SECP_SpeedPct-speed)<10,`drifting sensor B: ${s.HALL_Temp} C at ${s.SECP_SpeedPct}%`)}
+// scoring set, case 4: sensor B reads 8 degrees high. It is outvoted: alarmed as a disagreement, no hot alarm, the valve holds its position
+m=normal();({s,sec}=m);sec(1800);{const valve=s.HALL_ValvePct;s.Sim_HALL_DriftB=1;sec(300);
+ assert.ok(s.AL_HALL_TempDiff.Active&&!s.AL_HALL_TempHigh.Active&&Math.abs(s.HALL_Temp-24)<0.6&&Math.abs(s.HALL_ValvePct-valve)<10,`drifting sensor B: ${s.HALL_Temp} C, valve ${s.HALL_ValvePct}%`)}
 m=normal();({s,sec}=m);s.Sim_SECP_SpeedStuck=1;sec(600);assert.equal(first(s),'SECP_SpeedFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempCrit.Active,'stuck drive overheats the hall with the pumps still running');
 reset(m,'Sim_SECP_SpeedStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck drive');
-// clogging hall filters: first only the pump speed climbs, no alarm; later the hall overheats with every unit running
-m=normal();({s,sec}=m);sec(1800);{const speed=s.SECP_SpeedPct;s.Sim_HALL_Filters=1;sec(300);
- assert.ok(s.SECP_SpeedPct>speed+5&&!active(s).length,`filters, 5 min: ${s.SECP_SpeedPct}% (was ${speed}), alarms ${active(s)}`);sec(1200);
+m=normal();({s,sec}=m);s.Sim_HALL_ValveStuck=1;sec(600);assert.equal(first(s),'HALL_ValveFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempHigh.Active&&s.SECP_DpPct>95,'stuck valve overheats the hall with the loop pressure held');
+reset(m,'Sim_HALL_ValveStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck valve');
+// clogging hall filters: first only the coil valve opens, no alarm; later the hall overheats with every unit running
+m=normal();({s,sec}=m);sec(1800);{const valve=s.HALL_ValvePct;s.Sim_HALL_Filters=1;sec(300);
+ assert.ok(s.HALL_ValvePct>valve+5&&!active(s).length,`filters, 5 min: valve ${s.HALL_ValvePct}% (was ${valve}), alarms ${active(s)}`);sec(1200);
  assert.ok(s.AL_HALL_TempHigh.Active&&s.AL_HALL_FiltersDirty.Active&&s.MTR_CAHU.Running,`filters, 25 min: ${s.HALL_Temp} C, alarms ${active(s)}`)}
 reset(m,'Sim_HALL_Filters');sec(1500);reset(m);sec(60);recovered(m,"filters");
 

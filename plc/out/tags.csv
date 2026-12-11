@@ -118,6 +118,12 @@ CHW_CondPct,REAL,value,CHEM,"Chilled water conductivity, percent of limit"
 I_SECP_Speed_Raw,REAL,input,SECP,"Secondary pump speed, percent, 4-20 mA"
 AI_SECP_Speed,A_Analog,device,SECP,"Secondary pump speed, percent"
 SECP_SpeedPct,REAL,value,SECP,"Secondary pump speed, percent"
+I_SECP_Dp_Raw,REAL,input,SECP,"Secondary loop differential pressure, percent of setpoint, 4-20 mA"
+AI_SECP_Dp,A_Analog,device,SECP,"Secondary loop differential pressure, percent of setpoint"
+SECP_DpPct,REAL,value,SECP,"Secondary loop differential pressure, percent of setpoint"
+I_HALL_Valve_Raw,REAL,input,HALL,"Data hall cooling coil valve position, percent open, 4-20 mA"
+AI_HALL_Valve,A_Analog,device,HALL,"Data hall cooling coil valve position, percent open"
+HALL_ValvePct,REAL,value,HALL,"Data hall cooling coil valve position, percent open"
 I_HALL_TempA_Raw,REAL,input,HALL,"Data hall temperature sensor A, degrees C, 4-20 mA"
 AI_HALL_TempA,A_Analog,device,HALL,"Data hall temperature sensor A, degrees C"
 HALL_TempA_C,REAL,value,HALL,"Data hall temperature sensor A, degrees C"
@@ -203,6 +209,8 @@ O_MUW_Run,BOOL,output,MUW,Make-up water pump run output
 MTR_MUW,A_Motor,device,MUW,Make-up water pump
 O_SECP_Speed_Raw,REAL,output,SECP,"Secondary pump speed command, 4-20 mA"
 LOOP_SECP,A_Loop,device,SECP,Secondary pump speed control
+O_HALL_Valve_Raw,REAL,output,HALL,"Data hall cooling coil valve command, 4-20 mA"
+LOOP_HALL,A_Loop,device,HALL,Data hall cooling coil valve control
 I_BATT_OnBattery,BOOL,input,BATT,Main battery discharging
 I_UPSM_OnBattery,BOOL,input,UPSM,Cooling UPS discharging
 I_UPSS_OnBattery,BOOL,input,UPSS,Services UPS discharging
@@ -288,6 +296,7 @@ AL_AHU_FailRun,A_Alarm,device,AHU,Electrical room air handler stopped unexpected
 AL_MUW_Fault,A_Alarm,device,MUW,Make-up water pump fault contact
 AL_MUW_FailStart,A_Alarm,device,MUW,Make-up water pump failed to start
 AL_MUW_FailRun,A_Alarm,device,MUW,Make-up water pump stopped unexpectedly
+AL_HALL_ValveFail,A_Alarm,device,HALL,Data hall cooling coil valve does not follow its command
 AL_SECP_SpeedFail,A_Alarm,device,SECP,Secondary pump speed does not follow its command
 AL_UA_Volt_Sensor,A_Alarm,device,UA,"Utility voltage, percent: sensor failed"
 AL_UB_Volt_Sensor,A_Alarm,device,UB,"Utility voltage, percent: sensor failed"
@@ -307,6 +316,8 @@ AL_TES_Level_Sensor,A_Alarm,device,TES,"Thermal storage charge, percent: sensor 
 AL_CHW_Press_Sensor,A_Alarm,device,ET,"Chilled water loop pressure, percent of fill pressure: sensor failed"
 AL_CHW_Cond_Sensor,A_Alarm,device,CHEM,"Chilled water conductivity, percent of limit: sensor failed"
 AL_SECP_Speed_Sensor,A_Alarm,device,SECP,"Secondary pump speed, percent: sensor failed"
+AL_SECP_Dp_Sensor,A_Alarm,device,SECP,"Secondary loop differential pressure, percent of setpoint: sensor failed"
+AL_HALL_Valve_Sensor,A_Alarm,device,HALL,"Data hall cooling coil valve position, percent open: sensor failed"
 AL_HALL_TempA_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor A, degrees C: sensor failed"
 AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degrees C: sensor failed"
 AL_HALL_TempC_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor C, degrees C: sensor failed"

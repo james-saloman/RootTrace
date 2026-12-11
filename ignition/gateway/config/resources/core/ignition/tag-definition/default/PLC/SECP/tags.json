@@ -26,6 +26,32 @@
   "historicalDeadbandStyle": "Discrete"
  },
  {
+  "name": "I_SECP_Dp_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_SECP_Dp_Raw",
+  "documentation": "Secondary loop differential pressure, percent of setpoint, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "SECP_DpPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]SECP_DpPct",
+  "documentation": "Secondary loop differential pressure, percent of setpoint",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_SECP_Running",
   "tagType": "AtomicTag",
   "valueSource": "opc",

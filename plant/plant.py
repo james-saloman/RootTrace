@@ -34,7 +34,9 @@ PUMP_MW = 0.03               # each pump set
 FOUL_S = 1200.0              # s: clogging data hall filters cut the air to FOUL_AIR after this
 FOUL_AIR = 0.4
 FILTER_DP_CLEAN, FILTER_DP_RISE = 50.0, 55.0   # filter pressure drop, percent of the change limit: clean, and the rise when clogged
-STUCK_SPEED = 25.0           # percent: where a stuck secondary pump drive stays
+STUCK_SPEED = 15.0           # percent: where a stuck secondary pump drive stays
+STUCK_VALVE = 15.0           # percent open: where a stuck data hall coil valve stays
+PUMP_HEAD = 3.0              # loop pressure at full speed with the valve shut, times the setpoint; as in the PLC's own plant model
 LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
 UPS_LOCAL = {'UPSM': (0.03, 0.0075), 'UPSS': (0.01, 0.01)}   # small UPS: (load MW, energy MWh)
@@ -56,7 +58,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
+SCALE = {'SECP_Speed': 100, 'SECP_Dp': 200, 'HALL_Valve': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -238,9 +240,13 @@ class Plant:
         self.foul = min(1.0, self.foul + dt / FOUL_S) if sim['Sim_HALL_Filters'] else 0.0
         # secondary pump drive: follows the PLC's 4-20 mA speed command unless it is stuck
         speed = 0.0 if not running['SECP'] else STUCK_SPEED if sim['Sim_SECP_SpeedStuck'] else (o['O_SECP_Speed_Raw'] - 4) / 16 * 100
+        # data hall coil valve: follows the PLC's command unless it is stuck. Opening it lowers the loop pressure; flow is valve times root of pressure
+        valve = STUCK_VALVE if sim['Sim_HALL_ValveStuck'] else min(100.0, max(0.0, (o['O_HALL_Valve_Raw'] - 4) / 16 * 100))
+        dp = PUMP_HEAD * speed ** 2 / 100 / (1 + (valve / 100) ** 2)
+        flow = min(1.0, valve / 100 * math.sqrt(dp / 100))
         # cooling water and data hall air
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
-        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=speed / 100,
+        self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=flow,
                                    airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]) * (1 - (1 - FOUL_AIR) * self.foul), QIT=q_it)
         # transformer winding hot spot
         wind = {}
@@ -267,6 +273,8 @@ class Plant:
         cooling = {f'I_{m}_{x}': v for m in MOTORS for x, v in (('Running', running[m]), ('Fault', sim[f'Sim_{m}_Overload']))}
         cooling |= {'I_TES_Level_Raw': raw('TES_Level', self.c['charge']),
                     'I_SECP_Speed_Raw': raw('SECP_Speed', speed),
+                    'I_SECP_Dp_Raw': raw('SECP_Dp', dp + noise('volt') * (dp > 0)),
+                    'I_HALL_Valve_Raw': raw('HALL_Valve', valve),
                     'I_CHW_Press_Raw': raw('CHW_Press', self.press + noise('volt')),
                     'I_CHW_Cond_Raw': raw('CHW_Cond', 150.0 if sim['Sim_CHEM_Fail'] else 40.0),
                     'I_HALL_TempA_Raw': 0.0 if sim['Sim_HALL_SensorA'] else raw('HALL_TempA', t + noise('temp')),
@@ -366,7 +374,7 @@ def run():
 # ---------- check: the models on their own, with a stand-in for the PLC's outputs ----------
 def check():
     normal = {f'O_{b}_Close': nc for b, nc in BREAKERS.items()} | {f'O_GEN{k}_Start': False for k in BLOCKS} \
-        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'Op_Reset': False}
+        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'O_HALL_Valve_Raw': 20.0, 'Op_Reset': False}
     def scenario(minutes, faults=(), outputs=None, watch=lambda pl, w: None):
         random.seed(1)   # the same sensor noise in every run, so runs can be compared
         pl = Plant()
@@ -446,11 +454,15 @@ def check():
     assert not w['I_MUW_Running'] and val(w, 'CHW_Press') < 40
     assert val(scenario(3, {'Sim_Leak'})[1], 'CHW_Press') > 95, 'the make-up pump must cover a leak'
 
-    # less secondary water leaves the hall warmer: what the PLC's speed control relies on
-    hall = {pct: val(scenario(30, outputs={'O_SECP_Speed_Raw': 4 + pct * 0.16})[1], 'HALL_TempA') for pct in (100, 60, 40)}
+    # less water through the coils leaves the hall warmer: what the PLC's valve control relies on. The pumps hold the pressure at its setpoint
+    held = lambda pct: {'O_HALL_Valve_Raw': 4 + pct * 0.16, 'O_SECP_Speed_Raw': 4 + 0.16 * 100 * math.sqrt((1 + (pct / 100) ** 2) / PUMP_HEAD)}
+    pl, w = scenario(0.1, outputs=held(60))
+    assert abs(val(w, 'SECP_Dp') - 100) < 2, val(w, 'SECP_Dp')
+    hall = {pct: val(scenario(30, outputs=held(pct))[1], 'HALL_TempA') for pct in (100, 60, 40)}
     stuck = val(scenario(30, {'Sim_SECP_SpeedStuck'})[1], 'HALL_TempA')
-    print('hall after 30 min at speed', {k: round(v, 1) for k, v in hall.items()}, f' drive stuck low {stuck:.1f} C')
-    assert hall[100] < 23 < 25 < hall[40] and hall[100] < hall[60] < hall[40] and stuck > 27
+    shut = val(scenario(30, {'Sim_HALL_ValveStuck'})[1], 'HALL_TempA')
+    print('hall after 30 min at valve', {k: round(v, 1) for k, v in hall.items()}, f' drive stuck low {stuck:.1f} C  valve stuck {shut:.1f} C')
+    assert hall[100] < 23 < 25 < hall[40] and hall[100] < hall[60] < hall[40] and stuck > 27 and shut > 27
     # clogged hall filters overheat the hall even with the pumps flat out, so the slow fault ends in an alarm
     clog = val(scenario(30, {'Sim_HALL_Filters'})[1], 'HALL_TempA')
     print(f'hall after 30 min of clogging filters at full speed {clog:.1f} C')

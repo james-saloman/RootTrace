@@ -44,6 +44,8 @@ const ANALOG=[
  ['CHW_Press','ET','Chilled water loop pressure, percent of fill pressure',0,150,{LimL:70,LimLL:40},'CHW_PressPct'],
  ['CHW_Cond','CHEM','Chilled water conductivity, percent of limit',0,200,{LimH:100},'CHW_CondPct'],
  ['SECP_Speed','SECP','Secondary pump speed, percent',0,100,{},'SECP_SpeedPct'],
+ ['SECP_Dp','SECP','Secondary loop differential pressure, percent of setpoint',0,200,{},'SECP_DpPct'],
+ ['HALL_Valve','HALL','Data hall cooling coil valve position, percent open',0,100,{},'HALL_ValvePct'],
  ['HALL_TempA','HALL','Data hall temperature sensor A, degrees C',0,60,{},'HALL_TempA_C'],
  ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
  ['HALL_TempC','HALL','Data hall temperature sensor C, degrees C',0,60,{},'HALL_TempC_C'],
@@ -72,7 +74,8 @@ for(const b of BLOCKS){const {k,what,tx,swb,gen,feed}=b;
 for(const m of MOTORS){I(m.id+'_Running',m.id,m.what+' running feedback');I(m.id+'_Fault',m.id,m.what+' fault contact');O(m.id+'_Run',m.id,m.what+' run output');
  device('MTR_'+m.id,'A_Motor',m.id,m.what);internal('Perm_'+m.id)}
 timer('CHW_FlowTmr',10000);internal('MUW_Call');
-add('O_SECP_Speed_Raw','REAL','output','SECP','Secondary pump speed command, 4-20 mA');device('LOOP_SECP','A_Loop','SECP','Secondary pump speed control');internal('HALL_NoSensor');internal('SECP_Dev','REAL');
+add('O_SECP_Speed_Raw','REAL','output','SECP','Secondary pump speed command, 4-20 mA');device('LOOP_SECP','A_Loop','SECP','Secondary pump speed control');
+add('O_HALL_Valve_Raw','REAL','output','HALL','Data hall cooling coil valve command, 4-20 mA');device('LOOP_HALL','A_Loop','HALL','Data hall cooling coil valve control');internal('HALL_ValveDev','REAL');internal('HALL_NoSensor');internal('SECP_Dev','REAL');
 for(const u of UPS){I(u.id+'_OnBattery',u.id,u.what+' discharging')}
 I('UPSM_OutputOk','UPSM','Cooling UPS output healthy');I('LDS_Leak','LDS','Leak sensor');
 for(const [a,d] of AREAS){I('COMM_'+a+'_Beat','',d+' heartbeat',{type:'DINT'});device('WD_'+a,'A_Watchdog','',d+' communication check')}
@@ -99,6 +102,7 @@ sim('Leak','leak in the data hall',{expect:'LDS_Leak'});
 sim('HALL_Humid','data hall air becomes too damp',{expect:'HALL_RhHigh'});
 sim('CHEM_Fail','water treatment stops dosing',{expect:'CHEM_Quality'});
 sim('SECP_SpeedStuck','secondary pump drive sticks at low speed',{expect:'SECP_SpeedFail'});
+sim('HALL_ValveStuck','data hall cooling coil valve sticks nearly closed',{expect:'HALL_ValveFail'});
 // no alarm of its own: the pumps speed up to hide it, then the hall warms. Only the trends show it early
 sim('HALL_Filters','data hall air filters clog over 20 min',{expect:'HALL_FiltersDirty',slow:true});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
@@ -122,6 +126,7 @@ for(const b of BLOCKS){const g=b.gen;
 for(const m of MOTORS){alm(m.id+'_Fault',m.id,'cause',1,m.what+' fault contact',`XIC(I_${m.id}_Fault)`,100);
  alm(m.id+'_FailStart',m.id,'cause',1,m.what+' failed to start',`XIC(MTR_${m.id}.FailStart)`,0);
  alm(m.id+'_FailRun',m.id,'cause',1,m.what+' stopped unexpectedly',`XIC(MTR_${m.id}.FailRun)`,0)}
+alm('HALL_ValveFail','HALL','cause',2,'Data hall cooling coil valve does not follow its command','XIC(MTR_SECP.Running)XIO(AI_HALL_Valve.SensorBad)GRT(HALL_ValveDev,10.0)',5000);
 alm('SECP_SpeedFail','SECP','cause',2,'Secondary pump speed does not follow its command','XIC(MTR_SECP.Running)XIO(AI_SECP_Speed.SensorBad)GRT(SECP_Dev,10.0)',5000);
 for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC(AI_${n}.SensorBad)`,1000);
 alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
@@ -150,7 +155,8 @@ internal('Clock_Now','LINT');
 
 /* ---------- control routines (Ladder) ---------- */
 // Block settings are written once after a download, then kept, so values tuned on site survive a restart.
-const settings={'MTR_CH':{RestartMs:60000}};
+// the coil valve holds the hall temperature; the pumps hold the loop pressure the valve draws from (open valve, lower pressure, faster pumps)
+const settings={'MTR_CH':{RestartMs:60000},'LOOP_SECP':{SP:100,Dir:-1,Kp:0.1,Ki:0.2,Lo:40},'LOOP_HALL':{SP:24,Lo:10}};
 for(const [n,,,lo,hi,lim] of ANALOG)settings['AI_'+n]={ScaleLo:lo,ScaleHi:hi,...lim};
 for(const a of ALARMS)settings[a.tag]={DelayMs:a.delay};
 const init=[
@@ -214,7 +220,9 @@ const cooling=[
    ...['A','B','C'].map(x=>[`Sensor ${x} difference`,`${ok(x)}SUB(${v(x)},HALL_Temp,HALL_DevX)ABS(HALL_DevX,HALL_DevX)GRT(HALL_DevX,HALL_Dev)MOV(HALL_DevX,HALL_Dev);`]),
    ['Sensors disagree','GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);'],
    ['No usable hall temperature',`${bad('A')}${bad('B')}${bad('C')}OTE(HALL_NoSensor);`]]})(),
- ['Secondary pump speed holds the data hall temperature','A_Loop(LOOP_SECP,HALL_Temp,MTR_SECP.Running,HALL_NoSensor,O_SECP_Speed_Raw);'],
+ ['Data hall coil valve holds the hall temperature. Blind or with the pumps stopped, it opens fully','A_Loop(LOOP_HALL,HALL_Temp,MTR_SECP.Running,HALL_NoSensor,O_HALL_Valve_Raw);'],
+ ['Difference between the valve position and its command','SUB(HALL_ValvePct,LOOP_HALL.OutPct,HALL_ValveDev)ABS(HALL_ValveDev,HALL_ValveDev);'],
+ ['Secondary pump speed holds the loop pressure. Without a pressure reading it runs full','A_Loop(LOOP_SECP,SECP_DpPct,MTR_SECP.Running,AI_SECP_Dp.SensorBad,O_SECP_Speed_Raw);'],
  ['Difference between the speed and its command','SUB(SECP_SpeedPct,LOOP_SECP.OutPct,SECP_Dev)ABS(SECP_Dev,SECP_Dev);']];
 
 const alarms=ALARMS.flatMap(a=>[
@@ -240,7 +248,7 @@ for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'
 for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
 for(const u of UPS)P(u.id+'_Soc','REAL',100);
 for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
-for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Foul',0],['Press',100],['Speed',0],['Flow',0]])P(n,'REAL',init);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Foul',0],['Press',100],['Speed',0],['Flow',0],['Valve',0],['Dp',0],['Root',1]])P(n,'REAL',init);
 
 const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
 const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
@@ -321,8 +329,17 @@ IF Sim_HALL_Filters THEN P_Foul := P_Foul + 0.1 / 1200.0; ELSE P_Foul := 0.0; EN
 ${clamp('P_Foul','0.0','1.0')}
 P_Air := P_Air * (1.0 - 0.6 * P_Foul);
 // secondary pump drive: it follows the command unless it is stuck. Less water flow leaves the hall warmer
-IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 25.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;
-P_Flow := P_Speed / 100.0;
+IF P_SECP_Run < 20 THEN P_Speed := 0.0; ELSIF Sim_SECP_SpeedStuck THEN P_Speed := 15.0; ELSE P_Speed := (O_SECP_Speed_Raw - 4.0) / 0.16; END_IF;
+// coil valve: follows its command unless stuck. The pumps' pressure falls as the valve opens; flow is valve times root of pressure
+IF Sim_HALL_ValveStuck THEN P_Valve := 15.0; ELSE P_Valve := (O_HALL_Valve_Raw - 4.0) / 0.16; END_IF;
+${clamp('P_Valve')}
+P_Dp := 300.0 * (P_Speed / 100.0) * (P_Speed / 100.0) / (1.0 + (P_Valve / 100.0) * (P_Valve / 100.0));
+// ponytail: square root by one Newton step per scan (the interpreter has no SQRT); it settles within a second
+IF P_Root < 0.01 THEN P_Root := 0.01; END_IF;
+P_Root := (P_Root + P_Dp / 100.0 / P_Root) / 2.0;
+${clamp('P_Root','0.01','1.5')}
+P_Flow := P_Valve / 100.0 * P_Root;
+${clamp('P_Flow','0.0','1.0')}
 IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0 * P_Air) - 0.72) * 45.0; ELSE P_Target := 60.0; END_IF;
 ${clamp('P_Target','21.0','60.0')}
 P_Target := P_Target + (1.0 - P_Flow) * (1.0 - P_Flow) * 20.0;
@@ -332,6 +349,8 @@ I_${id}_Fault := Sim_${id}_Overload;`).join('\n')}
 ${raw('TES_Level','P_Level',0,100)}
 ${raw('CHW_Press','P_Press',0,150)}
 ${raw('SECP_Speed','P_Speed',0,100)}
+${raw('SECP_Dp','P_Dp',0,200)}
+${raw('HALL_Valve','P_Valve',0,100)}
 IF Sim_CHEM_Fail THEN ${raw('CHW_Cond','150.0',0,200)} ELSE ${raw('CHW_Cond','40.0',0,200)} END_IF;
 ${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
 IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;

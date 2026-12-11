@@ -39,10 +39,16 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 
 ## Next
 
-1. **Retest the set 3 fixes** (done in `ea2a90f`, see `plan.md`). Rerun the two filter incidents with the new skill: `/analyse-incident 2026-12-10 07:48:06` and `08:45:25`, each in a fresh session after restarting Claude Code. Pass: the skill names the air side as well as the water side, and dates the fault from the pump speed rise (07:29, 08:26).
+1. **Retest of the set 3 fixes (2026-12-11), passed with a late date:** both filter incidents (07:48:06, 08:45:25) named the air side as well as the water side. The fault was dated 1 to 3 min late (07:30 to 07:33 for 07:29, 08:29 for 08:26): the rise was dated where it became clear. The skill now dates from the turning point. The 08:45 run followed the 07:48 run in the same session, so it is not a clean score.
 2. **Filter pressure drop reading deployed (2026-12-11), passed** on the main stack (8080). Live `filters_slow` run at 05:18:39: `HALL_FiltersDirty` at 05:36:48 (18.1 min), then `HALL_TempHigh` at 05:37:43. The Report screen names "air filters need changing" at high confidence, with the hot hall following from it. The preview stack (8081) was started before the tags existed and does not have them yet.
 3. **Phase 7 tested live (2026-12-11), passed** on the main stack (8080) and the preview: approve popup passes the fix id, a generator inhibit fix and a latched `CHWP_FailRun` reset were each proposed by the agent, approved by a person, written and marked cleared. The latch reset needs `cause_alarm` equal to `clears`.
-4. **Then:** valve and pressure control.
+4. **Valve and pressure control (2026-12-11), passed live** on the emulator with the plant model (`../epms-scoring/tools/valve_live.py`, log `valve_live.log`). Clogging filters from 10:41:51: the valve went from 53% to fully open at 10:56, with no alarm. Pressure held within 0.8% of setpoint, and pumps went from 65% to 82%. `HALL_FiltersDirty` came at 11:00:03, then `HALL_TempHigh` at 11:01:06. The Report screen names the filters at high confidence. The data hall coil valve now holds the hall at 24 °C. Secondary pump speed holds the loop pressure at its setpoint (`LOOP_SECP` with `Dir` -1).
+   - New readings: `HALL_ValvePct` and `SECP_DpPct`. New fault `Sim_HALL_ValveStuck`, with its alarm `HALL_ValveFail`.
+   - "Cooling at full output" (`cooling_maxed`) now means the coil valve is fully open (`HALL_ValveOpen` in `report.mjs`), not the pumps at full speed.
+   - Normal running in the PLC's own model: valve about 61%, pumps about 68%, pressure 100%. A stuck pump drive now sits at 15%.
+   - All checks pass: PLC, plant, report, gateway, MCP and simulator.
+   - Not yet run live: the stuck valve fault, and a stuck pump drive under the new control.
+   - Scoring baselines from sets 1 to 3 used the old control, so pump speed findings there no longer match.
 
 ## Open findings
 

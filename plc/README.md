@@ -59,7 +59,7 @@ One periodic task, 100 ms.
 | `A_Analog` | 4-20 mA scaling, broken sensor detection, limits with deadband |
 | `A_Breaker` | Interlock, closed and open feedback, trip, fail to close or open |
 | `A_Motor` | Run proving, fail to start or run, restart delay |
-| `A_Loop` | Speed control with setpoint, speed limits and full speed when there is no measurement |
+| `A_Loop` | PI control with setpoint, direction (`Dir`), output limits and full output when there is no measurement. Used twice: the coil valve holds the hall temperature, the pump speed holds the loop pressure |
 | `A_Generator` | Start delay, three crank attempts, warm-up, cooldown |
 | `A_Transfer` | Open-transition changeover with step time limits and lockout |
 | `A_Watchdog` | Communication loss from a stopped heartbeat |

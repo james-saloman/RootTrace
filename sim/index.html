@@ -523,7 +523,7 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
 // one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
 const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
@@ -563,7 +563,7 @@ function explain(r,on,causes,why){
    return roots(on.has(surge)?[surge]:(via(EDGE[b.main],b.from,on)||[]).filter(k=>k.endsWith('|overtemp_trip')))}
   case'no_flow':return roots([...cut('SECP'),...broke(['SECP'])]);
   // water loop: only a leak lowers its pressure, and the make-up pump (on the cooling switchboard) should cover it
-  case'speed_fail':return roots(['CHM|comm_lost']);   // only reached during a cooling link loss (see diagnose)
+  case'speed_fail':case'valve_fail':return roots(['CHM|comm_lost']);   // only reached during a cooling link loss (see diagnose)
   case'makeup_long':return roots(['LDS|leak'].filter(k=>causes.has(k)));   // also refilling after the leak has ended
   case'pressure_low':return roots([...['LDS|leak'].filter(k=>on.has(k)),...broke(['MUW']),...cut('SWBM')]);
   case'transfer_failed':case'interlock':{const[gen,b]=Object.entries(BLOCK).find(([,b])=>b.pm===r.id),stuck=[b.main,b.own].map(e=>e+'|breaker_fail');
@@ -572,13 +572,13 @@ function explain(r,on,causes,why){
    const dry=['CH','CHWP','SECP'].includes(r.id)&&on.has('ET|pressure_low')?['ET|pressure_low']:[];
    return roots([...needs.flatMap(cut),...broke(needs),...dry])}   // chillers and primary pumps stop together
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
-   const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail','HALL|filters_dirty'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units, or clogged filters
+   const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail','HALL|valve_fail','HALL|filters_dirty'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units, a stuck drive or valve, or clogged filters
    // stored cold water in use still cools the hall: it is to blame only when nothing in the hall is failing
    const found=[...(now.length?now:water).filter(k=>!(direct.length&&k==='TES|tes_discharge')),...direct];if(found.length)return roots(found);
    // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading
    const sensor=[...on].filter(([k,x])=>k.startsWith('HALL|sensor_bad')&&r.t-x.t<2).map(([k])=>k);if(sensor.length)return roots(sensor);
-   // every machine runs and the pump speed control is at full output: cooling is short of the heat, cause unseen
-   return roots(['SECP|cooling_maxed'].filter(k=>on.has(k)))}
+   // every machine runs and the coil valve is fully open: cooling is short of the heat, cause unseen
+   return roots(['HALL|cooling_maxed'].filter(k=>on.has(k)))}
   default:return roots(cut(r.id))}}   // power_lost, no_voltage, on_battery, battery_low, battery_empty
 // records split into incidents
 function incidents(rec){const open=new Set(),out=[];
@@ -592,8 +592,8 @@ function diagnose(rec){
   if(r.kind==='changeover')on.set(r.id+'|switched',r);
   if(!r.on){on.delete(k);continue}
   on.set(k,r);
-  // the speed reading freezes while the cooling data link is lost, so its alarm then says nothing about the drive
-  if(CAUSES.has(r.kind)&&!(r.kind==='speed_fail'&&on.has('CHM|comm_lost'))){if(!causes.has(k))causes.set(k,r);
+  // speed and valve readings freeze while the cooling data link is lost, so their alarms then say nothing about the drive or valve
+  if(CAUSES.has(r.kind)&&!((r.kind==='speed_fail'||r.kind==='valve_fail')&&on.has('CHM|comm_lost'))){if(!causes.has(k))causes.set(k,r);
    // a generator or its breaker failing while its block is already without power: that is why the power stays off
    for(const[other,x]of on){const g=x.kind==='power_lost'&&blockOf(x.id)?.[0];if(g&&blockFaults(g).includes(k))why.get(other)?.add(k)}
    continue}
@@ -605,7 +605,7 @@ function diagnose(rec){
   for(const other of hit.slice(1)){other.keys.forEach(k=>g.keys.add(k));g.effects.push(...other.effects)}
   groups=groups.filter(x=>!hit.slice(1).includes(x));g.effects.push(r)}
  const order=r=>records.indexOf(r);
- // full pump speed that explained nothing is not a problem of its own: another cause covered the heat
+ // a fully open valve that explained nothing is not a problem of its own: another cause covered the heat
  groups=groups.filter(g=>g.effects.length||[...g.keys].some(k=>!k.endsWith('|cooling_maxed')));
  return{records,unknown,groups:groups.map(g=>({causes:[...g.keys].map(k=>causes.get(k)).sort((a,b)=>order(a)-order(b)),effects:g.effects.sort((a,b)=>order(a)-order(b))}))
   .sort((a,b)=>order(a.causes[0])-order(b.causes[0]))}}

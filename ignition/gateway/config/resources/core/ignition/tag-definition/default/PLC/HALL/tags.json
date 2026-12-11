@@ -1,5 +1,31 @@
 [
  {
+  "name": "I_HALL_Valve_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_HALL_Valve_Raw",
+  "documentation": "Data hall cooling coil valve position, percent open, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "HALL_ValvePct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]HALL_ValvePct",
+  "documentation": "Data hall cooling coil valve position, percent open",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_HALL_TempA_Raw",
   "tagType": "AtomicTag",
   "valueSource": "opc",
@@ -151,6 +177,19 @@
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]HALL_FilterDpPct",
   "documentation": "Data hall air filter pressure drop, percent of change limit",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "O_HALL_Valve_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_HALL_Valve_Raw",
+  "documentation": "Data hall cooling coil valve command, 4-20 mA",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"
