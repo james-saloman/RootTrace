@@ -4,7 +4,9 @@
   "cause": 0,
   "choice": "",
   "note": "",
-  "saved": ""
+  "saved": "",
+  "fix": 0,
+  "fixMsg": ""
  },
  "params": {},
  "props": {
@@ -43,7 +45,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1284"
+     "name": "c1308"
     },
     "props": {
      "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -68,7 +70,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1288"
+     "name": "c1312"
     },
     "props": {
      "direction": "row",
@@ -86,7 +88,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1286"
+       "name": "c1310"
       },
       "props": {
        "direction": "column",
@@ -102,7 +104,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1285"
+         "name": "c1309"
         },
         "props": {
          "text": "Incidents, last 7 days",
@@ -205,7 +207,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1287"
+       "name": "c1311"
       },
       "props": {
        "direction": "column",
@@ -1142,6 +1144,647 @@
               }
              }
             }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1307"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "stretch",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "basis": "190px",
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.container.flex",
+          "meta": {
+           "name": "c1285"
+          },
+          "props": {
+           "direction": "column",
+           "style": {
+            "classes": "stack card card-report"
+           }
+          },
+          "position": {
+           "basis": "330px",
+           "shrink": 0
+          },
+          "children": [
+           {
+            "type": "ia.display.label",
+            "meta": {
+             "name": "c1284"
+            },
+            "props": {
+             "text": "Fixes proposed by the agent",
+             "style": {
+              "classes": "card-title"
+             }
+            },
+            "position": {
+             "shrink": 0
+            }
+           },
+           {
+            "type": "ia.display.table",
+            "meta": {
+             "name": "fixes"
+            },
+            "props": {
+             "columns": [
+              {
+               "field": "proposed",
+               "visible": true,
+               "sortable": false,
+               "header": {
+                "title": "Proposed (UTC)"
+               },
+               "width": 112,
+               "strictWidth": true
+              },
+              {
+               "field": "action",
+               "visible": true,
+               "sortable": false,
+               "header": {
+                "title": "Command"
+               }
+              },
+              {
+               "field": "id",
+               "visible": false
+              }
+             ],
+             "pager": {
+              "top": false,
+              "bottom": false,
+              "initialOption": 0,
+              "activeOption": 0,
+              "options": [
+               0
+              ]
+             },
+             "style": {
+              "classes": "table"
+             },
+             "enableHeader": false
+            },
+            "position": {
+             "basis": "0px",
+             "grow": 1
+            },
+            "propConfig": {
+             "props.data": {
+              "binding": {
+               "type": "tag",
+               "config": {
+                "mode": "direct",
+                "tagPath": "[default]PLC/Report/Fixes"
+               },
+               "transforms": [
+                {
+                 "type": "script",
+                 "code": "\tif value is None:\n\t\treturn []\n\treturn [{\"id\": value.getValueAt(i, \"id\"), \"proposed\": value.getValueAt(i, \"proposed\"), \"action\": value.getValueAt(i, \"action\")} for i in range(value.getRowCount())]"
+                }
+               ]
+              }
+             }
+            },
+            "events": {
+             "component": {
+              "onRowClick": {
+               "type": "script",
+               "scope": "G",
+               "config": {
+                "script": "\tself.view.custom.fix = event.value[\"id\"]\n\tself.view.custom.fixMsg = \"\""
+               }
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "type": "ia.container.flex",
+          "meta": {
+           "name": "c1306"
+          },
+          "props": {
+           "direction": "column",
+           "style": {
+            "classes": "stack card card-report scroll"
+           }
+          },
+          "position": {
+           "basis": "0px",
+           "grow": 1
+          },
+          "children": [
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1290"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "center",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1286"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "pill pill-off"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "190px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"status\"), \"\")"
+                 },
+                 "transforms": [
+                  {
+                   "type": "script",
+                   "code": "\tstates = {\"proposed\":[\"Waiting for approval\",\"pill-warn\"],\"approved\":[\"Writing\",\"pill-warn\"],\"applied\":[\"Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"Alarm not cleared\",\"pill-fault\"],\"failed\":[\"Write failed\",\"pill-fault\"],\"refused\":[\"Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn states.get(value, [\"Select a fix\", \"\"])[0]"
+                  }
+                 ]
+                }
+               },
+               "props.style.classes": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"status\"), \"\")"
+                 },
+                 "transforms": [
+                  {
+                   "type": "script",
+                   "code": "\tstates = {\"proposed\":[\"Waiting for approval\",\"pill-warn\"],\"approved\":[\"Writing\",\"pill-warn\"],\"applied\":[\"Written, checking\",\"pill-warn\"],\"cleared\":[\"Alarm cleared\",\"pill-normal\"],\"not cleared\":[\"Alarm not cleared\",\"pill-fault\"],\"failed\":[\"Write failed\",\"pill-fault\"],\"refused\":[\"Refused\",\"pill-fault\"],\"rejected\":[\"Rejected\",\"pill-off\"],\"expired\":[\"Expired\",\"pill-off\"]}\n\treturn \"pill \" + states.get(value, [\"\", \"pill-off\"])[1]"
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1287"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "if(coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"action\"), \"\") = \"\", \"Select a fix to see why the agent proposes it.\", coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"action\"), \"\"))"
+                 }
+                }
+               }
+              }
+             },
+             {
+              "type": "ia.input.button",
+              "meta": {
+               "name": "c1288"
+              },
+              "props": {
+               "text": "Approve…",
+               "style": {
+                "classes": "btn-primary"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "150px"
+              },
+              "propConfig": {
+               "props.enabled": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"status\"), \"\") = \"proposed\""
+                 }
+                }
+               },
+               "custom.action": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"action\"), \"\")"
+                 }
+                }
+               },
+               "custom.expected": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"expected\"), \"\")"
+                 }
+                }
+               },
+               "custom.undo": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"undo\"), \"\")"
+                 }
+                }
+               }
+              },
+              "events": {
+               "component": {
+                "onActionPerformed": {
+                 "type": "script",
+                 "scope": "G",
+                 "config": {
+                  "script": "\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\tself.view.custom.fixMsg = \"\"\n\tsystem.perspective.openPopup(\"confirm\", \"FixConfirm\", params={\"fix\": self.view.custom.fix, \"action\": self.custom.action, \"expected\": self.custom.expected, \"undo\": self.custom.undo}, title=\"Confirm the write\", modal=True, showCloseIcon=True, overlayDismiss=False, draggable=False, resizable=False, viewportBound=True)"
+                 }
+                }
+               }
+              }
+             },
+             {
+              "type": "ia.input.button",
+              "meta": {
+               "name": "c1289"
+              },
+              "props": {
+               "text": "Reject",
+               "style": {
+                "classes": "btn-primary"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "150px"
+              },
+              "propConfig": {
+               "props.enabled": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"status\"), \"\") = \"proposed\""
+                 }
+                }
+               }
+              },
+              "events": {
+               "component": {
+                "onActionPerformed": {
+                 "type": "script",
+                 "scope": "G",
+                 "config": {
+                  "script": "\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else \"anonymous\"\n\ttry:\n\t\tn = system.db.runPrepUpdate(\"update rca_fixes set status='rejected', decided_by=?, decided_at=now(), done_at=now(), result=? where id=? and status='proposed'\", [user, \"Rejected by \" + user + \". Nothing written.\", self.view.custom.fix], \"db\")\n\t\tself.view.custom.fixMsg = \"Rejected. Nothing written.\" if n == 1 else \"This fix no longer waits for approval.\"\n\texcept Exception as e:\n\t\tself.view.custom.fixMsg = \"Failed: \" + str(e)"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1293"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "flex-start",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1291"
+              },
+              "props": {
+               "text": "Why",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "80px"
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1292"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"cause\"), \"\") + if(coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"confidence\"), \"\") = \"\", \"\", \" (confidence \" + coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"confidence\"), \"\") + \")\")"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1296"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "flex-start",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1294"
+              },
+              "props": {
+               "text": "Evidence",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "80px"
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1295"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"evidence\"), \"\")"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1299"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "flex-start",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1297"
+              },
+              "props": {
+               "text": "Expected",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "80px"
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1298"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"expected\"), \"\")"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1302"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "flex-start",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1300"
+              },
+              "props": {
+               "text": "Undo",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "80px"
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1301"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"undo\"), \"\")"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           {
+            "type": "ia.container.flex",
+            "meta": {
+             "name": "c1305"
+            },
+            "props": {
+             "direction": "row",
+             "alignItems": "flex-start",
+             "style": {
+              "classes": "stack"
+             }
+            },
+            "position": {
+             "shrink": 0
+            },
+            "children": [
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1303"
+              },
+              "props": {
+               "text": "Result",
+               "style": {
+                "classes": "text-strong"
+               }
+              },
+              "position": {
+               "shrink": 0,
+               "basis": "80px"
+              }
+             },
+             {
+              "type": "ia.display.label",
+              "meta": {
+               "name": "c1304"
+              },
+              "props": {
+               "text": "",
+               "style": {
+                "classes": "rca-text"
+               }
+              },
+              "position": {
+               "grow": 1,
+               "shrink": 1,
+               "basis": "0px"
+              },
+              "propConfig": {
+               "props.text": {
+                "binding": {
+                 "type": "expr",
+                 "config": {
+                  "expression": "if({view.custom.fixMsg} != \"\", {view.custom.fixMsg}, coalesce(lookup({[default]PLC/Report/Fixes}, {view.custom.fix}, \"\", \"id\", \"result\"), \"\"))"
+                 }
+                }
+               }
+              }
+             }
+            ]
            }
           ]
          }

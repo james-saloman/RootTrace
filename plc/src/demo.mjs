@@ -48,7 +48,9 @@ const ANALOG=[
  ['HALL_TempB','HALL','Data hall temperature sensor B, degrees C',0,60,{},'HALL_TempB_C'],
  ['HALL_TempC','HALL','Data hall temperature sensor C, degrees C',0,60,{},'HALL_TempC_C'],
  ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct'],
- ['HALL_Rh','HALL','Data hall relative humidity, percent',0,100,{LimH:60},'HALL_RhPct']];
+ ['HALL_Rh','HALL','Data hall relative humidity, percent',0,100,{LimH:60},'HALL_RhPct'],
+ // clean filters sit near half the change limit; fully clogged they pass it, shortly before the hall overheats
+ ['HALL_FilterDp','HALL','Data hall air filter pressure drop, percent of change limit',0,200,{LimH:100},'HALL_FilterDpPct']];
 const AREAS=[['Power','Power relay gateway'],['Cooling','Cooling controller gateway'],['UPS','UPS gateway']];
 
 /* ---------- tags ---------- */
@@ -98,7 +100,7 @@ sim('HALL_Humid','data hall air becomes too damp',{expect:'HALL_RhHigh'});
 sim('CHEM_Fail','water treatment stops dosing',{expect:'CHEM_Quality'});
 sim('SECP_SpeedStuck','secondary pump drive sticks at low speed',{expect:'SECP_SpeedFail'});
 // no alarm of its own: the pumps speed up to hide it, then the hall warms. Only the trends show it early
-sim('HALL_Filters','data hall air filters clog over 20 min',{expect:'HALL_TempHigh',slow:true});
+sim('HALL_Filters','data hall air filters clog over 20 min',{expect:'HALL_FiltersDirty',slow:true});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
 
 /* ---------- alarms: list order is the priority for first-out within one scan ---------- */
@@ -125,6 +127,7 @@ for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC
 alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
 alm('HALL_RhHigh','HALL','cause',3,'Data hall humidity above 60 percent','XIC(AI_HALL_Rh.AlmH)',5000);
 alm('CHEM_Quality','CHEM','cause',3,'Chilled water quality outside limits','XIC(AI_CHW_Cond.AlmH)',5000);
+alm('HALL_FiltersDirty','HALL','cause',4,'Data hall air filters need changing','XIC(AI_HALL_FilterDp.AlmH)',5000);
 for(const b of BLOCKS){const s=b.swb;
  alm(b.tx+'_WindingHigh',b.tx,'symptom',2,b.what+' transformer winding hot',`XIC(AI_${b.tx}_Wind.AlmH)`,2000);
  alm(s+'_Dead',s,'symptom',1,b.what+' switchboard has no voltage',`XIO(I_${s}_VoltOk)`,2000);
@@ -334,6 +337,7 @@ ${raw('HALL_TempA','P_Temp',0,60,'Sim_HALL_SensorA')}
 IF Sim_HALL_DriftB THEN ${raw('HALL_TempB','(P_Temp + 8.0)',0,60)} ELSE ${raw('HALL_TempB','P_Temp',0,60)} END_IF;
 ${raw('HALL_TempC','P_Temp',0,60)}
 ${raw('HALL_Load','P_HallLoad',0,300)}
+${raw('HALL_FilterDp','(50.0 + 55.0 * P_Foul)',0,200)}
 IF Sim_HALL_Humid THEN ${raw('HALL_Rh','75.0',0,100)} ELSE ${raw('HALL_Rh','45.0',0,100)} END_IF;
 I_LDS_Leak := Sim_Leak;`)}
 END_IF;`;

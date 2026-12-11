@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
+import {FIXES,ALARM_PATH} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -60,7 +61,10 @@ const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:''}:name==='Trends'?{minutes:'30'}:{},params:{},props:{defaultSize:{width,height}},root});
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
+  params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},
+  // a parameter without a direction is not filled by openPopup (seen live: the confirm popup got no fix id)
+  ...(name==='FixConfirm'?{propConfig:Object.fromEntries(['fix','action','expected','undo'].map(p=>[`params.${p}`,{paramDirection:'input',persistent:true}]))}:{}),props:{defaultSize:{width,height}},root});
  out(`${PERSPECTIVE}views/${name}/resource.json`,meta('G',['view.json']));
 }
 out(`${PERSPECTIVE}page-config/config.json`,PAGE_CONFIG);
@@ -117,8 +121,11 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  for(const c of used)assert.ok(defined.has(c),'a screen uses a style class that styles/styles.css does not define: '+c);
  for(const c of defined)assert.ok(used.has(c),'styles/styles.css defines a class no screen uses: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
+for(const path of[...Object.values(FIXES).map(f=>f.path),...Object.values(ALARM_PATH)])assert.ok(TAG_PATHS.has(path),'a fix names a tag that does not exist: '+path);
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
+// a controller write needs two clicks: only the confirm popup writes a tag
+assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('writeBlocking')).map(([name])=>name),['FixConfirm'],'a view writes to the controller without the confirm popup');
 console.log(`ok: ignition/gateway written (${tagCount} tags, ${alarmCount} alarms, ${views.length} views, ${used.size} tags on screens)`);
