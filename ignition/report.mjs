@@ -27,7 +27,7 @@ const RULES=[
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
  [/^GEN._(EStop|Inhibit)$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
- [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^CHEM_Quality$/,'water_quality'],[/^SECP_SpeedFail$/,'speed_fail'],
+ [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],
  [/^CHW_PressLow$/,'pressure_low'],[/^MUW_LongRun$/,'makeup_long'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
  [/_Stopped$/,'stopped'],[/^TES_Discharging$/,'tes_discharge'],[/^TES_Empty$/,'tes_empty'],[/^HALL_TempHigh$/,'hall_hot'],[/^HALL_TempCrit$/,'hall_critical']];
@@ -102,9 +102,11 @@ if(process.argv.includes('--check')){
   assert.deepEqual(d.unknown.filter(r=>r.kind==='transfer_failed'||r.kind==='interlock'),[],f.name+': changeover alarm not explained');
   assert.ok(causes.includes(want.id+'|'+want.kind),`${f.name}: report causes are ${causes}`);
   if(!f.outage&&!f.after)assert.equal(causes[0],want.id+'|'+want.kind,`${f.name}: first cause is ${causes[0]}`)}
-// clogging hall filters has no alarm of its own: the hot hall is traced to the pump speed control at full output
- {const d=run(s=>{s.Sim_HALL_Filters=1},1500),g=d.groups.find(g=>g.causes.some(r=>r.kind==='cooling_maxed'));
-  assert.ok(g?.effects.some(r=>r.kind==='hall_hot'),'filters: hot hall not traced to full pump speed');assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'filters')}
+// clogging hall filters: their own alarm is a cause, and the hot hall is explained. In the plant model the filter alarm
+ // comes first (about 18 of 19.5 min); the PLC's simpler model overheats at about 7 min, so there full pump speed explains it
+ {const d=run(s=>{s.Sim_HALL_Filters=1},1500),kinds=d.groups.flatMap(g=>g.causes.map(r=>r.kind)),hot=d.groups.find(g=>g.effects.some(r=>r.kind==='hall_hot'));
+  assert.ok(kinds.includes('filters_dirty')&&['filters_dirty','cooling_maxed'].includes(hot?.causes[0].kind),'filters: '+JSON.stringify(d.groups.map(g=>[g.causes.map(r=>r.kind+'@'+r.t),g.effects.map(r=>r.kind+'@'+r.t)])));
+  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'filters')}
  // full pump speed with nothing else is not stored as an incident
  assert.deepEqual(rows([{ms:ORIGIN,name:'SECP_Saturated',on:true}]),[],'full pump speed alone');
  // a failed data hall unit is named as the reason the hall overheats
@@ -139,7 +141,9 @@ if(process.argv.includes('--check')){
  // full pump speed covered by another cause does not lower the confidence
  {const ev=(t,name,on=true)=>({ms:ORIGIN+t*1000,name,on});assert.match(rows([ev(0,'SECP_Saturated'),ev(5,'CDU_FailRun'),ev(60,'HALL_TempHigh')])[0].confidence,/^HIGH/,'full speed under another cause');
   assert.match(rows([ev(0,'SECP_Saturated'),ev(60,'HALL_TempHigh')])[0].confidence,/full output/,'full speed alone');
-  assert.match(rows([ev(0,'SECP_Saturated'),ev(300,'HALL_TempHigh')])[0].followed,/falls short \(since 08:00:00\)/,'when full speed began')}
+  assert.match(rows([ev(0,'SECP_Saturated'),ev(300,'HALL_TempHigh')])[0].followed,/falls short \(since 08:00:00\)/,'when full speed began');
+  // the plant model's order: the filters' alarm, then a hot hall at full speed. The filters are the cause, at high confidence
+  {const r=rows([ev(0,'SECP_Saturated'),ev(60,'HALL_FiltersDirty'),ev(90,'HALL_TempHigh')])[0];assert.match(r.headline,/filters/,'filters first: '+r.headline);assert.match(r.confidence,/^HIGH/,'filters first: '+r.confidence)}}
  assert.deepEqual(stored.map(x=>x.state),['Ended','Active']);assert.match(stored[1].headline,/leak/i);assert.match(stored[1].confidence,/^HIGH/);
  // seen on the emulator: "changeover failed" stored just over one alarm on-delay before the trip that caused it
  const late=sim.diagnose(records([{ms:ORIGIN,name:'SWBM_Transfer',on:true},{ms:ORIGIN+501,name:'TXM_SWBM_Trip',on:true}]));
@@ -148,7 +152,7 @@ if(process.argv.includes('--check')){
  const d=run((s,sec)=>{loss(s,sec);sec(180);s.Sim_UA_Loss=s.Sim_UB_Loss=0},120);
  assert.deepEqual(d.groups.flatMap(g=>g.causes).map(r=>r.id+'|'+r.kind),['UA|supply_lost','UB|supply_lost']);
  assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],'utility test: effects with no cause found');
- console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault traced through the pump speed control`);
+ console.log(`ok: ${Object.keys(MAP).length-STATES.length} PLC alarms mapped, ${SIMS.filter(f=>!f.slow).length} faults get a report naming their cause, ${SIMS.filter(f=>f.slow).length} slow fault traced to its own alarm`);
  process.exit(0)}
 
 /* ---------- the database ---------- */

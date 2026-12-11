@@ -523,7 +523,7 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','cooling_maxed','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
 // one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
 const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
@@ -572,7 +572,7 @@ function explain(r,on,causes,why){
    const dry=['CH','CHWP','SECP'].includes(r.id)&&on.has('ET|pressure_low')?['ET|pressure_low']:[];
    return roots([...needs.flatMap(cut),...broke(needs),...dry])}   // chillers and primary pumps stop together
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
-   const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units
+   const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail','HALL|filters_dirty'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units, or clogged filters
    // stored cold water in use still cools the hall: it is to blame only when nothing in the hall is failing
    const found=[...(now.length?now:water).filter(k=>!(direct.length&&k==='TES|tes_discharge')),...direct];if(found.length)return roots(found);
    // nothing is wrong with the cooling and a hall sensor alarm came with it: a false reading

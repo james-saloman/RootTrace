@@ -587,6 +587,10 @@ Object.assign(causes,{
   'Check the air filters, fan walls, room air handlers, cooling coils and their valves, and the chilled water temperatures.',
   ['Clean or replace blocked filters and repair what limits the airflow or the coils.','Watch the hall temperature and the pump speed until both are back to normal.'],
   ['Store filter pressure drop and chilled water temperatures, so the next shortfall can be located.','Replace filters on a regular schedule.']),
+ filters_dirty:c('The air filters in the computer room are clogged, so less air reaches the cooling coils.','The filter pressure drop passed its change limit. Less air through the coils removes less heat.',
+  'Check the filter pressure drop on each data hall unit, then the filters themselves.',
+  ['Replace the clogged filters.','Watch the hall temperature and the pump speed until both are back to normal.'],
+  ['Replace filters on a schedule, before they reach the change limit.','Trend the filter pressure drop to plan the next change.']),
  sensor_bad:c('A sensor failed, so that value is not known.','A measuring sensor failed. Warnings and trips that use it cannot act.',
   'Check the sensor, its cable and its terminals.',
   ['Replace the sensor and compare its reading with a second instrument.','Keep the load low and check the temperature by hand until then.'],
@@ -618,6 +622,7 @@ const events={
  tes_empty:ev('stored cold water used up','The stored cold water ran out.'),
  no_flow:ev('no water flow','The pumps stopped sending cold water to the computers.'),
  cooling_maxed:ev('at full speed, yet the hall cooling still falls short'),
+ filters_dirty:ev('air filters need changing','The air filters clogged.'),
  hall_hot:ev('above 27 °C','The computer room became too warm.'),
  hall_critical:ev('above 32 °C','The computer room became dangerously hot.')};
 

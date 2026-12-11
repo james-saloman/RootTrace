@@ -33,6 +33,7 @@ PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
 FOUL_S = 1200.0              # s: clogging data hall filters cut the air to FOUL_AIR after this
 FOUL_AIR = 0.4
+FILTER_DP_CLEAN, FILTER_DP_RISE = 50.0, 55.0   # filter pressure drop, percent of the change limit: clean, and the rise when clogged
 STUCK_SPEED = 25.0           # percent: where a stuck secondary pump drive stays
 LEAK_PCT_S, MAKEUP_PCT_S = 0.4, 0.5   # water loop pressure, percent of fill per second: a leak drains, the make-up pump refills
 BATT_MWH = 0.25              # main battery: about 10 minutes for the whole site
@@ -55,7 +56,7 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100,
+SCALE = {'SECP_Speed': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -272,6 +273,7 @@ class Plant:
                     'I_HALL_TempB_Raw': raw('HALL_TempB', t + noise('temp') + (8.0 if sim['Sim_HALL_DriftB'] else 0.0)),
                     'I_HALL_TempC_Raw': raw('HALL_TempC', t + noise('temp')),
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
+                    'I_HALL_FilterDp_Raw': raw('HALL_FilterDp', FILTER_DP_CLEAN + FILTER_DP_RISE * self.foul + noise('volt')),
                     'I_HALL_Rh_Raw': raw('HALL_Rh', (75.0 if sim['Sim_HALL_Humid'] else 45.0) + noise('rh')),
                     'I_LDS_Leak': sim['Sim_Leak']}
         # a lost data link freezes that area's signals and its heartbeat
@@ -453,6 +455,10 @@ def check():
     clog = val(scenario(30, {'Sim_HALL_Filters'})[1], 'HALL_TempA')
     print(f'hall after 30 min of clogging filters at full speed {clog:.1f} C')
     assert clog > 27
+    # the filters' pressure drop passes the change limit before the hall overheats
+    dp_at = next(m for m in range(1, 31) if val(scenario(m, {'Sim_HALL_Filters'})[1], 'HALL_FilterDp') > 100)
+    print(f'filter pressure drop passes its limit after {dp_at} min')
+    assert 15 <= dp_at <= 20
 
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]

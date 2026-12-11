@@ -25,6 +25,9 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 - **Set 3 fixes:**
   - Skill: keep apart places the data cannot separate (air and water side), date a hidden fault from the trend, and treat an idle machine as unproven.
   - Rules: name the time the pumps reached full speed, also when that is before the report's window.
+  - Rules: "at full speed, yet the hall cooling still falls short" replaces the label that read as blaming the pumps. Retest of both filter incidents: 2/2 pass.
+- **Filter pressure drop reading `HALL_FilterDp`** and cause alarm `HALL_FiltersDirty` ("filters need changing", priority 4). Clean filters read 50% of the change limit, fully clogged 105%; the alarm is at 100%. The rules trace a later hot hall to it, at high confidence. All checks pass. Not yet on the emulator or gateway.
+  - In the PLC's own simpler model the hall overheats about 7 min into the clog, before the filter alarm; the realistic plant model overheats at about 19.5 min, after it (see the model mismatch finding).
   - The Report service was restarted to load them. It had run rules from before 12:02 UTC, so set 3's rules answers predate the full-speed rule.
   - `filters_slow`: the filters clog. The first alarm comes about 19 minutes after the fault, so the trend before it is the evidence.
   - `silent_pump_then_leak`: the make-up pump fails while idle, with no alarm then. A leak 3 minutes later drains the loop. The "missing alarm" case is this delayed alarm: a broken transformer sensor hides nothing, because a load surge reaches only 116 °C in 15 minutes, below the 130 °C limit.
@@ -37,7 +40,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 ## Next
 
 1. **Retest the set 3 fixes** (done in `ea2a90f`, see `plan.md`). Rerun the two filter incidents with the new skill: `/analyse-incident 2026-12-10 07:48:06` and `08:45:25`, each in a fresh session after restarting Claude Code. Pass: the skill names the air side as well as the water side, and dates the fault from the pump speed rise (07:29, 08:26).
-2. **Decide on a filter pressure drop reading**, with a "filters dirty" maintenance alarm. Without it, "air or water side, can't tell" is the best answer for the filter case.
+2. **Deploy the filter pressure drop reading** (added 2026-12-11): download `plc/out/roottrace_demo.L5X`, and restart the gateway stack so it loads the new tags and screens. Then a live run of `filters_slow`: the "filters need changing" alarm should come at about 18 min, before the hall alarm at about 19.5 min.
 3. **Test phase 7** (fixes proposed by the agent and approved by a person). No set 3 case needed a fix; it needs one that does, such as a generator left out of service.
 4. **Then:** valve and pressure control.
 

@@ -133,6 +133,9 @@ HALL_LoadPct,REAL,value,HALL,"Data hall cooling demand, percent of design"
 I_HALL_Rh_Raw,REAL,input,HALL,"Data hall relative humidity, percent, 4-20 mA"
 AI_HALL_Rh,A_Analog,device,HALL,"Data hall relative humidity, percent"
 HALL_RhPct,REAL,value,HALL,"Data hall relative humidity, percent"
+I_HALL_FilterDp_Raw,REAL,input,HALL,"Data hall air filter pressure drop, percent of change limit, 4-20 mA"
+AI_HALL_FilterDp,A_Analog,device,HALL,"Data hall air filter pressure drop, percent of change limit"
+HALL_FilterDpPct,REAL,value,HALL,"Data hall air filter pressure drop, percent of change limit"
 UPSIN_Ok,BOOL,value,UPSIN,At least one utility is healthy
 UA_Ok,BOOL,value,UA,Utility voltage healthy
 UB_Ok,BOOL,value,UB,Utility voltage healthy
@@ -309,9 +312,11 @@ AL_HALL_TempB_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor B, degree
 AL_HALL_TempC_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor C, degrees C: sensor failed"
 AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
 AL_HALL_Rh_Sensor,A_Alarm,device,HALL,"Data hall relative humidity, percent: sensor failed"
+AL_HALL_FilterDp_Sensor,A_Alarm,device,HALL,"Data hall air filter pressure drop, percent of change limit: sensor failed"
 AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree
 AL_HALL_RhHigh,A_Alarm,device,HALL,Data hall humidity above 60 percent
 AL_CHEM_Quality,A_Alarm,device,CHEM,Chilled water quality outside limits
+AL_HALL_FiltersDirty,A_Alarm,device,HALL,Data hall air filters need changing
 AL_TXI_WindingHigh,A_Alarm,device,TXI,Data hall transformer winding hot
 AL_SWBI_Dead,A_Alarm,device,SWBI,Data hall switchboard has no voltage
 AL_SWBI_Transfer,A_Alarm,device,SWBI,Data hall changeover failed
