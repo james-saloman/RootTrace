@@ -47,7 +47,10 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
    - "Cooling at full output" (`cooling_maxed`) now means the coil valve is fully open (`HALL_ValveOpen` in `report.mjs`), not the pumps at full speed.
    - Normal running in the PLC's own model: valve about 61%, pumps about 68%, pressure 100%. A stuck pump drive now sits at 15%.
    - All checks pass: PLC, plant, report, gateway, MCP and simulator.
-   - Not yet run live: the stuck valve fault, and a stuck pump drive under the new control.
+   - **Stuck valve and stuck drive, passed live (2026-12-11)** with the plant model (`../epms-scoring/tools/stuck_live.py`, log `stuck_live.log`). Results were read from the preview gateway, because the main gateway's trial expired at 11:18:39.
+     - Valve stuck at 15%, from 11:18:00: `HALL_ValveFail` came first at 11:18:06, then `HALL_TempHigh` at 11:19:00. The pressure held at 100% and the pumps settled at 58%.
+     - Drive stuck at 15%, from 11:31:48: `SECP_SpeedFail` came first at 11:31:54, then `HALL_TempHigh` at 11:32:38. The pressure fell to 3% and the valve opened fully.
+     - Each report names its fault at high confidence, with the hot hall following from it.
    - Scoring baselines from sets 1 to 3 used the old control, so pump speed findings there no longer match.
 
 ## Open findings
