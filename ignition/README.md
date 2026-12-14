@@ -72,6 +72,12 @@ Select an event in a report's timeline to open its equipment popup. The **Right 
 
 After changing `report.mjs`, run `docker compose restart report`.
 
+To score the agent, start it from the repository root with no shell or file tools, so it cannot read the fault list or log in as the database owner:
+```bash
+claude --settings ignition/scoring.settings.json --strict-mcp-config --mcp-config .mcp.json
+```
+Project instructions and memory are still loaded into that session.
+
 The agent's tools log in to the database as `agent`, which can only read and add a proposal. The `report` service creates this login when it starts, so restart it once on a setup made before 2026-12-14.
 
 Click an equipment name (underlined under the pointer) for its popup: status, signals, alarms and a 30 minute trend. It is read only.
