@@ -54,7 +54,8 @@ It shows **one of each component** and how they work together. It is not a count
 node sim/tests/check-sim.mjs
 node plc/src/check.mjs
 node ignition/build.mjs
+python3 ignition/approve_test.py
 node ignition/report.mjs --check
 node ignition/mcp.mjs --check
 ```
-Each must print `ok`. They run on every push (`.github/workflows/checks.yml`). After editing `plant/`, also run `plant/plant.py --check` (see [plant/README.md](plant/README.md)).
+Each must print `ok`. They run on every push (`.github/workflows/checks.yml`). The plant model check runs weekly and when `plant/` changes (`.github/workflows/plant.yml`). After editing `plant/`, also run `plant/plant.py --check` (see [plant/README.md](plant/README.md)).
