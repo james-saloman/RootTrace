@@ -425,11 +425,11 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_estop','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
 // one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
 const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
-const blockFaults=g=>[g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
+const blockFaults=g=>[g+'|gen_estop',g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
 const QUIET=60;   // s: an event this long after everything has ended starts a new incident
 const CUTS=['breaker_trip','breaker_open','overtemp_trip'];
 // the events cutting every normal supply path to a component; null if one path is intact (so power cannot explain it)
