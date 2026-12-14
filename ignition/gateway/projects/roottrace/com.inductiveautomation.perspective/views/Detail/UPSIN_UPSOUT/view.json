@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1648"
+     "name": "c1654"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1643"
+       "name": "c1649"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1642"
+         "name": "c1648"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1625"
+         "name": "c1631"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1624"
+           "name": "c1630"
           },
           "props": {
            "text": "Position",
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1645"
+       "name": "c1651"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1644"
+         "name": "c1650"
         },
         "props": {
          "text": "Signals",
@@ -168,128 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1628"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1627"
-          },
-          "props": {
-           "text": "Close the battery UPS bypass",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1626"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/Op_Bypass_Close}), if({[default]PLC/UPSIN_UPSOUT/Op_Bypass_Close}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1631"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1630"
-          },
-          "props": {
-           "text": "Battery UPS bypass closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1629"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Closed}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -313,7 +191,7 @@
            "name": "c1633"
           },
           "props": {
-           "text": "Battery UPS bypass open contact",
+           "text": "Close the battery UPS bypass",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Open}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Open}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/Op_Bypass_Close}), if({[default]PLC/UPSIN_UPSOUT/Op_Bypass_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +252,7 @@
            "name": "c1636"
           },
           "props": {
-           "text": "Battery UPS bypass trip contact",
+           "text": "Battery UPS bypass closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Trip}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Closed}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -435,7 +313,7 @@
            "name": "c1639"
           },
           "props": {
-           "text": "Battery UPS bypass close output",
+           "text": "Battery UPS bypass open contact",
            "style": {
             "classes": "text-body"
            }
@@ -466,6 +344,128 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Open}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Open}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1643"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1642"
+          },
+          "props": {
+           "text": "Battery UPS bypass trip contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1641"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Trip}), if({[default]PLC/UPSIN_UPSOUT/I_UPSIN_UPSOUT_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1646"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1645"
+          },
+          "props": {
+           "text": "Battery UPS bypass close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1644"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/UPSIN_UPSOUT/O_UPSIN_UPSOUT_Close}), if({[default]PLC/UPSIN_UPSOUT/O_UPSIN_UPSOUT_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -479,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1647"
+       "name": "c1653"
       },
       "props": {
        "direction": "column",
@@ -495,7 +495,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1646"
+         "name": "c1652"
         },
         "props": {
          "text": "Alarms",
@@ -510,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1641"
+         "name": "c1647"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -529,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1658"
+     "name": "c1664"
     },
     "props": {
      "direction": "column",
@@ -546,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1657"
+       "name": "c1663"
       },
       "props": {
        "direction": "column",
@@ -563,7 +563,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1655"
+         "name": "c1661"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -578,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1654"
+         "name": "c1660"
         },
         "props": {
          "direction": "row",
@@ -596,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1649"
+           "name": "c1655"
           },
           "props": {
            "text": "Close the battery UPS bypass",
@@ -611,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1650"
+           "name": "c1656"
           },
           "props": {
            "text": "Battery UPS bypass closed contact",
@@ -626,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1651"
+           "name": "c1657"
           },
           "props": {
            "text": "Battery UPS bypass open contact",
@@ -641,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1652"
+           "name": "c1658"
           },
           "props": {
            "text": "Battery UPS bypass trip contact",
@@ -656,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1653"
+           "name": "c1659"
           },
           "props": {
            "text": "Battery UPS bypass close output",
@@ -673,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1656"
+         "name": "c1662"
         },
         "props": {
          "series": [

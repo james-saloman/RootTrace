@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1716"
+     "name": "c1722"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1711"
+       "name": "c1717"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1710"
+         "name": "c1716"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1693"
+         "name": "c1699"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1692"
+           "name": "c1698"
           },
           "props": {
            "text": "Position",
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1713"
+       "name": "c1719"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1712"
+         "name": "c1718"
         },
         "props": {
          "text": "Signals",
@@ -168,128 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1696"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1695"
-          },
-          "props": {
-           "text": "Data hall transformer feeder closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1694"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Closed}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1699"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1698"
-          },
-          "props": {
-           "text": "Data hall transformer feeder open contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1697"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Open}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Open}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -313,7 +191,7 @@
            "name": "c1701"
           },
           "props": {
-           "text": "Data hall transformer feeder trip contact",
+           "text": "Data hall transformer feeder closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Trip}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Closed}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +252,7 @@
            "name": "c1704"
           },
           "props": {
-           "text": "Data hall transformer feeder close output",
+           "text": "Data hall transformer feeder open contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,7 +283,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RMUI_TXI/O_RMUI_TXI_Close}), if({[default]PLC/RMUI_TXI/O_RMUI_TXI_Close}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Open}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Open}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -435,7 +313,7 @@
            "name": "c1707"
           },
           "props": {
-           "text": "Data hall transformer protection trip output",
+           "text": "Data hall transformer feeder trip contact",
            "style": {
             "classes": "text-body"
            }
@@ -466,6 +344,128 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/RMUI_TXI/I_RMUI_TXI_Trip}), if({[default]PLC/RMUI_TXI/I_RMUI_TXI_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1711"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1710"
+          },
+          "props": {
+           "text": "Data hall transformer feeder close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1709"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RMUI_TXI/O_RMUI_TXI_Close}), if({[default]PLC/RMUI_TXI/O_RMUI_TXI_Close}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1714"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1713"
+          },
+          "props": {
+           "text": "Data hall transformer protection trip output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1712"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/RMUI_TXI/O_RMUI_TXI_Trip}), if({[default]PLC/RMUI_TXI/O_RMUI_TXI_Trip}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -479,7 +479,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1715"
+       "name": "c1721"
       },
       "props": {
        "direction": "column",
@@ -495,7 +495,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1714"
+         "name": "c1720"
         },
         "props": {
          "text": "Alarms",
@@ -510,7 +510,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1709"
+         "name": "c1715"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -529,7 +529,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1726"
+     "name": "c1732"
     },
     "props": {
      "direction": "column",
@@ -546,7 +546,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1725"
+       "name": "c1731"
       },
       "props": {
        "direction": "column",
@@ -563,7 +563,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1723"
+         "name": "c1729"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -578,7 +578,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1722"
+         "name": "c1728"
         },
         "props": {
          "direction": "row",
@@ -596,7 +596,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1717"
+           "name": "c1723"
           },
           "props": {
            "text": "Data hall transformer feeder closed contact",
@@ -611,7 +611,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1718"
+           "name": "c1724"
           },
           "props": {
            "text": "Data hall transformer feeder open contact",
@@ -626,7 +626,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1719"
+           "name": "c1725"
           },
           "props": {
            "text": "Data hall transformer feeder trip contact",
@@ -641,7 +641,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1720"
+           "name": "c1726"
           },
           "props": {
            "text": "Data hall transformer feeder close output",
@@ -656,7 +656,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1721"
+           "name": "c1727"
           },
           "props": {
            "text": "Data hall transformer protection trip output",
@@ -673,7 +673,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1724"
+         "name": "c1730"
         },
         "props": {
          "series": [

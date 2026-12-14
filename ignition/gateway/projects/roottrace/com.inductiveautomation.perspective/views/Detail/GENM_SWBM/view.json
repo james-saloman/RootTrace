@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1913"
+     "name": "c1919"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1908"
+       "name": "c1914"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1907"
+         "name": "c1913"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1893"
+         "name": "c1899"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1892"
+           "name": "c1898"
           },
           "props": {
            "text": "Position",
@@ -141,7 +141,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1910"
+       "name": "c1916"
       },
       "props": {
        "direction": "column",
@@ -157,7 +157,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1909"
+         "name": "c1915"
         },
         "props": {
          "text": "Signals",
@@ -168,128 +168,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1896"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1895"
-          },
-          "props": {
-           "text": "Cooling plant generator breaker closed contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1894"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Closed}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Closed}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1899"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1898"
-          },
-          "props": {
-           "text": "Cooling plant generator breaker open contact",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1897"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Open}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Open}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -313,7 +191,7 @@
            "name": "c1901"
           },
           "props": {
-           "text": "Cooling plant generator breaker trip contact",
+           "text": "Cooling plant generator breaker closed contact",
            "style": {
             "classes": "text-body"
            }
@@ -344,7 +222,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Trip}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Trip}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Closed}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Closed}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -374,7 +252,7 @@
            "name": "c1904"
           },
           "props": {
-           "text": "Cooling plant generator breaker close output",
+           "text": "Cooling plant generator breaker open contact",
            "style": {
             "classes": "text-body"
            }
@@ -405,6 +283,128 @@
             "binding": {
              "type": "expr",
              "config": {
+              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Open}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Open}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1908"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1907"
+          },
+          "props": {
+           "text": "Cooling plant generator breaker trip contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1906"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENM_SWBM/I_GENM_SWBM_Trip}), if({[default]PLC/GENM_SWBM/I_GENM_SWBM_Trip}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1911"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1910"
+          },
+          "props": {
+           "text": "Cooling plant generator breaker close output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1909"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
               "expression": "if(isGood({[default]PLC/GENM_SWBM/O_GENM_SWBM_Close}), if({[default]PLC/GENM_SWBM/O_GENM_SWBM_Close}, \"YES\", \"NO\"), \"-\")"
              }
             }
@@ -418,7 +418,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1912"
+       "name": "c1918"
       },
       "props": {
        "direction": "column",
@@ -434,7 +434,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1911"
+         "name": "c1917"
         },
         "props": {
          "text": "Alarms",
@@ -449,7 +449,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1906"
+         "name": "c1912"
         },
         "props": {
          "text": "No alarms for this equipment",
@@ -468,7 +468,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1922"
+     "name": "c1928"
     },
     "props": {
      "direction": "column",
@@ -485,7 +485,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1921"
+       "name": "c1927"
       },
       "props": {
        "direction": "column",
@@ -502,7 +502,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1919"
+         "name": "c1925"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -517,7 +517,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1918"
+         "name": "c1924"
         },
         "props": {
          "direction": "row",
@@ -535,7 +535,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1914"
+           "name": "c1920"
           },
           "props": {
            "text": "Cooling plant generator breaker closed contact",
@@ -550,7 +550,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1915"
+           "name": "c1921"
           },
           "props": {
            "text": "Cooling plant generator breaker open contact",
@@ -565,7 +565,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1916"
+           "name": "c1922"
           },
           "props": {
            "text": "Cooling plant generator breaker trip contact",
@@ -580,7 +580,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1917"
+           "name": "c1923"
           },
           "props": {
            "text": "Cooling plant generator breaker close output",
@@ -597,7 +597,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1920"
+         "name": "c1926"
         },
         "props": {
          "series": [

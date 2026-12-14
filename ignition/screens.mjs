@@ -8,7 +8,7 @@ import {TREE} from './tags.mjs';
 import {PENS} from './styles/theme.mjs';
 // status kind -> badge class: colour and word together, no shapes (docs/DESIGN.md 4.3)
 const KIND={ok:'pill-normal',warn:'pill-warn',bad:'pill-fault',off:'pill-off',none:'pill-comm'};
-import {FIXES,ALARM_PATH,EXPIRE_MIN} from './fixes.mjs';
+import {FIXES,ALARM_PATH,EXPIRE_MIN,APPROVER_ROLE} from './fixes.mjs';
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
 const ref=path=>{used.add(path);return`{[default]${path}}`};
 
@@ -355,7 +355,15 @@ const detail=(comp,{status})=>{
 const py=v=>JSON.stringify(v).replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False');
 const FIX_USER='\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n';
 // approve, in the confirm popup: check again everything the agent was checked for, then write. A second click finds the status changed
-const APPROVE=['fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
+const APPROVE=[
+ // the approver signs each write; the gateway checks the password and role. Reject needs no sign-in: it writes nothing
+ 'user = self.view.custom.user',
+ 'roles = system.security.getUserRoles(user, self.view.custom.password, "default") if user and self.view.custom.password else None',
+ 'self.view.custom.password = ""',
+ `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
+ `\tself.view.custom.msg = "Wrong user name or password, or no ${APPROVER_ROLE} role. Nothing written."`,
+ '\treturn',
+ 'fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
  `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
  `alarms = ${py(Object.fromEntries(Object.entries(ALARM_PATH).map(([k,p])=>[k,'[default]'+p])))}`,
  'def close(status, result):',
@@ -366,6 +374,12 @@ const APPROVE=['fid = self.view.params.fix','if not fid:','\tself.view.custom.ms
  '\t\treturn False',
  '\tq = system.tag.readBlocking([alarms[name]])[0]',
  '\treturn q.quality.isGood() and not q.value',
+ // an alarm that cannot be read is neither active nor cleared: both checks then refuse
+ 'def active(name):',
+ '\tif name not in alarms:',
+ '\t\treturn False',
+ '\tq = system.tag.readBlocking([alarms[name]])[0]',
+ '\treturn q.quality.isGood() and bool(q.value)',
  'try:',
  `\trows = system.db.runPrepQuery("select tag, value, cause_alarm, status, proposed_at > now() - interval '${EXPIRE_MIN} minutes', clears from rca_fixes where id=?", [fid], "db")`,
  '\tif not rows or rows[0][3] != "proposed":',
@@ -377,8 +391,8 @@ const APPROVE=['fid = self.view.params.fix','if not fid:','\tself.view.custom.ms
  `\t\tclose("expired", "Expired: not approved within ${EXPIRE_MIN} minutes. Nothing written.")`,
  '\telif not fix or value not in fix["values"]:',
  '\t\tclose("refused", "Refused: the command is not in the allowed list. Nothing written.")',
- '\telif rows[0][5] in alarms and cleared(rows[0][5]):',
- '\t\tclose("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is no longer active. Nothing written.")',
+ '\telif not active(rows[0][5]):',
+ '\t\tclose("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is not active or cannot be read. Nothing written.")',
  '\telif cause and cause != rows[0][5] and not cleared(cause):',
  '\t\tclose("refused", "Refused: the cause alarm " + cause + " is still active or cannot be read, so a reset would not hold. Nothing written.")',
  `\telif system.db.runPrepUpdate("update rca_fixes set status='approved', decided_by=?, decided_at=now() where id=? and status='proposed'", [user, fid], "db") == 1:`,
@@ -524,16 +538,19 @@ const confirmView=()=>{
  const button=(word,code)=>node('ia.input.button',{text:word,style:{classes:'btn-primary'}},{position:{shrink:0,basis:'170px'},
   events:{component:{onActionPerformed:{type:'script',scope:'G',config:{script:code}}}}});
  const pair=(title,param)=>row(title,label('',{classes:'rca-text'},{grow:1,shrink:1,basis:'0px'},{'props.text':expr(`{view.params.${param}}`)}));
+ const signIn=(title,type,key)=>row(title,node(type,{text:'',style:{classes:'field'}},{position:{grow:1,shrink:1,basis:'0px'},
+  propConfig:{'props.text':{binding:{type:'property',config:{path:`view.custom.${key}`,bidirectional:true}}}}}));
  return flex('column',[label('Write this command to the controller?',{classes:'card-title'}),
   label('',{classes:'text-strong'},{shrink:0},{'props.text':expr('{view.params.action}')}),
   pair('Expected','expected'),pair('Undo','undo'),
   label('The gateway writes it as soon as you confirm. Cancel writes nothing.',{classes:'rca-text'}),
+  signIn('User','ia.input.text-field','user'),signIn('Password','ia.input.password-field','password'),
   label('',{classes:'rca-text'},{shrink:0},{'props.text':expr('{view.custom.msg}')}),
-  flex('row',[button('Confirm and write',FIX_USER+APPROVE),button('Cancel','\tsystem.perspective.closePopup("confirm")')],{},{position:{shrink:0}})],
+  flex('row',[button('Confirm and write',APPROVE),button('Cancel','\tsystem.perspective.closePopup("confirm")')],{},{position:{shrink:0}})],
   {classes:'page'})};
 
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
- return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,['FixConfirm',confirmView(),[560,260]],...[...DETAILS].map(([comp,d])=>{const [view,height]=detail(comp,d);return[`Detail/${comp}`,view,[1100,height]]})]};
+ return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,['FixConfirm',confirmView(),[560,340]],...[...DETAILS].map(([comp,d])=>{const [view,height]=detail(comp,d);return[`Detail/${comp}`,view,[1100,height]]})]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}],
   bottom:[{anchor:'fixed',content:'push',handle:'hide',id:'status',modal:false,resizable:false,show:'visible',size:36,viewPath:'Status',viewParams:{}}]}};

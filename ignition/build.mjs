@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
-import {FIXES,ALARM_PATH} from './fixes.mjs';
+import {FIXES,ALARM_PATH,APPROVER_ROLE} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -61,7 +61,7 @@ const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:'',user:'',password:''}:{},
   params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},
   // a parameter without a direction is not filled by openPopup (seen live: the confirm popup got no fix id)
   ...(name==='FixConfirm'?{propConfig:Object.fromEntries(['fix','action','expected','undo'].map(p=>[`params.${p}`,{paramDirection:'input',persistent:true}]))}:{}),props:{defaultSize:{width,height}},root});
@@ -128,4 +128,10 @@ for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
 // a controller write needs two clicks: only the confirm popup writes a tag
 assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('writeBlocking')).map(([name])=>name),['FixConfirm'],'a view writes to the controller without the confirm popup');
+// the only script that writes to the controller checks the approver's password and role first
+{const scripts=[];const find=x=>{if(x&&typeof x==='object')for(const[k,v]of Object.entries(x))k==='script'&&typeof v==='string'?scripts.push(v):find(v)};find(views);
+ const writes=scripts.filter(s=>s.includes('writeBlocking'));
+ assert.equal(writes.length,1,'expected one script that writes to the controller');
+ const at=writes[0].indexOf(`"${APPROVER_ROLE}" not in`);
+ assert.ok(writes[0].includes('getUserRoles')&&at>=0&&at<writes[0].indexOf('writeBlocking'),'a write without the approver role check')}
 console.log(`ok: ignition/gateway written (${tagCount} tags, ${alarmCount} alarms, ${views.length} views, ${used.size} tags on screens)`);

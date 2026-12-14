@@ -4,7 +4,7 @@
 Logix Echo (our PLC program)  -->  Ignition  -->  Postgres (alarm journal and history)
 ```
 
-**Demonstration only.** Tested with Echo: tags, screens, and a leak and a utility failure stored in the alarm journal. Most alarms are **not proven yet**.
+**Demonstration only.** Tested with Echo: tags, screens, alarms and reports. Results: [status](../docs/status.md).
 
 | Service | What it is | Address on this computer |
 |---|---|---|
@@ -53,7 +53,7 @@ Nothing needs to be created by hand.
 | Controller connection | `plc` (port `44818`) |
 | Tag group, 250 ms | `plc` |
 | Tags, with alarms and history | `PLC` folder in the `default` tag provider |
-| Operator screens, read only | project `roottrace` |
+| Operator screens, read only except approved fixes | project `roottrace` |
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
@@ -64,8 +64,8 @@ The **Report** screen lists each incident from the last 7 days. It shows the fir
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table.
 
 **Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
-- **Approve…** only opens a popup that names the command, the expected result and the undo. Nothing is written until **Confirm and write**; **Cancel** writes nothing.
-- Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, for a reset, that the cause alarm is not active and the alarm it should clear still is. Then the gateway writes the tag. This is the only controller write any screen makes.
+- **Approve…** only opens a popup that names the command, the expected result and the undo. Enter a user name and password with the `Administrator` role (`APPROVER_ROLE` in `fixes.mjs`). Nothing is written until **Confirm and write**; **Cancel** writes nothing. **Reject** needs no sign-in.
+- Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, that the alarm it should clear is active and can be read, and, for a reset, that the cause alarm has cleared. Then the gateway writes the tag. This is the only controller write any screen makes.
 - Within 2 minutes the `report` service marks it **Alarm cleared** or **Alarm not cleared**. It never retries.
 - Each row of `rca_fixes` is the log: proposal, who approved or rejected it and when, the write, and the result.
 - Unapproved fixes expire after 5 minutes.

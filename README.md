@@ -14,8 +14,9 @@ sim/             browser simulator: open sim/index.html
 plc/             demonstration PLC program (plc/README.md)
   src/           sources and checks
   out/           generated project files and lists
+plant/           plant models that play the field equipment (plant/README.md)
 ignition/        local SCADA and database test setup in Docker (ignition/README.md)
-docs/            roadmap (plan.md)
+docs/            roadmap (plan.md) and status
 ```
 
 ## Simulator
@@ -54,5 +55,6 @@ node sim/tests/check-sim.mjs
 node plc/src/check.mjs
 node ignition/build.mjs
 node ignition/report.mjs --check
+node ignition/mcp.mjs --check
 ```
-Each must print `ok`.
+Each must print `ok`. They run on every push (`.github/workflows/checks.yml`). After editing `plant/`, also run `plant/plant.py --check` (see [plant/README.md](plant/README.md)).

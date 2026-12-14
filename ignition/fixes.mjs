@@ -4,6 +4,7 @@
 import {DEMO,ALARMS} from '../plc/src/demo.mjs';
 import {folderName} from './tags.mjs';
 
+export const APPROVER_ROLE='Administrator';   // approving a write needs a user with this gateway role, and their password
 export const EXPIRE_MIN=5;   // an unapproved proposal expires; report.mjs uses the same number
 // operator commands, except acknowledge (not a fix). Reset clears itself; the others hold until written back
 export const FIXES=Object.fromEntries(DEMO.tags.filter(t=>t.kind==='command'&&t.name!=='Op_Ack').map(t=>[t.name,{

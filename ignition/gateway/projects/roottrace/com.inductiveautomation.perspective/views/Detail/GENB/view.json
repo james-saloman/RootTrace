@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2362"
+     "name": "c2368"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2357"
+       "name": "c2363"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2356"
+         "name": "c2362"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2317"
+         "name": "c2323"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2316"
+           "name": "c2322"
           },
           "props": {
            "text": "Engine",
@@ -204,7 +204,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2319"
+         "name": "c2325"
         },
         "props": {
          "direction": "row",
@@ -220,7 +220,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2318"
+           "name": "c2324"
           },
           "props": {
            "text": "Fuel",
@@ -267,7 +267,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2359"
+       "name": "c2365"
       },
       "props": {
        "direction": "column",
@@ -283,7 +283,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2358"
+         "name": "c2364"
         },
         "props": {
          "text": "Signals",
@@ -294,128 +294,6 @@
         "position": {
          "shrink": 0
         }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2322"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2321"
-          },
-          "props": {
-           "text": "Building services generator fuel, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2320"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c2325"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2324"
-          },
-          "props": {
-           "text": "Building services generator running",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c2323"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/GENB/I_GENB_Running}), if({[default]PLC/GENB/I_GENB_Running}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
        },
        {
         "type": "ia.container.flex",
@@ -439,7 +317,7 @@
            "name": "c2327"
           },
           "props": {
-           "text": "Building services generator emergency stop",
+           "text": "Building services generator fuel, percent",
            "style": {
             "classes": "text-body"
            }
@@ -470,7 +348,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/I_GENB_EStop}), if({[default]PLC/GENB/I_GENB_EStop}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/GENB_FuelPct}), numberFormat({[default]PLC/GENB/GENB_FuelPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -500,7 +378,7 @@
            "name": "c2330"
           },
           "props": {
-           "text": "Building services generator start output",
+           "text": "Building services generator running",
            "style": {
             "classes": "text-body"
            }
@@ -531,7 +409,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/O_GENB_Start}), if({[default]PLC/GENB/O_GENB_Start}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/I_GENB_Running}), if({[default]PLC/GENB/I_GENB_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -561,7 +439,7 @@
            "name": "c2333"
           },
           "props": {
-           "text": "Building services generator manual start",
+           "text": "Building services generator emergency stop",
            "style": {
             "classes": "text-body"
            }
@@ -592,7 +470,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_ManualStart}), if({[default]PLC/GENB/Op_GENB_ManualStart}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/I_GENB_EStop}), if({[default]PLC/GENB/I_GENB_EStop}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -622,7 +500,7 @@
            "name": "c2336"
           },
           "props": {
-           "text": "Building services generator taken out of service",
+           "text": "Building services generator start output",
            "style": {
             "classes": "text-body"
            }
@@ -653,46 +531,13 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_Inhibit}), if({[default]PLC/GENB/Op_GENB_Inhibit}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/GENB/O_GENB_Start}), if({[default]PLC/GENB/O_GENB_Start}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2361"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2360"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -716,7 +561,7 @@
            "name": "c2339"
           },
           "props": {
-           "text": "Building services generator emergency stop",
+           "text": "Building services generator manual start",
            "style": {
             "classes": "text-body"
            }
@@ -731,6 +576,161 @@
           "type": "ia.display.label",
           "meta": {
            "name": "c2338"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_ManualStart}), if({[default]PLC/GENB/Op_GENB_ManualStart}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2343"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2342"
+          },
+          "props": {
+           "text": "Building services generator taken out of service",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2341"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/GENB/Op_GENB_Inhibit}), if({[default]PLC/GENB/Op_GENB_Inhibit}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c2367"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c2366"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2346"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2345"
+          },
+          "props": {
+           "text": "Building services generator emergency stop",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2344"
           },
           "props": {
            "text": "",
@@ -766,7 +766,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2343"
+         "name": "c2349"
         },
         "props": {
          "direction": "row",
@@ -782,7 +782,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2342"
+           "name": "c2348"
           },
           "props": {
            "text": "Building services generator failed to start",
@@ -799,7 +799,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2341"
+           "name": "c2347"
           },
           "props": {
            "text": "",
@@ -835,7 +835,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2346"
+         "name": "c2352"
         },
         "props": {
          "direction": "row",
@@ -851,7 +851,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2345"
+           "name": "c2351"
           },
           "props": {
            "text": "Building services generator stopped unexpectedly",
@@ -868,7 +868,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2344"
+           "name": "c2350"
           },
           "props": {
            "text": "",
@@ -904,7 +904,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2349"
+         "name": "c2355"
         },
         "props": {
          "direction": "row",
@@ -920,7 +920,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2348"
+           "name": "c2354"
           },
           "props": {
            "text": "Building services generator out of service",
@@ -937,7 +937,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2347"
+           "name": "c2353"
           },
           "props": {
            "text": "",
@@ -973,7 +973,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2352"
+         "name": "c2358"
         },
         "props": {
          "direction": "row",
@@ -989,7 +989,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2351"
+           "name": "c2357"
           },
           "props": {
            "text": "Building services generator fuel low",
@@ -1006,7 +1006,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2350"
+           "name": "c2356"
           },
           "props": {
            "text": "",
@@ -1042,7 +1042,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2355"
+         "name": "c2361"
         },
         "props": {
          "direction": "row",
@@ -1058,7 +1058,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2354"
+           "name": "c2360"
           },
           "props": {
            "text": "Building services generator fuel, percent: sensor failed",
@@ -1075,7 +1075,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2353"
+           "name": "c2359"
           },
           "props": {
            "text": "",
@@ -1115,7 +1115,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2368"
+     "name": "c2374"
     },
     "props": {
      "direction": "column",
@@ -1132,7 +1132,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2367"
+       "name": "c2373"
       },
       "props": {
        "direction": "column",
@@ -1149,7 +1149,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2365"
+         "name": "c2371"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1164,7 +1164,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2364"
+         "name": "c2370"
         },
         "props": {
          "direction": "row",
@@ -1182,7 +1182,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2363"
+           "name": "c2369"
           },
           "props": {
            "text": "Building services generator fuel  percent",
@@ -1199,7 +1199,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2366"
+         "name": "c2372"
         },
         "props": {
          "series": [

@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1488"
+     "name": "c1494"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1483"
+       "name": "c1489"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1482"
+         "name": "c1488"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1469"
+         "name": "c1475"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1468"
+           "name": "c1474"
           },
           "props": {
            "text": "Supply",
@@ -167,7 +167,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1485"
+       "name": "c1491"
       },
       "props": {
        "direction": "column",
@@ -183,165 +183,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1484"
+         "name": "c1490"
         },
         "props": {
          "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1472"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1471"
-          },
-          "props": {
-           "text": "Utility voltage, percent",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1470"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UB/UB_VoltPct}), numberFormat({[default]PLC/UB/UB_VoltPct}, \"0.#\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1475"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1474"
-          },
-          "props": {
-           "text": "Utility voltage healthy",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1473"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "80px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/UB/UB_Ok}), if({[default]PLC/UB/UB_Ok}, \"YES\", \"NO\"), \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1487"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1486"
-        },
-        "props": {
-         "text": "Alarms",
          "style": {
           "classes": "card-title"
          }
@@ -372,7 +217,7 @@
            "name": "c1477"
           },
           "props": {
-           "text": "Utility B lost",
+           "text": "Utility voltage, percent",
            "style": {
             "classes": "text-body"
            }
@@ -387,6 +232,161 @@
           "type": "ia.display.label",
           "meta": {
            "name": "c1476"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UB/UB_VoltPct}), numberFormat({[default]PLC/UB/UB_VoltPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1481"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1480"
+          },
+          "props": {
+           "text": "Utility voltage healthy",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1479"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/UB/UB_Ok}), if({[default]PLC/UB/UB_Ok}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1493"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1492"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1484"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1483"
+          },
+          "props": {
+           "text": "Utility B lost",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1482"
           },
           "props": {
            "text": "",
@@ -422,7 +422,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1481"
+         "name": "c1487"
         },
         "props": {
          "direction": "row",
@@ -438,7 +438,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1480"
+           "name": "c1486"
           },
           "props": {
            "text": "Utility voltage, percent: sensor failed",
@@ -455,7 +455,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1479"
+           "name": "c1485"
           },
           "props": {
            "text": "",
@@ -495,7 +495,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1494"
+     "name": "c1500"
     },
     "props": {
      "direction": "column",
@@ -512,7 +512,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1493"
+       "name": "c1499"
       },
       "props": {
        "direction": "column",
@@ -529,7 +529,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1491"
+         "name": "c1497"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -544,7 +544,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1490"
+         "name": "c1496"
         },
         "props": {
          "direction": "row",
@@ -562,7 +562,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1489"
+           "name": "c1495"
           },
           "props": {
            "text": "Utility voltage  percent",
@@ -579,7 +579,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c1492"
+         "name": "c1498"
         },
         "props": {
          "series": [
