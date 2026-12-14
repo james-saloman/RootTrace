@@ -24,12 +24,13 @@ code = {}
 exec('def approve(self, system):\n' + SCRIPT, code)
 
 
-def run(user='op', password='pw', fid=7, roles=('Administrator',), row={}, alarms={}, claimed=1, write_ok=True, db_down=False):
+def run(user='op', password='pw', fid=7, roles=('Administrator',), row={}, alarms={}, claimed=1, write_ok=True, db_down=False, session=('Administrator',)):
     """alarms: name -> (value, quality good). Returns what was written to tags and to the fix row, and the message."""
     fix = dict(tag='Op_Reset', value=True, cause='CHWP_Fault', status='proposed', fresh=True, clears='CHWP_FailRun') | row
     state = {'CHWP_FailRun': (True, True), 'CHWP_Fault': (False, True)} | alarms
     got = NS(writes=[], statuses=[], closed=False)
-    me = NS(view=NS(custom=NS(user=user, password=password, msg=''), params=NS(fix=fid)))
+    auth = NS(authenticated=session is not None, user=NS(roles=list(session or ())))
+    me = NS(session=NS(props=NS(auth=auth)), view=NS(custom=NS(user=user, password=password, msg=''), params=NS(fix=fid)))
 
     def read(paths):
         value, good = state[paths[0].split('/AL_')[1].split('/')[0]]
@@ -68,9 +69,11 @@ def refused(want_statuses, part, **case):
 
 # sign-in: nothing is written, and the fix is left waiting
 refused([], 'Wrong user name', password='nope')
-refused([], 'Wrong user name', password='')
-refused([], 'Wrong user name', user='')
+refused([], 'No user name or password', password='')
+refused([], 'No user name or password', user='')
 refused([], 'Wrong user name', roles=('Operator',))
+refused([], 'Log in first', session=None)
+refused([], 'Log in first', session=('Operator',))
 refused([], 'No fix was passed', fid=0)
 refused([], 'no longer waits', row={'status': 'applied'})
 # checks on the fix itself

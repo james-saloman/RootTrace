@@ -358,10 +358,20 @@ const FIX_USER='\tauth = self.session.props.auth\n\tuser = auth.user.userName if
 const APPROVE=[
  // the approver signs each write; the gateway checks the password and role. Reject needs no sign-in: it writes nothing
  'user = self.view.custom.user',
- 'roles = system.security.getUserRoles(user, self.view.custom.password, "default") if user and self.view.custom.password else None',
+ 'password = self.view.custom.password',
  'self.view.custom.password = ""',
+ // seen live: the box showed a user name the gateway never received (browser autofill), reported as a wrong password
+ 'if not user or not password:',
+ '\tself.view.custom.msg = "No user name or password was received. Type both again, then press Tab. Nothing written."',
+ '\treturn',
+ 'roles = system.security.getUserRoles(user, password, "default")',
  `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
  `\tself.view.custom.msg = "Wrong user name or password, or no ${APPROVER_ROLE} role. Nothing written."`,
+ '\treturn',
+ // the write runs with the session's rights, not the typed user's: without this the fix would be used up on a refused write
+ 'auth = self.session.props.auth',
+ `if not auth.authenticated or "${APPROVER_ROLE}" not in list(auth.user.roles):`,
+ `\tself.view.custom.msg = "Log in first, with the Log in button on the Report screen (${APPROVER_ROLE} role). Nothing written."`,
  '\treturn',
  'fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
  `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
@@ -501,13 +511,17 @@ const reportPage=()=>{
  const fixButton=(word,code,enabled,custom={})=>node('ia.input.button',{text:word,style:{classes:'btn-primary'}},{position:{shrink:0,basis:'150px'},
   propConfig:{'props.enabled':expr(enabled),...custom},events:{component:{onActionPerformed:script(FIX_USER+code)}}});
  const waiting=`${fx('status')} = "proposed"`;
+ // a tag write needs a logged-in session with the approver role (build.mjs); the popup's password still signs each fix
+ const loginButton=node('ia.input.button',{text:'Log in',style:{classes:'btn-primary'}},{position:{shrink:0,basis:'150px'},
+  propConfig:{'props.text':expr('if({session.props.auth.authenticated}, "Log out", "Log in")')},
+  events:{component:{onActionPerformed:script('\tif self.session.props.auth.authenticated:\n\t\tsystem.perspective.logout()\n\telse:\n\t\tsystem.perspective.login()')}}});
  const fixPanel=flex('row',[
   box('Fixes proposed by the agent',[bare(fixList)],{basis:'330px',shrink:0}),
   box(null,[
    flex('row',[label('',{classes:'pill pill-off'},{shrink:0,basis:'190px'},{'props.text':stateWord,'props.style.classes':{binding:{type:'expr',config:{expression:fx('status')},
      transforms:[{type:'script',code:`\tstates = ${JSON.stringify(FIX_STATE)}\n\treturn "pill " + states.get(value, ["", "pill-off"])[1]`}]}}}),
     text(`if(${fx('action')} = "", "Select a fix to see why the agent proposes it.", ${fx('action')})`,'text-strong',{grow:1,shrink:1,basis:'0px'}),
-    fixButton('Approve…',CONFIRM,waiting,{'custom.action':expr(fx('action')),'custom.expected':expr(fx('expected')),'custom.undo':expr(fx('undo'))}),fixButton('Reject',REJECT,waiting)],{alignItems:'center'},{position:{shrink:0}}),
+    fixButton('Approve…',CONFIRM,waiting,{'custom.action':expr(fx('action')),'custom.expected':expr(fx('expected')),'custom.undo':expr(fx('undo'))}),fixButton('Reject',REJECT,waiting),loginButton],{alignItems:'center'},{position:{shrink:0}}),
    fixRow('Why',`${fx('cause')} + if(${fx('confidence')} = "", "", " (confidence " + ${fx('confidence')} + ")")`),
    fixRow('Evidence',fx('evidence')),
    fixRow('Expected',fx('expected')),

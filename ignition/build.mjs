@@ -1,6 +1,6 @@
 // Writes the ready-made Ignition setup into ignition/gateway/ and checks it:  node ignition/build.mjs
 // gateway/ mirrors Ignition's data folder; setup.sh copies it in. Edit the sources, not the output.
-import {writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
@@ -22,8 +22,10 @@ const resource=(type,name,config)=>{const dir=`config/resources/core/${type}/${n
 // Ignition refuses a core folder with content but no manifest, and then skips these defaults, so they are written here
 out('config/resources/core/config-mode.json',{title:'Core',description:'Core collection of locally managed Gateway configuration resources',enabled:true,inheritable:true,parent:'external'});
 const everyone={securityLevels:[],type:'AllOf'};
+// writing a tag (every tag is a controller value) needs the approver's role, whatever screen or script tries it
+const approver={securityLevels:[{name:'Authenticated',children:[{name:'Roles',children:[{name:APPROVER_ROLE,children:[]}]}]}],type:'AllOf'};
 resource('ignition/tag-provider','default',{profile:{allowBackfill:false,enableTagReferenceStore:true,type:'STANDARD'},
- settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:everyone}});
+ settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:approver}});
 const tagGroup=(name,rate)=>resource('ignition/tag-group/default',name,{config:{mode:'Direct',oneShot:false,opcDataMode:'Subscribed',optWriteTimeout:60000,optWrites:false,rate,readAfterWrite:false}});
 tagGroup('Default',1000);tagGroup('Default Historical',10000);
 for(const type of['tag-definition','tag-type-definition'])out(`config/resources/core/ignition/${type}/default/unary-resource.json`,meta('G',[],{config:{}}));
@@ -56,6 +58,8 @@ folder(TREE.PLC,'config/resources/core/ignition/tag-definition/default/PLC/');
 
 /* ---------- operator screens ---------- */
 out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. The only controller write is an approved fix.',parent:'',enabled:true,inheritable:false});
+// the project's identity provider, so Log in works. Binary: set it in the Designer (Project Properties), then copy the file here
+cpSync(new URL('project-props/',import.meta.url),new URL('projects/roottrace/ignition/global-props/',ROOT),{recursive:true});
 const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){

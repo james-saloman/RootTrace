@@ -20,6 +20,7 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | `build.mjs` | Writes `gateway/` and checks it |
 | `tags.mjs`, `screens.mjs` | Source: tags, operator screens |
 | `styles/` | Source of the look: `theme.mjs` (colours, the theme) and `styles.css` (every style class, copied in as the project stylesheet). Screens set no inline style |
+| `project-props/` | Project properties (identity provider), as the Designer saved them |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
 | `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |
@@ -63,7 +64,7 @@ The **Report** screen lists the latest incidents (up to 30) from the last 7 days
 
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table.
 
-**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
+**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Press **Log in** first: writing a tag needs a session with the `Administrator` role, whatever screen or script tries it. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
 - **Approve…** only opens a popup that names the command, the expected result and the undo. Enter a user name and password with the `Administrator` role (`APPROVER_ROLE` in `fixes.mjs`). Nothing is written until **Confirm and write**; **Cancel** writes nothing. **Reject** needs no sign-in.
 - Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, that the alarm it should clear is active and can be read, and, for a reset, that the cause alarm has cleared. Then the gateway writes the tag. This is the only controller write any screen makes.
 - After 2 minutes the `report` service marks it **Alarm cleared** (and it stayed clear) or **Alarm not cleared**. It never retries. An approval with no recorded write is marked **Outcome unknown**.
