@@ -16,7 +16,7 @@ It also explains the event in simple words for non-technical people.
 - **No cheating.** The agent never reads the injected fault tags (`Sim_`) or plant simulation tags (`P_`).
 - **Honest answers.** If the evidence is not enough, it says "cause not identified".
 - **Simulated data only.** Real site data will not be available (decided 2026-12-11). The emulator, plant models and scoring sets stand in for a site.
-- **Private data stays private.** Real project files go only in `confidentials/`.
+- **Private data stays private.** Real project files never go in the repository.
 - **A person decides.** The agent advises. Engineers confirm and act.
 
 ## Where we are
