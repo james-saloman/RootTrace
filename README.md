@@ -40,8 +40,8 @@ It shows **one of each component** and how they work together. It is not a count
 
 ## What is simplified or assumed
 - Loads, battery runtimes, generator timing, storage and temperature behaviour are demonstration values.
-- A generator is shown on all three power blocks. A real site may fit some from day one and others later.
-- The battery UPS is one conversion chain with a bypass; the real system has many units in parallel.
+- A generator is shown on all three power blocks. Fitting them in stages is not modelled.
+- The battery UPS is one conversion chain with a bypass; parallel units are not modelled.
 - Components whose power feed or detail is unconfirmed say so in their note.
 - One source per component; priority utility > generator > battery. No automatic overcurrent trip.
 

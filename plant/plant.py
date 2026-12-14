@@ -333,7 +333,8 @@ def run():
         if missing:
             sys.exit(f'the controller has no {missing}: download plc/out/roottrace_demo.L5X again')
         plant = Plant({r.tag: r.value for r in plc.read(*inputs)})
-        assert plc.write(('Sim_Enable', False)), 'cannot turn off the PLC plant model'
+        if not plc.write(('Sim_Enable', False)):
+            sys.exit('cannot turn off the PLC plant model')
         print('running: the PLC plant model is off until this stops (Ctrl+C)', flush=True)
         sent, late, last, next_at = {}, 0, time.monotonic(), time.monotonic()
         try:

@@ -518,7 +518,7 @@ const reportPage=()=>{
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
-  box('Incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
+  box('Latest incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
   flex('column',[header,todo,story,fixPanel,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
   {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})],'Incident reports')};
 

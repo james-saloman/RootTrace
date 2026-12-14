@@ -819,7 +819,8 @@ function setMode(m){
 applyMode();resetState();refresh();resize();{const h=homeCam();camera.position.set(...h.c);controls.target.set(...h.t)}
 let acc=0,last=performance.now();
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;
- acc+=dt*S.speed;let k=0;while(acc>=1&&k++<20){acc-=1;DataProvider.update(S,1);refresh()}
+ acc+=dt*S.speed;let k=0;while(acc>=1&&k++<20){acc-=1;DataProvider.update(S,1)}
+ if(k)refresh();
  if(fly){fly.t+=dt/.9;const k=Math.min(1,fly.t),e=k*k*(3-2*k);const{s0,s1}=fly,mix=THREE.MathUtils.lerp;controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.setFromSphericalCoords(mix(s0.radius,s1.radius,e),mix(s0.phi,s1.phi,e),s0.theta+fly.dth*e).add(controls.target);if(k>=1)fly=null}
  hoverStep();animateFlow(dt*S.speed);animateChw(dt*S.speed);controls.update();updateGizmo();updateLabels();renderer.render(scene,camera)})(performance.now());
 </script></body></html>

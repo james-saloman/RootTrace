@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
-import {FIXES,ALARM_PATH,APPROVER_ROLE} from './fixes.mjs';
+import {FIXES,ALARM_PATH,APPROVER_ROLE,EXPIRE_MIN} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -55,7 +55,7 @@ const folder=(node,dir)=>{const {_tags,...children}=node;
 folder(TREE.PLC,'config/resources/core/ignition/tag-definition/default/PLC/');
 
 /* ---------- operator screens ---------- */
-out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. Read only.',parent:'',enabled:true,inheritable:false});
+out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. The only controller write is an approved fix.',parent:'',enabled:true,inheritable:false});
 const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){
@@ -122,6 +122,7 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  for(const c of defined)assert.ok(used.has(c),'styles/styles.css defines a class no screen uses: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
 for(const path of[...Object.values(FIXES).map(f=>f.path),...Object.values(ALARM_PATH)])assert.ok(TAG_PATHS.has(path),'a fix names a tag that does not exist: '+path);
+assert.ok(readFileSync(new URL('report.mjs',import.meta.url),'utf8').includes(`interval '${EXPIRE_MIN} minutes'`),'report.mjs expires fixes at another time than EXPIRE_MIN in fixes.mjs');
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
