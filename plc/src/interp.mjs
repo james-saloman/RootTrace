@@ -20,25 +20,45 @@ export function load(p,{saved,onWrite}={}){
   return Number(o.init||0)};
  const g=saved?structuredClone(saved):Object.fromEntries(p.tags.map(t=>[t.name,t.dim?Array.from({length:t.dim},()=>blank(t.type)):blank(t.type,t)]));
  let firstScan=!saved,clock=0,at;const routines={};
- const blocks=Object.fromEntries(p.aois.map(a=>[a.name,a.rungs?(rungs=>(s,inst)=>rungs.forEach((r,i)=>{at={name:a.name,i,inst};run(r,true,s)}))(a.rungs.map(([,t])=>parse(t))):compileSt(a.st)]));
- const paths=new Map(),split=path=>paths.get(path)||paths.set(path,[...path.matchAll(/\w+|\[(\w+)\]/g)].map(m=>m[1]===undefined?{k:m[0]}:/^\d+$/.test(m[1])?{k:+m[1]}:{index:m[1]})).get(path);
- const ref=(path,s)=>{const parts=split(path);let o=s;for(let i=0;;i++){const k=parts[i].index?s[parts[i].index]:parts[i].k;if(i===parts.length-1)return[o,k];o=o[k]}};
- const get=(x,s)=>{if(x==='S:FS')return firstScan;if(/^-?[\d.]+$/.test(x))return +x;const [o,k]=ref(x,s);assert.ok(o&&k in o,'bad operand '+x);return o[k]},set=(x,v,s)=>{const [o,k]=ref(x,s);o[k]=v;onWrite?.(at?.inst?`${at.inst}.${x}`:x,at)};
- function run(list,on,s){for(const x of list){
-   if(x.legs){on=x.legs.map(l=>run(l,on,s)).some(Boolean);continue}
-   const {op,a}=x,v=i=>get(a[i],s);
-   if(op==='XIC')on=on&&!!v(0);else if(op==='XIO')on=on&&!v(0);
-   else if(op==='OTE')set(a[0],+on,s);else if(op==='OTL'){if(on)set(a[0],1,s)}else if(op==='OTU'){if(on)set(a[0],0,s)}
-   else if(op==='TON'){const t=v(0);t.ACC=on?Math.min(t.PRE,t.ACC+100):0;t.DN=on&&t.ACC>=t.PRE}
-   else if(op==='ONS'){const was=v(0);set(a[0],+on,s);on=on&&!was}
-   else if(op==='GRT')on=on&&v(0)>v(1);else if(op==='GEQ')on=on&&v(0)>=v(1);else if(op==='LES')on=on&&v(0)<v(1);else if(op==='LEQ')on=on&&v(0)<=v(1);else if(op==='EQU')on=on&&v(0)===v(1);else if(op==='NEQ')on=on&&v(0)!==v(1);
-   else if(aoiOf[op]){if(!on)continue;const inst=v(0),req=aoiOf[op].params.filter(y=>y[4].req);
-    req.forEach(([n,,usage],i)=>{if(usage==='in')inst[n]=v(i+1)});const caller=at;blocks[op](inst,a[0]);at=caller;req.forEach(([n,,usage],i)=>{if(usage==='out')set(a[i+1],inst[n],s)})}
-   else if(on){if(op==='MOV'||op==='COP')set(a[1],v(0),s);else if(op==='ADD')set(a[2],v(0)+v(1),s);else if(op==='SUB')set(a[2],v(0)-v(1),s);else if(op==='ABS')set(a[1],Math.abs(v(0)),s);
-    else if(op==='CLR')set(a[0],0,s);else if(op==='RES'){const t=v(0);t.ACC=0;t.DN=false}else if(op==='GSV')set(a[3],++clock,s);else if(op==='JSR')routines[a[0]]();else assert.fail('interpreter: '+op)}}
-  return on}
+ // every rung is turned into functions once, at load: looking the text up again on each scan made the check take 10 minutes
+ const accessor=x=>{if(x==='S:FS')return{get:()=>firstScan};if(/^-?[\d.]+$/.test(x)){const n=+x;return{get:()=>n}}
+  const parts=[...x.matchAll(/\w+|\[(\w+)\]/g)].map(m=>m[1]===undefined?m[0]:/^\d+$/.test(m[1])?+m[1]:{index:m[1]}),last=parts.pop();
+  const key=(part,s)=>typeof part==='object'?s[part.index]:part;
+  const owner=s=>{let o=s;for(let i=0;i<parts.length;i++)o=o[key(parts[i],s)];return o};
+  const full={};   // block instance -> the path onWrite reports, built once
+  const report=()=>onWrite?.(at?.inst?full[at.inst]??=`${at.inst}.${x}`:x,at),missing=()=>assert.fail('bad operand '+x);
+  // nearly every operand is `tag` or `tag.member`: direct access for those, as this is the hot path of the check
+  if(!parts.length&&typeof last==='string')return{get:s=>{const v=s[last];if(v===undefined&&!(last in s))missing();return v},set:(v,s)=>{s[last]=v;report()}};
+  if(parts.length===1&&typeof parts[0]==='string'&&typeof last==='string'){const[head]=parts;
+   return{get:s=>{const o=s[head],v=o?.[last];if(v===undefined&&!(o&&last in o))missing();return v},set:(v,s)=>{s[head][last]=v;report()}}}
+  return{get:s=>{const o=owner(s),k=key(last,s),v=o?.[k];if(v===undefined&&!(o&&k in o))missing();return v},
+   set:(v,s)=>{owner(s)[key(last,s)]=v;report()}}};
+ function compile(list){const steps=list.map(step);return(on,s)=>{for(let i=0;i<steps.length;i++)on=steps[i](on,s);return on}}
+ const COMPARE={GRT:(x,y)=>x>y,GEQ:(x,y)=>x>=y,LES:(x,y)=>x<y,LEQ:(x,y)=>x<=y,EQU:(x,y)=>x===y,NEQ:(x,y)=>x!==y};
+ function step(x){
+  if(x.legs){const legs=x.legs.map(compile);return(on,s)=>{let any=false;for(let i=0;i<legs.length;i++)if(legs[i](on,s))any=true;return any}}
+  const {op,a}=x,arg=a.map(y=>y==='?'||y===''?null:accessor(y)),[p0,p1,p2,p3]=arg;
+  if(op==='XIC')return(on,s)=>on&&!!p0.get(s);
+  if(op==='XIO')return(on,s)=>on&&!p0.get(s);
+  if(op==='OTE')return(on,s)=>{p0.set(+on,s);return on};
+  if(op==='OTL')return(on,s)=>{if(on)p0.set(1,s);return on};
+  if(op==='OTU')return(on,s)=>{if(on)p0.set(0,s);return on};
+  if(op==='TON')return(on,s)=>{const t=p0.get(s);t.ACC=on?Math.min(t.PRE,t.ACC+100):0;t.DN=on&&t.ACC>=t.PRE;return on};
+  if(op==='ONS')return(on,s)=>{const was=p0.get(s);p0.set(+on,s);return on&&!was};
+  const test=COMPARE[op];if(test)return(on,s)=>on&&test(p0.get(s),p1.get(s));
+  if(aoiOf[op]){const req=aoiOf[op].params.filter(y=>y[4].req);
+   return(on,s)=>{if(!on)return on;const inst=p0.get(s);
+    for(let i=0;i<req.length;i++)if(req[i][2]==='in')inst[req[i][0]]=arg[i+1].get(s);
+    const caller=at;blocks[op](inst,a[0]);at=caller;
+    for(let i=0;i<req.length;i++)if(req[i][2]==='out')arg[i+1].set(inst[req[i][0]],s);
+    return on}}
+  const act={MOV:s=>p1.set(p0.get(s),s),COP:s=>p1.set(p0.get(s),s),ADD:s=>p2.set(p0.get(s)+p1.get(s),s),SUB:s=>p2.set(p0.get(s)-p1.get(s),s),
+   ABS:s=>p1.set(Math.abs(p0.get(s)),s),CLR:s=>p0.set(0,s),RES:s=>{const t=p0.get(s);t.ACC=0;t.DN=false},GSV:s=>p3.set(++clock,s),JSR:()=>routines[a[0]]()}[op];
+  return(on,s)=>{if(on){if(!act)assert.fail('interpreter: '+op);act(s)}return on}}
+ const blocks=Object.fromEntries(p.aois.map(x=>{if(!x.rungs)return[x.name,compileSt(x.st)];
+  const rungs=x.rungs.map(([,t])=>compile(parse(t)));return[x.name,(s,inst)=>{for(let i=0;i<rungs.length;i++){at={name:x.name,i,inst};rungs[i](true,s)}}]}));
  for(const prog of p.programs)for(const r of prog.routines){
-  if(r.rungs){const rungs=r.rungs.map(([,t])=>parse(t));routines[r.name]=()=>rungs.forEach((x,i)=>{at={name:r.name,i};run(x,true,g)})}
+  if(r.rungs){const rungs=r.rungs.map(([,t])=>compile(parse(t)));routines[r.name]=()=>{for(let i=0;i<rungs.length;i++){at={name:r.name,i};rungs[i](true,g)}}}
   else{const f=compileSt(r.st);routines[r.name]=()=>{at=undefined;f(g)}}}
  const scan=()=>{for(const prog of p.programs)routines[prog.main]();firstScan=false};
  return{s:g,scan}}

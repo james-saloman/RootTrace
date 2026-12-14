@@ -1,10 +1,10 @@
 // MCP (Model Context Protocol) server: tools an AI agent uses to investigate a stored incident, and to propose a fix.
 //   node ignition/mcp.mjs           serve over stdio (registered in .mcp.json at the repository root)
 //   node ignition/mcp.mjs --check   no database: check the tools never show the fault simulation
-// The agent never writes SQL: each tool runs one fixed query in a read-only transaction, with checked inputs.
+// The agent never writes SQL: each tool runs one fixed query, with checked inputs, as the database login `agent`.
+// That login can only read, and add a proposal (report.mjs creates it): the database refuses everything else.
 // The one exception, propose_fix, only adds a row to rca_fixes, and only for a command in fixes.mjs.
 // A person approves it on the Report screen; the gateway writes it then. This server never connects to the controller, and never shows Sim_ or P_ tags, the plant simulation or the fault list.
-// ponytail: read-only by transaction setting; on a site, give it a database login that can only read.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -17,22 +17,9 @@ import {FIXES, EXPIRE_MIN} from './fixes.mjs';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
 const K = globalThis.KNOWLEDGE;
-const html = read('../sim/index.html');
 
-// only the topology: the rest of that file holds the diagnosis rules
-const topologyStart = html.indexOf('const TOPOLOGY=(()=>{');
-const waterStart = html.indexOf('const WATER=');
-const waterEnd = html.indexOf(';', waterStart) + 1;
-const {TOPOLOGY, WATER} = new Function(
-  'tokHex',
-  'getToken',
-  html.slice(topologyStart, waterStart) +
-    html.slice(waterStart, waterEnd) +
-    ';return{TOPOLOGY,WATER}',
-)(
-  () => 0,
-  () => '',
-);
+// only the topology: the engine also holds the diagnosis rules, which no tool exposes
+const {TOPOLOGY, WATER} = new Function(read('../sim/data/engine.js') + ';return{TOPOLOGY,WATER}')();
 const NODE = Object.fromEntries(TOPOLOGY.nodes.map((n) => [n.id, n]));
 
 // the agent must never see the plant simulation (Sim_) or its parameters (P_)
@@ -54,28 +41,11 @@ DESC.hall_tempc =
 
 /* ---------- Helpers ---------- */
 
-// one fixed query per call, in a read-only transaction unless `write` (propose_fix only)
-function psql(sql, write = false) {
+// one fixed query per call, as the login that can only read and propose
+function psql(sql) {
   return execFileSync(
     'docker',
-    [
-      'compose',
-      'exec',
-      '-T',
-      '-e',
-      `PGOPTIONS=-c default_transaction_read_only=${write ? 'off' : 'on'}`,
-      'db',
-      'psql',
-      '-U',
-      'ignition',
-      '-d',
-      'ignition',
-      '--csv',
-      '-v',
-      'ON_ERROR_STOP=1',
-      '-c',
-      sql,
-    ],
+    ['compose', 'exec', '-T', 'db', 'psql', '-q', '-U', 'agent', '-d', 'ignition', '--csv', '-v', 'ON_ERROR_STOP=1', '-c', sql],
     {cwd: new URL('.', import.meta.url), encoding: 'utf8', maxBuffer: 1 << 26},
   ).trim();
 }
@@ -451,7 +421,6 @@ const TOOLS = {
       const fixId = rows(
         psql(
           `insert into rca_fixes(report_id,tag,value,action,clears,expected,cause_alarm,cause,evidence,confidence,undo) values(${id},${quote(args.command)},${value},${quote(`${fix.what}: write ${value ? 1 : 0}`)},${quote(args.clears)},${quote(`"${a.desc}" clears`)},${cause_alarm ? quote(cause_alarm) : 'null'},${quote(args.cause)},${quote(args.evidence)},${quote(args.confidence)},${quote(undo)}) returning id`,
-          true,
         ),
       )[0];
       return `Fix ${fixId} waits for approval on the Report screen (expires in ${EXPIRE_MIN} minutes). Nothing has been written to the controller. The operator sees: ${fix.what}: write ${value ? 1 : 0}. Expected: "${a.desc}" clears. Undo: ${undo}`;

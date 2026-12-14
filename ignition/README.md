@@ -72,6 +72,8 @@ Select an event in a report's timeline to open its equipment popup. The **Right 
 
 After changing `report.mjs`, run `docker compose restart report`.
 
+The agent's tools log in to the database as `agent`, which can only read and add a proposal. The `report` service creates this login when it starts, so restart it once on a setup made before 2026-12-14.
+
 Click an equipment name (underlined under the pointer) for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 
 ## 4. Check the values

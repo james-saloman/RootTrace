@@ -7,7 +7,7 @@ This repository holds a data-center power and cooling simulator, with a demonstr
 ## Folders
 ```
 sim/             browser simulator: open sim/index.html
-  data/          component descriptions shown in the inspector
+  data/          topology and simulation engine, component descriptions
   styles/        colours, type and UI components
   tests/         automatic self-check
   docs/          design rules, style guide, browser test checklist
@@ -34,7 +34,7 @@ It shows **one of each component** and how they work together. It is not a count
 
 ## Change it
 - Check after a change: `node sim/tests/check-sim.mjs`, then the browser steps in `sim/docs/TEST-CHECKLIST.md`.
-- Add a component in `TOPOLOGY` (in `sim/index.html`): `nd(id,type,sub,name,x,z,{lvl,load,kva,kw,batt})` plus `ed(from,to)` (`br:'closed'` by default gives a clickable breaker). Give the new `sub` a model in `MODELS` and an entry in `sim/data/componentKnowledge.js`, and add the id to `TOUR`.
+- Add a component in `TOPOLOGY` (in `sim/data/engine.js`): `nd(id,type,sub,name,x,z,{lvl,load,kva,kw,batt})` plus `ed(from,to)` (`br:'closed'` by default gives a clickable breaker). Give the new `sub` a model in `MODELS` and an entry in `sim/data/componentKnowledge.js`, and add the id to `TOUR`.
 - Add a scenario: change `S` (e.g. `S.br[id]='tripped'`), call `solve()`, add a button and wire `onclick`.
 - Connect real data: replace `DataProvider.update(S,dt)` so it fills `S.tag[nodeId]` (`'U'|'G'|'B'|undefined`), `S.ed[edgeId]` (`{dir,tag,kw}`), `S.m[nodeId]` (`{kw}`), `S.cwA`, and optionally `S.gen/S.soc/S.xf/S.br`.
 

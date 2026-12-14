@@ -55,7 +55,9 @@ const source=Object.fromEntries([...DEMO.programs[1].routines,...AOIS.filter(a=>
 const rung=(where,i)=>{const key=`${where}#${i}`,[comment,text]=source[where][i];rungs[key]??={where,comment,text,words:words(parse(text))};return key};
 // an alarm is explained by its condition rung, not by the shared block that latches it
 const condition=Object.fromEntries(ALARMS.map(a=>[`${a.tag}.Active`,source.Alarms.findIndex(([,t])=>t.endsWith(`OTE(Cond_${a.id});`))]));
-const at=(s,path)=>path.split('.').reduce((o,k)=>o[k],s);
+const at=(s,path)=>{let o=s;for(const k of path)o=o[k];return o};
+// only writes to watched tags are read back, and the program writes many others on every scan
+const watched=new Set(WATCH.map(w=>w.path));for(const w of WATCH)w.parts=w.path.split('.');
 const contact=(s,b)=>{const d=s['BKR_'+b];return d.Tripped?'tripped':d.FailClose||d.FailOpen||d.Discrepancy?'failed':d.IsClosed?'closed':d.IsOpen?'open':'moving'};
 const snapshot=s=>({ua:+!!s.UA_Ok,ub:+!!s.UB_Ok,batt:Math.round(s.BATT_SocPct),onBatt:+!!s.I_BATT_OnBattery,ups:contact(s,'UPSTXU_UPSOUT'),bypass:contact(s,'UPSIN_UPSOUT'),
  boards:BLOCKS.map(([k])=>({feed:contact(s,`RMU${k}_TX${k}`),main:contact(s,`TX${k}_SWB${k}`),own:contact(s,`GEN${k}_SWB${k}`),volt:+!!s[`I_SWB${k}_VoltOk`],grid:+!!s[`TX${k}_GridOk`],
@@ -67,13 +69,13 @@ let settled;{const m=load(DEMO);for(let i=0;i<1200;i++)m.scan();settled=m.s}
 // plan: {seconds: [fault tags set to 1 or 0, sentence]}
 function record(id,title,seconds,plan){
  const written=new Map();let n=0;
- const m=load(DEMO,{saved:settled,onWrite:(path,where)=>where&&written.set(path,{...where,n:++n})}),{s}=m;
- const prev=new Map(WATCH.map(w=>[w.path,at(s,w.path)])),steps=[{t:0,events:[],snap:snapshot(s)}];
+ const m=load(DEMO,{saved:settled,onWrite:(path,where)=>where&&watched.has(path)&&written.set(path,{name:where.name,i:where.i,n:++n})}),{s}=m;
+ const prev=new Map(WATCH.map(w=>[w.path,at(s,w.parts)])),steps=[{t:0,events:[],snap:snapshot(s)}];
  for(let scan=0;scan<seconds*10;scan++){
   const t=scan/10,events=[],todo=plan[t];written.clear();
   if(todo){for(const[tag,v]of Object.entries(todo[0]))s[tag]=v;events.push({r:'Equipment',text:'You: '+todo[1],n:-1})}
   m.scan();
-  for(const{path,say}of WATCH){const v=at(s,path);if(v===prev.get(path))continue;prev.set(path,v);
+  for(const{path,parts,say}of WATCH){const v=at(s,parts);if(v===prev.get(path))continue;prev.set(path,v);
    const text=say(v);if(!text)continue;
    const w=written.get(path),e={r:w?HOME[w.name]||w.name:'Equipment',text,tag:path,v:+v,n:w?.n??0};
    if(w)e.rung=path in condition&&v?rung('Alarms',condition[path]):rung(w.name,w.i);
