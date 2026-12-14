@@ -414,7 +414,7 @@ const REJECT=['try:',
 // status -> [word with its shape, style class]
 const FIX_STATE={proposed:['Waiting for approval','pill-warn'],approved:['Writing','pill-warn'],applied:['Written, checking','pill-warn'],
  cleared:['Alarm cleared','pill-normal'],'not cleared':['Alarm not cleared','pill-fault'],failed:['Write failed','pill-fault'],
- refused:['Refused','pill-fault'],rejected:['Rejected','pill-off'],expired:['Expired','pill-off']};
+ refused:['Refused','pill-fault'],unknown:['Outcome unknown','pill-fault'],rejected:['Rejected','pill-off'],expired:['Expired','pill-off']};
 const reportPage=()=>{
  const list=ref('PLC/Report/List'),good=`isGood(${list})`;
  // the report picked in the list, else the newest

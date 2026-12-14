@@ -6,7 +6,7 @@
 // It never writes to the controller. Only --watch writes to the database: its own rca_* tables, and the agent's login.
 // It creates rca_feedback for the screen's verdict buttons but never changes what is stored there.
 // It creates rca_fixes for fixes the agent proposes (fixes.mjs), expires unapproved ones after 5 minutes,
-// and after an approved write records whether the expected alarm cleared within 2 minutes. It never retries one.
+// and 2 minutes after an approved write records whether the expected alarm cleared and stayed clear. It never retries one.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -179,11 +179,13 @@ const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, e
 
 // the log of each fix is its row: proposed, approved or rejected (by whom, when), written, and the result. EXPIRE_MIN in fixes.mjs is the 5 minutes
 const FIX_CHECK=`update rca_fixes set status='expired',done_at=now(),result='Expired: not approved within 5 minutes. Nothing written.' where status='proposed' and proposed_at<now()-interval '5 minutes';
-update rca_fixes f set status=case when l.active then 'not cleared' else 'cleared' end,done_at=now(),
- result=f.result||case when l.active then ' Alarm still active 2 minutes after the write. Not retried: check on site.' else ' The alarm cleared.' end
+update rca_fixes set status='unknown',done_at=now(),result='Approved, but no write result was recorded: check on site. Not retried.' where status='approved' and decided_at<now()-interval '2 minutes';
+update rca_fixes f set status=case when l.bad then 'not cleared' else 'cleared' end,done_at=now(),
+ result=f.result||case when l.bad then ' Alarm still active, or raised again, within 2 minutes of the write. Not retried: check on site.' else ' The alarm cleared.' end
  from rca_fixes g cross join lateral (select coalesce((select eventtype=0 from alarm_events where eventtype in (0,1) and split_part(split_part(source,'/alm:',2),':',1)=g.clears
-  order by eventtime desc,id desc limit 1),false) as active) l
- where f.id=g.id and g.status='applied' and (not l.active or g.decided_at<now()-interval '2 minutes');`;
+  order by eventtime desc,id desc limit 1),false)
+  or exists(select 1 from alarm_events where eventtype=0 and split_part(split_part(source,'/alm:',2),':',1)=g.clears and eventtime>g.decided_at at time zone 'utc') as bad) l
+ where f.id=g.id and g.status='applied' and g.decided_at<now()-interval '2 minutes';`;
 
 // the login the agent's tools use (mcp.mjs): it reads everything here and can only add a proposal, never its status or
 // approver. It has no password, so it works only from inside the database container

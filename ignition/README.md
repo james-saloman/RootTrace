@@ -66,7 +66,7 @@ Select an event in a report's timeline to open its equipment popup. The **Right 
 **Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
 - **Approve…** only opens a popup that names the command, the expected result and the undo. Enter a user name and password with the `Administrator` role (`APPROVER_ROLE` in `fixes.mjs`). Nothing is written until **Confirm and write**; **Cancel** writes nothing. **Reject** needs no sign-in.
 - Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, that the alarm it should clear is active and can be read, and, for a reset, that the cause alarm has cleared. Then the gateway writes the tag. This is the only controller write any screen makes.
-- Within 2 minutes the `report` service marks it **Alarm cleared** or **Alarm not cleared**. It never retries.
+- After 2 minutes the `report` service marks it **Alarm cleared** (and it stayed clear) or **Alarm not cleared**. It never retries. An approval with no recorded write is marked **Outcome unknown**.
 - Each row of `rca_fixes` is the log: proposal, who approved or rejected it and when, the write, and the result.
 - Unapproved fixes expire after 5 minutes.
 
