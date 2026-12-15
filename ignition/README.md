@@ -23,6 +23,7 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | `project-props/` | Project properties (identity provider), as the Designer saved them |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
+| `analyse-watch.mjs` | Runs the `analyse-incident` skill (headless Claude, run on this computer) on each new incident, 60 s after its last alarm, and stores the answer in `rca_analysis`. At most 6 an hour, $2 each. Not shown on a screen yet. `--once` runs one pass; `--check` needs no database |
 | `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |
 | `setup.sh` | Copies `gateway/` into the gateway and sets the controller address |
 
