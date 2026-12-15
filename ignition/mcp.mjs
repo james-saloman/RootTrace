@@ -155,6 +155,7 @@ const historyTables = (s, e) =>
 
 // stretches of at least `min` s with nothing stored at all, from the stored seconds (sorted)
 function gaps(secs, s, e, min = 60) {
+  e = Math.min(e, Date.now()); // a window that runs past now is not a gap: that time has not happened yet
   const out = [];
   let prev = s / 1000;
   for (const t of [...secs, e / 1000]) {
@@ -519,6 +520,9 @@ if (process.argv.includes('--check')) {
     [11, 200],
   ]);
   assert.deepEqual(gaps([], 0, 120e3), [[0, 120]]);
+  const now = Date.now();
+  assert.equal(gaps([now / 1000 - 300], now - 300e3, now + 120e3).length, 1, 'a real gap before now is still found');
+  assert.deepEqual(gaps([now / 1000 - 5], now - 30e3, now + 120e3), [], 'time after now is not a gap');
   // fixes: only the allowed commands, never a simulation tag, never on low confidence, a reset only with its cause
   const fix = {command: 'Op_GENI_ManualStart', value: true, clears: 'SWBI_Dead', cause: 'x'.repeat(20), evidence: 'y'.repeat(20), confidence: 'high'};
   assert.equal(checkFix(fix).value, true);
