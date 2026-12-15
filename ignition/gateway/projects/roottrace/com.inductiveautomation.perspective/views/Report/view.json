@@ -45,7 +45,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1335"
+     "name": "c1334"
     },
     "props": {
      "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -70,7 +70,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1339"
+     "name": "c1338"
     },
     "props": {
      "direction": "row",
@@ -88,7 +88,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1337"
+       "name": "c1336"
       },
       "props": {
        "direction": "column",
@@ -104,7 +104,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1336"
+         "name": "c1335"
         },
         "props": {
          "text": "Latest incidents, last 7 days",
@@ -207,7 +207,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1338"
+       "name": "c1337"
       },
       "props": {
        "direction": "column",
@@ -1152,7 +1152,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1334"
+         "name": "c1333"
         },
         "props": {
          "direction": "row",
@@ -1169,7 +1169,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1312"
+           "name": "c1311"
           },
           "props": {
            "direction": "column",
@@ -1185,7 +1185,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1311"
+             "name": "c1310"
             },
             "props": {
              "text": "Fixes proposed by the agent",
@@ -1279,7 +1279,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1333"
+           "name": "c1332"
           },
           "props": {
            "direction": "column",
@@ -1295,7 +1295,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1317"
+             "name": "c1316"
             },
             "props": {
              "direction": "row",
@@ -1311,7 +1311,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1313"
+               "name": "c1312"
               },
               "props": {
                "text": "",
@@ -1357,7 +1357,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1314"
+               "name": "c1313"
               },
               "props": {
                "text": "",
@@ -1384,7 +1384,7 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1315"
+               "name": "c1314"
               },
               "props": {
                "text": "Approve…",
@@ -1445,7 +1445,7 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1316"
+               "name": "c1315"
               },
               "props": {
                "text": "Reject",
@@ -1478,50 +1478,13 @@
                 }
                }
               }
-             },
-             {
-              "type": "ia.input.button",
-              "meta": {
-               "name": "c1310"
-              },
-              "props": {
-               "text": "Log in",
-               "style": {
-                "classes": "btn-primary"
-               }
-              },
-              "position": {
-               "shrink": 0,
-               "basis": "150px"
-              },
-              "propConfig": {
-               "props.text": {
-                "binding": {
-                 "type": "expr",
-                 "config": {
-                  "expression": "if({session.props.auth.authenticated}, \"Log out\", \"Log in\")"
-                 }
-                }
-               }
-              },
-              "events": {
-               "component": {
-                "onActionPerformed": {
-                 "type": "script",
-                 "scope": "G",
-                 "config": {
-                  "script": "\tif self.session.props.auth.authenticated:\n\t\tsystem.perspective.logout()\n\telse:\n\t\tsystem.perspective.login()"
-                 }
-                }
-               }
-              }
              }
             ]
            },
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1320"
+             "name": "c1319"
             },
             "props": {
              "direction": "row",
@@ -1537,7 +1500,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1318"
+               "name": "c1317"
               },
               "props": {
                "text": "Why",
@@ -1553,7 +1516,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1319"
+               "name": "c1318"
               },
               "props": {
                "text": "",
@@ -1582,7 +1545,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1323"
+             "name": "c1322"
             },
             "props": {
              "direction": "row",
@@ -1598,7 +1561,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1321"
+               "name": "c1320"
               },
               "props": {
                "text": "Evidence",
@@ -1614,7 +1577,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1322"
+               "name": "c1321"
               },
               "props": {
                "text": "",
@@ -1643,7 +1606,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1326"
+             "name": "c1325"
             },
             "props": {
              "direction": "row",
@@ -1659,7 +1622,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1324"
+               "name": "c1323"
               },
               "props": {
                "text": "Expected",
@@ -1675,7 +1638,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1325"
+               "name": "c1324"
               },
               "props": {
                "text": "",
@@ -1704,7 +1667,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1329"
+             "name": "c1328"
             },
             "props": {
              "direction": "row",
@@ -1720,7 +1683,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1327"
+               "name": "c1326"
               },
               "props": {
                "text": "Undo",
@@ -1736,7 +1699,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1328"
+               "name": "c1327"
               },
               "props": {
                "text": "",
@@ -1765,7 +1728,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1332"
+             "name": "c1331"
             },
             "props": {
              "direction": "row",
@@ -1781,7 +1744,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1330"
+               "name": "c1329"
               },
               "props": {
                "text": "Result",
@@ -1797,7 +1760,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1331"
+               "name": "c1330"
               },
               "props": {
                "text": "",

@@ -58,13 +58,15 @@ Nothing needs to be created by hand.
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
+**The screens need a signed-in user.** `admin` can write tags, so make a second account for looking only: in the gateway web page, open the `default` user source and add a user with **no roles**. Do this once; it stays in the gateway's data and is not in the repository. Sign out with **Log out** in the top bar.
+
 The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, Report, History and Trends.
 
 The **Report** screen lists the latest incidents (up to 30) from the last 7 days. It shows the first cause, what to inspect and fix for each cause (select one), a plain summary and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table.
 
-**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Press **Log in** first: writing a tag needs a session with the `Administrator` role, whatever screen or script tries it. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
+**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Approving needs a session signed in with the `Administrator` role: writing a tag needs it, whatever screen or script tries it. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
 - **Approve…** only opens a popup that names the command, the expected result and the undo. Enter a user name and password with the `Administrator` role (`APPROVER_ROLE` in `fixes.mjs`). Nothing is written until **Confirm and write**; **Cancel** writes nothing. **Reject** needs no sign-in.
 - Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, that the alarm it should clear is active and can be read, and, for a reset, that the cause alarm has cleared. Then the gateway writes the tag. This is the only controller write any screen makes.
 - After 2 minutes the `report` service marks it **Alarm cleared** (and it stayed clear) or **Alarm not cleared**. It never retries. An approval with no recorded write is marked **Outcome unknown**.

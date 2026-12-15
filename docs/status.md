@@ -39,7 +39,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
 
 ## Next
 
-Approving a fix asks for a password. Tested live on the preview (2026-12-14): a wrong password, an inactive alarm refused, and one approved write marked cleared after 2 minutes. Tag writes now need the `Administrator` role: without Log in the write was refused (`Bad_AccessDenied`), and after Log in it passed. The main stack needs `docker compose restart report` once, to create the agent's database login. The engine now lives in `sim/data/engine.js`.
+Approving a fix asks for a password. Tested live on the preview (2026-12-14): a wrong password, an inactive alarm refused, and one approved write marked cleared after 2 minutes. Tag writes now need the `Administrator` role: from a signed-out session the write was refused (`Bad_AccessDenied`), and after signing in it passed. The main stack needs `docker compose restart report` once, to create the agent's database login. The engine now lives in `sim/data/engine.js`.
 
 1. **Retest of the set 3 fixes (2026-12-11), passed with a late date:** both filter incidents (07:48:06, 08:45:25) named the air side as well as the water side. The fault was dated 1 to 3 min late (07:30 to 07:33 for 07:29, 08:29 for 08:26): the rise was dated where it became clear. The skill now dates from the turning point. The 08:45 run followed the 07:48 run in the same session, so it is not a clean score.
 2. **Filter pressure drop reading deployed (2026-12-11), passed** on the main stack (8080). Live `filters_slow` run at 05:18:39: `HALL_FiltersDirty` at 05:36:48 (18.1 min), then `HALL_TempHigh` at 05:37:43. The Report screen names "air filters need changing" at high confidence, with the hot hall following from it. The preview stack (8081) was started before the tags existed and does not have them yet.
@@ -57,7 +57,7 @@ Approving a fix asks for a password. Tested live on the preview (2026-12-14): a 
 
 ## Open findings
 
-- **A logged-in session can write any tag.** Tag writes need the `Administrator` role, and the screens have a Log in button. Once logged in, any script in that session may write until Log out; the password in the popup only signs the fix.
+- **A logged-in session can write any tag.** Every page needs a signed-in user and tag writes need the `Administrator` role. A session signed in as approver may write from any script until Log out; the password in the popup only signs the fix.
 - **The popup sometimes does not receive the typed user name** (seen 2026-12-14; browser autofill suspected, not proven). It now says nothing was received instead of "wrong password".
 - **A chiller alarm latches when the plant model takes over** from the PLC's own model (`CH_FailStart` or `CH_FailRun`). The chiller also stays stopped when control goes back to the PLC's model until an `Op_Reset`. A reset clears both.
   - Not reproduced: two logged handovers on 2026-12-10 were clean, one plain and one with 3 minutes of clogging filters plus a reset. The plant model's log shows no dropped connection in the failing run.

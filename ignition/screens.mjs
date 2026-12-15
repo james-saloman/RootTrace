@@ -14,8 +14,9 @@ const ref=path=>{used.add(path);return`{[default]${path}}`};
 
 /* ---------- component helpers ---------- */
 let n=0;
-const node=(type,props={},o={})=>({type,meta:{name:o.name||`c${++n}`},props,...(o.position?{position:o.position}:{}),
- ...(o.propConfig?{propConfig:o.propConfig}:{}),...(o.children?{children:o.children}:{}),...(o.events?{events:o.events}:{})});
+const node=(type,props={},o={},...extra)=>{if(extra.length)throw new Error(`${type}: position, propConfig, children and events all go in one object`);
+ return {type,meta:{name:o.name||`c${++n}`},props,...(o.position?{position:o.position}:{}),
+ ...(o.propConfig?{propConfig:o.propConfig}:{}),...(o.children?{children:o.children}:{}),...(o.events?{events:o.events}:{})};};
 // flex(direction, children, {classes, alignItems, justifyContent}): looks come from classes in styles/styles.css, never inline.
 // Every container gets 'stack' (its gap); a class such as 'panel' changes the gap
 const flex=(direction,children,{classes='',alignItems,justifyContent,...inline}={},o={})=>{
@@ -371,7 +372,7 @@ const APPROVE=[
  // the write runs with the session's rights, not the typed user's: without this the fix would be used up on a refused write
  'auth = self.session.props.auth',
  `if not auth.authenticated or "${APPROVER_ROLE}" not in list(auth.user.roles):`,
- `\tself.view.custom.msg = "Log in first, with the Log in button on the Report screen (${APPROVER_ROLE} role). Nothing written."`,
+ `\tself.view.custom.msg = "This session is not signed in with the ${APPROVER_ROLE} role. Log out and sign in as an approver. Nothing written."`,
  '\treturn',
  'fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
  `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
@@ -511,17 +512,13 @@ const reportPage=()=>{
  const fixButton=(word,code,enabled,custom={})=>node('ia.input.button',{text:word,style:{classes:'btn-primary'}},{position:{shrink:0,basis:'150px'},
   propConfig:{'props.enabled':expr(enabled),...custom},events:{component:{onActionPerformed:script(FIX_USER+code)}}});
  const waiting=`${fx('status')} = "proposed"`;
- // a tag write needs a logged-in session with the approver role (build.mjs); the popup's password still signs each fix
- const loginButton=node('ia.input.button',{text:'Log in',style:{classes:'btn-primary'}},{position:{shrink:0,basis:'150px'},
-  propConfig:{'props.text':expr('if({session.props.auth.authenticated}, "Log out", "Log in")')},
-  events:{component:{onActionPerformed:script('\tif self.session.props.auth.authenticated:\n\t\tsystem.perspective.logout()\n\telse:\n\t\tsystem.perspective.login()')}}});
  const fixPanel=flex('row',[
   box('Fixes proposed by the agent',[bare(fixList)],{basis:'330px',shrink:0}),
   box(null,[
    flex('row',[label('',{classes:'pill pill-off'},{shrink:0,basis:'190px'},{'props.text':stateWord,'props.style.classes':{binding:{type:'expr',config:{expression:fx('status')},
      transforms:[{type:'script',code:`\tstates = ${JSON.stringify(FIX_STATE)}\n\treturn "pill " + states.get(value, ["", "pill-off"])[1]`}]}}}),
     text(`if(${fx('action')} = "", "Select a fix to see why the agent proposes it.", ${fx('action')})`,'text-strong',{grow:1,shrink:1,basis:'0px'}),
-    fixButton('Approve…',CONFIRM,waiting,{'custom.action':expr(fx('action')),'custom.expected':expr(fx('expected')),'custom.undo':expr(fx('undo'))}),fixButton('Reject',REJECT,waiting),loginButton],{alignItems:'center'},{position:{shrink:0}}),
+    fixButton('Approve…',CONFIRM,waiting,{'custom.action':expr(fx('action')),'custom.expected':expr(fx('expected')),'custom.undo':expr(fx('undo'))}),fixButton('Reject',REJECT,waiting)],{alignItems:'center'},{position:{shrink:0}}),
    fixRow('Why',`${fx('cause')} + if(${fx('confidence')} = "", "", " (confidence " + ${fx('confidence')} + ")")`),
    fixRow('Evidence',fx('evidence')),
    fixRow('Expected',fx('expected')),
@@ -543,7 +540,12 @@ const nav=()=>flex('row',[node('ia.display.image',{source:LOGO,alt:'RootTrace lo
  label('RootTrace',{classes:'nav-title'},{shrink:0}),
  ...PAGES.map(([url,title])=>node('ia.input.button',{text:title,style:{classes:'nav-item'}},{position:{shrink:0,basis:'96px'},
   propConfig:{'props.style.classes':expr(`if({page.props.path} = "${url}", "nav-item nav-item-active", "nav-item")`)},
-  events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}}))],
+  events:{component:{onActionPerformed:{type:'nav',scope:'C',config:{page:url}}}}})),
+ // the project needs a signed-in user (build.mjs): who that is, and the way out
+ label('',{},{grow:1,shrink:1,basis:'0px'}),
+ node('ia.input.button',{text:'Log out',style:{classes:'nav-item'}},{position:{shrink:0,basis:'220px'},
+   propConfig:{'props.text':expr('"Log out " + coalesce({session.props.auth.user.userName}, "")')},
+   events:{component:{onActionPerformed:{type:'script',scope:'G',config:{script:'\tsystem.perspective.logout()'}}}}})],
  {classes:'nav',alignItems:'stretch'});
 
 // pages are built first: building them fills DETAILS

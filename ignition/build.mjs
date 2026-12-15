@@ -79,6 +79,9 @@ out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
  for(const [file,body] of Object.entries(THEME_FILES)){const url=new URL(dir+file,ROOT);mkdirSync(new URL('./',url),{recursive:true});
   writeFileSync(url,typeof body==='string'?body:JSON.stringify(body,null,1)+'\n')}
  out(dir+'resource.json',meta('G',Object.keys(THEME_FILES),{uuid:uuid('theme/'+THEME_NAME)}))}
+// every page needs a signed-in user; the Administrator role is needed only to write a tag (the tag provider above)
+out(`${PERSPECTIVE}session-permissions/data.bin`,{type:'AllOf',securityLevels:[{name:'Authenticated',children:[]}]});
+out(`${PERSPECTIVE}session-permissions/resource.json`,meta('G',['data.bin']));
 // every style class lives in styles/styles.css, copied as the project stylesheet
 const CSS=readFileSync(new URL('styles/styles.css',import.meta.url),'utf8');
 {const dir=new URL(`${PERSPECTIVE}stylesheet/`,ROOT);mkdirSync(dir,{recursive:true});writeFileSync(new URL('stylesheet.css',dir),CSS)}

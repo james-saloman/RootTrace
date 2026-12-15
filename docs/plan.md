@@ -223,7 +223,7 @@ The agent stays read-only. It may only propose a fix; a person approves each one
 
 **Done when:** on the emulator, every approved fix clears its alarm, every refused or unapproved fix writes nothing, and the log shows each step.
 
-Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Report screen panel, the check in `report.mjs --watch`). Passed live on the emulator on 2026-12-11. The approver sign-in added on 2026-12-14 still needs a live write.
+Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Report screen panel, the check in `report.mjs --watch`). Passed live on the emulator on 2026-12-11. Passed again on 2026-12-14 on the preview, with the approver sign-in and the role needed for tag writes: refused without Log in, written and cleared after it.
 
 ## Main risks
 
