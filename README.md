@@ -7,15 +7,16 @@ This repository holds a data-center power and cooling simulator, with a demonstr
 ## Folders
 ```
 sim/             browser simulator: open sim/index.html
-  data/          component descriptions shown in the inspector
+  data/          topology and simulation engine, component descriptions
   styles/        colours, type and UI components
   tests/         automatic self-check
   docs/          design rules, style guide, browser test checklist
 plc/             demonstration PLC program (plc/README.md)
   src/           sources and checks
   out/           generated project files and lists
+plant/           plant models that play the field equipment (plant/README.md)
 ignition/        local SCADA and database test setup in Docker (ignition/README.md)
-docs/            roadmap (plan.md)
+docs/            roadmap (plan.md) and status
 ```
 
 ## Simulator
@@ -33,14 +34,14 @@ It shows **one of each component** and how they work together. It is not a count
 
 ## Change it
 - Check after a change: `node sim/tests/check-sim.mjs`, then the browser steps in `sim/docs/TEST-CHECKLIST.md`.
-- Add a component in `TOPOLOGY` (in `sim/index.html`): `nd(id,type,sub,name,x,z,{lvl,load,kva,kw,batt})` plus `ed(from,to)` (`br:'closed'` by default gives a clickable breaker). Give the new `sub` a model in `MODELS` and an entry in `sim/data/componentKnowledge.js`, and add the id to `TOUR`.
+- Add a component in `TOPOLOGY` (in `sim/data/engine.js`): `nd(id,type,sub,name,x,z,{lvl,load,kva,kw,batt})` plus `ed(from,to)` (`br:'closed'` by default gives a clickable breaker). Give the new `sub` a model in `MODELS` and an entry in `sim/data/componentKnowledge.js`, and add the id to `TOUR`.
 - Add a scenario: change `S` (e.g. `S.br[id]='tripped'`), call `solve()`, add a button and wire `onclick`.
 - Connect real data: replace `DataProvider.update(S,dt)` so it fills `S.tag[nodeId]` (`'U'|'G'|'B'|undefined`), `S.ed[edgeId]` (`{dir,tag,kw}`), `S.m[nodeId]` (`{kw}`), `S.cwA`, and optionally `S.gen/S.soc/S.xf/S.br`.
 
 ## What is simplified or assumed
 - Loads, battery runtimes, generator timing, storage and temperature behaviour are demonstration values.
-- A generator is shown on all three power blocks. A real site may fit some from day one and others later.
-- The battery UPS is one conversion chain with a bypass; the real system has many units in parallel.
+- A generator is shown on all three power blocks. Fitting them in stages is not modelled.
+- The battery UPS is one conversion chain with a bypass; parallel units are not modelled.
 - Components whose power feed or detail is unconfirmed say so in their note.
 - One source per component; priority utility > generator > battery. No automatic overcurrent trip.
 
@@ -53,6 +54,8 @@ It shows **one of each component** and how they work together. It is not a count
 node sim/tests/check-sim.mjs
 node plc/src/check.mjs
 node ignition/build.mjs
+python3 ignition/approve_test.py
 node ignition/report.mjs --check
+node ignition/mcp.mjs --check
 ```
-Each must print `ok`.
+Each must print `ok`. They run on every push (`.github/workflows/checks.yml`). The plant model check runs weekly and when `plant/` changes (`.github/workflows/plant.yml`). After editing `plant/`, also run `plant/plant.py --check` (see [plant/README.md](plant/README.md)).

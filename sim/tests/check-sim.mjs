@@ -1,10 +1,9 @@
-// Self-check for the component catalogue and the power + cooling model in index.html:  node sim/tests/check-sim.mjs
+// Self-check for the component catalogue and the power + cooling model in data/engine.js:  node sim/tests/check-sim.mjs
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 new Function(readFileSync(new URL('../data/componentKnowledge.js',import.meta.url),'utf8'))();   // sets globalThis.KNOWLEDGE
-const src=html.slice(html.indexOf('const TOPOLOGY=(()=>{'),html.indexOf('3. 3D SCENE BUILDER')).replace(/\/\* =+\s*$/,'');
-const sim=new Function('tokHex','getToken','toast','refresh',src+';return{TOPOLOGY,NODE,EDGE,know,feeds,LEVEL,now,hood,eventsFor,tripBreaker,record,diagnose,report,CAUSES,impact,readings,hint,TOUR,WATER,S,resetState,simulate,toggleUtil,scenBoth,scenBess,flipTrip,scenOverload,scenLeak,scenFault,faultOf,MECHIN,CHFEED}')(()=>0,()=>'',()=>{},()=>{});
+const src=readFileSync(new URL('../data/engine.js',import.meta.url),'utf8');
+const sim=new Function('toast','refresh',src+';return{TOPOLOGY,NODE,EDGE,know,feeds,LEVEL,now,hood,eventsFor,tripBreaker,record,diagnose,report,CAUSES,impact,readings,hint,TOUR,WATER,S,resetState,simulate,toggleUtil,scenBoth,scenBess,flipTrip,scenOverload,scenLeak,scenFault,faultOf,MECHIN,CHFEED}')(()=>{},()=>{});
 const {TOPOLOGY:T,NODE,TOUR,S}=sim,run=sec=>{for(let i=0;i<sec;i++)sim.simulate(S,1)},tags=(...ids)=>ids.map(i=>S.tag[i]||'-').join('');
 
 // every component is explained and is a stop on a guided tour

@@ -4,7 +4,7 @@
 Logix Echo (our PLC program)  -->  Ignition  -->  Postgres (alarm journal and history)
 ```
 
-**Demonstration only.** Tested with Echo: tags, screens, and a leak and a utility failure stored in the alarm journal. Most alarms are **not proven yet**.
+**Demonstration only.** Tested with Echo: tags, screens, alarms and reports. Results: [status](../docs/status.md).
 
 | Service | What it is | Address on this computer |
 |---|---|---|
@@ -20,6 +20,7 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | `build.mjs` | Writes `gateway/` and checks it |
 | `tags.mjs`, `screens.mjs` | Source: tags, operator screens |
 | `styles/` | Source of the look: `theme.mjs` (colours, the theme) and `styles.css` (every style class, copied in as the project stylesheet). Screens set no inline style |
+| `project-props/` | Project properties (identity provider), as the Designer saved them |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
 | `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |
@@ -53,24 +54,34 @@ Nothing needs to be created by hand.
 | Controller connection | `plc` (port `44818`) |
 | Tag group, 250 ms | `plc` |
 | Tags, with alarms and history | `PLC` folder in the `default` tag provider |
-| Operator screens, read only | project `roottrace` |
+| Operator screens, read only except approved fixes | project `roottrace` |
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
+**The screens need a signed-in user.** `admin` can write tags, so make a second account for looking only: in the gateway web page, open the `default` user source and add a user with **no roles**. Do this once; it stays in the gateway's data and is not in the repository. Sign out with **Log out** in the top bar.
+
 The screens are at http://localhost:8080/data/perspective/client/roottrace: Overview, Power, Cooling, Alarms, Report, History and Trends.
 
-The **Report** screen lists each incident from the last 7 days. It shows the first cause, what to inspect and fix for each cause (select one), a plain summary and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
+The **Report** screen lists the latest incidents (up to 30) from the last 7 days. It shows the first cause, what to inspect and fix for each cause (select one), a plain summary and the timeline. It is advice from fixed rules, and warns if the `report` service stops. After changing the rules, run `docker compose restart report`.
 
 Select an event in a report's timeline to open its equipment popup. The **Right / Partly right / Wrong** buttons store a verdict and note in the `rca_feedback` table.
 
-**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
-- **Approve…** only opens a popup that names the command, the expected result and the undo. Nothing is written until **Confirm and write**; **Cancel** writes nothing.
-- Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, for a reset, that the cause alarm is not active and the alarm it should clear still is. Then the gateway writes the tag. This is the only controller write any screen makes.
-- Within 2 minutes the `report` service marks it **Alarm cleared** or **Alarm not cleared**. It never retries.
+**Fixes proposed by the agent.** The `analyse-incident` agent can propose one operator command per fix (its `propose_fix` tool). The allowed commands are listed in `fixes.mjs`: reset, automatic transfer, battery UPS bypass, and each generator's manual start and out of service. Approving needs a session signed in with the `Administrator` role: writing a tag needs it, whatever screen or script tries it. Select a fix to see why, the evidence, the expected result and the undo. Then press **Approve…** or **Reject**.
+- **Approve…** only opens a popup that names the command, the expected result and the undo. Enter a user name and password with the `Administrator` role (`APPROVER_ROLE` in `fixes.mjs`). Nothing is written until **Confirm and write**; **Cancel** writes nothing. **Reject** needs no sign-in.
+- Confirm checks again that the command is allowed, the fix is under 5 minutes old, and, that the alarm it should clear is active and can be read, and, for a reset, that the cause alarm has cleared. Then the gateway writes the tag. This is the only controller write any screen makes.
+- After 2 minutes the `report` service marks it **Alarm cleared** (and it stayed clear) or **Alarm not cleared**. It never retries. An approval with no recorded write is marked **Outcome unknown**.
 - Each row of `rca_fixes` is the log: proposal, who approved or rejected it and when, the write, and the result.
 - Unapproved fixes expire after 5 minutes.
 
 After changing `report.mjs`, run `docker compose restart report`.
+
+To score the agent, start it from the repository root with no shell or file tools, so it cannot read the fault list or log in as the database owner:
+```bash
+claude --settings ignition/scoring.settings.json --strict-mcp-config --mcp-config .mcp.json
+```
+Project instructions and memory are still loaded into that session.
+
+The agent's tools log in to the database as `agent`, which can only read and add a proposal. The `report` service creates this login when it starts, so restart it once on a setup made before 2026-12-14.
 
 Click an equipment name (underlined under the pointer) for its popup: status, signals, alarms and a 30 minute trend. It is read only.
 

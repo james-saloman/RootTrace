@@ -1,12 +1,12 @@
 // Writes the ready-made Ignition setup into ignition/gateway/ and checks it:  node ignition/build.mjs
 // gateway/ mirrors Ignition's data folder; setup.sh copies it in. Edit the sources, not the output.
-import {writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
 import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
-import {FIXES,ALARM_PATH} from './fixes.mjs';
+import {FIXES,ALARM_PATH,APPROVER_ROLE,EXPIRE_MIN} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -22,8 +22,10 @@ const resource=(type,name,config)=>{const dir=`config/resources/core/${type}/${n
 // Ignition refuses a core folder with content but no manifest, and then skips these defaults, so they are written here
 out('config/resources/core/config-mode.json',{title:'Core',description:'Core collection of locally managed Gateway configuration resources',enabled:true,inheritable:true,parent:'external'});
 const everyone={securityLevels:[],type:'AllOf'};
+// writing a tag (every tag is a controller value) needs the approver's role, whatever screen or script tries it
+const approver={securityLevels:[{name:'Authenticated',children:[{name:'Roles',children:[{name:APPROVER_ROLE,children:[]}]}]}],type:'AllOf'};
 resource('ignition/tag-provider','default',{profile:{allowBackfill:false,enableTagReferenceStore:true,type:'STANDARD'},
- settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:everyone}});
+ settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:approver}});
 const tagGroup=(name,rate)=>resource('ignition/tag-group/default',name,{config:{mode:'Direct',oneShot:false,opcDataMode:'Subscribed',optWriteTimeout:60000,optWrites:false,rate,readAfterWrite:false}});
 tagGroup('Default',1000);tagGroup('Default Historical',10000);
 for(const type of['tag-definition','tag-type-definition'])out(`config/resources/core/ignition/${type}/default/unary-resource.json`,meta('G',[],{config:{}}));
@@ -55,13 +57,15 @@ const folder=(node,dir)=>{const {_tags,...children}=node;
 folder(TREE.PLC,'config/resources/core/ignition/tag-definition/default/PLC/');
 
 /* ---------- operator screens ---------- */
-out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. Read only.',parent:'',enabled:true,inheritable:false});
+out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. The only controller write is an approved fix.',parent:'',enabled:true,inheritable:false});
+// the project's identity provider, so Log in works. Binary: set it in the Designer (Project Properties), then copy the file here
+cpSync(new URL('project-props/',import.meta.url),new URL('projects/roottrace/ignition/global-props/',ROOT),{recursive:true});
 const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:''}:{},
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:'',user:'',password:''}:{},
   params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},
   // a parameter without a direction is not filled by openPopup (seen live: the confirm popup got no fix id)
   ...(name==='FixConfirm'?{propConfig:Object.fromEntries(['fix','action','expected','undo'].map(p=>[`params.${p}`,{paramDirection:'input',persistent:true}]))}:{}),props:{defaultSize:{width,height}},root});
@@ -75,6 +79,9 @@ out(`${PERSPECTIVE}page-config/resource.json`,meta('G',['config.json']));
  for(const [file,body] of Object.entries(THEME_FILES)){const url=new URL(dir+file,ROOT);mkdirSync(new URL('./',url),{recursive:true});
   writeFileSync(url,typeof body==='string'?body:JSON.stringify(body,null,1)+'\n')}
  out(dir+'resource.json',meta('G',Object.keys(THEME_FILES),{uuid:uuid('theme/'+THEME_NAME)}))}
+// every page needs a signed-in user; the Administrator role is needed only to write a tag (the tag provider above)
+out(`${PERSPECTIVE}session-permissions/data.bin`,{type:'AllOf',securityLevels:[{name:'Authenticated',children:[]}]});
+out(`${PERSPECTIVE}session-permissions/resource.json`,meta('G',['data.bin']));
 // every style class lives in styles/styles.css, copied as the project stylesheet
 const CSS=readFileSync(new URL('styles/styles.css',import.meta.url),'utf8');
 {const dir=new URL(`${PERSPECTIVE}stylesheet/`,ROOT);mkdirSync(dir,{recursive:true});writeFileSync(new URL('stylesheet.css',dir),CSS)}
@@ -122,10 +129,17 @@ out(`${PERSPECTIVE}session-props/resource.json`,meta('G',['props.json']));
  for(const c of defined)assert.ok(used.has(c),'styles/styles.css defines a class no screen uses: '+c)}
 for(const path of used)assert.ok(TAG_PATHS.has(path),'a screen reads a tag that does not exist: '+path);
 for(const path of[...Object.values(FIXES).map(f=>f.path),...Object.values(ALARM_PATH)])assert.ok(TAG_PATHS.has(path),'a fix names a tag that does not exist: '+path);
+assert.ok(readFileSync(new URL('report.mjs',import.meta.url),'utf8').includes(`interval '${EXPIRE_MIN} minutes'`),'report.mjs expires fixes at another time than EXPIRE_MIN in fixes.mjs');
 for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without a view: '+title);
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
 // a controller write needs two clicks: only the confirm popup writes a tag
 assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('writeBlocking')).map(([name])=>name),['FixConfirm'],'a view writes to the controller without the confirm popup');
+// the only script that writes to the controller checks the approver's password and role first
+{const scripts=[];const find=x=>{if(x&&typeof x==='object')for(const[k,v]of Object.entries(x))k==='script'&&typeof v==='string'?scripts.push(v):find(v)};find(views);
+ const writes=scripts.filter(s=>s.includes('writeBlocking'));
+ assert.equal(writes.length,1,'expected one script that writes to the controller');
+ const at=writes[0].indexOf(`"${APPROVER_ROLE}" not in`);
+ assert.ok(writes[0].includes('getUserRoles')&&at>=0&&at<writes[0].indexOf('writeBlocking'),'a write without the approver role check')}
 console.log(`ok: ignition/gateway written (${tagCount} tags, ${alarmCount} alarms, ${views.length} views, ${used.size} tags on screens)`);

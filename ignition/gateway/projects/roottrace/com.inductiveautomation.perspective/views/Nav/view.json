@@ -313,6 +313,60 @@
       }
      }
     }
+   },
+   {
+    "type": "ia.display.label",
+    "meta": {
+     "name": "c1420"
+    },
+    "props": {
+     "text": "",
+     "style": {
+      "classes": "text-body"
+     }
+    },
+    "position": {
+     "grow": 1,
+     "shrink": 1,
+     "basis": "0px"
+    }
+   },
+   {
+    "type": "ia.input.button",
+    "meta": {
+     "name": "c1421"
+    },
+    "props": {
+     "text": "Log out",
+     "style": {
+      "classes": "nav-item"
+     }
+    },
+    "position": {
+     "shrink": 0,
+     "basis": "220px"
+    },
+    "propConfig": {
+     "props.text": {
+      "binding": {
+       "type": "expr",
+       "config": {
+        "expression": "\"Log out \" + coalesce({session.props.auth.user.userName}, \"\")"
+       }
+      }
+     }
+    },
+    "events": {
+     "component": {
+      "onActionPerformed": {
+       "type": "script",
+       "scope": "G",
+       "config": {
+        "script": "\tsystem.perspective.logout()"
+       }
+      }
+     }
+    }
    }
   ]
  }

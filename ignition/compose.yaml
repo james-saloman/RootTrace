@@ -1,4 +1,5 @@
 # RootTrace local test setup: Logix Echo -> Ignition -> Postgres. Demonstration only. Steps: README.md
+# TZ is fixed to UTC: the alarm journal's eventtime has no zone, and report.mjs and mcp.mjs read it as UTC
 name: roottrace
 
 services:
@@ -8,7 +9,7 @@ services:
       POSTGRES_DB: ignition
       POSTGRES_USER: ignition
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-      TZ: ${TZ:-UTC}
+      TZ: UTC
     volumes:
       - db:/var/lib/postgresql/data
     ports:
@@ -37,7 +38,7 @@ services:
       GATEWAY_ADMIN_USERNAME: admin
       GATEWAY_ADMIN_PASSWORD: ${GATEWAY_ADMIN_PASSWORD}
       IGNITION_EDITION: standard
-      TZ: ${TZ:-UTC}
+      TZ: UTC
     volumes:
       - ignition:/usr/local/bin/ignition/data
     # the gateway reads the database password from this file
@@ -66,7 +67,7 @@ services:
       PGUSER: ignition
       PGDATABASE: ignition
       PGPASSWORD: ${DB_PASSWORD}
-      TZ: ${TZ:-UTC}
+      TZ: UTC
     # only what the rules need, read only
     volumes:
       - ./report.mjs:/app/ignition/report.mjs:ro

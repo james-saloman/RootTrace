@@ -12,11 +12,11 @@ An AI agent that watches a data-center site, proven on simulated data. When some
 It also explains the event in simple words for non-technical people.
 
 ## Rules for every phase
-- **Read only.** The agent never writes to a controller or operates equipment.
+- **Read only.** The agent never writes to a controller or operates equipment. It may propose a fix that a person approves (phase 7).
 - **No cheating.** The agent never reads the injected fault tags (`Sim_`) or plant simulation tags (`P_`).
 - **Honest answers.** If the evidence is not enough, it says "cause not identified".
 - **Simulated data only.** Real site data will not be available (decided 2026-12-11). The emulator, plant models and scoring sets stand in for a site.
-- **Private data stays private.** Real project files go only in `confidentials/`.
+- **Private data stays private.** Real project files never go in the repository.
 - **A person decides.** The agent advises. Engineers confirm and act.
 
 ## Where we are
@@ -25,7 +25,7 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Running on the emulator: 50 faults, all passing offline. The last full live run covered 46 (`plc/test_results.csv`) |
+| Full PLC program | Running on the emulator: 52 faults, all passing offline. The last full live run covered 46 (`plc/test_results.csv`) |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
 | SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
@@ -197,8 +197,8 @@ Real site data will not be available (decided 2026-12-11). The plant models play
 
 ### Phase 5: AI agent
 - [x] AI access: personal subscription, simulated data only.
-- [ ] Give the agent read-only tools: alarms, history, connections, PLC logic, equipment notes.
-- [ ] The rules from phase 2 find the facts. The AI reasons over them and writes the explanation.
+- [x] Give the agent read-only tools: alarms, history, connections, PLC logic, equipment notes.
+- [x] The AI investigates the facts itself, then compares with the rules from phase 2.
 - [ ] Every claim in a report points to evidence.
 - [ ] Score it on all injected faults and on the scoring sets. Started: the scoring sets above.
 
@@ -223,7 +223,7 @@ The agent stays read-only. It may only propose a fix; a person approves each one
 
 **Done when:** on the emulator, every approved fix clears its alarm, every refused or unapproved fix writes nothing, and the log shows each step.
 
-Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Report screen panel, the check in `report.mjs --watch`). Not yet run on the emulator.
+Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Report screen panel, the check in `report.mjs --watch`). Passed live on the emulator on 2026-12-11. Passed again on 2026-12-14 on the preview, with the approver sign-in and the role needed for tag writes: refused without Log in, written and cleared after it.
 
 ## Main risks
 

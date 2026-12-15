@@ -1,0 +1,24 @@
+# Offline checks: no controller, gateway or database. plant/plant.py --check is in plant.yml: it needs the OpenModelica build.
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node sim/tests/check-sim.mjs
+      - run: node plc/src/check.mjs
+      - run: node ignition/build.mjs
+      - run: python3 ignition/approve_test.py   # runs the script in the screens just built
+      - run: node ignition/report.mjs --check
+      - run: node ignition/mcp.mjs --check
+      - name: Generated files match their sources
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"

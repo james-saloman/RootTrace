@@ -17,7 +17,22 @@
   },
   "valuePersistence": "Database",
   "writePermissions": {
-   "securityLevels": [],
+   "securityLevels": [
+    {
+     "name": "Authenticated",
+     "children": [
+      {
+       "name": "Roles",
+       "children": [
+        {
+         "name": "Administrator",
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "type": "AllOf"
   }
  }

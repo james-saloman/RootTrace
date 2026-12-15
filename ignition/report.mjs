@@ -3,10 +3,10 @@
 //   node ignition/report.mjs --hours 24 look further back (default 8)
 //   node ignition/report.mjs --check    no database: run every fault in the stand-in PLC and check the report names its cause
 //   node report.mjs --watch             the compose service: keeps the table behind the Report screen up to date
-// It never writes to the controller. Only --watch writes to the database, and only its own rca_* tables.
+// It never writes to the controller. Only --watch writes to the database: its own rca_* tables, and the agent's login.
 // It creates rca_feedback for the screen's verdict buttons but never changes what is stored there.
 // It creates rca_fixes for fixes the agent proposes (fixes.mjs), expires unapproved ones after 5 minutes,
-// and after an approved write records whether the expected alarm cleared within 2 minutes. It never retries one.
+// and 2 minutes after an approved write records whether the expected alarm cleared and stayed clear. It never retries one.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -14,9 +14,8 @@ import {execFileSync} from 'node:child_process';
 /* ---------- the diagnosis rules, loaded from the simulator (the same way its self-check does) ---------- */
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
-const html=read('../sim/index.html');
-const sim=new Function('tokHex','getToken','toast','refresh',html.slice(html.indexOf('const TOPOLOGY=(()=>{'),html.indexOf('3. 3D SCENE BUILDER')).replace(/\/\* =+\s*$/,'')+
- ';return{NODE,EDGE,CAUSES,recKey,incidents,diagnose,report}')(()=>0,()=>'',()=>{},()=>{});
+const sim=new Function('toast','refresh',read('../sim/data/engine.js')+
+ ';return{NODE,EDGE,CAUSES,recKey,incidents,diagnose,report}')(()=>{},()=>{});
 const K=globalThis.KNOWLEDGE;
 
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
@@ -26,7 +25,7 @@ const RULES=[
  [/^COMM_Cooling_Lost$/,'comm_lost',()=>'CHM'],[/^COMM_Power_Lost$/,'comm_lost',()=>'CTRL'],[/^COMM_UPS_Lost$/,'comm_lost',()=>'BATT'],
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
- [/^GEN._(EStop|Inhibit)$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
+ [/^GEN._EStop$/,'gen_estop'],[/^GEN._Inhibit$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
  [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],[/^HALL_ValveFail$/,'valve_fail'],
  [/^CHW_PressLow$/,'pressure_low'],[/^MUW_LongRun$/,'makeup_long'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
@@ -50,7 +49,7 @@ for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id
 // alarms -> records. Times: t is seconds since the simulator's clock origin, so its clock shows the real UTC time of day.
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
 // kinds whose label is too general on its own, so the PLC's own wording is added
-const VAGUE=new Set(['comm_lost','sensor_bad','gen_inhibit','machine_fail','breaker_fail']);
+const VAGUE=new Set(['comm_lost','sensor_bad','machine_fail','breaker_fail']);
 const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.75;  // s: more than the PLC's 0.5 s alarm on-delay ("changeover failed" has none), plus storage jitter
 function records(events){   // events: [{ms, name, on}] in stored order
  const out=[],add=(e,name,on)=>{const m=MAP[name];out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===name).desc:undefined,cause:sim.CAUSES.has(m.kind)})};
@@ -180,18 +179,29 @@ const alarms=hours=>psql(`select (extract(epoch from eventtime)*1000)::bigint, e
 
 // the log of each fix is its row: proposed, approved or rejected (by whom, when), written, and the result. EXPIRE_MIN in fixes.mjs is the 5 minutes
 const FIX_CHECK=`update rca_fixes set status='expired',done_at=now(),result='Expired: not approved within 5 minutes. Nothing written.' where status='proposed' and proposed_at<now()-interval '5 minutes';
-update rca_fixes f set status=case when l.active then 'not cleared' else 'cleared' end,done_at=now(),
- result=f.result||case when l.active then ' Alarm still active 2 minutes after the write. Not retried: check on site.' else ' The alarm cleared.' end
+update rca_fixes set status='unknown',done_at=now(),result='Approved, but no write result was recorded: check on site. Not retried.' where status='approved' and decided_at<now()-interval '2 minutes';
+update rca_fixes f set status=case when l.bad then 'not cleared' else 'cleared' end,done_at=now(),
+ result=f.result||case when l.bad then ' Alarm still active, or raised again, within 2 minutes of the write. Not retried: check on site.' else ' The alarm cleared.' end
  from rca_fixes g cross join lateral (select coalesce((select eventtype=0 from alarm_events where eventtype in (0,1) and split_part(split_part(source,'/alm:',2),':',1)=g.clears
-  order by eventtime desc,id desc limit 1),false) as active) l
- where f.id=g.id and g.status='applied' and (not l.active or g.decided_at<now()-interval '2 minutes');`;
+  order by eventtime desc,id desc limit 1),false)
+  or exists(select 1 from alarm_events where eventtype=0 and split_part(split_part(source,'/alm:',2),':',1)=g.clears and eventtime>g.decided_at at time zone 'utc') as bad) l
+ where f.id=g.id and g.status='applied' and g.decided_at<now()-interval '2 minutes';`;
+
+// the login the agent's tools use (mcp.mjs): it reads everything here and can only add a proposal, never its status or
+// approver. It has no password, so it works only from inside the database container
+const AGENT_ROLE=`do $$ begin if not exists (select 1 from pg_roles where rolname='agent') then create role agent login; end if; end $$;
+grant select on all tables in schema public to agent;
+alter default privileges in schema public grant select on tables to agent;
+grant insert (report_id,tag,value,action,clears,expected,cause_alarm,cause,evidence,confidence,undo) on rca_fixes to agent;
+grant usage on sequence rca_fixes_id_seq to agent;`;
 
 if(process.argv.includes('--watch')){
  const save=list=>{const json=JSON.stringify(list);assert.ok(!json.includes('$rca$'));
   psql(`begin;delete from rca_reports;insert into rca_reports select * from json_populate_recordset(null::rca_reports,$rca$${json}$rca$::json);delete from rca_status;insert into rca_status values(now());commit;`)};
- let last='';
+ let last='',granted=false;
  for(;;){
   try{psql(`set client_min_messages=warning;create table if not exists rca_reports(id bigint primary key,started text,state text,headline text,confidence text,data_window text,summary text,advice text,followed text,timeline text);create table if not exists rca_status(checked timestamptz);create table if not exists rca_feedback(report_id bigint,at timestamptz default now(),username text,verdict text,note text,headline text);create table if not exists rca_fixes(id serial primary key,report_id bigint,proposed_at timestamptz default now(),tag text,value boolean,action text,clears text,expected text,cause_alarm text,cause text,evidence text,confidence text,undo text,status text default 'proposed',decided_by text,decided_at timestamptz,done_at timestamptz,result text);`);
+   if(!granted){psql(AGENT_ROLE);granted=true}
    psql(FIX_CHECK);
    save(rows(journal(168)));last=''}   // ponytail: rewrites the last 7 days each time; an id is the start time, so feedback stays attached
   catch(e){const why=String(e.stderr||e.message).trim();if(why!==last)console.error(last=why)}

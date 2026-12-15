@@ -1,0 +1,28 @@
+# Plant model check. Apart from checks.yml: the first build of the model downloads OpenModelica, so it is cached.
+name: plant
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # weekly: the model reads plc/out/faults.csv, which changes with the PLC program
+  workflow_dispatch:
+  push:
+    paths: ['plant/**', 'plc/out/faults.csv', '.github/workflows/plant.yml']
+permissions:
+  contents: read
+jobs:
+  plant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        id: fmu
+        with:
+          path: plant/out/Cooling.fmu
+          key: fmu-${{ hashFiles('plant/Cooling.mo', 'plant/build.sh') }}
+      - if: steps.fmu.outputs.cache-hit != 'true'
+        run: plant/build.sh
+      - run: pip install -r plant/requirements.txt
+      - run: python plant/plant.py --check

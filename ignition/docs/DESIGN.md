@@ -325,11 +325,11 @@ The demo screens are read only. Everything below applies when a screen first wri
 Shows an incident report: what happened, the likely cause, the evidence. Today the report comes from the rules in `ignition/report.mjs` (the same rules as the simulator). Later an AI agent adds the explanation. The panel looks the same either way and says which one made it.
 
 ### 8.1 Rules that never change
-1. **Read only.** The panel and the agent have no buttons that write, no `Op_` tag, no script that writes a tag.
+1. **Read only.** The agent and the report have no buttons that write, no `Op_` tag, no script that writes a tag. The one exception is the approval of a proposed fix (`fixes.mjs`): a person signs in, then the gateway writes it.
 2. **No cheating.** The agent reads alarms, history, tag lists, PLC logic and equipment notes. It never reads `Sim_` (fault injection) or `P_` (plant simulation) tags. The tag tree in `ignition/tags.mjs` already leaves them out. Keep it that way.
 3. **Not live data.** The panel shows a stored report with a time and a data window. It never shows a value that looks live.
 4. **Honest.** If the evidence is not enough, the panel says "Cause not identified" and lists what is missing.
-5. **A person decides.** Suggested actions are text. They are not buttons.
+5. **A person decides.** Suggested actions are text. Only a proposed fix has Approve and Reject buttons.
 
 ### 8.2 What makes it look different from live data
 | Element | Live process data | AI panel |
