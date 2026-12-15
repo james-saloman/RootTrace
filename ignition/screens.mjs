@@ -363,7 +363,7 @@ const APPROVE=[
  'self.view.custom.password = ""',
  // seen live: the box showed a user name the gateway never received (browser autofill), reported as a wrong password
  'if not user or not password:',
- '\tself.view.custom.msg = "No user name or password was received. Type both again, then press Tab. Nothing written."',
+ '\tself.view.custom.msg = "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."',
  '\treturn',
  'roles = system.security.getUserRoles(user, password, "default")',
  `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
