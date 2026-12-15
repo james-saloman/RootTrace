@@ -45,7 +45,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1334"
+     "name": "c1335"
     },
     "props": {
      "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -70,7 +70,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1338"
+     "name": "c1339"
     },
     "props": {
      "direction": "row",
@@ -88,7 +88,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1336"
+       "name": "c1337"
       },
       "props": {
        "direction": "column",
@@ -104,7 +104,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1335"
+         "name": "c1336"
         },
         "props": {
          "text": "Latest incidents, last 7 days",
@@ -207,7 +207,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1337"
+       "name": "c1338"
       },
       "props": {
        "direction": "column",
@@ -889,7 +889,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1299"
+         "name": "c1297"
         },
         "props": {
          "direction": "row",
@@ -907,7 +907,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1296"
+           "name": "c1294"
           },
           "props": {
            "direction": "column",
@@ -923,7 +923,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1295"
+             "name": "c1293"
             },
             "props": {
              "text": "In plain words",
@@ -936,103 +936,46 @@
             }
            },
            {
-            "type": "ia.container.flex",
+            "type": "ia.display.label",
             "meta": {
-             "name": "c1294"
+             "name": "c1292"
             },
             "props": {
-             "direction": "row",
-             "alignItems": "flex-start",
+             "text": "",
              "style": {
-              "classes": "stack columns"
+              "classes": "rca-text"
              }
             },
             "position": {
              "shrink": 0
             },
-            "children": [
-             {
-              "type": "ia.display.label",
-              "meta": {
-               "name": "c1292"
-              },
-              "props": {
-               "text": "",
-               "style": {
-                "classes": "rca-text"
-               }
-              },
-              "position": {
-               "basis": "0px",
-               "grow": 1,
-               "shrink": 1
-              },
-              "propConfig": {
-               "props.text": {
-                "binding": {
-                 "type": "expr-struct",
-                 "config": {
-                  "struct": {
-                   "summary": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")",
-                   "followed": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"followed\"], \"id\", \"followed\"), \"\"), \"\")"
-                  },
-                  "waitOnAll": true
-                 },
-                 "transforms": [
-                  {
-                   "type": "script",
-                   "code": "\tlines = (value.summary or \"\").split(\"\\n\")\n\tmark = \"Cause not identified for:\"\n\tif mark in (value.followed or \"\"):\n\t\tlines += [\"\"] + value.followed[value.followed.index(mark):].split(\"\\n\")\n\tcut = (len(lines) + 1) // 2\n\treturn \"\\n\".join(lines[:cut])"
-                  }
-                 ]
+            "propConfig": {
+             "props.text": {
+              "binding": {
+               "type": "expr-struct",
+               "config": {
+                "struct": {
+                 "summary": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")",
+                 "followed": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"followed\"], \"id\", \"followed\"), \"\"), \"\")"
+                },
+                "waitOnAll": true
+               },
+               "transforms": [
+                {
+                 "type": "script",
+                 "code": "\tout = [u\"\\u2022 \" + l.strip() for l in (value.summary or \"\").split(\"\\n\") if l.strip()]\n\tmark = \"Cause not identified for:\"\n\tf = value.followed or \"\"\n\tif mark in f:\n\t\trest = [l.strip() for l in f[f.index(mark):].split(\"\\n\") if l.strip()]\n\t\tout += [\"\", rest[0]] + [u\"\\u2022 \" + l for l in rest[1:]]\n\treturn \"\\n\".join(out)"
                 }
-               }
-              }
-             },
-             {
-              "type": "ia.display.label",
-              "meta": {
-               "name": "c1293"
-              },
-              "props": {
-               "text": "",
-               "style": {
-                "classes": "rca-text"
-               }
-              },
-              "position": {
-               "basis": "0px",
-               "grow": 1,
-               "shrink": 1
-              },
-              "propConfig": {
-               "props.text": {
-                "binding": {
-                 "type": "expr-struct",
-                 "config": {
-                  "struct": {
-                   "summary": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")",
-                   "followed": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"followed\"], \"id\", \"followed\"), \"\"), \"\")"
-                  },
-                  "waitOnAll": true
-                 },
-                 "transforms": [
-                  {
-                   "type": "script",
-                   "code": "\tlines = (value.summary or \"\").split(\"\\n\")\n\tmark = \"Cause not identified for:\"\n\tif mark in (value.followed or \"\"):\n\t\tlines += [\"\"] + value.followed[value.followed.index(mark):].split(\"\\n\")\n\tcut = (len(lines) + 1) // 2\n\treturn \"\\n\".join(lines[cut:])"
-                  }
-                 ]
-                }
-               }
+               ]
               }
              }
-            ]
+            }
            }
           ]
          },
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1298"
+           "name": "c1296"
           },
           "props": {
            "direction": "column",
@@ -1048,7 +991,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1297"
+             "name": "c1295"
             },
             "props": {
              "text": "Timeline (select an event to see its equipment)",
@@ -1152,7 +1095,97 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1333"
+         "name": "c1334"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0,
+         "basis": "36px"
+        },
+        "children": [
+         {
+          "type": "ia.input.button",
+          "meta": {
+           "name": "c1332"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "fold"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "300px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾ \", \"▸ \") + \"Fixes proposed by the agent\""
+             }
+            }
+           },
+           "props.enabled": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "!(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\")"
+             }
+            }
+           }
+          },
+          "events": {
+           "component": {
+            "onActionPerformed": {
+             "type": "script",
+             "scope": "G",
+             "config": {
+              "script": "\tself.view.custom.fixOpen = not self.view.custom.fixOpen"
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1333"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "rca-text"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(rows({[default]PLC/Report/Fixes}) = 0, \"None yet\", toStr(rows({[default]PLC/Report/Fixes})) + \" in the last 24 hours\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1331"
         },
         "props": {
          "direction": "row",
@@ -1165,11 +1198,21 @@
          "basis": "190px",
          "shrink": 0
         },
+        "propConfig": {
+         "position.display": {
+          "binding": {
+           "type": "expr",
+           "config": {
+            "expression": "coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\""
+           }
+          }
+         }
+        },
         "children": [
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1311"
+           "name": "c1309"
           },
           "props": {
            "direction": "column",
@@ -1185,7 +1228,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1310"
+             "name": "c1308"
             },
             "props": {
              "text": "Fixes proposed by the agent",
@@ -1279,7 +1322,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1332"
+           "name": "c1330"
           },
           "props": {
            "direction": "column",
@@ -1295,7 +1338,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1316"
+             "name": "c1314"
             },
             "props": {
              "direction": "row",
@@ -1311,7 +1354,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1312"
+               "name": "c1310"
               },
               "props": {
                "text": "",
@@ -1357,7 +1400,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1313"
+               "name": "c1311"
               },
               "props": {
                "text": "",
@@ -1384,7 +1427,7 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1314"
+               "name": "c1312"
               },
               "props": {
                "text": "Approve…",
@@ -1445,7 +1488,7 @@
              {
               "type": "ia.input.button",
               "meta": {
-               "name": "c1315"
+               "name": "c1313"
               },
               "props": {
                "text": "Reject",
@@ -1484,7 +1527,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1319"
+             "name": "c1317"
             },
             "props": {
              "direction": "row",
@@ -1500,7 +1543,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1317"
+               "name": "c1315"
               },
               "props": {
                "text": "Why",
@@ -1516,7 +1559,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1318"
+               "name": "c1316"
               },
               "props": {
                "text": "",
@@ -1545,7 +1588,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1322"
+             "name": "c1320"
             },
             "props": {
              "direction": "row",
@@ -1561,7 +1604,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1320"
+               "name": "c1318"
               },
               "props": {
                "text": "Evidence",
@@ -1577,7 +1620,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1321"
+               "name": "c1319"
               },
               "props": {
                "text": "",
@@ -1606,7 +1649,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1325"
+             "name": "c1323"
             },
             "props": {
              "direction": "row",
@@ -1622,7 +1665,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1323"
+               "name": "c1321"
               },
               "props": {
                "text": "Expected",
@@ -1638,7 +1681,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1324"
+               "name": "c1322"
               },
               "props": {
                "text": "",
@@ -1667,7 +1710,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1328"
+             "name": "c1326"
             },
             "props": {
              "direction": "row",
@@ -1683,7 +1726,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1326"
+               "name": "c1324"
               },
               "props": {
                "text": "Undo",
@@ -1699,7 +1742,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1327"
+               "name": "c1325"
               },
               "props": {
                "text": "",
@@ -1728,7 +1771,7 @@
            {
             "type": "ia.container.flex",
             "meta": {
-             "name": "c1331"
+             "name": "c1329"
             },
             "props": {
              "direction": "row",
@@ -1744,7 +1787,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1329"
+               "name": "c1327"
               },
               "props": {
                "text": "Result",
@@ -1760,7 +1803,7 @@
              {
               "type": "ia.display.label",
               "meta": {
-               "name": "c1330"
+               "name": "c1328"
               },
               "props": {
                "text": "",
@@ -1793,7 +1836,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1309"
+         "name": "c1307"
         },
         "props": {
          "direction": "row",
@@ -1810,7 +1853,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1302"
+           "name": "c1300"
           },
           "props": {
            "direction": "column",
@@ -1827,7 +1870,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1300"
+             "name": "c1298"
             },
             "props": {
              "text": "Was this report right?",
@@ -1842,7 +1885,7 @@
            {
             "type": "ia.display.label",
             "meta": {
-             "name": "c1301"
+             "name": "c1299"
             },
             "props": {
              "text": "",
@@ -1869,7 +1912,7 @@
          {
           "type": "ia.container.flex",
           "meta": {
-           "name": "c1306"
+           "name": "c1304"
           },
           "props": {
            "direction": "row",
@@ -1886,7 +1929,7 @@
            {
             "type": "ia.input.button",
             "meta": {
-             "name": "c1303"
+             "name": "c1301"
             },
             "props": {
              "text": "Right",
@@ -1931,7 +1974,7 @@
            {
             "type": "ia.input.button",
             "meta": {
-             "name": "c1304"
+             "name": "c1302"
             },
             "props": {
              "text": "Partly right",
@@ -1976,7 +2019,7 @@
            {
             "type": "ia.input.button",
             "meta": {
-             "name": "c1305"
+             "name": "c1303"
             },
             "props": {
              "text": "Wrong",
@@ -2023,7 +2066,7 @@
          {
           "type": "ia.input.text-field",
           "meta": {
-           "name": "c1307"
+           "name": "c1305"
           },
           "props": {
            "placeholder": "Optional note: what was missed or wrong",
@@ -2051,7 +2094,7 @@
          {
           "type": "ia.input.button",
           "meta": {
-           "name": "c1308"
+           "name": "c1306"
           },
           "props": {
            "text": "Save verdict",

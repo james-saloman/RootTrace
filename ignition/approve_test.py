@@ -69,8 +69,8 @@ def refused(want_statuses, part, **case):
 
 # sign-in: nothing is written, and the fix is left waiting
 refused([], 'Wrong user name', password='nope')
-refused([], 'No user name or password', password='')
-refused([], 'No user name or password', user='')
+refused([], 'user name: 2 characters, password: 0', password='')
+refused([], 'user name: 0 characters, password: 2', user='')
 refused([], 'Wrong user name', roles=('Operator',))
 refused([], 'not signed in', session=None)
 refused([], 'not signed in', session=('Operator',))

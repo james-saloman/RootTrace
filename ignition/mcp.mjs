@@ -421,10 +421,10 @@ const TOOLS = {
         : `Write ${value ? 0 : 1} to ${args.command}, as a new approved fix.`;
       const fixId = rows(
         psql(
-          `insert into rca_fixes(report_id,tag,value,action,clears,expected,cause_alarm,cause,evidence,confidence,undo) values(${id},${quote(args.command)},${value},${quote(`${fix.what}: write ${value ? 1 : 0}`)},${quote(args.clears)},${quote(`"${a.desc}" clears`)},${cause_alarm ? quote(cause_alarm) : 'null'},${quote(args.cause)},${quote(args.evidence)},${quote(args.confidence)},${quote(undo)}) returning id`,
+          `insert into rca_fixes(report_id,tag,value,action,clears,expected,cause_alarm,cause,evidence,confidence,undo) values(${id},${quote(args.command)},${value},${quote(`${value ? '' : 'Reverse of: '}${fix.what}: write ${value ? 1 : 0}`)},${quote(args.clears)},${quote(`"${a.desc}" clears`)},${cause_alarm ? quote(cause_alarm) : 'null'},${quote(args.cause)},${quote(args.evidence)},${quote(args.confidence)},${quote(undo)}) returning id`,
         ),
       )[0];
-      return `Fix ${fixId} waits for approval on the Report screen (expires in ${EXPIRE_MIN} minutes). Nothing has been written to the controller. The operator sees: ${fix.what}: write ${value ? 1 : 0}. Expected: "${a.desc}" clears. Undo: ${undo}`;
+      return `Fix ${fixId} waits for approval on the Report screen (expires in ${EXPIRE_MIN} minutes). Nothing has been written to the controller. The operator sees: ${value ? '' : 'Reverse of: '}${fix.what}: write ${value ? 1 : 0}. Expected: "${a.desc}" clears. Undo: ${undo}`;
     },
   },
 

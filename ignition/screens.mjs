@@ -22,7 +22,7 @@ const node=(type,props={},o={},...extra)=>{if(extra.length)throw new Error(`${ty
 const flex=(direction,children,{classes='',alignItems,justifyContent,...inline}={},o={})=>{
  if(Object.keys(inline).length)throw new Error('inline style in a view, use a class from styles/styles.css: '+Object.keys(inline));
  return node('ia.container.flex',{direction,...(alignItems?{alignItems}:{}),...(justifyContent?{justify:justifyContent}:{}),...(o.wrap?{wrap:'wrap'}:{}),
-  style:{classes:`stack ${classes}`.trim()}},{children,position:o.position})};
+  style:{classes:`stack ${classes}`.trim()}},{children,position:o.position,propConfig:o.propConfig})};
 const label=(text,style={},position={shrink:0},propConfig)=>node('ia.display.label',{text,style:{classes:'text-body',...style}},{position,propConfig});
 const expr=expression=>({binding:{type:'expr',config:{expression}}});
 const mapped=(path,mappings,fallback)=>({binding:{type:'tag',config:{mode:'direct',tagPath:ref(path).slice(1,-1)},
@@ -363,7 +363,7 @@ const APPROVE=[
  'self.view.custom.password = ""',
  // seen live: the box showed a user name the gateway never received (browser autofill), reported as a wrong password
  'if not user or not password:',
- '\tself.view.custom.msg = "No user name or password was received. Type both again, then press Tab. Nothing written."',
+ '\tself.view.custom.msg = "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."',
  '\treturn',
  'roles = system.security.getUserRoles(user, password, "default")',
  `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
@@ -475,11 +475,11 @@ const reportPage=()=>{
  const events=table('events',[['t','Time (UTC)',90],['text','Event',0],['open','Equipment',90]],'comp',8,{basis:'0px',grow:1},
   {'props.data':scripted(field('timeline'),`\tif not value:\n\t\treturn []\n\tnames = ${titles}\n\trows = system.util.jsonDecode(value)\n\tfor r in rows:\n\t\tr["open"] = "Open" if r["comp"] in names else ""\n\treturn rows`)},
   {onRowClick:script(`\tnames = ${titles}\n\tcomp = event.value.get("comp")\n\tif comp in names:\n\t\tsystem.perspective.openPopup("detail", "Detail/" + comp, title=names[comp], modal=True, overlayDismiss=True, showCloseIcon=True, draggable=True, resizable=True, viewportBound=True)`)});
- // the summary and any unexplained events, in two columns so a long incident fits without scrolling
- const half=n=>label('',{classes:'rca-text'},{basis:'0px',grow:1,shrink:1},{'props.text':{binding:{type:'expr-struct',config:{struct:{summary:field('summary'),followed:field('followed')},waitOnAll:true},
-  transforms:[{type:'script',code:`\tlines = (value.summary or "").split("\\n")\n\tmark = "Cause not identified for:"\n\tif mark in (value.followed or ""):\n\t\tlines += [""] + value.followed[value.followed.index(mark):].split("\\n")\n\tcut = (len(lines) + 1) // 2\n\treturn "\\n".join(lines[${n?'cut:':':cut'}])`}]}}});
+ // the summary and any unexplained events: one column, one bullet per sentence, so a wrapped line is not read as a new item
+ const plain=label('',{classes:'rca-text'},{shrink:0},{'props.text':{binding:{type:'expr-struct',config:{struct:{summary:field('summary'),followed:field('followed')},waitOnAll:true},
+  transforms:[{type:'script',code:`\tout = [u"\\u2022 " + l.strip() for l in (value.summary or "").split("\\n") if l.strip()]\n\tmark = "Cause not identified for:"\n\tf = value.followed or ""\n\tif mark in f:\n\t\trest = [l.strip() for l in f[f.index(mark):].split("\\n") if l.strip()]\n\t\tout += ["", rest[0]] + [u"\\u2022 " + l for l in rest[1:]]\n\treturn "\\n".join(out)`}]}}});
  const story=flex('row',[
-  box('In plain words',[flex('row',[half(0),half(1)],{classes:'columns',alignItems:'flex-start'},{position:{shrink:0}})],{basis:'0px',grow:1},'scroll'),
+  box('In plain words',[plain],{basis:'0px',grow:1},'scroll'),
   box('Timeline (select an event to see its equipment)',[events],{basis:'0px',grow:1})],{classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}});
 
  // feedback (docs/DESIGN.md 8.6): pick a verdict in a joined three-way choice, add a note, then Save writes one row
@@ -512,6 +512,7 @@ const reportPage=()=>{
  const fixButton=(word,code,enabled,custom={})=>node('ia.input.button',{text:word,style:{classes:'btn-primary'}},{position:{shrink:0,basis:'150px'},
   propConfig:{'props.enabled':expr(enabled),...custom},events:{component:{onActionPerformed:script(FIX_USER+code)}}});
  const waiting=`${fx('status')} = "proposed"`;
+ const anyWaiting=`toStr(lookup(${fixes}, "proposed", "", "status", "id")) != ""`,fixShown=`coalesce({view.custom.fixOpen}, false) || ${anyWaiting}`;
  const fixPanel=flex('row',[
   box('Fixes proposed by the agent',[bare(fixList)],{basis:'330px',shrink:0}),
   box(null,[
@@ -524,13 +525,21 @@ const reportPage=()=>{
    fixRow('Expected',fx('expected')),
    fixRow('Undo',fx('undo')),
    fixRow('Result',`if({view.custom.fixMsg} != "", {view.custom.fixMsg}, ${fx('result')})`)],{basis:'0px',grow:1},'scroll')],
-  {alignItems:'stretch'},{position:{basis:'190px',shrink:0}});
+  {alignItems:'stretch'},{position:{basis:'190px',shrink:0},
+   propConfig:{'position.display':expr(fixShown)}});
+ // the section shrinks to this one line unless a fix waits for approval (then it opens by itself) or the user opens it
+ const fixBar=flex('row',[
+  node('ia.input.button',{text:'',style:{classes:'fold'}},{position:{shrink:0,basis:'300px'},
+   propConfig:{'props.text':expr(`if(${fixShown}, "▾ ", "▸ ") + "Fixes proposed by the agent"`),'props.enabled':expr(`!(${anyWaiting})`)},
+   events:{component:{onActionPerformed:script('\tself.view.custom.fixOpen = not self.view.custom.fixOpen')}}}),
+  label('',{classes:'rca-text'},{grow:1,shrink:1},{'props.text':expr(`if(${anyWaiting}, "A fix waits for approval", if(rows(${fixes}) = 0, "None yet", toStr(rows(${fixes})) + " in the last 24 hours"))`)})],
+  {alignItems:'center'},{position:{shrink:0,basis:'36px'}});
 
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
   box('Latest incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
-  flex('column',[header,todo,story,fixPanel,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
+  flex('column',[header,todo,story,fixBar,fixPanel,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
   {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})],'Incident reports')};
 
 export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
