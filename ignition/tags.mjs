@@ -38,7 +38,8 @@ for(const p of POINTS){
 // What the approver reads is worked out here from tag, value and clears (what the gateway acts on), never from the
 // row's stored action, expected and undo text: that is whatever was inserted with the proposal
 const sql=s=>`'${s.replaceAll("'","''")}'`;
-const COMMAND=`case tag ${Object.entries(FIXES).map(([k,f])=>`when ${sql(k)} then ${sql(f.what)}`).join(' ')} else 'Not an allowed command' end || ' (' || tag || '): write ' || value::int`;
+// writing 0 undoes what the description says, so say so: "taken out of service ... write 0" read as the opposite
+const COMMAND=`case when value then '' else 'Reverse of: ' end || case tag ${Object.entries(FIXES).map(([k,f])=>`when ${sql(k)} then ${sql(f.what)}`).join(' ')} else 'Not an allowed command' end || ' (' || tag || '): write ' || value::int`;
 const EXPECTED=`'"' || coalesce((select displaypath from alarm_events a where split_part(split_part(a.source,'/alm:',2),':',1)=f.clears and a.displaypath<>'' limit 1), f.clears) || '" clears'`;
 const UNDO=`case when tag='Op_Reset' then 'Nothing to undo: the command clears itself.' else 'Write ' || (1-value::int) || ' to ' || tag || ', as a new approved fix.' end`;
 TREE.PLC.Report._tags.push({name:'Fixes',tagType:'AtomicTag',valueSource:'db',dataType:'DataSet',tagGroup:'Default',datasource:'db',executionMode:'FixedRate',executionRate:2000,
