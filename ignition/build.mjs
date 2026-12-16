@@ -4,9 +4,9 @@ import {writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {TREE,TAG_PATHS} from './tags.mjs';
-import {VIEWS,PAGE_CONFIG,PAGES,used} from './screens.mjs';
+import {VIEWS,PAGE_CONFIG,PAGES,used,HANDLER} from './screens.mjs';
 import {THEME_NAME,THEME_FILES,TOKENS,PALETTE,ROLES,PLANNED,NEUTRAL,BUILT_IN,PEN_ROLES,RADII} from './styles/theme.mjs';
-import {FIXES,ALARM_PATH,APPROVER_ROLE,EXPIRE_MIN} from './fixes.mjs';
+import {FIXES,ALARM_PATH,APPROVER_ROLE,EXPIRE_MIN,PROJECT,HANDLER_NAME} from './fixes.mjs';
 import {readFileSync} from 'node:fs';
 
 const ROOT=new URL('gateway/',import.meta.url);
@@ -22,10 +22,12 @@ const resource=(type,name,config)=>{const dir=`config/resources/core/${type}/${n
 // Ignition refuses a core folder with content but no manifest, and then skips these defaults, so they are written here
 out('config/resources/core/config-mode.json',{title:'Core',description:'Core collection of locally managed Gateway configuration resources',enabled:true,inheritable:true,parent:'external'});
 const everyone={securityLevels:[],type:'AllOf'};
-// writing a tag (every tag is a controller value) needs the approver's role, whatever screen or script tries it
-const approver={securityLevels:[{name:'Authenticated',children:[{name:'Roles',children:[{name:APPROVER_ROLE,children:[]}]}]}],type:'AllOf'};
+// writing a tag (every tag is a controller value) needs a role that no user has, so no session can write one, whatever its user
+// (the gateway's own scripts are not sessions: only the approval handler below writes)
+const NO_ONE='ControllerWrite';
+const noSession={securityLevels:[{name:'Authenticated',children:[{name:'Roles',children:[{name:NO_ONE,children:[]}]}]}],type:'AllOf'};
 resource('ignition/tag-provider','default',{profile:{allowBackfill:false,enableTagReferenceStore:true,type:'STANDARD'},
- settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:approver}});
+ settings:{defaultDatasourceName:null,editPermissions:everyone,readOnly:false,readPermissions:everyone,valuePersistence:'Database',writePermissions:noSession}});
 const tagGroup=(name,rate)=>resource('ignition/tag-group/default',name,{config:{mode:'Direct',oneShot:false,opcDataMode:'Subscribed',optWriteTimeout:60000,optWrites:false,rate,readAfterWrite:false}});
 tagGroup('Default',1000);tagGroup('Default Historical',10000);
 for(const type of['tag-definition','tag-type-definition'])out(`config/resources/core/ignition/${type}/default/unary-resource.json`,meta('G',[],{config:{}}));
@@ -60,6 +62,10 @@ folder(TREE.PLC,'config/resources/core/ignition/tag-definition/default/PLC/');
 out('projects/roottrace/project.json',{title:'RootTrace',description:'Operator screens for the demonstration PLC. The only controller write is an approved fix.',parent:'',enabled:true,inheritable:false});
 // the project's identity provider, so Log in works. Binary: set it in the Designer (Project Properties), then copy the file here
 cpSync(new URL('project-props/',import.meta.url),new URL('projects/roottrace/ignition/global-props/',ROOT),{recursive:true});
+// the approval handler: a gateway message handler (runs without a session, so it alone may write a tag)
+{const dir=`projects/${PROJECT}/ignition/message/${HANDLER_NAME}/`,url=new URL(dir+'handleMessage.py',ROOT);mkdirSync(new URL('./',url),{recursive:true});
+ writeFileSync(url,'def handleMessage(payload):\n'+HANDLER+'\n');
+ out(dir+'resource.json',meta('G',['handleMessage.py'],{enabled:true,threadType:'Shared'}))}
 const PERSPECTIVE='projects/roottrace/com.inductiveautomation.perspective/';
 const views=VIEWS();
 for(const [name,root,[width,height]] of views){
@@ -134,12 +140,14 @@ for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without 
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
-// a controller write needs two clicks: only the confirm popup writes a tag
-assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('writeBlocking')).map(([name])=>name),['FixConfirm'],'a view writes to the controller without the confirm popup');
-// the only script that writes to the controller checks the approver's password and role first
-{const scripts=[];const find=x=>{if(x&&typeof x==='object')for(const[k,v]of Object.entries(x))k==='script'&&typeof v==='string'?scripts.push(v):find(v)};find(views);
- const writes=scripts.filter(s=>s.includes('writeBlocking'));
- assert.equal(writes.length,1,'expected one script that writes to the controller');
- const at=writes[0].indexOf(`"${APPROVER_ROLE}" not in`);
- assert.ok(writes[0].includes('getUserRoles')&&at>=0&&at<writes[0].indexOf('writeBlocking'),'a write without the approver role check')}
+// the approval popup's user name must reach the gateway on every key, not only on blur (Confirm pressed right after typing saw it empty)
+{const fields=[];const find=x=>{if(x&&typeof x==='object'){if(x.type==='ia.input.text-field')fields.push(x);Object.values(x).forEach(find)}};find(views.find(([n])=>n==='FixConfirm'));
+ assert.ok(fields.length>0&&fields.every(f=>f.props.deferUpdates===false),'a text field in the approval popup defers its text until blur')}
+// a controller write needs two clicks, and no view writes a tag: the popup only asks the approval handler (gateway message handler)
+assert.ok(!JSON.stringify(views).includes('writeBlocking'),'a view writes to the controller: only the approval handler may');
+assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('sendRequest')).map(([name])=>name),['FixConfirm'],'a view calls the approval handler without the confirm popup');
+// the handler is the only script that writes to the controller, and checks the approver's password and role first
+{const at=HANDLER.indexOf(`"${APPROVER_ROLE}" not in`),w=HANDLER.indexOf('writeBlocking');
+ assert.equal(HANDLER.split('writeBlocking').length,2,'expected one write in the approval handler');
+ assert.ok(HANDLER.includes('getUserRoles')&&at>=0&&at<w,'a write without the approver role check')}
 console.log(`ok: ignition/gateway written (${tagCount} tags, ${alarmCount} alarms, ${views.length} views, ${used.size} tags on screens)`);
