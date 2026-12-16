@@ -10,8 +10,8 @@ Order is by risk first, then by how cheap the fix is. Each item ends with its ch
 - Done in code 2026-12-16: tag provider write role is one nobody has; the approval runs in the gateway message handler `approveFix`. Check still open: on the preview, a direct tag write from a session is refused and an approved fix still writes and clears.
 
 **1.2 The popup sometimes loses the typed user name.**
-- Fix: first reproduce it. Set `autocomplete="off"` and a unique `name` on the fields, and read the values on submit, not on input. If it still happens, log what the handler receives.
-- Check: 20 approvals in a row, with browser autofill on and off, with no "nothing received".
+- Cause (read in the Perspective client code): the user text field sends its text only on blur or Enter; the password field sends every key. Fix: `deferUpdates:false` on the user field, with a `build.mjs` check. Done in code 2026-12-16.
+- Check passed live on the preview (2026-12-16, by the user).
 
 ## 2. Rule gaps from the soak run (soak run 3)
 

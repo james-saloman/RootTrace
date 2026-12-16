@@ -140,6 +140,9 @@ for(const [,title] of PAGES)assert.ok(views.some(v=>v[0]===title),'page without 
 const text=JSON.stringify([TREE,views]);
 for(const [,path] of text.matchAll(/"viewPath":"([^"]+)"/g))assert.ok(views.some(v=>v[0]===path),'a link opens a view that does not exist: '+path);
 assert.ok(!text.includes('Sim_')&&!text.includes('[plc]P_'),'a hidden tag is exposed');
+// the approval popup's user name must reach the gateway on every key, not only on blur (Confirm pressed right after typing saw it empty)
+{const fields=[];const find=x=>{if(x&&typeof x==='object'){if(x.type==='ia.input.text-field')fields.push(x);Object.values(x).forEach(find)}};find(views.find(([n])=>n==='FixConfirm'));
+ assert.ok(fields.length>0&&fields.every(f=>f.props.deferUpdates===false),'a text field in the approval popup defers its text until blur')}
 // a controller write needs two clicks, and no view writes a tag: the popup only asks the approval handler (gateway message handler)
 assert.ok(!JSON.stringify(views).includes('writeBlocking'),'a view writes to the controller: only the approval handler may');
 assert.deepEqual(views.filter(([,root])=>JSON.stringify(root).includes('sendRequest')).map(([name])=>name),['FixConfirm'],'a view calls the approval handler without the confirm popup');

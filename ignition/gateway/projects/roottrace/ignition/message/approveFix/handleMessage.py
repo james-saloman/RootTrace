@@ -3,7 +3,7 @@ def handleMessage(payload):
 	password = payload.get("password")
 	fid = payload.get("fix")
 	if not user or not password:
-		return "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."
+		return "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again. Nothing written."
 	roles = system.security.getUserRoles(user, password, "default")
 	if not roles or "Administrator" not in list(roles):
 		return "Wrong user name or password, or no Administrator role. Nothing written."

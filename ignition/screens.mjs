@@ -365,7 +365,7 @@ export const HANDLER=[
  'fid = payload.get("fix")',
  // seen live: the box showed a user name the gateway never received (browser autofill), reported as a wrong password
  'if not user or not password:',
- '\treturn "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."',
+ '\treturn "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again. Nothing written."',
  'roles = system.security.getUserRoles(user, password, "default")',
  `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
  `\treturn "Wrong user name or password, or no ${APPROVER_ROLE} role. Nothing written."`,
@@ -570,7 +570,9 @@ const confirmView=()=>{
  const button=(word,code)=>node('ia.input.button',{text:word,style:{classes:'btn-primary'}},{position:{shrink:0,basis:'170px'},
   events:{component:{onActionPerformed:{type:'script',scope:'G',config:{script:code}}}}});
  const pair=(title,param)=>row(title,label('',{classes:'rca-text'},{grow:1,shrink:1,basis:'0px'},{'props.text':expr(`{view.params.${param}}`)}));
- const signIn=(title,type,key)=>row(title,node(type,{text:'',style:{classes:'field'}},{position:{grow:1,shrink:1,basis:'0px'},
+ // a text field sends its text only on blur or Enter unless deferUpdates is off (the password field always sends each key), so Confirm
+ // right after typing the user name saw an empty one; seen live 2026-12-14
+ const signIn=(title,type,key)=>row(title,node(type,{text:'',...type==='ia.input.text-field'&&{deferUpdates:false},style:{classes:'field'}},{position:{grow:1,shrink:1,basis:'0px'},
   propConfig:{'props.text':{binding:{type:'property',config:{path:`view.custom.${key}`,bidirectional:true}}}}}));
  return flex('column',[label('Write this command to the controller?',{classes:'card-title'}),
   label('',{classes:'text-strong'},{shrink:0},{'props.text':expr('{view.params.action}')}),
