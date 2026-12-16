@@ -57,7 +57,7 @@ Approving a fix asks for a password. Tested live on the preview (2026-12-14): a 
 
 ## Open findings
 
-- **A logged-in session can write any tag.** Every page needs a signed-in user and tag writes need the `Administrator` role. A session signed in as approver may write from any script until Log out; the password in the popup only signs the fix.
+- **Session tag writes closed (2026-12-16, tested live on the preview by the user: passed).** The tag provider now refuses every session write (role `ControllerWrite`, which no user has). The popup sends the typed user, password and fix to the gateway message handler `approveFix` (`HANDLER` in `ignition/screens.mjs`), which checks the password and role, the fix and the alarms, then writes once. Offline checks pass. Main stack recreated with it the same day.
 - **The popup sometimes does not receive the typed user name** (seen 2026-12-14; browser autofill suspected, not proven). It now says nothing was received instead of "wrong password".
 - **A chiller alarm latches when the plant model takes over** from the PLC's own model (`CH_FailStart` or `CH_FailRun`). The chiller also stays stopped when control goes back to the PLC's model until an `Op_Reset`. A reset clears both.
   - Not reproduced: two logged handovers on 2026-12-10 were clean, one plain and one with 3 minutes of clogging filters plus a reset. The plant model's log shows no dropped connection in the failing run.

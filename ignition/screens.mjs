@@ -8,7 +8,7 @@ import {TREE} from './tags.mjs';
 import {PENS} from './styles/theme.mjs';
 // status kind -> badge class: colour and word together, no shapes (docs/DESIGN.md 4.3)
 const KIND={ok:'pill-normal',warn:'pill-warn',bad:'pill-fault',off:'pill-off',none:'pill-comm'};
-import {FIXES,ALARM_PATH,EXPIRE_MIN,APPROVER_ROLE} from './fixes.mjs';
+import {FIXES,ALARM_PATH,EXPIRE_MIN,APPROVER_ROLE,PROJECT,HANDLER_NAME} from './fixes.mjs';
 export const used=new Set();   // tag paths the screens read, checked by build.mjs
 const ref=path=>{used.add(path);return`{[default]${path}}`};
 
@@ -355,31 +355,26 @@ const detail=(comp,{status})=>{
 // a Python literal (the scripts are Jython): only paths and booleans, so JSON needs just its booleans renamed
 const py=v=>JSON.stringify(v).replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False');
 const FIX_USER='\tauth = self.session.props.auth\n\tuser = auth.user.userName if auth.authenticated else "anonymous"\n';
-// approve, in the confirm popup: check again everything the agent was checked for, then write. A second click finds the status changed
-const APPROVE=[
- // the approver signs each write; the gateway checks the password and role. Reject needs no sign-in: it writes nothing
- 'user = self.view.custom.user',
- 'password = self.view.custom.password',
- 'self.view.custom.password = ""',
+// approve: a gateway message handler, not a session script. The tag provider refuses every tag write from a session
+// (build.mjs), so a session, even an approver's, cannot write a tag; only this handler can. It checks the approver's
+// password and role itself, then everything the agent was checked for, then writes once. A second click finds the status changed.
+// It returns "ok" when written, else the text to show in the popup.
+export const HANDLER=[
+ 'user = payload.get("user")',
+ 'password = payload.get("password")',
+ 'fid = payload.get("fix")',
  // seen live: the box showed a user name the gateway never received (browser autofill), reported as a wrong password
  'if not user or not password:',
- '\tself.view.custom.msg = "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."',
- '\treturn',
+ '\treturn "No user name or password was received (user name: " + str(len(user or "")) + " characters, password: " + str(len(password or "")) + "). Type both again, then press Tab. Nothing written."',
  'roles = system.security.getUserRoles(user, password, "default")',
  `if not roles or "${APPROVER_ROLE}" not in list(roles):`,
- `\tself.view.custom.msg = "Wrong user name or password, or no ${APPROVER_ROLE} role. Nothing written."`,
- '\treturn',
- // the write runs with the session's rights, not the typed user's: without this the fix would be used up on a refused write
- 'auth = self.session.props.auth',
- `if not auth.authenticated or "${APPROVER_ROLE}" not in list(auth.user.roles):`,
- `\tself.view.custom.msg = "This session is not signed in with the ${APPROVER_ROLE} role. Log out and sign in as an approver. Nothing written."`,
- '\treturn',
- 'fid = self.view.params.fix','if not fid:','\tself.view.custom.msg = "No fix was passed to this popup. Nothing written."','\treturn',
+ `\treturn "Wrong user name or password, or no ${APPROVER_ROLE} role. Nothing written."`,
+ 'if not fid:','\treturn "No fix was passed to this popup. Nothing written."',
  `allowed = ${py(Object.fromEntries(Object.entries(FIXES).map(([k,f])=>[k,{path:'[default]'+f.path,values:f.values}])))}`,
  `alarms = ${py(Object.fromEntries(Object.entries(ALARM_PATH).map(([k,p])=>[k,'[default]'+p])))}`,
  'def close(status, result):',
  '\tsystem.db.runPrepUpdate("update rca_fixes set status=?, decided_by=?, decided_at=coalesce(decided_at, now()), done_at=now(), result=? where id=?", [status, user, result, fid], "db")',
- '\tself.view.custom.msg = result',
+ '\treturn result',
  'def cleared(name):',
  '\tif name not in alarms:',
  '\t\treturn False',
@@ -394,27 +389,39 @@ const APPROVE=[
  'try:',
  `\trows = system.db.runPrepQuery("select tag, value, cause_alarm, status, proposed_at > now() - interval '${EXPIRE_MIN} minutes', clears from rca_fixes where id=?", [fid], "db")`,
  '\tif not rows or rows[0][3] != "proposed":',
- '\t\tself.view.custom.msg = "This fix no longer waits for approval."',
- '\t\treturn',
+ '\t\treturn "This fix no longer waits for approval."',
  '\ttag, value, cause = rows[0][0], bool(rows[0][1]), rows[0][2]',
  '\tfix = allowed.get(tag)',
  '\tif not rows[0][4]:',
- `\t\tclose("expired", "Expired: not approved within ${EXPIRE_MIN} minutes. Nothing written.")`,
- '\telif not fix or value not in fix["values"]:',
- '\t\tclose("refused", "Refused: the command is not in the allowed list. Nothing written.")',
- '\telif not active(rows[0][5]):',
- '\t\tclose("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is not active or cannot be read. Nothing written.")',
- '\telif cause and cause != rows[0][5] and not cleared(cause):',
- '\t\tclose("refused", "Refused: the cause alarm " + cause + " is still active or cannot be read, so a reset would not hold. Nothing written.")',
- `\telif system.db.runPrepUpdate("update rca_fixes set status='approved', decided_by=?, decided_at=now() where id=? and status='proposed'", [user, fid], "db") == 1:`,
- '\t\tres = system.tag.writeBlocking([fix["path"]], [value])[0]',
- '\t\tif res.isGood():',
- `\t\t\tsystem.db.runPrepUpdate("update rca_fixes set status='applied', result=? where id=?", ["Approved and written by " + user + ".", fid], "db")`,
- '\t\t\tsystem.perspective.closePopup("confirm")',
- '\t\telse:',
- '\t\t\tclose("failed", "Approved, but the write failed: " + str(res) + ". Not retried.")',
+ `\t\treturn close("expired", "Expired: not approved within ${EXPIRE_MIN} minutes. Nothing written.")`,
+ '\tif not fix or value not in fix["values"]:',
+ '\t\treturn close("refused", "Refused: the command is not in the allowed list. Nothing written.")',
+ '\tif not active(rows[0][5]):',
+ '\t\treturn close("refused", "Refused: the alarm this should clear, " + rows[0][5] + ", is not active or cannot be read. Nothing written.")',
+ '\tif cause and cause != rows[0][5] and not cleared(cause):',
+ '\t\treturn close("refused", "Refused: the cause alarm " + cause + " is still active or cannot be read, so a reset would not hold. Nothing written.")',
+ `\tif system.db.runPrepUpdate("update rca_fixes set status='approved', decided_by=?, decided_at=now() where id=? and status='proposed'", [user, fid], "db") != 1:`,
+ '\t\treturn "This fix no longer waits for approval."',
+ '\tres = system.tag.writeBlocking([fix["path"]], [value])[0]',
+ '\tif not res.isGood():',
+ '\t\treturn close("failed", "Approved, but the write failed: " + str(res) + ". Not retried.")',
+ `\tsystem.db.runPrepUpdate("update rca_fixes set status='applied', result=? where id=?", ["Approved and written by " + user + ".", fid], "db")`,
+ '\treturn "ok"',
  'except Exception as e:',
- '\tself.view.custom.msg = "Failed: " + str(e)'].map(l=>'\t'+l).join('\n');
+ '\treturn "Failed: " + str(e)'].map(l=>'\t'+l).join('\n');
+// the popup only passes what was typed to the handler; the password is cleared from the view at once
+const APPROVE=[
+ 'user = self.view.custom.user',
+ 'password = self.view.custom.password',
+ 'self.view.custom.password = ""',
+ 'try:',
+ `\tres = system.util.sendRequest(project="${PROJECT}", messageHandler="${HANDLER_NAME}", payload={"fix": self.view.params.fix, "user": user, "password": password}, scope="G")`,
+ 'except Exception as e:',
+ '\tres = "Failed: " + str(e)',
+ 'if res == "ok":',
+ '\tsystem.perspective.closePopup("confirm")',
+ 'else:',
+ '\tself.view.custom.msg = res'].map(l=>'\t'+l).join('\n');
 // the first step only opens the confirm popup: one click never writes to the controller
 const CONFIRM='\tself.view.custom.fixMsg = ""\n\tsystem.perspective.openPopup("confirm", "FixConfirm", params={"fix": self.view.custom.fix, "action": self.custom.action, "expected": self.custom.expected, "undo": self.custom.undo}, title="Confirm the write", modal=True, showCloseIcon=True, overlayDismiss=False, draggable=False, resizable=False, viewportBound=True)';
 const REJECT=['try:',
