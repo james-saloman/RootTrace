@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How this project works</title>
+<style>
+:root{--paper:#f2eee4;--ink:#1d1c19;--mute:#6d6a60;--rule:#cfc9b8;--hot:#cf4a12;--cool:#1f4e79;--ok:#2d7a4f;--serif:Bahnschrift,"DIN Alternate","Segoe UI Semibold","Arial Narrow",system-ui,sans-serif;--mono:ui-monospace,Consolas,"Courier New",monospace}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(11px,min(1.05vw,1.9vh),22px)}
+body{background:var(--paper);color:var(--ink);font:1.1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;height:100vh;overflow:hidden}
+code,.m{font-family:var(--mono);font-size:.92em}
+b{font-weight:650}
+
+/* ---- deck ---- */
+.s{position:absolute;inset:0;display:none;padding:5.5rem 6rem 4.5rem;flex-direction:column;justify-content:center}
+.s.on{display:flex;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateX(2rem)}to{opacity:1;transform:none}}
+.r{opacity:0}
+.on .r{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i,0)*.12s)}
+@keyframes rise{from{opacity:0;transform:translateY(1.2rem)}to{opacity:1;transform:none}}
+
+.kick{font:.8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:1rem}
+h1{font:600 5.2rem/1 var(--serif);letter-spacing:-.025em;max-width:16ch}
+h2{font:600 3.1rem/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:1.8rem;max-width:22ch}
+h2 em,h1 em{font-style:normal;color:var(--hot)}
+p{max-width:44rem;margin-bottom:.8rem}
+.mute{color:var(--mute)}
+.why{margin-top:1.4rem;max-width:44rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.why::before{content:"WHY  ";font:.78rem var(--mono);letter-spacing:.12em;color:var(--hot)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+
+/* chrome */
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--hot);transition:width .4s;z-index:9}
+#ct{position:fixed;left:6rem;bottom:1.6rem;font:.8rem var(--mono);color:var(--mute);z-index:9}
+#nv{position:fixed;right:6rem;bottom:1.2rem;display:flex;gap:.5rem;z-index:9}
+#nv button{font:.85rem var(--mono);background:none;border:1px solid var(--ink);color:var(--ink);padding:.3rem .9rem;cursor:pointer}
+#nv button:hover{background:var(--ink);color:var(--paper)}
+
+/* rows (folder lists) */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.row .k{font-family:var(--mono);color:var(--hot);font-size:.95rem}
+.row .v small{display:block;color:var(--mute);font-size:.85rem}
+
+/* ---- animated pieces ---- */
+/* alarm flood */
+.alarms{font:.95rem var(--mono);border-top:1px solid var(--ink);max-width:46rem}
+.al{display:flex;justify-content:space-between;padding:.45rem .2rem;border-bottom:1px solid var(--rule);opacity:0}
+.on .al{animation:rise .35s both,dim .6s 4.6s forwards;animation-delay:calc(.4s + var(--i)*.38s),4.6s}
+.al.cause{animation-name:rise,none}
+.on .al.cause{animation:rise .35s both;animation-delay:calc(.4s + var(--i)*.38s);}
+.on .al.cause b{animation:hit 1.2s 4.6s both}
+@keyframes dim{to{opacity:.28}}
+@keyframes hit{from{background:transparent;color:inherit}to{background:var(--hot);color:#fff}}
+.al b{padding:0 .4rem}
+.tag{color:var(--mute)}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;margin:1.5rem 0 1rem}
+.nd{border:1.5px solid var(--ink);padding:.9rem 1rem;min-width:9.5rem;background:var(--paper);animation:lit 8s infinite;animation-delay:calc(var(--n)*1s);font-size:.95rem}
+.nd b{display:block;font-family:var(--mono);font-size:.9rem}
+.nd small{color:var(--mute);font-size:.8rem}
+.cn{flex:1;position:relative;min-width:1.5rem;align-self:center;height:2px;background:var(--rule)}
+.cn::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--hot);animation:go 1s linear infinite}
+@keyframes go{from{left:0;opacity:1}to{left:calc(100% - 10px);opacity:1}}
+@keyframes lit{0%,14%{background:var(--hot);color:#fff;border-color:var(--hot)}15%,100%{background:var(--paper);color:var(--ink);border-color:var(--ink)}}
+.nd.last{animation-name:lit2}
+@keyframes lit2{0%,14%{background:var(--cool);color:#fff;border-color:var(--cool)}15%,100%{background:var(--paper);color:var(--ink);border-color:var(--ink)}}
+.nd:is([style*="--n:0"],[style*="--n:6"]) small{color:inherit}
+
+/* engine loop */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);max-width:56rem;margin:1.2rem 0}
+.lp{padding:1rem 1.1rem;border-right:1px solid var(--ink);animation:lp 4s infinite;animation-delay:calc(var(--n)*1s)}
+.lp:last-child{border:0}
+.lp b{display:block;font-family:var(--mono);font-size:.95rem;margin-bottom:.3rem}
+.lp small{font-size:.82rem}
+@keyframes lp{0%,24%{background:var(--ink);color:var(--paper)}25%,100%{background:transparent;color:var(--ink)}}
+.tick{font:.85rem var(--mono);color:var(--mute)}
+.tick::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--hot);margin-right:.5rem;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+
+/* steps */
+.steps{counter-reset:s;border-top:1px solid var(--ink);max-width:54rem}
+.st{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.st::before{content:counter(s);font:600 1.4rem var(--serif);color:var(--hot)}
+.st.hum{background:linear-gradient(90deg,transparent,transparent)}
+.st.hum::before{color:var(--cool)}
+
+/* guard */
+.gate{display:flex;align-items:center;gap:0;margin:1.5rem 0;font-size:.95rem}
+.gate .nd{min-width:0}
+.gate .cn{height:2px}
+.wall{width:1.6rem;align-self:stretch;background:repeating-linear-gradient(45deg,var(--hot) 0 4px,transparent 4px 9px);margin:0 .4rem}
+.nope{font:.85rem var(--mono);color:var(--hot)}
+
+pre{font:1rem/1.7 var(--mono);background:var(--ink);color:#e9e4d6;padding:1.4rem 1.8rem;max-width:60rem;overflow:hidden}
+pre i{color:#8f8b7e;font-style:normal}
+pre u{text-decoration:none;color:#f4a074}
+
+table.rl{border-collapse:collapse;max-width:62rem;width:100%;border-top:1px solid var(--ink)}
+.rl td{padding:.6rem .4rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.rl td:first-child{width:55%}
+.rl td:last-child{color:var(--mute)}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.r,.al{opacity:1}}
+@media(max-width:800px){.s{padding:3rem 1.5rem 4.5rem;overflow:auto;justify-content:flex-start}.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}.pipe{flex-direction:column}.cn{width:2px;height:1.5rem;align-self:center}.cn::after{display:none}h1{font-size:3rem}h2{font-size:2rem}#ct{left:1.5rem}#nv{right:1.5rem}.loop{grid-template-columns:1fr}.lp{border-right:0;border-bottom:1px solid var(--ink)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- 1 -->
+<section class="s on">
+  <div class="kick r" style="--i:0">Project walkthrough</div>
+  <h1 class="r" style="--i:1">Find the <em>cause</em>, not the noise.</h1>
+  <p class="r mute" style="--i:3;margin-top:1.6rem">A data-center simulator, a demo PLC, a SCADA test bench and an AI agent that explains incidents. What each part is, and why it is here.</p>
+  <p class="r m mute" style="--i:4">Press → or Space to continue</p>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="kick r" style="--i:0">01 · The problem</div>
+  <h2 class="r" style="--i:1">One failure, <em>twelve</em> alarms.</h2>
+  <div class="alarms">
+    <div class="al" style="--i:0"><span>HALL TEMP HIGH</span><span class="tag">symptom</span></div>
+    <div class="al" style="--i:1"><span>CHILLED WATER FLOW LOW</span><span class="tag">symptom</span></div>
+    <div class="al" style="--i:2"><span>COIL VALVE FULLY OPEN</span><span class="tag">symptom</span></div>
+    <div class="al" style="--i:3"><span>CHILLER LOAD DROP</span><span class="tag">symptom</span></div>
+    <div class="al" style="--i:4"><span>SECONDARY PUMP STOPPED</span><b class="cause">CAUSE</b></div>
+    <div class="al" style="--i:5"><span>SUPPLY TEMP RISING</span><span class="tag">symptom</span></div>
+  </div>
+  <p class="r" style="--i:5;margin-top:1.4rem">Engineers lose time deciding which alarm came first and which one matters. The goal: an agent that names the cause, shows evidence, and proposes a fix a person approves.</p>
+  <p class="r mute" style="--i:6">Real site data is not available, so everything is proven on simulated data.</p>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="kick r" style="--i:0">02 · Big picture</div>
+  <h2 class="r" style="--i:1">Two stories in one repository.</h2>
+  <div class="cols">
+    <div class="r" style="--i:2">
+      <p class="m" style="color:var(--hot)">A — LEARN</p>
+      <p><b>The browser simulator.</b> Open one HTML page, click parts in a 3D scene, watch power and water flow, break things, read the incident report.</p>
+      <p class="mute">It also holds the diagnosis rules the other story reuses.</p>
+    </div>
+    <div class="r" style="--i:3">
+      <p class="m" style="color:var(--cool)">B — PROVE</p>
+      <p><b>The test chain.</b> Simulated field equipment feeds a PLC, which feeds SCADA, a database and the agent. Inject a fault on the left, the agent must find it on the right.</p>
+      <p class="mute">A small copy of a real site, with no real site data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="kick r" style="--i:0">03 · Folder map</div>
+  <h2 class="r" style="--i:1">Seven places to look.</h2>
+  <div class="rows">
+    <div class="row r" style="--i:2"><span class="k">sim/</span><span class="v">Browser simulator<small>3D scene, flow diagrams, inspector, and the engine</small></span></div>
+    <div class="row r" style="--i:3"><span class="k">plc/</span><span class="v">Demo PLC program<small>generated from JavaScript, imported into Studio 5000</small></span></div>
+    <div class="row r" style="--i:4"><span class="k">plant/</span><span class="v">Field-equipment models<small>Python and Modelica, plays the real world for the PLC</small></span></div>
+    <div class="row r" style="--i:5"><span class="k">ignition/</span><span class="v">SCADA, database, agent tooling<small>Docker setup, screens, report writer, MCP server, fix approval</small></span></div>
+    <div class="row r" style="--i:6"><span class="k">docs/</span><span class="v">Roadmap and status<small>plan.md, status.md, fix-plan.md, this page</small></span></div>
+    <div class="row r" style="--i:7"><span class="k">.github/workflows/</span><span class="v">CI checks<small>runs every offline check on each push</small></span></div>
+    <div class="row r" style="--i:8"><span class="k">.claude/</span><span class="v">Agent skills<small>the investigation procedure for the AI agent</small></span></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="kick r" style="--i:0">04 · sim/</div>
+  <h2 class="r" style="--i:1">The simulator is a <em>single page</em>.</h2>
+  <div class="rows">
+    <div class="row r" style="--i:2"><span class="k">index.html</span><span class="v">3D scene (Three.js), UI, render loop</span></div>
+    <div class="row r" style="--i:3"><span class="k">data/engine.js</span><span class="v">Topology of every component and cable, plus the simulation and diagnosis</span></div>
+    <div class="row r" style="--i:4"><span class="k">data/componentKnowledge.js</span><span class="v">All inspector text: what a part is, why it is there, how it fails</span></div>
+    <div class="row r" style="--i:5"><span class="k">styles/ + docs/</span><span class="v">Design tokens, components, style guide, browser test checklist</span></div>
+    <div class="row r" style="--i:6"><span class="k">tests/check-sim.mjs</span><span class="v">Self-check, must print <code>ok</code></span></div>
+  </div>
+  <div class="why r" style="--i:7">No build and no install, so it opens from disk and is easy to share. The engine never touches the page, so Node can load it too.</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="kick r" style="--i:0">05 · The engine</div>
+  <h2 class="r" style="--i:1">Four steps, every second.</h2>
+  <div class="loop r" style="--i:2">
+    <div class="lp" style="--n:0"><b>solve()</b><small>Flood power from utility, then generators, then batteries</small></div>
+    <div class="lp" style="--n:1"><b>simulate()</b><small>Generator start, cooling water, hall temperature, battery, transformer</small></div>
+    <div class="lp" style="--n:2"><b>record()</b><small>Log each event with its time</small></div>
+    <div class="lp" style="--n:3"><b>diagnose()</b><small>Read only the records: cause first, effects after</small></div>
+  </div>
+  <p class="tick r" style="--i:3">1 s tick</p>
+  <p class="r" style="--i:4">Faults are toggled per component and the component type decides the effect: a generator fails to start, a breaker sticks, a pump stops.</p>
+  <div class="why r" style="--i:5">Diagnosis reads records, never live state. So a real feed can replace the simulator and the same rules still work. The SCADA report and the agent reuse them.</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="kick r" style="--i:0">06 · plc/</div>
+  <h2 class="r" style="--i:1">A controller that raises <em>real-looking</em> alarms.</h2>
+  <div class="rows">
+    <div class="row r" style="--i:2"><span class="k">src/demo.mjs, blocks.mjs</span><span class="v">The program and its reusable blocks, written in JavaScript</span></div>
+    <div class="row r" style="--i:3"><span class="k">src/build.mjs</span><span class="v">Generates the importable program and CSV lists into <code>out/</code></span></div>
+    <div class="row r" style="--i:4"><span class="k">src/check.mjs</span><span class="v">Runs every fault in a stand-in interpreter. Not a Logix compiler</span></div>
+    <div class="row r" style="--i:5"><span class="k">out/*.L5X</span><span class="v">Full program and a tiny smoke-test program</span></div>
+    <div class="row r" style="--i:6"><span class="k">out/*.csv</span><span class="v">Tags, alarms (cause or symptom), injectable faults, hand-test sheet</span></div>
+    <div class="row r" style="--i:7"><span class="k">out/walkthrough.html</span><span class="v">Step through how the program reacts to each fault</span></div>
+  </div>
+  <div class="why r" style="--i:8">Generating the code keeps tags, alarms, faults and logic consistent, and lets CI diff them. Demonstration only: never use it on real equipment.</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="kick r" style="--i:0">07 · plant/</div>
+  <h2 class="r" style="--i:1">Something real for the PLC to <em>control</em>.</h2>
+  <div class="rows">
+    <div class="row r" style="--i:2"><span class="k">Cooling</span><span class="v">Chiller, pumps, storage tank, coils, room air<small>Cooling.mo (Modelica), built to an FMU with Docker</small></span></div>
+    <div class="row r" style="--i:3"><span class="k">Power</span><span class="v">Which boards have voltage, transformer load<small>load flow with pandapower</small></span></div>
+    <div class="row r" style="--i:4"><span class="k">Transformer heat</span><span class="v">Heats over hours, like oil-filled ones do<small>top-oil and hot-spot model, IEEE C57.91</small></span></div>
+    <div class="row r" style="--i:5"><span class="k">Everything else</span><span class="v">Generators, batteries, breakers, sensors<small>plant.py: start times, fuel, 4–20 mA signals with noise</small></span></div>
+  </div>
+  <div class="why r" style="--i:6">It reads the PLC outputs and writes sensor inputs. Without real site data, realism is the only thing that makes the test meaningful. Faults go in through <code>Sim_</code> tags, which the agent may never read.</div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="kick r" style="--i:0">08 · ignition/</div>
+  <h2 class="r" style="--i:1">SCADA on your laptop, via <em>Docker</em>.</h2>
+  <div class="cols">
+    <div class="rows r" style="--i:2">
+      <div class="row" style="grid-template-columns:7rem 1fr"><span class="k">ignition</span><span class="v">Gateway: tags, alarms, screens</span></div>
+      <div class="row" style="grid-template-columns:7rem 1fr"><span class="k">db</span><span class="v">Postgres: alarms, history, reports, fixes</span></div>
+      <div class="row" style="grid-template-columns:7rem 1fr"><span class="k">setup</span><span class="v">Runs once, copies ready-made config in</span></div>
+      <div class="row" style="grid-template-columns:7rem 1fr"><span class="k">report</span><span class="v">Builds incident reports every 5 s</span></div>
+    </div>
+    <div class="rows r" style="--i:3">
+      <div class="row" style="grid-template-columns:9rem 1fr"><span class="k">tags, screens.mjs</span><span class="v">Sources</span></div>
+      <div class="row" style="grid-template-columns:9rem 1fr"><span class="k">build.mjs</span><span class="v">Writes <code>gateway/</code></span></div>
+      <div class="row" style="grid-template-columns:9rem 1fr"><span class="k">report.mjs</span><span class="v">Runs the sim's rules on stored alarms</span></div>
+      <div class="row" style="grid-template-columns:9rem 1fr"><span class="k">mcp.mjs</span><span class="v">Read-only tools for the agent</span></div>
+      <div class="row" style="grid-template-columns:9rem 1fr"><span class="k">fixes.mjs</span><span class="v">Proposed fixes, human approval</span></div>
+    </div>
+  </div>
+  <div class="why r" style="--i:4">About 600 files in <code>gateway/</code> are generated. Edit the sources, never those files. A fresh machine gets a working SCADA in one command.</div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <div class="kick r" style="--i:0">09 · The chain</div>
+  <h2 class="r" style="--i:1">Inject a fault. Watch it travel.</h2>
+  <div class="pipe r" style="--i:2">
+    <div class="nd" style="--n:0"><b>plant.py</b><small>fault injected</small></div><div class="cn"></div>
+    <div class="nd" style="--n:1"><b>PLC</b><small>raises alarms</small></div><div class="cn"></div>
+    <div class="nd" style="--n:2"><b>Ignition</b><small>stores alarms</small></div><div class="cn"></div>
+    <div class="nd" style="--n:3"><b>Postgres</b><small>journal</small></div><div class="cn"></div>
+    <div class="nd" style="--n:4"><b>report.mjs</b><small>incident report</small></div><div class="cn"></div>
+    <div class="nd last" style="--n:5"><b>Agent</b><small>cause + fix</small></div>
+  </div>
+  <p class="r" style="--i:3">The left side is the world, the right side is the analyst. Only the PLC's alarms and tag values cross over. The agent never sees how the fault was injected.</p>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="kick r" style="--i:0">10 · The agent</div>
+  <h2 class="r" style="--i:1">Investigates read-only, and admits <em>doubt</em>.</h2>
+  <div class="cols">
+    <div>
+      <p class="r" style="--i:2">Run through the <code>/analyse-incident</code> skill and the MCP server in <code>ignition/mcp.mjs</code>.</p>
+      <div class="rows r" style="--i:3">
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">list_incidents</span><span class="v">what happened</span></div>
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">incident_alarms</span><span class="v">in what order</span></div>
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">read_values</span><span class="v">live tag values</span></div>
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">equipment_notes</span><span class="v">how a part fails</span></div>
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">control_logic</span><span class="v">why the PLC reacted</span></div>
+        <div class="row" style="grid-template-columns:12rem 1fr"><span class="k">propose_fix</span><span class="v">stores a row. Nothing more</span></div>
+      </div>
+    </div>
+    <div class="r" style="--i:4">
+      <p><b>If the evidence is not enough, it says "cause not identified".</b></p>
+      <p class="mute">It never sees <code>Sim_</code> or <code>P_</code> tags, the plant simulation, or the fault list. Otherwise it would just read the answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <div class="kick r" style="--i:0">11 · Safe fixes</div>
+  <h2 class="r" style="--i:1">The agent proposes. A <em>person</em> decides.</h2>
+  <div class="steps">
+    <div class="st r" style="--i:2"><span>Agent calls <code>propose_fix</code>. A row lands in <code>rca_fixes</code>.</span></div>
+    <div class="st hum r" style="--i:3"><span>Report screen shows the proposal. It expires after 5 minutes.</span></div>
+    <div class="st hum r" style="--i:4"><span>A person approves with user name, password and the approver role.</span></div>
+    <div class="st r" style="--i:5"><span>Gateway handler <code>approveFix</code> re-checks password and role itself, then writes the tag.</span></div>
+    <div class="st r" style="--i:6"><span><code>report.mjs --watch</code> records whether the alarm cleared. Never retries.</span></div>
+  </div>
+  <div class="why r" style="--i:7">An AI that can write to a controller is dangerous. The agent has no controller connection, its database login can only read and propose, and session tag writes are refused. One audited handler is the only writer.</div>
+</section>
+
+<!-- 13 -->
+<section class="s">
+  <div class="kick r" style="--i:0">12 · Ground rules</div>
+  <h2 class="r" style="--i:1">What shapes every change.</h2>
+  <table class="rl">
+    <tr class="r" style="--i:2"><td>No client details anywhere. The repository is public</td><td>names, tags, brands, figures, documents</td></tr>
+    <tr class="r" style="--i:3"><td>Simulated data only, round demonstration values</td><td>real site data will not be available</td></tr>
+    <tr class="r" style="--i:4"><td>Agent never reads <code>Sim_</code> / <code>P_</code> tags</td><td>no cheating on the test</td></tr>
+    <tr class="r" style="--i:5"><td>Edit sources, never generated outputs</td><td>CI rebuilds and fails on any difference</td></tr>
+    <tr class="r" style="--i:6"><td>Every state is colour + icon + text</td><td>accessible, themeable</td></tr>
+    <tr class="r" style="--i:7"><td>A person approves any controller write</td><td>safety</td></tr>
+  </table>
+</section>
+
+<!-- 14 -->
+<section class="s">
+  <div class="kick r" style="--i:0">13 · Commands</div>
+  <h2 class="r" style="--i:1">Each check should say <em>ok</em>.</h2>
+<pre class="r" style="--i:2"><i># simulator</i>
+node sim/tests/check-sim.mjs          <i>→ ok</i>
+<i># PLC: regenerate, then check every fault (~40 s)</i>
+node plc/src/build.mjs
+node plc/src/check.mjs
+<i># SCADA setup and agent tooling</i>
+node ignition/build.mjs
+node ignition/report.mjs --check      <i>→ ok</i>
+node ignition/mcp.mjs --check         <i>→ ok</i>
+<i># plant models (needs Docker for the build)</i>
+plant/build.sh
+python3 plant/plant.py --check        <i>→ ok</i></pre>
+  <p class="r mute" style="--i:3;margin-top:1rem">Open the simulator by double-clicking <code>sim/index.html</code>.</p>
+</section>
+
+<!-- 15 -->
+<section class="s">
+  <div class="kick r" style="--i:0">14 · Where to start</div>
+  <h2 class="r" style="--i:1">Read in this order.</h2>
+  <div class="steps">
+    <div class="st r" style="--i:2"><span>Open <code>sim/index.html</code> and click around. This is the mental model.</span></div>
+    <div class="st r" style="--i:3"><span>Read <code>sim/data/engine.js</code>: <code>TOPOLOGY</code>, <code>solve</code>, <code>diagnose</code>.</span></div>
+    <div class="st r" style="--i:4"><span>Open <code>plc/out/walkthrough.html</code> to watch the PLC react to a fault.</span></div>
+    <div class="st r" style="--i:5"><span>Read <code>docs/plan.md</code> and <code>docs/status.md</code> for where the project stands.</span></div>
+    <div class="st r" style="--i:6"><span>Read <code>ignition/mcp.mjs</code> and <code>fixes.mjs</code> to see how the agent is kept safe.</span></div>
+  </div>
+</section>
+
+<div id="ct"></div>
+<div id="nv"><button id="pv">← prev</button><button id="nx">next →</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],bar=document.getElementById('bar'),ct=document.getElementById('ct');
+let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function go(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  bar.style.width=((i+1)/S.length*100)+'%';
+  ct.textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+  history.replaceState(null,'','#'+(i+1));
+}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+});
+pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+go(i);
+</script>
+</body>
+</html>
