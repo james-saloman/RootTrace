@@ -536,7 +536,7 @@ const reportPage=()=>{
    propConfig:{'position.display':expr(fixShown)}});
  // the section shrinks to this one line unless a fix waits for approval (then it opens by itself) or the user opens it
  const fixBar=node('ia.input.button',{text:'',style:{classes:'fold'}},{position:{shrink:0,basis:'36px'},
-  propConfig:{'props.text':expr(`if(${fixShown}, "▾  ", "▸  ") + "Fixes proposed by the agent  ·  " + if(${anyWaiting}, "A fix waits for approval", if(rows(${fixes}) = 0, "None yet", toStr(rows(${fixes})) + " in the last 24 hours"))`),'props.enabled':expr(`!(${anyWaiting})`)},
+  propConfig:{'props.text':expr(`if(${fixShown}, "▾  ", "▸  ") + "Fixes proposed by the agent  ·  " + if(${anyWaiting}, "A fix waits for approval", if(coalesce(${fixes}[0,"id"], 0) = 0, "None in the last 24 hours", "Proposed in the last 24 hours"))`),'props.enabled':expr(`!(${anyWaiting})`)},
   events:{component:{onActionPerformed:script('\tself.view.custom.fixOpen = not self.view.custom.fixOpen')}}});
 
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},

@@ -1113,7 +1113,7 @@
           "binding": {
            "type": "expr",
            "config": {
-            "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾  \", \"▸  \") + \"Fixes proposed by the agent  ·  \" + if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(rows({[default]PLC/Report/Fixes}) = 0, \"None yet\", toStr(rows({[default]PLC/Report/Fixes})) + \" in the last 24 hours\"))"
+            "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾  \", \"▸  \") + \"Fixes proposed by the agent  ·  \" + if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(coalesce({[default]PLC/Report/Fixes}[0,\"id\"], 0) = 0, \"None in the last 24 hours\", \"Proposed in the last 24 hours\"))"
            }
           }
          },
