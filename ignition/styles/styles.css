@@ -119,8 +119,10 @@
 .psc-link:hover { text-decoration: underline; }
 /* the one action of a group, as Save on the Report screen: dark grey, grey when there is nothing to do yet */
 /* a section title that opens and closes its section */
-.psc-fold { background-color: transparent; border: none; color: var(--text-primary); font-weight: 600; text-align: left; padding: 4px 0; cursor: pointer; }
-.psc-fold:enabled:hover { color: var(--live); }
+/* a section header that is one clickable bar: arrow, title and summary; stays readable while locked open */
+.psc-fold { height: 36px; background-color: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text-primary); font-weight: 600; text-align: left; padding: 0 12px; cursor: pointer; }
+.psc-fold:enabled:hover { border-color: var(--accent); color: var(--live); }
+.psc-fold:disabled { opacity: 1; cursor: default; }
 .psc-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .psc-btn-primary {
   height: 32px;

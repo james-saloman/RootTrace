@@ -80,7 +80,7 @@ const views=VIEWS();
 for(const [name,root,[width,height]] of views){
  root.meta={name:'root'};
  // custom.id: which incident the Report screen shows (0 = the newest)
- out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:''}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:'',user:'',password:''}:{},
+ out(`${PERSPECTIVE}views/${name}/view.json`,{custom:name==='Report'?{id:0,cause:0,choice:'',note:'',saved:'',fix:0,fixMsg:'',fixOpen:false}:name==='Trends'?{minutes:'30'}:name==='FixConfirm'?{msg:'',user:'',password:''}:{},
   params:name==='FixConfirm'?{fix:0,action:'',expected:'',undo:''}:{},
   // a parameter without a direction is not filled by openPopup (seen live: the confirm popup got no fix id)
   ...(name==='FixConfirm'?{propConfig:Object.fromEntries(['fix','action','expected','undo'].map(p=>[`params.${p}`,{paramDirection:'input',persistent:true}]))}:{}),props:{defaultSize:{width,height}},root});

@@ -535,12 +535,9 @@ const reportPage=()=>{
   {alignItems:'stretch'},{position:{basis:'190px',shrink:0},
    propConfig:{'position.display':expr(fixShown)}});
  // the section shrinks to this one line unless a fix waits for approval (then it opens by itself) or the user opens it
- const fixBar=flex('row',[
-  node('ia.input.button',{text:'',style:{classes:'fold'}},{position:{shrink:0,basis:'300px'},
-   propConfig:{'props.text':expr(`if(${fixShown}, "▾ ", "▸ ") + "Fixes proposed by the agent"`),'props.enabled':expr(`!(${anyWaiting})`)},
-   events:{component:{onActionPerformed:script('\tself.view.custom.fixOpen = not self.view.custom.fixOpen')}}}),
-  label('',{classes:'rca-text'},{grow:1,shrink:1},{'props.text':expr(`if(${anyWaiting}, "A fix waits for approval", if(rows(${fixes}) = 0, "None yet", toStr(rows(${fixes})) + " in the last 24 hours"))`)})],
-  {alignItems:'center'},{position:{shrink:0,basis:'36px'}});
+ const fixBar=node('ia.input.button',{text:'',style:{classes:'fold'}},{position:{shrink:0,basis:'36px'},
+  propConfig:{'props.text':expr(`if(${fixShown}, "▾  ", "▸  ") + "Fixes proposed by the agent  ·  " + if(${anyWaiting}, "A fix waits for approval", if(rows(${fixes}) = 0, "None yet", toStr(rows(${fixes})) + " in the last 24 hours"))`),'props.enabled':expr(`!(${anyWaiting})`)},
+  events:{component:{onActionPerformed:script('\tself.view.custom.fixOpen = not self.view.custom.fixOpen')}}});
 
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
   {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});

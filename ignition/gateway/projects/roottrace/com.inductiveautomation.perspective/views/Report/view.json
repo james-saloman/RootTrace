@@ -6,7 +6,8 @@
   "note": "",
   "saved": "",
   "fix": 0,
-  "fixMsg": ""
+  "fixMsg": "",
+  "fixOpen": false
  },
  "params": {},
  "props": {
@@ -45,7 +46,7 @@
    {
     "type": "ia.display.label",
     "meta": {
-     "name": "c1335"
+     "name": "c1333"
     },
     "props": {
      "text": "The report service is not running, or its data cannot be read. This page may be out of date.",
@@ -70,7 +71,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1339"
+     "name": "c1337"
     },
     "props": {
      "direction": "row",
@@ -88,7 +89,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1337"
+       "name": "c1335"
       },
       "props": {
        "direction": "column",
@@ -104,7 +105,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1336"
+         "name": "c1334"
         },
         "props": {
          "text": "Latest incidents, last 7 days",
@@ -207,7 +208,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1338"
+       "name": "c1336"
       },
       "props": {
        "direction": "column",
@@ -1093,94 +1094,49 @@
         ]
        },
        {
-        "type": "ia.container.flex",
+        "type": "ia.input.button",
         "meta": {
-         "name": "c1334"
+         "name": "c1332"
         },
         "props": {
-         "direction": "row",
-         "alignItems": "center",
+         "text": "",
          "style": {
-          "classes": "stack"
+          "classes": "fold"
          }
         },
         "position": {
          "shrink": 0,
          "basis": "36px"
         },
-        "children": [
-         {
-          "type": "ia.input.button",
-          "meta": {
-           "name": "c1332"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "fold"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "300px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾ \", \"▸ \") + \"Fixes proposed by the agent\""
-             }
-            }
-           },
-           "props.enabled": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "!(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\")"
-             }
-            }
-           }
-          },
-          "events": {
-           "component": {
-            "onActionPerformed": {
-             "type": "script",
-             "scope": "G",
-             "config": {
-              "script": "\tself.view.custom.fixOpen = not self.view.custom.fixOpen"
-             }
-            }
+        "propConfig": {
+         "props.text": {
+          "binding": {
+           "type": "expr",
+           "config": {
+            "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾  \", \"▸  \") + \"Fixes proposed by the agent  ·  \" + if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(rows({[default]PLC/Report/Fixes}) = 0, \"None yet\", toStr(rows({[default]PLC/Report/Fixes})) + \" in the last 24 hours\"))"
            }
           }
          },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1333"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "rca-text"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(rows({[default]PLC/Report/Fixes}) = 0, \"None yet\", toStr(rows({[default]PLC/Report/Fixes})) + \" in the last 24 hours\"))"
-             }
-            }
+         "props.enabled": {
+          "binding": {
+           "type": "expr",
+           "config": {
+            "expression": "!(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\")"
            }
           }
          }
-        ]
+        },
+        "events": {
+         "component": {
+          "onActionPerformed": {
+           "type": "script",
+           "scope": "G",
+           "config": {
+            "script": "\tself.view.custom.fixOpen = not self.view.custom.fixOpen"
+           }
+          }
+         }
+        }
        },
        {
         "type": "ia.container.flex",
