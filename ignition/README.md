@@ -56,6 +56,9 @@ Nothing needs to be created by hand.
 | Tag group, 250 ms | `plc` |
 | Tags, with alarms and history | `PLC` folder in the `default` tag provider |
 | Operator screens, read only except approved fixes | project `roottrace` |
+| REST API token, only when `IGNITION_API_KEY` is set in `.env` | `deploy` (send `deploy:<key>`) |
+
+Deploy the project to a running gateway without a restart (`--check` only reads), and check it still matches the repo with `node ignition/drift.mjs` (read only): `IGNITION_API_TOKEN=deploy:<key> IGNITION_URL=http://localhost:8080 node ignition/deploy.mjs`. It replaces the project, so Designer edits on that gateway are lost.
 
 Log in as `admin`, with `GATEWAY_ADMIN_PASSWORD` from `.env`. Check that the database status is Valid and the device status is Connected.
 
