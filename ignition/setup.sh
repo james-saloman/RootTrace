@@ -21,3 +21,16 @@ fi
 # the controller address always follows .env
 sed -e "s/__PLC_ADDRESS__/$PLC_ADDRESS/" -e "s/\"__PLC_SLOT__\"/$PLC_SLOT/" "/seed/$device" > "$data/$device"
 echo "controller: $PLC_ADDRESS slot $PLC_SLOT"
+# API token "deploy" (for deploy.mjs): only the hash is stored, made from IGNITION_API_KEY in .env; no key, no token
+api=$core/ignition/api-token
+if [ -n "${IGNITION_API_KEY:-}" ]; then
+  case "$IGNITION_API_KEY" in *[!A-Za-z0-9_-]*) echo "IGNITION_API_KEY must be base64url (A-Z a-z 0-9 _ -)" >&2; exit 1;; esac
+  hex=$(printf '%s=' "$IGNITION_API_KEY" | tr '_-' '/+' | base64 -d | sha256sum | cut -d' ' -f1)
+  hash=$(printf "$(echo "$hex" | sed 's/../\\x&/g')" | base64 | tr '+/' '-_' | tr -d '=\n')
+  mkdir -p "$api/deploy"
+  cat > "$api/deploy/config.json" <<JSON
+{"profile":{"secureChannelRequired":false,"securityLevels":[{"children":[{"children":[],"name":"api"}],"name":"Authenticated"}],"timestamp":1797427710077,"type":"basic-token"},"settings":{"tokenHash":"$hash"}}
+JSON
+  echo '{"scope":"A","version":1,"restricted":false,"overridable":true,"files":["config.json"],"attributes":{"uuid":"4b6f1c52-0a3e-4d0e-8f1a-5d2a7c9e3b10","enabled":true}}' > "$api/deploy/resource.json"
+  echo "api token: deploy"
+fi

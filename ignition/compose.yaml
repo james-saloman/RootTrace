@@ -26,6 +26,7 @@ services:
     environment:
       PLC_ADDRESS: ${PLC_ADDRESS:-192.0.2.10}
       PLC_SLOT: ${PLC_SLOT:-0}
+      IGNITION_API_KEY: ${IGNITION_API_KEY:-}
     volumes:
       - ignition:/usr/local/bin/ignition/data
       - ./gateway:/seed:ro
