@@ -48,6 +48,15 @@ tagGroup('plc',250);
 // hide the first-start welcome popup
 resource('ignition','quickstart',{finished:true,steps:['INSTALL','ENABLED','DESIGNER','PROJECT','SESSION'].map(name=>({completed:true,name}))});
 
+// who may use the gateway's REST API (deploy.mjs): administrators, and the token level "api" that setup.sh gives the "deploy" token
+const level=(...names)=>names.reduceRight((kids,name)=>[{name,children:kids}],[])[0];
+const apiAccess={securityLevels:[level('Authenticated','Roles','Administrator'),level('Authenticated','api')],type:'AnyOf'};
+out('config/resources/core/ignition/security-properties/config.json',{accessPermissions:everyone,allowDesignerSSO:false,allowUserAdmin:false,createProjectPermissions:everyone,
+ designerAuthStrategy:'CLASSIC',designerAuthTokenInactivityTimeout:10,designerAuthTokenTimeToLive:0,
+ designerPermissions:{securityLevels:[level('Authenticated','Roles','Administrator')],type:'AnyOf'},designerRoleName:'Administrator',forceIdpAuth:true,
+ readPermissions:apiAccess,systemAuthProfile:'default',systemIdentityProvider:'default',userInactivityTimeout:10,writePermissions:apiAccess});
+out('config/resources/core/ignition/security-properties/resource.json',meta('A',['config.json'],{uuid:uuid('security-properties')}));
+
 /* ---------- tags ---------- */
 let tagCount=0,alarmCount=0;
 const folder=(node,dir)=>{const {_tags,...children}=node;
