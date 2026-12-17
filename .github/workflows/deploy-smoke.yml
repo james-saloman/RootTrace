@@ -1,0 +1,49 @@
+# Starts a throwaway gateway, deploys the project over the REST API and checks nothing drifted.
+# Runs only when the repository variable ACCEPT_IGNITION_EULA is "Y" (Settings > Variables): the owner accepts the Ignition license, not this file.
+# Not part of checks.yml so the offline checks stay fast. Do not make it a required check until it has been stable for two weeks.
+name: deploy-smoke
+on:
+  pull_request:
+    paths: ['ignition/**', '.github/workflows/deploy-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: vars.ACCEPT_IGNITION_EULA == 'Y'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ignition
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Throwaway settings (random, never stored)
+        run: |
+          key=$(head -c32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=\n')
+          {
+            echo "ACCEPT_IGNITION_EULA=Y"
+            echo "GATEWAY_ADMIN_PASSWORD=$(head -c18 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+            echo "DB_PASSWORD=$(head -c18 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+            echo "IGNITION_API_KEY=$key"
+          } > .env
+          echo "IGNITION_API_TOKEN=deploy:$key" >> "$GITHUB_ENV"
+      - name: Start the gateway (no controller; the report service is not needed)
+        run: |
+          docker compose up -d db setup ignition
+          for i in $(seq 90); do curl -fs http://localhost:8080/system/gwinfo | grep -q RUNNING && exit 0; sleep 4; done
+          echo "gateway did not start" >&2; exit 1
+      - run: node deploy.mjs --check
+      - run: node deploy.mjs
+      - run: node drift.mjs
+      - name: Project is enabled and its page answers
+        run: |
+          curl -fsS -H "X-Ignition-API-Token: $IGNITION_API_TOKEN" http://localhost:8080/data/api/v1/projects/find/roottrace | grep -q '"enabled":true'
+          curl -fsS -o /dev/null http://localhost:8080/data/perspective/client/roottrace
+      - if: failure()
+        run: docker compose logs --tail 80 ignition
+      - if: always()
+        run: docker compose down -v
