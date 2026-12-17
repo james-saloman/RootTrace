@@ -62,7 +62,7 @@
       "binding": {
        "type": "expr",
        "config": {
-        "expression": "!isGood({[default]PLC/Report/List}) || coalesce({[default]PLC/Report/List}[0,\"age\"], 999) > 30"
+        "expression": "!isGood({[default]PLC/Report/List}) || try({[default]PLC/Report/List}[0,\"age\"], 999) > 30"
        }
       }
      }
@@ -272,7 +272,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"state\"], \"id\", \"state\"), \"\"), \"\") = \"Active\", \"Still active\", \"Ended\")"
+                "expression": "if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"state\"], \"\"), \"id\", \"state\"), \"\"), \"\") = \"Active\", \"Still active\", \"Ended\")"
                }
               }
              },
@@ -280,7 +280,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"state\"], \"id\", \"state\"), \"\"), \"\") = \"Active\", \"pill pill-fault\", \"pill pill-off\")"
+                "expression": "if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"state\"], \"\"), \"id\", \"state\"), \"\"), \"\") = \"Active\", \"pill pill-fault\", \"pill pill-off\")"
                }
               }
              }
@@ -306,7 +306,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "\"Confidence \" + if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \"HIGH\") = 0, \"high\", if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \"MEDIUM\") = 0, \"medium\", \"unknown\"))"
+                "expression": "\"Confidence \" + if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \"HIGH\") = 0, \"high\", if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \"MEDIUM\") = 0, \"medium\", \"unknown\"))"
                }
               }
              },
@@ -314,7 +314,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \"HIGH\") = 0, \"pill pill-normal\", if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \"MEDIUM\") = 0, \"pill pill-warn\", \"pill pill-off\"))"
+                "expression": "if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \"HIGH\") = 0, \"pill pill-normal\", if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \"MEDIUM\") = 0, \"pill pill-warn\", \"pill pill-off\"))"
                }
               }
              }
@@ -340,7 +340,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \": \") < 0, \"\", substring(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"confidence\"], \"id\", \"confidence\"), \"\"), \"\"), \": \") + 2))"
+                "expression": "if(indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \": \") < 0, \"\", substring(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), indexOf(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"confidence\"], \"\"), \"id\", \"confidence\"), \"\"), \"\"), \": \") + 2))"
                }
               }
              }
@@ -382,7 +382,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"headline\"], \"\"), \"id\", \"headline\"), \"\"), \"\")"
              },
              "transforms": [
               {
@@ -413,7 +413,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"headline\"], \"\"), \"id\", \"headline\"), \"\"), \"\")"
              },
              "transforms": [
               {
@@ -444,7 +444,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"data_window\"], \"id\", \"data_window\"), \"\"), \"\")"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"data_window\"], \"\"), \"id\", \"data_window\"), \"\"), \"\")"
              }
             }
            }
@@ -543,7 +543,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")"
+                "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"advice\"], \"\"), \"id\", \"advice\"), \"\"), \"\")"
                },
                "transforms": [
                 {
@@ -653,7 +653,7 @@
                  "type": "expr-struct",
                  "config": {
                   "struct": {
-                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")",
+                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"advice\"], \"\"), \"id\", \"advice\"), \"\"), \"\")",
                    "n": "{view.custom.cause}"
                   },
                   "waitOnAll": true
@@ -724,7 +724,7 @@
                  "type": "expr-struct",
                  "config": {
                   "struct": {
-                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")",
+                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"advice\"], \"\"), \"id\", \"advice\"), \"\"), \"\")",
                    "n": "{view.custom.cause}"
                   },
                   "waitOnAll": true
@@ -795,7 +795,7 @@
                  "type": "expr-struct",
                  "config": {
                   "struct": {
-                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")",
+                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"advice\"], \"\"), \"id\", \"advice\"), \"\"), \"\")",
                    "n": "{view.custom.cause}"
                   },
                   "waitOnAll": true
@@ -866,7 +866,7 @@
                  "type": "expr-struct",
                  "config": {
                   "struct": {
-                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"advice\"], \"id\", \"advice\"), \"\"), \"\")",
+                   "advice": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"advice\"], \"\"), \"id\", \"advice\"), \"\"), \"\")",
                    "n": "{view.custom.cause}"
                   },
                   "waitOnAll": true
@@ -956,8 +956,8 @@
                "type": "expr-struct",
                "config": {
                 "struct": {
-                 "summary": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"summary\"], \"id\", \"summary\"), \"\"), \"\")",
-                 "followed": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"followed\"], \"id\", \"followed\"), \"\"), \"\")"
+                 "summary": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"summary\"], \"\"), \"id\", \"summary\"), \"\"), \"\")",
+                 "followed": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"followed\"], \"\"), \"id\", \"followed\"), \"\"), \"\")"
                 },
                 "waitOnAll": true
                },
@@ -1066,7 +1066,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"timeline\"], \"id\", \"timeline\"), \"\"), \"\")"
+                "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"timeline\"], \"\"), \"id\", \"timeline\"), \"\"), \"\")"
                },
                "transforms": [
                 {
@@ -1113,7 +1113,7 @@
           "binding": {
            "type": "expr",
            "config": {
-            "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾  \", \"▸  \") + \"Fixes proposed by the agent  ·  \" + if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(coalesce({[default]PLC/Report/Fixes}[0,\"id\"], 0) = 0, \"None in the last 24 hours\", \"Proposed in the last 24 hours\"))"
+            "expression": "if(coalesce({view.custom.fixOpen}, false) || toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"▾  \", \"▸  \") + \"Fixes proposed by the agent  ·  \" + if(toStr(lookup({[default]PLC/Report/Fixes}, \"proposed\", \"\", \"status\", \"id\")) != \"\", \"A fix waits for approval\", if(try({[default]PLC/Report/Fixes}[0,\"id\"], 0) = 0, \"None in the last 24 hours\", \"Proposed in the last 24 hours\"))"
            }
           }
          },
@@ -1857,7 +1857,7 @@
               "binding": {
                "type": "expr",
                "config": {
-                "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"verdict\"], \"id\", \"verdict\"), \"\"), \"\")))"
+                "expression": "if({view.custom.saved} != \"\", {view.custom.saved}, if(if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"verdict\"], \"\"), \"id\", \"verdict\"), \"\"), \"\") = \"\", \"No verdict yet.\", \"Last verdict: \" + if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"verdict\"], \"\"), \"id\", \"verdict\"), \"\"), \"\")))"
                }
               }
              }
@@ -2067,7 +2067,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"id\"], \"id\", \"id\"), \"\"), \"\")"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"id\"], \"\"), \"id\", \"id\"), \"\"), \"\")"
              }
             }
            },
@@ -2075,7 +2075,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, {[default]PLC/Report/List}[0,\"headline\"], \"id\", \"headline\"), \"\"), \"\")"
+              "expression": "if(isGood({[default]PLC/Report/List}), coalesce(lookup({[default]PLC/Report/List}, {view.custom.id}, try({[default]PLC/Report/List}[0,\"headline\"], \"\"), \"id\", \"headline\"), \"\"), \"\")"
              }
             }
            },

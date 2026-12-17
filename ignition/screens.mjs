@@ -436,7 +436,7 @@ const FIX_STATE={proposed:['Waiting for approval','pill-warn'],approved:['Writin
 const reportPage=()=>{
  const list=ref('PLC/Report/List'),good=`isGood(${list})`;
  // the report picked in the list, else the newest
- const field=name=>`if(${good}, coalesce(lookup(${list}, {view.custom.id}, ${list}[0,"${name}"], "id", "${name}"), ""), "")`;
+ const field=name=>`if(${good}, coalesce(lookup(${list}, {view.custom.id}, try(${list}[0,"${name}"], ""), "id", "${name}"), ""), "")`;
  const text=(expression,classes='rca-text',position={shrink:0})=>label('',{classes},position,{'props.text':expr(expression)});
  const scripted=(expression,code)=>({binding:{type:'expr',config:{expression},transforms:[{type:'script',code}]}});
  const box=(title,children,position,extra='')=>flex('column',[...(title?[label(title,{classes:'card-title'})]:[]),...children],{classes:`card card-report ${extra}`.trim()},{position});
@@ -536,11 +536,11 @@ const reportPage=()=>{
    propConfig:{'position.display':expr(fixShown)}});
  // the section shrinks to this one line unless a fix waits for approval (then it opens by itself) or the user opens it
  const fixBar=node('ia.input.button',{text:'',style:{classes:'fold'}},{position:{shrink:0,basis:'36px'},
-  propConfig:{'props.text':expr(`if(${fixShown}, "▾  ", "▸  ") + "Fixes proposed by the agent  ·  " + if(${anyWaiting}, "A fix waits for approval", if(coalesce(${fixes}[0,"id"], 0) = 0, "None in the last 24 hours", "Proposed in the last 24 hours"))`),'props.enabled':expr(`!(${anyWaiting})`)},
+  propConfig:{'props.text':expr(`if(${fixShown}, "▾  ", "▸  ") + "Fixes proposed by the agent  ·  " + if(${anyWaiting}, "A fix waits for approval", if(try(${fixes}[0,"id"], 0) = 0, "None in the last 24 hours", "Proposed in the last 24 hours"))`),'props.enabled':expr(`!(${anyWaiting})`)},
   events:{component:{onActionPerformed:script('\tself.view.custom.fixOpen = not self.view.custom.fixOpen')}}});
 
  const stale=label('The report service is not running, or its data cannot be read. This page may be out of date.',{classes:'pill pill-warn'},{shrink:0},
-  {'position.display':expr(`!${good} || coalesce(${list}[0,"age"], 999) > 30`)});
+  {'position.display':expr(`!${good} || try(${list}[0,"age"], 999) > 30`)});
  return page([stale,flex('row',[
   box('Latest incidents, last 7 days',[incidents],{basis:'440px',shrink:0}),
   flex('column',[header,todo,story,fixBar,fixPanel,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
