@@ -10,7 +10,7 @@ const add=(name,type,kind,comp,desc,o={})=>{tags.push({name,type,kind,comp,desc,
 const I=(name,comp,desc,o={})=>add('I_'+name,o.type||'BOOL','input',comp,desc,o);
 const AIraw=(name,comp,desc)=>I(name+'_Raw',comp,desc+', 4-20 mA',{type:'REAL'});
 const O=(name,comp,desc)=>add('O_'+name,'BOOL','output',comp,desc);
-const Op=(name,comp,desc,o={})=>add('Op_'+name,'BOOL','command',comp,desc,o);
+const Op=(name,comp,desc,o={})=>add('Op_'+name,o.type||'BOOL','command',comp,desc,o);
 const internal=(name,type='BOOL',o={})=>add(name,type,'internal','','Internal',o);
 const timer=(name,pre)=>add(name,'TIMER','internal','','Timer',{pre});
 const device=(name,type,comp,desc)=>add(name,type,'device',comp,desc);
@@ -21,7 +21,7 @@ const BLOCKS=[{k:'I',what:'Data hall',load:65},{k:'M',what:'Cooling plant',load:
  .map(b=>({...b,tx:'TX'+b.k,swb:'SWB'+b.k,gen:'GEN'+b.k,feed:`RMU${b.k}_TX${b.k}`,main:`TX${b.k}_SWB${b.k}`,own:`GEN${b.k}_SWB${b.k}`}));
 const UPS=[{id:'BATT',what:'Main battery',drain:'0.1'},{id:'UPSM',what:'Cooling UPS',drain:'0.06'},{id:'UPSS',what:'Services UPS',drain:'0.02'}];
 const MOTORS=[{id:'CHWP',what:'Primary pumps'},{id:'CH',what:'Chillers'},{id:'SECP',what:'Secondary pumps'},
- {id:'CDU',what:'Coolant distribution unit'},{id:'CAHU',what:'Room air handler'},{id:'FWU',what:'Fan wall'},{id:'AHU',what:'Electrical room air handler'},
+ {id:'CDU',what:'Coolant distribution unit'},{id:'CAHU',what:'Room air handler'},{id:'FWU',what:'Fan wall'},{id:'AHU',what:'Air handler'},{id:'RTU',what:'Rooftop unit supply fan'},
  {id:'MUW',what:'Make-up water pump',standby:true}];   // standby: normally stopped, so "not running" is no alarm
 // breakers: closed = normally closed; stuck = a mechanism failure can be injected
 const BREAKERS=[
@@ -52,11 +52,24 @@ const ANALOG=[
  ['HALL_Load','HALL','Data hall cooling demand, percent of design',0,300,{},'HALL_LoadPct'],
  ['HALL_Rh','HALL','Data hall relative humidity, percent',0,100,{LimH:60},'HALL_RhPct'],
  // clean filters sit near half the change limit; fully clogged they pass it, shortly before the hall overheats
- ['HALL_FilterDp','HALL','Data hall air filter pressure drop, percent of change limit',0,200,{LimH:100},'HALL_FilterDpPct']];
+ ['HALL_FilterDp','HALL','Data hall air filter pressure drop, percent of change limit',0,200,{LimH:100},'HALL_FilterDpPct'],
+ // building air side: one air handler, one VAV box and one rooftop unit
+ ['AHU_Sat','AHU','Air handler supply air temperature, degrees C',0,50,{},'AHU_SatC'],
+ ['AHU_Static','AHU','Air handler duct static pressure, percent of setpoint',0,200,{},'AHU_StaticPct'],
+ ['AHU_Fan','AHU','Air handler supply fan speed, percent',0,100,{},'AHU_FanPct'],
+ ['AHU_Valve','AHU','Air handler chilled water valve position, percent open',0,100,{},'AHU_ValvePct'],
+ ['AHU_FilterDp','AHU','Air handler filter pressure drop, percent of change limit',0,200,{LimH:100},'AHU_FilterDpPct'],
+ ['VAV_Zone','VAV','VAV box zone temperature, degrees C',0,50,{},'VAV_ZoneC'],
+ ['VAV_Damper','VAV','VAV box damper position, percent open',0,100,{},'VAV_DamperPct'],
+ ['RTU_Zone','RTU','Rooftop unit zone temperature, degrees C',0,50,{},'RTU_ZoneC'],
+ ['RTU_Mix','RTU','Rooftop unit mixed air temperature, degrees C',0,50,{},'RTU_MixC'],
+ ['RTU_Damper','RTU','Rooftop unit outside air damper position, percent open',0,100,{},'RTU_DamperPct']];
 const AREAS=[['Power','Power relay gateway'],['Cooling','Cooling controller gateway'],['UPS','UPS gateway']];
 
 /* ---------- tags ---------- */
 Op('Ack','','Acknowledge all alarms. Clears itself');Op('Reset','','Reset faults, trips and first-out. Clears itself');
+// manual mode of the two loops: a person forces the output, as a technician would with the hand/auto station. Never an agent fix (fix:false)
+for(const[c,what,n]of[['HALL','Data hall coil valve','Valve'],['SECP','Secondary pump speed','Speed'],['AHU','Air handler chilled water valve','Valve'],['AHU','Air handler supply fan speed','Fan'],['VAV','VAV box damper','Damper'],['RTU','Rooftop unit outside air damper','Damper']]){Op(`${c}_${n}Manual`,c,what+' in manual mode',{fix:false});Op(`${c}_${n}Set`,c,what+' manual output, percent',{type:'REAL',fix:false})}
 Op('Gen_Auto','','Automatic transfer to generators',{init:1});Op('Bypass_Close','UPSIN-UPSOUT','Close the battery UPS bypass');
 add('SYS_Starting','BOOL','value','','Start-up: alarms are suppressed');internal('SYS_RunUp');internal('SYS_Configured');internal('SYS_ResetOns');timer('SYS_StartTmr',30000);timer('SYS_ResetTmr',1000);timer('SYS_AckTmr',1000);
 for(const b of BREAKERS){I(b.id+'_Closed',comp(b.id),b.what+' closed contact');I(b.id+'_Open',comp(b.id),b.what+' open contact');I(b.id+'_Trip',comp(b.id),b.what+' trip contact');
@@ -76,6 +89,11 @@ for(const m of MOTORS){I(m.id+'_Running',m.id,m.what+' running feedback');I(m.id
 timer('CHW_FlowTmr',10000);internal('MUW_Call');
 add('O_SECP_Speed_Raw','REAL','output','SECP','Secondary pump speed command, 4-20 mA');device('LOOP_SECP','A_Loop','SECP','Secondary pump speed control');
 add('O_HALL_Valve_Raw','REAL','output','HALL','Data hall cooling coil valve command, 4-20 mA');device('LOOP_HALL','A_Loop','HALL','Data hall cooling coil valve control');internal('HALL_ValveDev','REAL');internal('HALL_NoSensor');internal('SECP_Dev','REAL');
+// building air side: controller outputs (4-20 mA), a freeze stat and the rooftop compressor
+for(const [n,c,d,loop] of [['AHU_Valve','AHU','Air handler chilled water valve command','LOOP_AHU_VALVE'],['AHU_Fan','AHU','Air handler supply fan speed command','LOOP_AHU_FAN'],
+ ['VAV_Damper','VAV','VAV box damper command','LOOP_VAV'],['RTU_Damper','RTU','Rooftop unit outside air damper command','LOOP_RTU']]){
+ add(`O_${n}_Raw`,'REAL','output',c,d+', 4-20 mA');device(loop,'A_Loop',c,d.replace(' command',' control'));internal(n+'Dev','REAL')}
+I('AHU_Freeze','AHU','Air handler freeze stat: coil air too cold');I('RTU_Comp_Running','RTU','Rooftop unit compressor running feedback');O('RTU_Comp_Run','RTU','Rooftop unit compressor run output');timer('RTU_RestTmr',60000);
 for(const u of UPS){I(u.id+'_OnBattery',u.id,u.what+' discharging')}
 I('UPSM_OutputOk','UPSM','Cooling UPS output healthy');I('LDS_Leak','LDS','Leak sensor');
 for(const [a,d] of AREAS){I('COMM_'+a+'_Beat','',d+' heartbeat',{type:'DINT'});device('WD_'+a,'A_Watchdog','',d+' communication check')}
@@ -105,6 +123,14 @@ sim('SECP_SpeedStuck','secondary pump drive sticks at low speed',{expect:'SECP_S
 sim('HALL_ValveStuck','data hall cooling coil valve sticks nearly closed',{expect:'HALL_ValveFail'});
 // no alarm of its own: the pumps speed up to hide it, then the hall warms. Only the trends show it early
 sim('HALL_Filters','data hall air filters clog over 20 min',{expect:'HALL_FiltersDirty',slow:true});
+// building air side
+sim('AHU_ValveStuck','air handler chilled water valve sticks nearly closed',{expect:'AHU_ValveFail'});
+sim('AHU_FanStuck','air handler supply fan drive sticks at low speed',{expect:'AHU_SpeedFail'});
+sim('AHU_Filters','air handler filters are blocked',{expect:'AHU_FiltersDirty'});
+sim('AHU_Freeze','air handler freeze stat trips',{expect:'AHU_Freeze'});
+sim('VAV_DamperStuck','VAV box damper sticks nearly closed',{expect:'VAV_DamperFail'});
+sim('RTU_DamperStuck','rooftop unit outside air damper sticks nearly closed',{expect:'RTU_DamperFail'});
+sim('RTU_CompFail','rooftop unit compressor does not start',{expect:'RTU_CompFail'});
 add('Sim_Enable','BOOL','sim','','Run the plant simulation',{init:1});
 
 /* ---------- alarms: list order is the priority for first-out within one scan ---------- */
@@ -128,11 +154,18 @@ for(const m of MOTORS){alm(m.id+'_Fault',m.id,'cause',1,m.what+' fault contact',
  alm(m.id+'_FailRun',m.id,'cause',1,m.what+' stopped unexpectedly',`XIC(MTR_${m.id}.FailRun)`,0)}
 alm('HALL_ValveFail','HALL','cause',2,'Data hall cooling coil valve does not follow its command','XIC(MTR_SECP.Running)XIO(AI_HALL_Valve.SensorBad)GRT(HALL_ValveDev,10.0)',5000);
 alm('SECP_SpeedFail','SECP','cause',2,'Secondary pump speed does not follow its command','XIC(MTR_SECP.Running)XIO(AI_SECP_Speed.SensorBad)GRT(SECP_Dev,10.0)',5000);
+alm('AHU_ValveFail','AHU','cause',2,'Air handler chilled water valve does not follow its command','XIC(MTR_AHU.Running)XIO(AI_AHU_Valve.SensorBad)GRT(AHU_ValveDev,10.0)',5000);
+alm('AHU_SpeedFail','AHU','cause',2,'Air handler supply fan speed does not follow its command','XIC(MTR_AHU.Running)XIO(AI_AHU_Fan.SensorBad)GRT(AHU_FanDev,10.0)',5000);
+alm('AHU_Freeze','AHU','cause',1,'Air handler freeze stat tripped','XIC(I_AHU_Freeze)',100);
+alm('VAV_DamperFail','VAV','cause',2,'VAV box damper does not follow its command','XIC(MTR_AHU.Running)XIO(AI_VAV_Damper.SensorBad)GRT(VAV_DamperDev,10.0)',5000);
+alm('RTU_DamperFail','RTU','cause',2,'Rooftop unit outside air damper does not follow its command','XIC(MTR_RTU.Running)XIO(AI_RTU_Damper.SensorBad)GRT(RTU_DamperDev,10.0)',5000);
+alm('RTU_CompFail','RTU','cause',2,'Rooftop unit compressor did not start','XIC(O_RTU_Comp_Run)XIO(I_RTU_Comp_Running)',8000);
 for(const [n,c,d] of ANALOG)alm(n+'_Sensor',c,'cause',3,d+': sensor failed',`XIC(AI_${n}.SensorBad)`,1000);
 alm('HALL_TempDiff','HALL','cause',3,'Data hall sensors disagree','XIC(HALL_DevHigh)',5000);
 alm('HALL_RhHigh','HALL','cause',3,'Data hall humidity above 60 percent','XIC(AI_HALL_Rh.AlmH)',5000);
 alm('CHEM_Quality','CHEM','cause',3,'Chilled water quality outside limits','XIC(AI_CHW_Cond.AlmH)',5000);
 alm('HALL_FiltersDirty','HALL','cause',4,'Data hall air filters need changing','XIC(AI_HALL_FilterDp.AlmH)',5000);
+alm('AHU_FiltersDirty','AHU','cause',4,'Air handler filters need changing','XIC(AI_AHU_FilterDp.AlmH)',5000);
 for(const b of BLOCKS){const s=b.swb;
  alm(b.tx+'_WindingHigh',b.tx,'symptom',2,b.what+' transformer winding hot',`XIC(AI_${b.tx}_Wind.AlmH)`,2000);
  alm(s+'_Dead',s,'symptom',1,b.what+' switchboard has no voltage',`XIO(I_${s}_VoltOk)`,2000);
@@ -156,7 +189,9 @@ internal('Clock_Now','LINT');
 /* ---------- control routines (Ladder) ---------- */
 // Block settings are written once after a download, then kept, so values tuned on site survive a restart.
 // the coil valve holds the hall temperature; the pumps hold the loop pressure the valve draws from (open valve, lower pressure, faster pumps)
-const settings={'MTR_CH':{RestartMs:60000},'LOOP_SECP':{SP:100,Dir:-1,Kp:0.1,Ki:0.2,Lo:40},'LOOP_HALL':{SP:24,Lo:10}};
+const settings={'MTR_CH':{RestartMs:60000},'LOOP_SECP':{SP:100,Dir:-1,Kp:0.1,Ki:0.2,Lo:40},'LOOP_HALL':{SP:24,Lo:10},
+ // air side: duct static like the pump loop (fan speeds up when static is low); supply air like the hall valve; the VAV damper keeps a minimum airflow; the outside air damper keeps a minimum fresh air
+ 'LOOP_AHU_FAN':{SP:100,Dir:-1,Kp:0.1,Ki:0.2,Lo:30},'LOOP_AHU_VALVE':{SP:14,Lo:0},'LOOP_VAV':{SP:22,Kp:10,Ki:0.5,Lo:20},'LOOP_RTU':{SP:18,Kp:5,Ki:0.2,Lo:20}};
 for(const [n,,,lo,hi,lim] of ANALOG)settings['AI_'+n]={ScaleLo:lo,ScaleHi:hi,...lim};
 for(const a of ALARMS)settings[a.tag]={DelayMs:a.delay};
 const init=[
@@ -201,7 +236,7 @@ const cooling=[
  ['The make-up pump needs the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_MUW);'],motor('MUW','MUW_Call'),
  ['The data hall units have no modelled power supply, so they are always permitted','OTE(Perm_CDU)OTE(Perm_CAHU)OTE(Perm_FWU);'],
  ...['CDU','CAHU','FWU'].map(id=>motor(id,'Perm_'+id)),
- ['The electrical room air handler needs the cooling switchboard','XIC(I_SWBM_VoltOk)OTE(Perm_AHU);'],motor('AHU','Perm_AHU'),
+ ['The electrical room air handler needs the cooling switchboard. The freeze stat stops its fan','XIC(I_SWBM_VoltOk)XIO(I_AHU_Freeze)OTE(Perm_AHU);'],motor('AHU','Perm_AHU'),
  ['Short of cooling','[XIO(MTR_CH.Running),XIO(MTR_CHWP.Running),GRT(HALL_LoadPct,120.0)]OTE(CHW_Short);'],
 // data hall temperature: the middle of three good sensors, so one wrong sensor is outvoted;
  // of two good sensors the higher (cautious: they cannot outvote each other); of one, that one
@@ -220,10 +255,24 @@ const cooling=[
    ...['A','B','C'].map(x=>[`Sensor ${x} difference`,`${ok(x)}SUB(${v(x)},HALL_Temp,HALL_DevX)ABS(HALL_DevX,HALL_DevX)GRT(HALL_DevX,HALL_Dev)MOV(HALL_DevX,HALL_Dev);`]),
    ['Sensors disagree','GRT(HALL_Dev,3.0)OTE(HALL_DevHigh);'],
    ['No usable hall temperature',`${bad('A')}${bad('B')}${bad('C')}OTE(HALL_NoSensor);`]]})(),
- ['Data hall coil valve holds the hall temperature. Blind or with the pumps stopped, it opens fully','A_Loop(LOOP_HALL,HALL_Temp,MTR_SECP.Running,HALL_NoSensor,O_HALL_Valve_Raw);'],
+ ['Data hall coil valve holds the hall temperature. Blind or with the pumps stopped, it opens fully','A_Loop(LOOP_HALL,HALL_Temp,MTR_SECP.Running,HALL_NoSensor,Op_HALL_ValveManual,Op_HALL_ValveSet,O_HALL_Valve_Raw);'],
  ['Difference between the valve position and its command','SUB(HALL_ValvePct,LOOP_HALL.OutPct,HALL_ValveDev)ABS(HALL_ValveDev,HALL_ValveDev);'],
- ['Secondary pump speed holds the loop pressure. Without a pressure reading it runs full','A_Loop(LOOP_SECP,SECP_DpPct,MTR_SECP.Running,AI_SECP_Dp.SensorBad,O_SECP_Speed_Raw);'],
+ ['Secondary pump speed holds the loop pressure. Without a pressure reading it runs full','A_Loop(LOOP_SECP,SECP_DpPct,MTR_SECP.Running,AI_SECP_Dp.SensorBad,Op_SECP_SpeedManual,Op_SECP_SpeedSet,O_SECP_Speed_Raw);'],
  ['Difference between the speed and its command','SUB(SECP_SpeedPct,LOOP_SECP.OutPct,SECP_Dev)ABS(SECP_Dev,SECP_Dev);']];
+
+// building air side: air handler, VAV box and rooftop unit, each held by the same loop block as the water side
+const air=[
+ ['Air handler supply fan speed holds the duct static pressure. Without a reading it runs full','A_Loop(LOOP_AHU_FAN,AHU_StaticPct,MTR_AHU.Running,AI_AHU_Static.SensorBad,Op_AHU_FanManual,Op_AHU_FanSet,O_AHU_Fan_Raw);'],
+ ['Air handler chilled water valve holds the supply air temperature. Blind or with the fan stopped, it opens fully (freeze protection)','A_Loop(LOOP_AHU_VALVE,AHU_SatC,MTR_AHU.Running,AI_AHU_Sat.SensorBad,Op_AHU_ValveManual,Op_AHU_ValveSet,O_AHU_Valve_Raw);'],
+ ['Difference between the fan speed and its command','SUB(AHU_FanPct,LOOP_AHU_FAN.OutPct,AHU_FanDev)ABS(AHU_FanDev,AHU_FanDev);'],
+ ['Difference between the chilled water valve and its command','SUB(AHU_ValvePct,LOOP_AHU_VALVE.OutPct,AHU_ValveDev)ABS(AHU_ValveDev,AHU_ValveDev);'],
+ ['VAV box damper holds the zone temperature while the air handler runs, with a minimum airflow','A_Loop(LOOP_VAV,VAV_ZoneC,MTR_AHU.Running,AI_VAV_Zone.SensorBad,Op_VAV_DamperManual,Op_VAV_DamperSet,O_VAV_Damper_Raw);'],
+ ['Difference between the VAV damper and its command','SUB(VAV_DamperPct,LOOP_VAV.OutPct,VAV_DamperDev)ABS(VAV_DamperDev,VAV_DamperDev);'],
+ ['The rooftop unit needs the building services switchboard','XIC(I_SWBB_VoltOk)OTE(Perm_RTU);'],motor('RTU','Perm_RTU'),
+ ['Rooftop unit outside air damper holds the mixed air temperature (free cooling), with a minimum fresh air','A_Loop(LOOP_RTU,RTU_MixC,MTR_RTU.Running,AI_RTU_Mix.SensorBad,Op_RTU_DamperManual,Op_RTU_DamperSet,O_RTU_Damper_Raw);'],
+ ['Difference between the rooftop damper and its command','SUB(RTU_DamperPct,LOOP_RTU.OutPct,RTU_DamperDev)ABS(RTU_DamperDev,RTU_DamperDev);'],
+ ['Compressor rest time: it waits one minute after stopping before it starts again','XIO(O_RTU_Comp_Run)TON(RTU_RestTmr,?,?);'],
+ ['Compressor starts above 25 degrees C and runs down to 23, only with the fan running and a usable zone sensor','XIC(MTR_RTU.Running)XIO(AI_RTU_Zone.SensorBad)[GRT(RTU_ZoneC,25.0)XIC(RTU_RestTmr.DN),XIC(O_RTU_Comp_Run)GRT(RTU_ZoneC,23.0)]OTE(O_RTU_Comp_Run);']];
 
 const alarms=ALARMS.flatMap(a=>[
  [`${a.code} ${a.desc}`,`${a.when}OTE(Cond_${a.id});`],
@@ -239,7 +288,7 @@ const housekeeping=[
  ['Operator reset lasts 1 s so every device sees it','XIC(Op_Reset)TON(SYS_ResetTmr,?,?);'],['End of reset','XIC(SYS_ResetTmr.DN)OTU(Op_Reset);'],
  ['Acknowledge lasts 1 s','XIC(Op_Ack)TON(SYS_AckTmr,?,?);'],['End of acknowledge','XIC(SYS_AckTmr.DN)OTU(Op_Ack);']];
 
-const ladder={Init:init,Signals:signals,Breakers:breakers,Generators:gens,Protection:protection,Cooling:cooling,Alarms:alarms,Events:events,Housekeeping:housekeeping};
+const ladder={Init:init,Signals:signals,Breakers:breakers,Generators:gens,Protection:protection,Cooling:cooling,Air:air,Alarms:alarms,Events:events,Housekeeping:housekeeping};
 
 /* ---------- plant simulation (Structured Text): stands in for the field wiring ---------- */
 const P=(name,type='BOOL',init)=>internal('P_'+name,type,init===undefined?{}:{init});
@@ -247,8 +296,9 @@ for(const b of BREAKERS){P(b.id+'_Pos','DINT',b.closed?3:0);P(b.id+'_Trip')}
 for(const b of BLOCKS){P(b.tx);P(b.swb+'_Grid');P(b.gen+'_Run','DINT');P(b.gen+'_Fuel','REAL',92);P(b.tx+'_Wind','REAL',45);P(b.tx+'_Load','REAL')}
 for(const m of MOTORS){P(m.id+'_Run','DINT');P(m.id+'_Power')}
 for(const u of UPS)P(u.id+'_Soc','REAL',100);
+P('RComp','DINT');
 for(const n of ['UPSIN','UpsGrid','UpsOut'])P(n);
-for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Foul',0],['Press',100],['Speed',0],['Flow',0],['Valve',0],['Dp',0],['Root',1]])P(n,'REAL',init);
+for(const [n,init] of [['Factor',1],['Target',0],['Spare',0],['Cool',0],['Level',100],['Temp',22],['HallLoad',0],['Air',1],['Foul',0],['Press',100],['AFan',0],['AStatic',0],['AValve',0],['ACoil',0],['ATarget',24],['ASat',24],['VDamper',0],['VCool',0],['VZone',24],['RDamper',0],['RCool',0],['RZone',27],['RMix',20],['Speed',0],['Flow',0],['Valve',0],['Dp',0],['Root',1]])P(n,'REAL',init);
 
 const raw=(name,value,lo,hi,fault)=>(fault?`IF ${fault} THEN I_${name}_Raw := 0.0; ELSE `:'')+`I_${name}_Raw := 4.0 + (${value} - ${lo}.0) / ${hi-lo}.0 * 16.0;`+(fault?' END_IF;':'');
 const clamp=(t,lo='0.0',hi='100.0')=>`IF ${t} > ${hi} THEN ${t} := ${hi}; END_IF;
@@ -304,6 +354,7 @@ P_CDU_Power := 1;
 P_CAHU_Power := 1;
 P_FWU_Power := 1;
 P_AHU_Power := I_SWBM_VoltOk;
+P_RTU_Power := I_SWBB_VoltOk;
 P_MUW_Power := I_SWBM_VoltOk;
 ${MOTORS.map(({id})=>`IF O_${id}_Run AND P_${id}_Power AND NOT Sim_${id}_Fail AND NOT Sim_${id}_Overload THEN
 IF P_${id}_Run < 20 THEN P_${id}_Run := P_${id}_Run + 1; END_IF;
@@ -344,6 +395,33 @@ IF (P_Cool > 0.0) AND (P_Air > 0.0) THEN P_Target := 21.0 + (P_HallLoad / (140.0
 ${clamp('P_Target','21.0','60.0')}
 P_Target := P_Target + (1.0 - P_Flow) * (1.0 - P_Flow) * 20.0;
 P_Temp := P_Temp + (P_Target - P_Temp) * 0.1 / 90.0;
+// building air side. Air handler: the fan drive follows its command unless stuck; static pressure rises with the square of the speed
+IF P_AHU_Run < 20 THEN P_AFan := 0.0; ELSIF Sim_AHU_FanStuck THEN P_AFan := 15.0; ELSE P_AFan := (O_AHU_Fan_Raw - 4.0) / 0.16; END_IF;
+${clamp('P_AFan')}
+P_AStatic := 100.0 * (P_AFan / 60.0) * (P_AFan / 60.0);
+${clamp('P_AStatic','0.0','190.0')}
+// chilled water valve: stuck nearly closed, or following its command. The coil cools only with chilled water and a running fan
+IF Sim_AHU_ValveStuck THEN P_AValve := 15.0; ELSE P_AValve := (O_AHU_Valve_Raw - 4.0) / 0.16; END_IF;
+${clamp('P_AValve')}
+IF (P_Cool > 0.0) AND (P_AHU_Run >= 20) THEN P_ACoil := P_AValve / 50.0; ELSE P_ACoil := 0.0; END_IF;
+${clamp('P_ACoil','0.0','1.2')}
+P_ATarget := 26.0 - 12.0 * P_ACoil;
+P_ASat := P_ASat + (P_ATarget - P_ASat) * 0.1 / 30.0;
+// VAV box: its damper lets the cold supply air into the zone
+IF Sim_VAV_DamperStuck THEN P_VDamper := 15.0; ELSE P_VDamper := (O_VAV_Damper_Raw - 4.0) / 0.16; END_IF;
+${clamp('P_VDamper')}
+IF P_AHU_Run >= 20 THEN P_VCool := P_VDamper / 100.0 * (26.0 - P_ASat) / 12.0; ELSE P_VCool := 0.0; END_IF;
+${clamp('P_VCool','0.0','1.0')}
+P_VZone := P_VZone + (27.0 - 6.0 * P_VCool - P_VZone) * 0.1 / 90.0;
+// rooftop unit: outside air damper (free cooling) and a compressor that needs the fan
+IF Sim_RTU_DamperStuck THEN P_RDamper := 15.0; ELSE P_RDamper := (O_RTU_Damper_Raw - 4.0) / 0.16; END_IF;
+${clamp('P_RDamper')}
+IF O_RTU_Comp_Run AND (P_RTU_Run >= 20) AND NOT Sim_RTU_CompFail AND (P_RComp < 20) THEN P_RComp := P_RComp + 1;
+ELSIF (NOT O_RTU_Comp_Run) OR (P_RTU_Run < 20) OR Sim_RTU_CompFail THEN P_RComp := 0; END_IF;
+IF P_RTU_Run >= 20 THEN P_RCool := P_RDamper / 100.0 * 0.5; ELSE P_RCool := 0.0; END_IF;
+IF P_RComp >= 20 THEN P_RCool := P_RCool + 0.5; END_IF;
+P_RZone := P_RZone + (28.0 - 8.0 * P_RCool - P_RZone) * 0.1 / 120.0;
+P_RMix := P_RZone * (1.0 - P_RDamper / 100.0) + 15.0 * P_RDamper / 100.0;
 ${area('Cooling',`${MOTORS.map(({id})=>`I_${id}_Running := P_${id}_Run >= 20;
 I_${id}_Fault := Sim_${id}_Overload;`).join('\n')}
 ${raw('TES_Level','P_Level',0,100)}
@@ -358,6 +436,18 @@ ${raw('HALL_TempC','P_Temp',0,60)}
 ${raw('HALL_Load','P_HallLoad',0,300)}
 ${raw('HALL_FilterDp','(50.0 + 55.0 * P_Foul)',0,200)}
 IF Sim_HALL_Humid THEN ${raw('HALL_Rh','75.0',0,100)} ELSE ${raw('HALL_Rh','45.0',0,100)} END_IF;
+${raw('AHU_Sat','P_ASat',0,50)}
+${raw('AHU_Static','P_AStatic',0,200)}
+${raw('AHU_Fan','P_AFan',0,100)}
+${raw('AHU_Valve','P_AValve',0,100)}
+IF Sim_AHU_Filters THEN ${raw('AHU_FilterDp','130.0',0,200)} ELSE ${raw('AHU_FilterDp','50.0',0,200)} END_IF;
+I_AHU_Freeze := Sim_AHU_Freeze;
+${raw('VAV_Zone','P_VZone',0,50)}
+${raw('VAV_Damper','P_VDamper',0,100)}
+${raw('RTU_Zone','P_RZone',0,50)}
+${raw('RTU_Mix','P_RMix',0,50)}
+${raw('RTU_Damper','P_RDamper',0,100)}
+I_RTU_Comp_Running := P_RComp >= 20;
 I_LDS_Leak := Sim_Leak;`)}
 END_IF;`;
 

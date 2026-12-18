@@ -9,7 +9,7 @@ export const PROJECT='roottrace';   // the gateway project that holds the screen
 export const HANDLER_NAME='approveFix';   // the gateway message handler that checks the approver and writes the tag (screens.mjs)
 export const EXPIRE_MIN=5;   // an unapproved proposal expires; report.mjs uses the same number
 // operator commands, except acknowledge (not a fix). Reset clears itself; the others hold until written back
-export const FIXES=Object.fromEntries(DEMO.tags.filter(t=>t.kind==='command'&&t.name!=='Op_Ack').map(t=>[t.name,{
+export const FIXES=Object.fromEntries(DEMO.tags.filter(t=>t.kind==='command'&&t.type==='BOOL'&&t.fix!==false&&t.name!=='Op_Ack').map(t=>[t.name,{
  path:`PLC/${folderName(t.comp)}/${t.name}`,what:t.desc.replace(/\. Clears itself$/,''),pulse:t.name==='Op_Reset',
  values:t.name==='Op_Reset'?[true]:[true,false]}]));
 // alarm id -> its Active tag, for the live check before a reset

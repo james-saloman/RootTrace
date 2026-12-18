@@ -125,8 +125,8 @@ const watchdog={name:'A_Watchdog',desc:'Communication check: the heartbeat count
  locals:[T('Tmr'),['LastBeat','DINT']],
  rungs:[presets([['TimeoutMs','Tmr']]),['No change','EQU(Beat,LastBeat)TON(Tmr,?,?);'],['Lost','XIC(Tmr.DN)OTE(Lost);'],['Remember','MOV(Beat,LastBeat);']]};
 
-const loop={name:'A_Loop',desc:'PI control: output rises when the measured value is above the setpoint, or below it when Dir is -1',
- params:[inp('PV','Measured value','REAL'),inp('Run','The drive is running'),inp('PvBad','No usable measurement'),outReq('OutRaw','Output command, 4-20 mA','REAL'),
+const loop={name:'A_Loop',desc:'PI control with a manual mode: output rises when the measured value is above the setpoint, or below it when Dir is -1',
+ params:[inp('PV','Measured value','REAL'),inp('Run','The drive is running'),inp('PvBad','No usable measurement'),inp('Man','Manual mode: hold the output at ManPct'),inp('ManPct','Manual output, percent','REAL'),outReq('OutRaw','Output command, 4-20 mA','REAL'),
   set('SP','24.0','Setpoint','REAL'),set('Dir','1.0','1: output rises above the setpoint, -1: below it','REAL'),set('Kp','5.0','Percent output for each unit of error','REAL'),set('Ki','0.05','Percent output each second for each unit of error','REAL'),
   set('Lo','40.0','Lowest output, percent','REAL'),set('Hi','100.0','Highest output, percent','REAL'),
   out('OutPct','Output command, percent','REAL'),out('ActiveSP','Setpoint in use','REAL')],
@@ -135,6 +135,14 @@ const loop={name:'A_Loop',desc:'PI control: output rises when the measured value
 IF NOT Run OR PvBad THEN
   // start, and run blind, at full output: too much cooling is the safe side
   Sum := Hi; OutPct := Hi;
+ELSIF Man THEN
+  // manual: the output follows ManPct, even below Lo; the integral term tracks it, so going back to automatic is bumpless
+  OutPct := ManPct;
+  IF OutPct > 100.0 THEN OutPct := 100.0; END_IF;
+  IF OutPct < 0.0 THEN OutPct := 0.0; END_IF;
+  Sum := OutPct;
+  IF Sum > Hi THEN Sum := Hi; END_IF;
+  IF Sum < Lo THEN Sum := Lo; END_IF;
 ELSE
   Err := (PV - SP) * Dir;
   Sum := Sum + Ki * Err * 0.1;

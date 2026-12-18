@@ -44,7 +44,7 @@ RECHARGE_PCT_S = 100 / (4 * 3600)   # batteries recharge in about 4 hours
 GEN_READY_S = (2.5, 4.0)     # start command to running signal: within the PLC's 5 s crank limit
 GEN_FUEL_L, GEN_L_PER_KWH = 2000, 0.25
 BREAKER_S = 0.08             # closing or opening time
-MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'MUW': 2}   # within the PLC's 5 s run proof
+MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'RTU': 3, 'MUW': 2}   # within the PLC's 5 s run proof
 AIR_SHARE = {'CDU': 0.4, 'CAHU': 0.3, 'FWU': 0.3}   # share of the data hall air each unit moves
 # IEEE C57.91 clause 7, oil-immersed transformer, natural cooling: typical values
 AMBIENT_C, OIL_RISE, HOT_SPOT_GRADIENT, LOSS_RATIO, N, M = 30.0, 55.0, 25.0, 4.87, 0.8, 0.8
@@ -58,7 +58,8 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'SECP_Speed': 100, 'SECP_Dp': 200, 'HALL_Valve': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
+SCALE = {'AHU_Sat': 50, 'AHU_Static': 200, 'AHU_Fan': 100, 'AHU_Valve': 100, 'AHU_FilterDp': 200, 'VAV_Zone': 50, 'VAV_Damper': 100, 'RTU_Zone': 50, 'RTU_Mix': 50, 'RTU_Damper': 100,
+         'SECP_Speed': 100, 'SECP_Dp': 200, 'HALL_Valve': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
 SIMS = [r['fault_tag'] for r in csv.DictReader(open(ROOT / 'plc/out/faults.csv'))]
@@ -170,6 +171,8 @@ class Plant:
         self.soc = {u: back(f'{u}_Soc', 100.0) for u in ('BATT', 'UPSM', 'UPSS')}
         self.press = back('CHW_Press', 100.0)
         self.foul = 0.0
+        # building air side: air handler supply air, VAV zone, rooftop zone, and how long the rooftop compressor has run
+        self.air = dict(sat=back('AHU_Sat', 24.0), vz=back('VAV_Zone', 24.0), rz=back('RTU_Zone', 27.0), comp_t=0.0)
         self.motor_t = {m: MOTOR_START_S[m] if s.get(f'I_{m}_Running', True) else 0.0 for m in MOTORS}
         self.oil = {k: None for k in BLOCKS}
         self.grad = {k: None for k in BLOCKS}
@@ -228,7 +231,7 @@ class Plant:
             self.soc[u] = max(0.0, min(100.0, self.soc[u] + (-mw / mwh / 3600 * 100 if on else RECHARGE_PCT_S) * dt))
         upsm_ok = p['volt']['M'] or on_batt['UPSM']
         # machines: the supply each needs, as in the PLC's own plant model
-        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'MUW': p['volt']['M']}
+        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'RTU': p['volt']['B'], 'MUW': p['volt']['M']}
         for m in MOTORS:
             if o[f'O_{m}_Run'] and supply[m] and not sim[f'Sim_{m}_Fail'] and not sim[f'Sim_{m}_Overload']:
                 self.motor_t[m] = min(MOTOR_START_S[m], self.motor_t[m] + dt)
@@ -248,6 +251,24 @@ class Plant:
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
         self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=flow,
                                    airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]) * (1 - (1 - FOUL_AIR) * self.foul), QIT=q_it)
+        # building air side, as in the PLC's own plant model. A stuck damper or valve stays at STUCK_VALVE
+        a = self.air
+        cmd = lambda name: min(100.0, max(0.0, (o[f'O_{name}_Raw'] - 4) / 16 * 100))
+        fan = 0.0 if not running['AHU'] else STUCK_SPEED if sim['Sim_AHU_FanStuck'] else cmd('AHU_Fan')
+        static = min(190.0, 100 * (fan / 60) ** 2)   # duct static pressure rises with the square of the speed
+        a_valve = STUCK_VALVE if sim['Sim_AHU_ValveStuck'] else cmd('AHU_Valve')
+        chilled = running['SECP'] and (self.c['charge'] > 0 or (running['CH'] and running['CHWP']))
+        coil = min(1.2, a_valve / 50) if chilled and running['AHU'] else 0.0
+        a['sat'] += (26 - 12 * coil - a['sat']) * dt / 30
+        v_damper = STUCK_VALVE if sim['Sim_VAV_DamperStuck'] else cmd('VAV_Damper')
+        v_cool = min(1.0, max(0.0, v_damper / 100 * (26 - a['sat']) / 12)) if running['AHU'] else 0.0
+        a['vz'] += (27 - 6 * v_cool - a['vz']) * dt / 90
+        r_damper = STUCK_VALVE if sim['Sim_RTU_DamperStuck'] else cmd('RTU_Damper')
+        comp_on = o['O_RTU_Comp_Run'] and running['RTU'] and not sim['Sim_RTU_CompFail']
+        a['comp_t'] = min(2.0, a['comp_t'] + dt) if comp_on else 0.0   # 2 s to report running
+        r_cool = (r_damper / 100 * 0.5 if running['RTU'] else 0.0) + (0.5 if a['comp_t'] >= 2.0 else 0.0)
+        a['rz'] += (28 - 8 * r_cool - a['rz']) * dt / 120
+        mix = a['rz'] * (1 - r_damper / 100) + 15 * r_damper / 100   # outside air at 15 C
         # transformer winding hot spot
         wind = {}
         for k in BLOCKS:
@@ -283,6 +304,18 @@ class Plant:
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
                     'I_HALL_FilterDp_Raw': raw('HALL_FilterDp', FILTER_DP_CLEAN + FILTER_DP_RISE * self.foul + noise('volt')),
                     'I_HALL_Rh_Raw': raw('HALL_Rh', (75.0 if sim['Sim_HALL_Humid'] else 45.0) + noise('rh')),
+                    'I_AHU_Sat_Raw': raw('AHU_Sat', a['sat'] + noise('temp')),
+                    'I_AHU_Static_Raw': raw('AHU_Static', static),
+                    'I_AHU_Fan_Raw': raw('AHU_Fan', fan),
+                    'I_AHU_Valve_Raw': raw('AHU_Valve', a_valve),
+                    'I_AHU_FilterDp_Raw': raw('AHU_FilterDp', (130.0 if sim['Sim_AHU_Filters'] else 50.0) + noise('volt')),
+                    'I_AHU_Freeze': sim['Sim_AHU_Freeze'],
+                    'I_VAV_Zone_Raw': raw('VAV_Zone', a['vz'] + noise('temp')),
+                    'I_VAV_Damper_Raw': raw('VAV_Damper', v_damper),
+                    'I_RTU_Zone_Raw': raw('RTU_Zone', a['rz'] + noise('temp')),
+                    'I_RTU_Mix_Raw': raw('RTU_Mix', mix + noise('temp')),
+                    'I_RTU_Damper_Raw': raw('RTU_Damper', r_damper),
+                    'I_RTU_Comp_Running': a['comp_t'] >= 2.0,
                     'I_LDS_Leak': sim['Sim_Leak']}
         # a lost data link freezes that area's signals and its heartbeat
         write = {f'I_SWB{k}_VoltOk': p['volt'][k] for k in BLOCKS}
@@ -375,7 +408,7 @@ def run():
 # ---------- check: the models on their own, with a stand-in for the PLC's outputs ----------
 def check():
     normal = {f'O_{b}_Close': nc for b, nc in BREAKERS.items()} | {f'O_GEN{k}_Start': False for k in BLOCKS} \
-        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'O_HALL_Valve_Raw': 20.0, 'Op_Reset': False}
+        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'O_HALL_Valve_Raw': 20.0, 'O_AHU_Fan_Raw': 14.0, 'O_AHU_Valve_Raw': 12.0, 'O_VAV_Damper_Raw': 17.0, 'O_RTU_Damper_Raw': 14.0, 'O_RTU_Comp_Run': False, 'Op_Reset': False}
     def scenario(minutes, faults=(), outputs=None, watch=lambda pl, w: None):
         random.seed(1)   # the same sensor noise in every run, so runs can be compared
         pl = Plant()
@@ -477,7 +510,9 @@ def check():
     base = scenario(0.5)[1]
     for f in SIMS:
         o = {'O_GENI_Start': True, 'O_GENM_Start': True, 'O_GENB_Start': True} if 'Fail' in f and 'GEN' in f else {}
-        if f.endswith('_Stuck'):   # shows only when the breaker is told to move
+        if f == 'Sim_RTU_CompFail':   # shows only when the compressor is told to run
+            o = {'O_RTU_Comp_Run': True}
+        if f.endswith('_Stuck') and f[4:-6] in BREAKERS:   # shows only when the breaker is told to move
             bkr = f[4:-6]
             o = {f'O_{bkr}_Close': not BREAKERS[bkr]}
         if 'FailRun' in f:   # a generator must be running before it can stop

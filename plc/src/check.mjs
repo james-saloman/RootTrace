@@ -133,6 +133,19 @@ m=normal();({s,sec}=m);s.Sim_SECP_SpeedStuck=1;sec(600);assert.equal(first(s),'S
 reset(m,'Sim_SECP_SpeedStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck drive');
 m=normal();({s,sec}=m);s.Sim_HALL_ValveStuck=1;sec(600);assert.equal(first(s),'HALL_ValveFail');assert.ok(s.MTR_SECP.Running&&s.AL_HALL_TempHigh.Active&&s.SECP_DpPct>95,'stuck valve overheats the hall with the loop pressure held');
 reset(m,'Sim_HALL_ValveStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck valve');
+// manual mode: the valve follows the hand setting (below the automatic minimum too), the hall warms with no fault named, and automatic takes it back
+m=normal();({s,sec}=m);sec(1800);s.Op_HALL_ValveSet=10;s.Op_HALL_ValveManual=1;sec(120);
+assert.ok(Math.abs(s.HALL_ValvePct-10)<2&&!s.AL_HALL_ValveFail.Active,`manual valve: ${s.HALL_ValvePct}%`);sec(900);assert.ok(s.HALL_Temp>26,`closed valve warms the hall: ${s.HALL_Temp} C`);
+s.Op_HALL_ValveManual=0;sec(1800);assert.ok(Math.abs(s.HALL_Temp-24)<0.5&&s.HALL_ValvePct>45,`back in automatic: ${s.HALL_Temp} C, valve ${s.HALL_ValvePct}%`);
+// building air side settles with no alarm: supply air on its setpoint, the fan holding the duct static, the VAV zone and rooftop mixed air on theirs, the compressor cycling
+m=normal();({s,sec}=m);sec(1800);
+assert.ok(Math.abs(s.AHU_SatC-14)<0.5&&s.AHU_ValvePct>30&&s.AHU_ValvePct<70&&Math.abs(s.AHU_StaticPct-100)<3&&Math.abs(s.VAV_ZoneC-22)<0.5&&s.VAV_DamperPct>60&&s.VAV_DamperPct<95&&Math.abs(s.RTU_MixC-18)<1&&s.RTU_ZoneC>22&&s.RTU_ZoneC<26&&!active(s).length,
+ `air side: supply ${s.AHU_SatC} C, valve ${s.AHU_ValvePct}%, static ${s.AHU_StaticPct}%, zone ${s.VAV_ZoneC} C, mix ${s.RTU_MixC} C, alarms ${active(s)}`);
+// a stuck air handler valve warms the supply air; the freeze stat stops the fan, and the first cause is the freeze stat
+{const v=s.AHU_ValvePct;s.Sim_AHU_ValveStuck=1;sec(300);assert.ok(s.AHU_SatC>18&&s.AL_AHU_ValveFail.Active,`stuck AHU valve: supply ${s.AHU_SatC} C (valve was ${v}%)`)}
+m=normal();({s,sec}=m);sec(300);s.Sim_AHU_Freeze=1;sec(20);assert.ok(!s.MTR_AHU.Running&&first(s)==='AHU_Freeze'&&s.AHU_ValvePct>95,`freeze stat: fan ${s.MTR_AHU.Running}, valve ${s.AHU_ValvePct}%, first ${first(s)}`);
+// a VAV damper forced shut by hand warms its zone, with no fault named
+m=normal();({s,sec}=m);sec(900);s.Op_VAV_DamperSet=0;s.Op_VAV_DamperManual=1;sec(600);assert.ok(s.VAV_DamperPct<1&&s.VAV_ZoneC>25&&!active(s).length,`VAV hand: damper ${s.VAV_DamperPct}%, zone ${s.VAV_ZoneC} C, alarms ${active(s)}`);
 // clogging hall filters: first only the coil valve opens, no alarm; later the hall overheats with every unit running
 m=normal();({s,sec}=m);sec(1800);{const valve=s.HALL_ValvePct;s.Sim_HALL_Filters=1;sec(300);
  assert.ok(s.HALL_ValvePct>valve+5&&!active(s).length,`filters, 5 min: valve ${s.HALL_ValvePct}% (was ${valve}), alarms ${active(s)}`);sec(1200);
