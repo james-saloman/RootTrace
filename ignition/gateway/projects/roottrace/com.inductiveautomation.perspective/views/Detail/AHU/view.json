@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 374
+   "height": 1052
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2692"
+     "name": "c3112"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2687"
+       "name": "c3107"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2686"
+         "name": "c3106"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2664"
+         "name": "c3015"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2663"
+           "name": "c3014"
           },
           "props": {
            "text": "State",
@@ -103,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1208"
+           "name": "c1595"
           },
           "props": {
            "text": "",
@@ -135,44 +135,11 @@
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2689"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2688"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2667"
+         "name": "c3017"
         },
         "props": {
          "direction": "row",
@@ -188,10 +155,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2666"
+           "name": "c3016"
           },
           "props": {
-           "text": "Electrical room air handler running feedback",
+           "text": "Supply air",
            "style": {
             "classes": "text-body"
            }
@@ -205,7 +172,963 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2665"
+           "name": "c1488"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_SatC}), numberFormat({[default]PLC/AHU/AHU_SatC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3019"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3018"
+          },
+          "props": {
+           "text": "Duct static pressure",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1491"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_StaticPct}), numberFormat({[default]PLC/AHU/AHU_StaticPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3021"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3020"
+          },
+          "props": {
+           "text": "Supply fan speed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1494"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_FanPct}), numberFormat({[default]PLC/AHU/AHU_FanPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3023"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3022"
+          },
+          "props": {
+           "text": "Chilled water valve",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1497"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_ValvePct}), numberFormat({[default]PLC/AHU/AHU_ValvePct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3025"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3024"
+          },
+          "props": {
+           "text": "Filter",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1500"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_FilterDpPct}), numberFormat({[default]PLC/AHU/AHU_FilterDpPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3027"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3026"
+          },
+          "props": {
+           "text": "Freeze stat",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1503"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_Freeze}, \"Tripped\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/I_AHU_Freeze}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c3109"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c3108"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3030"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3029"
+          },
+          "props": {
+           "text": "Air handler chilled water valve in manual mode",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3028"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/Op_AHU_ValveManual}), if({[default]PLC/AHU/Op_AHU_ValveManual}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3033"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3032"
+          },
+          "props": {
+           "text": "Air handler chilled water valve manual output, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3031"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/Op_AHU_ValveSet}), numberFormat({[default]PLC/AHU/Op_AHU_ValveSet}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3036"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3035"
+          },
+          "props": {
+           "text": "Air handler supply fan speed in manual mode",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3034"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/Op_AHU_FanManual}), if({[default]PLC/AHU/Op_AHU_FanManual}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3039"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3038"
+          },
+          "props": {
+           "text": "Air handler supply fan speed manual output, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3037"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/Op_AHU_FanSet}), numberFormat({[default]PLC/AHU/Op_AHU_FanSet}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3042"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3041"
+          },
+          "props": {
+           "text": "Air handler supply air temperature, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3040"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_SatC}), numberFormat({[default]PLC/AHU/AHU_SatC}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3045"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3044"
+          },
+          "props": {
+           "text": "Air handler duct static pressure, percent of setpoint",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3043"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_StaticPct}), numberFormat({[default]PLC/AHU/AHU_StaticPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3048"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3047"
+          },
+          "props": {
+           "text": "Air handler supply fan speed, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3046"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_FanPct}), numberFormat({[default]PLC/AHU/AHU_FanPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3051"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3050"
+          },
+          "props": {
+           "text": "Air handler chilled water valve position, percent open",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3049"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_ValvePct}), numberFormat({[default]PLC/AHU/AHU_ValvePct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3054"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3053"
+          },
+          "props": {
+           "text": "Air handler filter pressure drop, percent of change limit",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3052"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/AHU_FilterDpPct}), numberFormat({[default]PLC/AHU/AHU_FilterDpPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3057"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3056"
+          },
+          "props": {
+           "text": "Air handler running feedback",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3055"
           },
           "props": {
            "text": "",
@@ -233,7 +1156,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2670"
+         "name": "c3060"
         },
         "props": {
          "direction": "row",
@@ -249,10 +1172,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2669"
+           "name": "c3059"
           },
           "props": {
-           "text": "Electrical room air handler fault contact",
+           "text": "Air handler fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -266,7 +1189,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2668"
+           "name": "c3058"
           },
           "props": {
            "text": "",
@@ -294,7 +1217,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2673"
+         "name": "c3063"
         },
         "props": {
          "direction": "row",
@@ -310,10 +1233,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2672"
+           "name": "c3062"
           },
           "props": {
-           "text": "Electrical room air handler run output",
+           "text": "Air handler run output",
            "style": {
             "classes": "text-body"
            }
@@ -327,7 +1250,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2671"
+           "name": "c3061"
           },
           "props": {
            "text": "",
@@ -351,44 +1274,11 @@
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c2691"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c2690"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2676"
+         "name": "c3066"
         },
         "props": {
          "direction": "row",
@@ -404,10 +1294,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2675"
+           "name": "c3065"
           },
           "props": {
-           "text": "Electrical room air handler fault contact",
+           "text": "Air handler freeze stat: coil air too cold",
            "style": {
             "classes": "text-body"
            }
@@ -421,7 +1311,101 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2674"
+           "name": "c3064"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/AHU/I_AHU_Freeze}), if({[default]PLC/AHU/I_AHU_Freeze}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c3111"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c3110"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3069"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3068"
+          },
+          "props": {
+           "text": "Air handler fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3067"
           },
           "props": {
            "text": "",
@@ -457,7 +1441,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2679"
+         "name": "c3072"
         },
         "props": {
          "direction": "row",
@@ -473,10 +1457,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2678"
+           "name": "c3071"
           },
           "props": {
-           "text": "Electrical room air handler failed to start",
+           "text": "Air handler failed to start",
            "style": {
             "classes": "text-body"
            }
@@ -490,7 +1474,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2677"
+           "name": "c3070"
           },
           "props": {
            "text": "",
@@ -526,7 +1510,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2682"
+         "name": "c3075"
         },
         "props": {
          "direction": "row",
@@ -542,10 +1526,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2681"
+           "name": "c3074"
           },
           "props": {
-           "text": "Electrical room air handler stopped unexpectedly",
+           "text": "Air handler stopped unexpectedly",
            "style": {
             "classes": "text-body"
            }
@@ -559,7 +1543,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2680"
+           "name": "c3073"
           },
           "props": {
            "text": "",
@@ -595,7 +1579,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2685"
+         "name": "c3078"
         },
         "props": {
          "direction": "row",
@@ -611,10 +1595,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2684"
+           "name": "c3077"
           },
           "props": {
-           "text": "Electrical room air handler not running",
+           "text": "Air handler chilled water valve does not follow its command",
            "style": {
             "classes": "text-body"
            }
@@ -628,7 +1612,628 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2683"
+           "name": "c3076"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3081"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3080"
+          },
+          "props": {
+           "text": "Air handler supply fan speed does not follow its command",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3079"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_SpeedFail/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_SpeedFail/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_SpeedFail/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_SpeedFail/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3084"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3083"
+          },
+          "props": {
+           "text": "Air handler freeze stat tripped",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3082"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Freeze/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_Freeze/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Freeze/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_Freeze/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3087"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3086"
+          },
+          "props": {
+           "text": "Air handler supply air temperature, degrees C: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3085"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Sat_Sensor/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_Sat_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Sat_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_Sat_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3090"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3089"
+          },
+          "props": {
+           "text": "Air handler duct static pressure, percent of setpoint: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3088"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Static_Sensor/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_Static_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Static_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_Static_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3093"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3092"
+          },
+          "props": {
+           "text": "Air handler supply fan speed, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3091"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Fan_Sensor/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_Fan_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Fan_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_Fan_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3096"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3095"
+          },
+          "props": {
+           "text": "Air handler chilled water valve position, percent open: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3094"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Valve_Sensor/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_Valve_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_Valve_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_Valve_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3099"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3098"
+          },
+          "props": {
+           "text": "Air handler filter pressure drop, percent of change limit: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3097"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_FilterDp_Sensor/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_FilterDp_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_FilterDp_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_FilterDp_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3102"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3101"
+          },
+          "props": {
+           "text": "Air handler filters need changing",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3100"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_FiltersDirty/Active})), \"NO DATA\", if({[default]PLC/AHU/AL_AHU_FiltersDirty/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/AHU/AL_AHU_FiltersDirty/Active})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/AL_AHU_FiltersDirty/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3105"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3104"
+          },
+          "props": {
+           "text": "Air handler not running",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3103"
           },
           "props": {
            "text": "",
@@ -668,7 +2273,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2700"
+     "name": "c3122"
     },
     "props": {
      "direction": "column",
@@ -685,7 +2290,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2699"
+       "name": "c3121"
       },
       "props": {
        "direction": "column",
@@ -694,7 +2299,7 @@
        }
       },
       "position": {
-       "basis": "358px",
+       "basis": "410px",
        "grow": 1,
        "shrink": 0
       },
@@ -702,7 +2307,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2697"
+         "name": "c3119"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -717,7 +2322,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2696"
+         "name": "c3118"
         },
         "props": {
          "direction": "row",
@@ -735,10 +2340,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2693"
+           "name": "c3113"
           },
           "props": {
-           "text": "Electrical room air handler running feedback",
+           "text": "Air handler chilled water valve manual output  percent",
            "style": {
             "classes": "key-1"
            }
@@ -750,10 +2355,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2694"
+           "name": "c3114"
           },
           "props": {
-           "text": "Electrical room air handler fault contact",
+           "text": "Air handler supply fan speed manual output  percent",
            "style": {
             "classes": "key-2"
            }
@@ -765,12 +2370,42 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2695"
+           "name": "c3115"
           },
           "props": {
-           "text": "Electrical room air handler run output",
+           "text": "Air handler supply air temperature  degrees C",
            "style": {
             "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3116"
+          },
+          "props": {
+           "text": "Air handler duct static pressure  percent of setpoint",
+           "style": {
+            "classes": "key-4"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3117"
+          },
+          "props": {
+           "text": "Air handler supply fan speed  percent",
+           "style": {
+            "classes": "key-5"
            }
           },
           "position": {
@@ -782,7 +2417,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2698"
+         "name": "c3120"
         },
         "props": {
          "series": [
@@ -803,16 +2438,24 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Electrical room air handler running feedback",
+               "key": "Air handler chilled water valve manual output  percent",
                "color": "#000000"
               },
               {
-               "key": "Electrical room air handler fault contact",
+               "key": "Air handler supply fan speed manual output  percent",
                "color": "#B0505A"
               },
               {
-               "key": "Electrical room air handler run output",
+               "key": "Air handler supply air temperature  degrees C",
                "color": "#3E8E41"
+              },
+              {
+               "key": "Air handler duct static pressure  percent of setpoint",
+               "color": "#00796B"
+              },
+              {
+               "key": "Air handler supply fan speed  percent",
+               "color": "#7A4E8C"
               }
              ]
             }
@@ -846,16 +2489,24 @@
             },
             "tags": [
              {
-              "alias": "Electrical room air handler running feedback",
-              "path": "[default]PLC/AHU/I_AHU_Running"
+              "alias": "Air handler chilled water valve manual output  percent",
+              "path": "[default]PLC/AHU/Op_AHU_ValveSet"
              },
              {
-              "alias": "Electrical room air handler fault contact",
-              "path": "[default]PLC/AHU/I_AHU_Fault"
+              "alias": "Air handler supply fan speed manual output  percent",
+              "path": "[default]PLC/AHU/Op_AHU_FanSet"
              },
              {
-              "alias": "Electrical room air handler run output",
-              "path": "[default]PLC/AHU/O_AHU_Run"
+              "alias": "Air handler supply air temperature  degrees C",
+              "path": "[default]PLC/AHU/AHU_SatC"
+             },
+             {
+              "alias": "Air handler duct static pressure  percent of setpoint",
+              "path": "[default]PLC/AHU/AHU_StaticPct"
+             },
+             {
+              "alias": "Air handler supply fan speed  percent",
+              "path": "[default]PLC/AHU/AHU_FanPct"
              }
             ]
            }

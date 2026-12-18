@@ -94,12 +94,15 @@ const transformer=([k,what])=>{const c=`TX${k}`,title=`${what} transformer`;
 const storage=()=>of('TES','Thermal storage','Level',[number('PLC/TES/TES_LevelPct','0','%')],'Thermal storage');
 const speed=()=>of('SECP','Secondary pumps','Speed',[number('PLC/SECP/SECP_SpeedPct','0','%')],'Pump speed',false);
 const loopDp=()=>of('SECP','Secondary pumps','Loop pressure',[number('PLC/SECP/SECP_DpPct','0','%')],'Loop pressure',false);
-const valve=()=>of('HALL','Data hall','Coil valve',[number('PLC/HALL/HALL_ValvePct','0','%')],'Coil valve',false);
+// position (field feedback), the PLC command and its mode; a technician sets Op_HALL_ValveManual / Op_HALL_ValveSet on the gateway (no screen write)
+const valve=()=>{const man='PLC/HALL/Op_HALL_ValveManual';return[of('HALL','Data hall','Coil valve',[number('PLC/HALL/HALL_ValvePct','0','%')],'Coil valve',false),
+ of('HALL','Data hall','Valve command',[number('PLC/HALL/LOOP_HALL/OutPct','0','%')],'Valve command',false),
+ of('HALL','Data hall','Valve mode',[badge([man],[[ref(man),'Manual','warn']],['Automatic','ok'])],'Valve mode',false)]};
 const pressure=()=>of('ET','Expansion tank','Loop pressure',[number('PLC/ET/CHW_PressPct','0','%')],'Loop pressure');
 const quality=()=>of('CHEM','Water treatment','Conductivity',[number('PLC/CHEM/CHW_CondPct','0','%')],'Conductivity');
 const waterCircuit=()=>[pressure(),motor('Make-up water pump','MUW'),quality()];
 const hall=(name,as,tag,format,unit)=>of('HALL','Data hall',as,[number(`PLC/HALL/${tag}`,format,unit)],name);
-const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Electrical room air handler','AHU']];
+const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Air handler','AHU']];
 const roomUnits=()=>ROOM.map(([name,id])=>motor(name,id));
 
 /* ---------- pages ---------- */
@@ -224,6 +227,17 @@ const power=()=>{
  return diagram(1904,580,parts)};
 
 // chilled water, left to right: pumps -> chillers -> pumps -> storage -> room units -> data hall, and warm water back
+// a valve or damper symbol: a disc across the pipe or duct (closed) turning to lie along it (open), turning with its position tag.
+// Beside it: position, the PLC command and the mode. The disc's turn is the only inline style (a number has no class);
+// its colour: amber in manual, red when it does not follow its command, grey with no data. dir: 'v' vertical pipe, 'h' horizontal duct
+const valveSymbol=(cx,cy,{comp,title,pos,cmd,man,bad,dir='v'})=>{const paths=[pos,cmd,man,bad],closed=dir==='v'?at(cx-19,cy-3,38,6):at(cx-3,cy-19,6,38);
+ return[label('',{classes:'ring'},at(cx-24,cy-24,48,48),{'props.style.classes':choose(paths,[[ref(bad),'ring-bad']],'ring','ring-comm')}),
+  label('',{classes:'valve-disc'},closed,{'props.style.classes':choose(paths,[[ref(bad),'valve-disc-bad'],[ref(man),'valve-disc-manual']],'valve-disc','valve-disc-comm'),
+   'props.style.transform':expr(`"rotate(" + toStr(if(isGood(${ref(pos)}), ${ref(pos)} * 0.9, 0)) + "deg)"`)}),
+  popup(cx+36,cy-50,120,comp,title),
+  ...vbox(cx+36,cy-26,'',pos,'0','%'),text(cx+36,cy+4,'command','text-body',64),...vbox(cx+96,cy-2,'',cmd,'0','%'),
+  tag(cx+36,cy+28,100,[man],[[ref(man),'Manual','warn']],['Automatic','ok'],'start')]};
+const coilValve=(cx,cy)=>valveSymbol(cx,cy,{comp:'HALL',title:'Coil valve',pos:'PLC/HALL/HALL_ValvePct',cmd:'PLC/HALL/LOOP_HALL/OutPct',man:'PLC/HALL/Op_HALL_ValveManual',bad:'PLC/HALL/AL_HALL_ValveFail/Active'});
 const water=()=>{
  const mtr=(id,m)=>`PLC/${id}/MTR_${id}/${m}`;
  const state=(cx,y,id)=>tag(cx-40,y,80,['Faulted','Running','Waiting','RunOut'].map(m=>mtr(id,m)),[[ref(mtr(id,'Faulted')),'Fault','bad'],[ref(mtr(id,'Running')),'Running','ok'],[ref(mtr(id,'RunOut')),'Starting','warn'],[ref(mtr(id,'Waiting')),'Waiting','warn']],['Stopped','off']);
@@ -243,7 +257,7 @@ const water=()=>{
   live(560,382,220,20,`if(isGood(${ref('PLC/SECP/SECP_DpPct')}), "loop pressure " + numberFormat(${ref('PLC/SECP/SECP_DpPct')}, "0") + " %", "---")`,'text-centre'),
   ...eq(880,220,110,86,'TES','Thermal storage'),...vbox(840,236,'','PLC/TES/TES_LevelPct','0','%'),text(830,272,'charge','text-centre',100),
   ...wire([[1080,70],[1080,430]],flow('SECP'),'wire-gen'),dot(1080,260,'dot')];
- [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Electrical room AHU',430]].forEach(([id,title,y])=>{
+ [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Air handler',430]].forEach(([id,title,y])=>{
   parts.push(...wire([[1080,y],[1190,y]],flow('SECP'),'wire-gen'),arrow(1174,y,'▶'),dot(1080,y,'dot'),
    ...machine(1250,y,120,id,title,'material/toys'),...(id==='AHU'?[]:[...wire([[1310,y],[1560,y]],flow(id),'wire-gen'),arrow(1544,y,'▶')]))});
  // water circuit equipment, connected to the return pipe
@@ -258,7 +272,7 @@ const water=()=>{
   // the coil valve holds the hall temperature: its opening is the cooling margin left
   ...[['Temperature','HALL_Temp','0.0','°C'],['Sensor A','HALL_TempA_C','0.0','°C'],['Sensor B','HALL_TempB_C','0.0','°C'],['Sensor C','HALL_TempC_C','0.0','°C'],['Cooling demand','HALL_LoadPct','0','%'],['Humidity','HALL_RhPct','0','%'],['Coil valve','HALL_ValvePct','0','%']]
    .flatMap(([name,t,f,u],i)=>[text(1590,84+i*40,name,'text-body',120),...vbox(1730,80+i*40,'',`PLC/HALL/${t}`,f,u)]),
-  popup(1590,368,100,'LDS','Leak sensor'),tag(1730,369,80,[leak],[[ref(leak),'Leak','bad']],['Dry','ok']));
+  popup(1590,368,100,'LDS','Leak sensor'),tag(1730,369,80,[leak],[[ref(leak),'Leak','bad']],['Dry','ok']),...coilValve(1700,480));
  return diagram(1904,580,parts)};
 
 // the equipment rows below also fill DETAILS, so pages call this before drawing popups
@@ -269,7 +283,7 @@ const equipment=()=>[utility('UA'),utility('UB'),ups('Main battery','BATT'),ups(
  breaker('Output breaker','UPSTXU_UPSOUT'),breaker('Bypass breaker','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH'),
  ...BLOCKS.flatMap(([k,what])=>[breaker(what,`RMU${k}_TX${k}`),breaker(what,`TX${k}_SWB${k}`),breaker(what,`GEN${k}_SWB${k}`),board([k,what])]),
  ...BLOCKS.flatMap(transformer),...BLOCKS.flatMap(transfer),...BLOCKS.flatMap(generator),
- motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),loopDp(),storage(),...roomUnits(),valve(),...waterCircuit(),
+ motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),loopDp(),storage(),...roomUnits(),...valve(),...waterCircuit(),
  hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Sensor C','Sensor C','HALL_TempC_C','0.0','°C'),
  hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%'),
  (()=>{const l='PLC/LDS/I_LDS_Leak';return of('LDS','Leak sensor','State',[badge([l],[[ref(l),'Leak','bad']],['Dry','ok'])],'Leak sensor')})(),
@@ -285,7 +299,7 @@ const powerPage=()=>{equipment();return page([power(),panel([supplies(),
  ['UPS breakers',[breaker('Output','UPSTXU_UPSOUT'),breaker('Bypass','UPSIN_UPSOUT'),breaker('Chiller feeder','SWBM_CH')]]])],'Power')};
 const cooling=()=>{equipment();return page([water(),panel([
  ['Chilled water',[motor('Primary pumps','CHWP'),motor('Chillers','CH'),motor('Secondary pumps','SECP'),speed(),loopDp(),storage()]],
- ['Room cooling',[...roomUnits(),valve()]],
+ ['Room cooling',[...roomUnits(),...valve()]],
  ['Water circuit',waterCircuit()],
  ['Supplies',[board(BLOCKS[1]),ups('Cooling UPS','UPSM'),breaker('Chiller feeder','SWBM_CH')]],
  ['Data hall',[hall('Temperature','Temperature','HALL_Temp','0.0','°C'),hall('Sensor A','Sensor A','HALL_TempA_C','0.0','°C'),hall('Sensor B','Sensor B','HALL_TempB_C','0.0','°C'),hall('Sensor C','Sensor C','HALL_TempC_C','0.0','°C'),hall('Cooling demand','Cooling demand','HALL_LoadPct','0','%'),hall('Humidity','Humidity','HALL_RhPct','0','%')]]])],'Cooling')};
@@ -324,6 +338,59 @@ const trends=()=>{
   line3([c('Battery charge, %',[['Main','PLC/BATT/BATT_SocPct'],['Cooling','PLC/UPSM/UPSM_SocPct'],['Services','PLC/UPSS/UPSS_SocPct']],'%'),
    c('Storage and loop pressure, %',[['Storage','PLC/TES/TES_LevelPct'],['Pressure','PLC/ET/CHW_PressPct']],'%'),
    c('Generator fuel, %',BLOCKS.map(([k,what])=>[what,`PLC/GEN${k}/GEN${k}_FuelPct`]),'%')])],'Trends')};
+
+/* ---------- building air side: air handler, VAV box and rooftop unit (one of each) ---------- */
+const airRows=()=>[
+ of('AHU','Air handler','Supply air',[number('PLC/AHU/AHU_SatC','0.0','°C')],'Supply air',false),
+ of('AHU','Air handler','Duct static pressure',[number('PLC/AHU/AHU_StaticPct','0','%')],'Duct static',false),
+ of('AHU','Air handler','Supply fan speed',[number('PLC/AHU/AHU_FanPct','0','%')],'Fan speed',false),
+ of('AHU','Air handler','Chilled water valve',[number('PLC/AHU/AHU_ValvePct','0','%')],'Water valve',false),
+ of('AHU','Air handler','Filter',[number('PLC/AHU/AHU_FilterDpPct','0','%')],'Filter pressure drop',false),
+ (()=>{const f='PLC/AHU/I_AHU_Freeze';return of('AHU','Air handler','Freeze stat',[badge([f],[[ref(f),'Tripped','bad']],['Normal','ok'])],'Freeze stat',false)})(),
+ of('VAV','VAV box','Zone temperature',[number('PLC/VAV/VAV_ZoneC','0.0','°C')],'VAV zone',true),
+ of('VAV','VAV box','Damper',[number('PLC/VAV/VAV_DamperPct','0','%')],'VAV damper',false),
+ motor('Rooftop unit fan','RTU'),
+ of('RTU','Rooftop unit','Zone temperature',[number('PLC/RTU/RTU_ZoneC','0.0','°C')],'Rooftop zone',false),
+ of('RTU','Rooftop unit','Mixed air',[number('PLC/RTU/RTU_MixC','0.0','°C')],'Mixed air',false),
+ of('RTU','Rooftop unit','Outside air damper',[number('PLC/RTU/RTU_DamperPct','0','%')],'Outside air damper',false),
+ (()=>{const c='PLC/RTU/I_RTU_Comp_Running';return of('RTU','Rooftop unit','Compressor',[badge([c],[[ref(c),'Running','ok']],['Off','off'])],'Compressor',false)})()];
+const airPage=()=>{
+ equipment();const rows=airRows();
+ const mtr=(id,m)=>`PLC/${id}/MTR_${id}/${m}`;
+ const state=(cx,y,id)=>tag(cx-40,y,80,['Faulted','Running','Waiting','RunOut'].map(m=>mtr(id,m)),[[ref(mtr(id,'Faulted')),'Fault','bad'],[ref(mtr(id,'Running')),'Running','ok'],[ref(mtr(id,'RunOut')),'Starting','warn'],[ref(mtr(id,'Waiting')),'Waiting','warn']],['Stopped','off']);
+ const fan=(cx,cy,id)=>[...ring(cx,cy,[mtr(id,'Faulted'),mtr(id,'Running')],ref(mtr(id,'Faulted')),ref(mtr(id,'Running')),'material/toys'),state(cx,cy+30,id)];
+ const duct=(pts,id)=>wire(pts,when([mtr(id,'Running')],ref(mtr(id,'Running'))),'wire-gen');
+ const frz='PLC/AHU/I_AHU_Freeze',comp='PLC/RTU/I_RTU_Comp_Running';
+ const note=(x,y,w,lines)=>lines.map((l,i)=>text(x,y+i*22,l,i?'text-body':'text-title',w));
+ const parts=[
+  // air handler: chilled water valve -> coil -> supply fan -> supply duct to the VAV box
+  ...eq(410,60,700,230,'AHU','Air handler'),
+  ...duct([[60,190],[330,190]],'AHU'),...duct([[430,190],[760,190]],'AHU'),
+  ...valveSymbol(120,190,{comp:'AHU',title:'Water valve',pos:'PLC/AHU/AHU_ValvePct',cmd:'PLC/AHU/LOOP_AHU_VALVE/OutPct',man:'PLC/AHU/Op_AHU_ValveManual',bad:'PLC/AHU/AL_AHU_ValveFail/Active'}),
+  text(250,170,'coil','text-centre',60),
+  ...fan(380,190,'AHU'),
+  ...vbox(460,110,'Supply air','PLC/AHU/AHU_SatC','0.0','°C'),...vbox(560,110,'Duct static','PLC/AHU/AHU_StaticPct','0','%'),...vbox(660,110,'Fan speed','PLC/AHU/AHU_FanPct','0','%'),
+  ...vbox(460,230,'Filter','PLC/AHU/AHU_FilterDpPct','0','%'),tag(560,236,100,[frz],[[ref(frz),'FREEZE','bad']],['Freeze OK','ok']),
+  // VAV box: its damper lets the supply air into the zone
+  ...eq(1000,60,280,230,'VAV','VAV box'),...duct([[760,190],[920,190]],'AHU'),...duct([[1080,190],[1140,190]],'AHU'),
+  ...valveSymbol(960,190,{comp:'VAV',title:'Damper',pos:'PLC/VAV/VAV_DamperPct',cmd:'PLC/VAV/LOOP_VAV/OutPct',man:'PLC/VAV/Op_VAV_DamperManual',bad:'PLC/VAV/AL_VAV_DamperFail/Active',dir:'h'}),
+  ...vbox(1030,110,'Zone temperature','PLC/VAV/VAV_ZoneC','0.0','°C'),
+  // rooftop unit: outside air damper (free cooling) and a compressor, both behind the same fan
+  ...eq(410,340,700,230,'RTU','Rooftop unit'),
+  ...duct([[60,470],[380,470]],'RTU'),...duct([[430,470],[760,470]],'RTU'),
+  text(60,440,'outside air','text-supply',100),
+  ...valveSymbol(190,470,{comp:'RTU',title:'Outside air damper',pos:'PLC/RTU/RTU_DamperPct',cmd:'PLC/RTU/LOOP_RTU/OutPct',man:'PLC/RTU/Op_RTU_DamperManual',bad:'PLC/RTU/AL_RTU_DamperFail/Active',dir:'h'}),
+  ...fan(380,470,'RTU'),
+  ...vbox(460,390,'Zone temperature','PLC/RTU/RTU_ZoneC','0.0','°C'),...vbox(560,390,'Mixed air','PLC/RTU/RTU_MixC','0.0','°C'),
+  text(470,512,'compressor','text-body',80),tag(560,512,100,[comp],[[ref(comp),'Running','ok']],['Off','off']),
+  // what each one reads and writes: the program's inputs and outputs
+  ...note(1200,70,640,['Air handler','Reads: supply air temperature, duct static pressure, fan speed, valve position, filter pressure drop, freeze stat, fan running and fault.','Writes: chilled water valve and fan speed (4-20 mA), fan run.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n),
+  ...note(1200,200,640,['VAV box','Reads: zone temperature, damper position.','Writes: damper (4-20 mA). It keeps a minimum airflow.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n),
+  ...note(1200,340,640,['Rooftop unit','Reads: zone temperature, mixed air temperature, damper position, compressor running, fan running and fault.','Writes: outside air damper (4-20 mA), compressor run, fan run. The compressor rests one minute between runs.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n)];
+ return page([diagram(1904,580,parts),panel([
+  ['Air handler',[motor('Air handler fan','AHU'),...rows.slice(0,6)]],
+  ['VAV box',rows.slice(6,8)],
+  ['Rooftop unit',[rows[8],...rows.slice(9,13)]]])],'Air handling')};
 
 /* ---------- equipment popup (read only) ---------- */
 const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
@@ -546,7 +613,7 @@ const reportPage=()=>{
   flex('column',[header,todo,story,fixBar,fixPanel,feedback],{classes:'fill'},{position:{basis:'0px',grow:1}})],
   {classes:'fill',alignItems:'stretch'},{position:{basis:'0px',grow:1,shrink:1}})],'Incident reports')};
 
-export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
+export const PAGES=[['/','Overview',overview],['/power','Power',powerPage],['/cooling','Cooling',cooling],['/air','Air',airPage],['/alarms','Alarms',alarms],['/report','Report',reportPage],['/history','History',journal],['/trends','Trends',trends]];
 // the logo is embedded in the view, so the gateway needs no image upload
 const LOGO='data:image/png;base64,'+readFileSync(new URL('styles/logo.png',import.meta.url)).toString('base64');
 const nav=()=>flex('row',[node('ia.display.image',{source:LOGO,alt:'RootTrace logo',fit:{mode:'contain'},style:{classes:'nav-logo'}},{position:{shrink:0,basis:'88px'}}),

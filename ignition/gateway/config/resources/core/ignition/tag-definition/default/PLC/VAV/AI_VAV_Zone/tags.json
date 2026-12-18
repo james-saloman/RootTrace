@@ -1,0 +1,80 @@
+[
+ {
+  "name": "PV",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.PV",
+  "documentation": "VAV box zone temperature, degrees C: Scaled value",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "SensorBad",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.SensorBad",
+  "documentation": "VAV box zone temperature, degrees C: Signal outside the valid range",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "AlmHH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.AlmHH",
+  "documentation": "VAV box zone temperature, degrees C: Above high-high",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "AlmH",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.AlmH",
+  "documentation": "VAV box zone temperature, degrees C: Above high",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "AlmL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.AlmL",
+  "documentation": "VAV box zone temperature, degrees C: Below low",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "AlmLL",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AI_VAV_Zone.AlmLL",
+  "documentation": "VAV box zone temperature, degrees C: Below low-low",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

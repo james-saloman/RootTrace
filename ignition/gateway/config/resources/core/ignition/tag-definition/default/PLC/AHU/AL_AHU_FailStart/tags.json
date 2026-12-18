@@ -7,15 +7,15 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_FailStart.Active",
-  "documentation": "Electrical room air handler failed to start: Alarm is active",
+  "documentation": "Air handler failed to start: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "AHU_FailStart",
-    "label": "Electrical room air handler failed to start",
-    "displayPath": "Electrical room air handler failed to start",
+    "label": "Air handler failed to start",
+    "displayPath": "Air handler failed to start",
     "mode": "Equality",
     "setpointA": 1,
     "priority": "Critical"
@@ -30,7 +30,7 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_FailStart.Unacked",
-  "documentation": "Electrical room air handler failed to start: Not yet acknowledged",
+  "documentation": "Air handler failed to start: Not yet acknowledged",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"
@@ -43,7 +43,7 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_FailStart.NewAlm",
-  "documentation": "Electrical room air handler failed to start: One scan when the alarm appears",
+  "documentation": "Air handler failed to start: One scan when the alarm appears",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"

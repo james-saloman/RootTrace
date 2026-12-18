@@ -284,6 +284,14 @@
 .psc-ring-run { border-width: 3px; border-color: var(--ok); color: var(--ok); }
 .psc-ring-bad { border-width: 3px; border-color: var(--sev-critical); color: var(--sev-critical); }
 .psc-ring-comm { border-style: dashed; border-color: var(--state-comm); color: var(--state-comm); }
+/* coil valve disc: turns with the valve position (the angle is bound), so it moves smoothly between updates */
+.psc-valve-disc,
+.psc-valve-disc-manual,
+.psc-valve-disc-bad,
+.psc-valve-disc-comm { border-radius: 2px; transition: transform 1s linear; background-color: var(--live); }
+.psc-valve-disc-manual { background-color: var(--sev-medium); }
+.psc-valve-disc-bad { background-color: var(--sev-critical); }
+.psc-valve-disc-comm { background-color: var(--state-comm); }
 /* transformer winding */
 .psc-winding { background-color: var(--white); border: 2px solid var(--supply); border-radius: 50%; }
 

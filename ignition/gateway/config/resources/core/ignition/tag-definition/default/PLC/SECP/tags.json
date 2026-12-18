@@ -1,5 +1,31 @@
 [
  {
+  "name": "Op_SECP_SpeedManual",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_SECP_SpeedManual",
+  "documentation": "Secondary pump speed in manual mode",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "Op_SECP_SpeedSet",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_SECP_SpeedSet",
+  "documentation": "Secondary pump speed manual output, percent",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_SECP_Speed_Raw",
   "tagType": "AtomicTag",
   "valueSource": "opc",

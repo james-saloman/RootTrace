@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 548
+   "height": 604
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2509"
+     "name": "c2859"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2504"
+       "name": "c2854"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2503"
+         "name": "c2853"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2462"
+         "name": "c2806"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2461"
+           "name": "c2805"
           },
           "props": {
            "text": "State",
@@ -103,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1187"
+           "name": "c1422"
           },
           "props": {
            "text": "",
@@ -139,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2464"
+         "name": "c2808"
         },
         "props": {
          "direction": "row",
@@ -155,7 +155,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2463"
+           "name": "c2807"
           },
           "props": {
            "text": "Speed",
@@ -172,7 +172,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1190"
+           "name": "c1425"
           },
           "props": {
            "text": "",
@@ -200,7 +200,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2466"
+         "name": "c2810"
         },
         "props": {
          "direction": "row",
@@ -216,7 +216,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2465"
+           "name": "c2809"
           },
           "props": {
            "text": "Loop pressure",
@@ -233,7 +233,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1193"
+           "name": "c1428"
           },
           "props": {
            "text": "",
@@ -263,7 +263,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2506"
+       "name": "c2856"
       },
       "props": {
        "direction": "column",
@@ -279,7 +279,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2505"
+         "name": "c2855"
         },
         "props": {
          "text": "Signals",
@@ -294,7 +294,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2469"
+         "name": "c2813"
         },
         "props": {
          "direction": "row",
@@ -310,7 +310,129 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2468"
+           "name": "c2812"
+          },
+          "props": {
+           "text": "Secondary pump speed in manual mode",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2811"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/SECP/Op_SECP_SpeedManual}), if({[default]PLC/SECP/Op_SECP_SpeedManual}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2816"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2815"
+          },
+          "props": {
+           "text": "Secondary pump speed manual output, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2814"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/SECP/Op_SECP_SpeedSet}), numberFormat({[default]PLC/SECP/Op_SECP_SpeedSet}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c2819"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2818"
           },
           "props": {
            "text": "Secondary pump speed, percent",
@@ -327,7 +449,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2467"
+           "name": "c2817"
           },
           "props": {
            "text": "",
@@ -355,7 +477,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2472"
+         "name": "c2822"
         },
         "props": {
          "direction": "row",
@@ -371,7 +493,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2471"
+           "name": "c2821"
           },
           "props": {
            "text": "Secondary loop differential pressure, percent of setpoint",
@@ -388,7 +510,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2470"
+           "name": "c2820"
           },
           "props": {
            "text": "",
@@ -416,7 +538,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2475"
+         "name": "c2825"
         },
         "props": {
          "direction": "row",
@@ -432,7 +554,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2474"
+           "name": "c2824"
           },
           "props": {
            "text": "Secondary pumps running feedback",
@@ -449,7 +571,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2473"
+           "name": "c2823"
           },
           "props": {
            "text": "",
@@ -477,7 +599,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2478"
+         "name": "c2828"
         },
         "props": {
          "direction": "row",
@@ -493,7 +615,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2477"
+           "name": "c2827"
           },
           "props": {
            "text": "Secondary pumps fault contact",
@@ -510,7 +632,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2476"
+           "name": "c2826"
           },
           "props": {
            "text": "",
@@ -538,7 +660,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2481"
+         "name": "c2831"
         },
         "props": {
          "direction": "row",
@@ -554,7 +676,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2480"
+           "name": "c2830"
           },
           "props": {
            "text": "Secondary pumps run output",
@@ -571,7 +693,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2479"
+           "name": "c2829"
           },
           "props": {
            "text": "",
@@ -601,7 +723,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2508"
+       "name": "c2858"
       },
       "props": {
        "direction": "column",
@@ -617,7 +739,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2507"
+         "name": "c2857"
         },
         "props": {
          "text": "Alarms",
@@ -632,7 +754,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2484"
+         "name": "c2834"
         },
         "props": {
          "direction": "row",
@@ -648,7 +770,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2483"
+           "name": "c2833"
           },
           "props": {
            "text": "Secondary pumps fault contact",
@@ -665,7 +787,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2482"
+           "name": "c2832"
           },
           "props": {
            "text": "",
@@ -701,7 +823,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2487"
+         "name": "c2837"
         },
         "props": {
          "direction": "row",
@@ -717,7 +839,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2486"
+           "name": "c2836"
           },
           "props": {
            "text": "Secondary pumps failed to start",
@@ -734,7 +856,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2485"
+           "name": "c2835"
           },
           "props": {
            "text": "",
@@ -770,7 +892,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2490"
+         "name": "c2840"
         },
         "props": {
          "direction": "row",
@@ -786,7 +908,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2489"
+           "name": "c2839"
           },
           "props": {
            "text": "Secondary pumps stopped unexpectedly",
@@ -803,7 +925,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2488"
+           "name": "c2838"
           },
           "props": {
            "text": "",
@@ -839,7 +961,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2493"
+         "name": "c2843"
         },
         "props": {
          "direction": "row",
@@ -855,7 +977,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2492"
+           "name": "c2842"
           },
           "props": {
            "text": "Secondary pump speed does not follow its command",
@@ -872,7 +994,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2491"
+           "name": "c2841"
           },
           "props": {
            "text": "",
@@ -908,7 +1030,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2496"
+         "name": "c2846"
         },
         "props": {
          "direction": "row",
@@ -924,7 +1046,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2495"
+           "name": "c2845"
           },
           "props": {
            "text": "Secondary pump speed, percent: sensor failed",
@@ -941,7 +1063,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2494"
+           "name": "c2844"
           },
           "props": {
            "text": "",
@@ -977,7 +1099,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2499"
+         "name": "c2849"
         },
         "props": {
          "direction": "row",
@@ -993,7 +1115,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2498"
+           "name": "c2848"
           },
           "props": {
            "text": "Secondary loop differential pressure, percent of setpoint: sensor failed",
@@ -1010,7 +1132,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2497"
+           "name": "c2847"
           },
           "props": {
            "text": "",
@@ -1046,7 +1168,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2502"
+         "name": "c2852"
         },
         "props": {
          "direction": "row",
@@ -1062,7 +1184,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2501"
+           "name": "c2851"
           },
           "props": {
            "text": "Secondary pumps not running",
@@ -1079,7 +1201,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2500"
+           "name": "c2850"
           },
           "props": {
            "text": "",
@@ -1119,7 +1241,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c2516"
+     "name": "c2867"
     },
     "props": {
      "direction": "column",
@@ -1136,7 +1258,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c2515"
+       "name": "c2866"
       },
       "props": {
        "direction": "column",
@@ -1145,7 +1267,7 @@
        }
       },
       "position": {
-       "basis": "332px",
+       "basis": "358px",
        "grow": 1,
        "shrink": 0
       },
@@ -1153,7 +1275,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c2513"
+         "name": "c2864"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1168,7 +1290,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c2512"
+         "name": "c2863"
         },
         "props": {
          "direction": "row",
@@ -1186,10 +1308,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2510"
+           "name": "c2860"
           },
           "props": {
-           "text": "Secondary pump speed  percent",
+           "text": "Secondary pump speed manual output  percent",
            "style": {
             "classes": "key-1"
            }
@@ -1201,12 +1323,27 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c2511"
+           "name": "c2861"
+          },
+          "props": {
+           "text": "Secondary pump speed  percent",
+           "style": {
+            "classes": "key-2"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c2862"
           },
           "props": {
            "text": "Secondary loop differential pressure  percent of setpoint",
            "style": {
-            "classes": "key-2"
+            "classes": "key-3"
            }
           },
           "position": {
@@ -1218,7 +1355,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c2514"
+         "name": "c2865"
         },
         "props": {
          "series": [
@@ -1239,12 +1376,16 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Secondary pump speed  percent",
+               "key": "Secondary pump speed manual output  percent",
                "color": "#000000"
               },
               {
-               "key": "Secondary loop differential pressure  percent of setpoint",
+               "key": "Secondary pump speed  percent",
                "color": "#B0505A"
+              },
+              {
+               "key": "Secondary loop differential pressure  percent of setpoint",
+               "color": "#3E8E41"
               }
              ]
             }
@@ -1277,6 +1418,10 @@
              "numRows": "360"
             },
             "tags": [
+             {
+              "alias": "Secondary pump speed manual output  percent",
+              "path": "[default]PLC/SECP/Op_SECP_SpeedSet"
+             },
              {
               "alias": "Secondary pump speed  percent",
               "path": "[default]PLC/SECP/SECP_SpeedPct"
