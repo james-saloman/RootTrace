@@ -50,6 +50,10 @@ for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id
 // a critical incident has a cause alarm of priority 1 (the GitHub issue, notify() below). Keyed like a record: component|kind
 const CRIT=new Set(ALARMS.filter(a=>a.cls==='cause'&&a.pri===1).map(a=>MAP[a.id].id+'|'+MAP[a.id].kind));
 
+const FALLBACK_MIN=15;
+const waitingForAgent=(id,analysis,now)=>(!analysis||analysis.status==='running')&&now-id<FALLBACK_MIN*60e3;
+const fixText=list=>list.map(f=>`- ${f.action}\n  Writes ${f.tag} = ${f.value}. Expected: ${f.expected}\n  Status when this was opened: ${f.status}. Approve it on the Report screen within 5 minutes; a proposal expires after that. It cannot be approved from GitHub.`).join('\n')||'The agent proposed no fix.';
+
 // alarms -> records. Times: t is seconds since the simulator's clock origin, so its clock shows the real UTC time of day.
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
 // kinds whose label is too general on its own, so the PLC's own wording is added
@@ -147,6 +151,16 @@ if(process.argv.includes('--check')){
   assert.equal(crit([ev(0,'COMM_Cooling_Lost')]),false,'a priority 2 cause is not critical');
   assert.equal(crit([ev(0,'UA_Lost'),ev(5,'UA_Lost',false)]),true,'an ended critical incident keeps the flag');
   assert.equal(crit([ev(0,'RMUI_TXI_Trip')]),false,'a priority 1 symptom is not critical')}
+ // the issue waits for the agent, then opens without it after FALLBACK_MIN minutes
+ {const id=ORIGIN,min=m=>id+m*60e3;
+  assert.equal(waitingForAgent(id,undefined,min(1)),true,'no analysis yet: wait');
+  assert.equal(waitingForAgent(id,{status:'running'},min(5)),true,'analysis running: wait');
+  assert.equal(waitingForAgent(id,{status:'done'},min(1)),false,'analysis done: send');
+  assert.equal(waitingForAgent(id,{status:'failed'},min(1)),false,'analysis failed: send');
+  assert.equal(waitingForAgent(id,undefined,min(FALLBACK_MIN+1)),false,'agent never ran: send without it');
+  assert.equal(waitingForAgent(id,{status:'running'},min(FALLBACK_MIN+1)),false,'agent stuck: send without it');
+  assert.match(fixText([{action:'Reset the alarm',tag:'PLC/X/Op_Reset',value:true,expected:'Alarm clears',status:'proposed'}]),/Reset the alarm[\s\S]*Op_Reset = true[\s\S]*cannot be approved from GitHub/);
+  assert.equal(fixText([]),'The agent proposed no fix.')}
  // two faults far apart are stored as two incidents
  const two=[{ms:ORIGIN,name:'CHWP_FailRun',on:true},{ms:ORIGIN+5000,name:'CHWP_FailRun',on:false},{ms:ORIGIN+300000,name:'LDS_Leak',on:true}],stored=rows(two);
  // a fully open valve covered by another cause does not lower the confidence
@@ -208,14 +222,25 @@ grant usage on sequence rca_fixes_id_seq to agent;`;
 // critical incidents -> GitHub issues (github.mjs, .github/workflows/critical-incident.yml). Off unless GITHUB_ISSUES=on.
 // rca_issues holds one row per incident already sent, so the 5 s rewrite of every report never sends one twice.
 // Row 0 marks that the incidents already stored when this was switched on were skipped, not sent.
+// The issue waits for the agent (analyse-watch.mjs, rca_analysis), so it carries the analysis and the proposed fix.
+// The agent runs on the host and can fail or be off, so after FALLBACK_MIN minutes the issue opens without it.
 const GH={repo:process.env.GITHUB_REPO,token:process.env.GITHUB_TOKEN};
+// same table as analyse-watch.mjs; the agent's login must not read it (it would read its own earlier answers)
+const ANALYSIS_TABLE=`create table if not exists rca_analysis(report_id bigint primary key, status text, started timestamptz default now(), finished timestamptz, text text);
+do $$ begin if exists (select 1 from pg_roles where rolname='agent') then revoke all on rca_analysis from agent; end if; end $$;`;
 async function notify(list){
  const sent=new Map(psql('select report_id,ended_sent from rca_issues;').trim().split('\n').filter(Boolean).map(l=>{const[id,ended]=l.split('\t');return[+id,ended==='t']}));
  const critical=list.filter(r=>r.critical);
  if(!sent.has(0)){
   psql(`begin;insert into rca_issues(report_id,ended_sent) values(0,true)${critical.map(r=>`,(${+r.id},${r.state==='Ended'})`).join('')};commit;`);return}
+ const extra=critical.length?JSON.parse(psql(`select json_build_object('analysis',(select coalesce(json_agg(json_build_object('id',report_id,'status',status,'text',text)),'[]') from rca_analysis),'fixes',(select coalesce(json_agg(json_build_object('id',report_id,'tag',tag,'value',value,'action',action,'expected',expected,'status',status)),'[]') from rca_fixes));`).trim()):{analysis:[],fixes:[]};
  for(const r of critical){
-  if(!sent.has(r.id)){if(await dispatch('critical-incident',r,GH))psql(`insert into rca_issues(report_id,sent_at) values(${+r.id},now()) on conflict do nothing;`)}
+  if(!sent.has(r.id)){
+   const a=extra.analysis.find(x=>x.id===r.id);
+   if(waitingForAgent(r.id,a,Date.now()))continue;
+   const row={...r,analysis:a?.status==='done'?a.text:a?'The AI analysis failed or did not finish, so only the rule-based report above is available.':'No AI analysis was available when this issue was opened (the agent may not be running).',
+    fixes:fixText(extra.fixes.filter(f=>f.id===r.id))};
+   if(await dispatch('critical-incident',row,GH))psql(`insert into rca_issues(report_id,sent_at) values(${+r.id},now()) on conflict do nothing;`)}
   else if(r.state==='Ended'&&!sent.get(r.id)&&await dispatch('incident-ended',r,GH))psql(`update rca_issues set ended_sent=true where report_id=${+r.id};`)}}
 
 if(process.argv.includes('--watch')){
@@ -230,7 +255,7 @@ if(process.argv.includes('--watch')){
    psql(FIX_CHECK);
    const list=rows(journal(168));
    save(list);
-   if(GH_ON){psql('create table if not exists rca_issues(report_id bigint primary key,sent_at timestamptz,ended_sent boolean default false);');await notify(list)}
+   if(GH_ON){psql('create table if not exists rca_issues(report_id bigint primary key,sent_at timestamptz,ended_sent boolean default false);'+ANALYSIS_TABLE);await notify(list)}
    last=''}   // ponytail: rewrites the last 7 days each time; an id is the start time, so feedback stays attached
   catch(e){const why=String(e.stderr||e.message).trim();if(why!==last)console.error(last=why)}
   await new Promise(r=>setTimeout(r,5000))}}

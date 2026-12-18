@@ -6,9 +6,10 @@
 import assert from 'node:assert/strict';
 
 // GitHub accepts at most 10 top-level properties and about 65 KB in client_payload
-const CAP = {headline: 200, confidence: 200, data_window: 200, summary: 4000, advice: 20000, followed: 20000};
+const CAP = {headline: 200, confidence: 200, data_window: 200, summary: 4000, advice: 8000, followed: 8000, analysis: 20000, fixes: 4000};
+// a zero-width space after "@" so text from the agent cannot notify anyone
 const cut = (text, max) => {
-  const s = String(text ?? '');
+  const s = String(text ?? '').replace(/@/g, '@\u200b');
   return s.length > max ? s.slice(0, max - 20) + '\n[shortened]' : s;
 };
 
@@ -17,7 +18,6 @@ export function payload(row) {
   return {
     report_id: String(row.id),
     state: row.state,
-    started: row.started,
     ...Object.fromEntries(Object.entries(CAP).map(([k, max]) => [k, cut(row[k], max)])),
   };
 }
@@ -49,13 +49,15 @@ export async function dispatch(event, row, {repo, token, fetch = globalThis.fetc
 if (process.argv[1]?.endsWith('github.mjs') && process.argv.includes('--check')) {
   const row = {id: 1767254400000, state: 'Active', started: '2026-01-01 08:00:00', headline: 'Utility A lost',
     confidence: 'HIGH: every event is explained', data_window: 'Alarms from a to b UTC', summary: 's'.repeat(9000),
-    advice: 'a'.repeat(50000), followed: 'f'.repeat(50000), timeline: '[]'};
+    advice: 'a'.repeat(50000), followed: 'f'.repeat(50000), analysis: 'x'.repeat(50000) + ' @someone', fixes: 'p'.repeat(9000), timeline: '[]'};
   const p = payload(row);
   assert.ok(Object.keys(p).length <= 10, 'at most 10 properties');
   assert.ok(JSON.stringify({event_type: 'x', client_payload: p}).length < 65000, 'payload under 65 KB');
   assert.equal(p.report_id, '1767254400000');
   assert.ok(!('timeline' in p), 'the timeline is not sent');
   assert.ok(p.summary.endsWith('[shortened]'));
+  assert.ok(!/@(?!\u200b)/.test(payload({...row, analysis: 'ask @someone'}).analysis), 'no live @mentions');
+  assert.equal(Object.keys(p).length, 10, 'uses all ten properties');
 
   const calls = [];
   const ok = await dispatch('critical-incident', row, {repo: 'o/r', token: 'tok', fetch: async (url, init) => (calls.push([url, init]), {status: 204})});

@@ -113,7 +113,7 @@ More faults to try are in `plc/out/faults.csv`.
 
 ## GitHub issues for critical incidents
 
-Optional, and off until you turn it on. When an incident has a critical alarm (a cause alarm of priority 1), `report.mjs --watch` sends one event to GitHub. The workflow `.github/workflows/critical-incident.yml` opens one issue with the report, labelled `incident`, as `github-actions[bot]`. When the incident ends it adds a comment. A person closes the issue.
+Optional, and off until you turn it on. When an incident has a critical alarm (a cause alarm of priority 1), `report.mjs --watch` waits for the agent (`analyse-watch.mjs`, which runs on this computer) to analyse it, then sends one event to GitHub. The workflow `.github/workflows/critical-incident.yml` opens one issue with the rule-based report, the agent's analysis and its proposed fix, labelled `incident`, as `github-actions[bot]`. If the agent has not finished 15 minutes after the incident started (it failed, hit its hourly cap, or is not running), the issue opens without the analysis. When the incident ends the workflow adds a comment. A person closes the issue. A proposed fix can only be approved on the Report screen, never from GitHub.
 
 1. The workflow only runs from the repository's default branch, so merge it there first.
 2. Make a fine-grained token for this repository only, with **Contents: read and write** (GitHub needs it for the event) and an expiry date.

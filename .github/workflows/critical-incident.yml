@@ -1,7 +1,7 @@
 name: Critical incident issue
 
 # ignition/report.mjs sends a "repository_dispatch" event when an incident has a critical alarm (priority 1 cause)
-# and again when it ends. This opens one issue for the incident, and comments when it ends.
+# and the agent has analysed it (or 15 minutes have passed), and again when it ends. This opens one issue for the incident, and comments when it ends.
 # The report text is sent as data and read only through env: below, never written into a script.
 
 on:
@@ -30,12 +30,13 @@ jobs:
           REPORT_ID: ${{ github.event.client_payload.report_id }}
           HEADLINE: ${{ github.event.client_payload.headline }}
           STATE: ${{ github.event.client_payload.state }}
-          STARTED: ${{ github.event.client_payload.started }}
           CONFIDENCE: ${{ github.event.client_payload.confidence }}
           DATA_WINDOW: ${{ github.event.client_payload.data_window }}
           SUMMARY: ${{ github.event.client_payload.summary }}
           ADVICE: ${{ github.event.client_payload.advice }}
           FOLLOWED: ${{ github.event.client_payload.followed }}
+          ANALYSIS: ${{ github.event.client_payload.analysis }}
+          FIXES: ${{ github.event.client_payload.fixes }}
         run: |
           set -euo pipefail
 
@@ -54,9 +55,11 @@ jobs:
               --description "Critical incident from the RootTrace report" 2>/dev/null || true
             {
               printf '%s\n\n' "$marker"
-              printf '**Confidence:** %s\n**Started:** %s UTC\n**%s**\n\n' "$CONFIDENCE" "$STARTED" "$DATA_WINDOW"
+              printf '**Confidence:** %s\n**%s**\n\n' "$CONFIDENCE" "$DATA_WINDOW"
               printf '## What happened\n\n%s\n\n' "$SUMMARY"
-              printf '## Cause, what to inspect, fix and prevention\n\n%s\n\n' "$ADVICE"
+              printf '## AI analysis\n\n%s\n\n' "$ANALYSIS"
+              printf '## Proposed fix (needs a person)\n\n%s\n\n' "$FIXES"
+              printf '## Rule-based report: cause, what to inspect, fix and prevention\n\n%s\n\n' "$ADVICE"
               printf '## What followed\n\n```\n%s\n```\n\n' "$FOLLOWED"
               printf '_Opened automatically from the RootTrace incident report. Demonstration data._\n'
             } > body.md
