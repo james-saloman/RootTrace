@@ -22,6 +22,7 @@ Echo runs outside Docker, on Windows. Both ports open on this computer only. Cha
 | `styles/` | Source of the look: `theme.mjs` (colours, the theme) and `styles.css` (every style class, copied in as the project stylesheet). Screens set no inline style |
 | `project-props/` | Project properties (identity provider), as the Designer saved them |
 | `gateway/` | Generated gateway setup. Edit the sources, not these files |
+| `github.mjs` | Sends a critical incident to GitHub, so the workflow `.github/workflows/critical-incident.yml` opens an issue (see "GitHub issues for critical incidents"). `--check` runs without a network |
 | `report.mjs` | Incident report from the stored alarms. `--check` tests it against every fault, without the database |
 | `analyse-watch.mjs` | Runs the `analyse-incident` skill (headless Claude, run on this computer) on each new incident, 60 s after its last alarm, and stores the answer in `rca_analysis`. At most 6 an hour, $2 each. Not shown on a screen yet. `--once` runs one pass; `--check` needs no database |
 | `docs/DESIGN.md` | Screen design system (colours, states, alarms, controls, AI panel, Ignition build rules) |
@@ -109,6 +110,17 @@ Alarms closer together than the 250 ms tag group can be stored in the wrong orde
 7. Open the Report screen. Or get the report in a terminal: `node ignition/report.mjs` (add `--hours 24` to look further back). It reads only the database: alarms from the journal, and changeovers and generator starts from the tag history.
 
 More faults to try are in `plc/out/faults.csv`.
+
+## GitHub issues for critical incidents
+
+Optional, and off until you turn it on. When an incident has a critical alarm (a cause alarm of priority 1), `report.mjs --watch` waits for the agent (`analyse-watch.mjs`, which runs on this computer) to analyse it, then sends one event to GitHub. The workflow `.github/workflows/critical-incident.yml` opens one issue with the rule-based report, the agent's analysis and its proposed fix, labelled `incident`, as `github-actions[bot]`. If the agent has not finished 15 minutes after the incident started (it failed, hit its hourly cap, or is not running), the issue opens without the analysis. When the incident ends the workflow adds a comment. A person closes the issue. A proposed fix can only be approved on the Report screen, never from GitHub.
+
+1. The workflow only runs from the repository's default branch, so merge it there first.
+2. Make a fine-grained token for this repository only, with **Contents: read and write** (GitHub needs it for the event) and an expiry date.
+3. In `ignition/.env` set `GITHUB_ISSUES=on`, `GITHUB_REPO=owner/name` and `GITHUB_TOKEN=...`, then `docker compose up -d report`.
+4. Cause a critical fault (for example, a utility loss) and watch the repository's Issues and Actions tabs.
+
+Only incidents that start after you switch it on are sent: the ones already stored are skipped. Each incident is sent once (table `rca_issues`). If GitHub cannot be reached, the report service logs it and keeps working. Demonstration data only: do not point it at a repository with real site data without approval.
 
 ## Clocks
 The report orders events by the time the gateway stored them, so the controller clock does not affect it. The gateway and database use this computer's clock: keep it synchronised (`timedatectl`). The controller clock only stamps `SOE` and `FO_Time`. A real site needs every device on one time source.
