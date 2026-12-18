@@ -105,7 +105,7 @@ function noteBreaker(id){const st=S.br[id],e=EDGE[id],why=S.brAt[id]?.cause,hot=
  record(id,'breaker_trip',st==='tripped'&&!hot,why);record(id,'overtemp_trip',st==='tripped'&&hot);
  record(id,'breaker_open',st==='open'&&e.br==='closed');record(id,'standby_closed',st==='closed'&&e.br==='open')}
 function resetState(){
- Object.assign(S,{t:0,speed:1,auto:true,util:{UA:true,UB:true},br:{},gen:{},soc:{},walk:{},ovl:1,act:{},xf:{},hall:{},leak:{},cwA:{cap:1,sup:14,tes:100,mode:'NORMAL',share:.83,chillers:true,pumps:true},oat:15,tag:{},uTag:{},ed:{},m:{},demand:{},fault:{},events:[],rec:[],recOn:{},brAt:{},lost:{},since:{}});
+ Object.assign(S,{t:0,speed:1,valve:1,auto:true,util:{UA:true,UB:true},br:{},gen:{},soc:{},walk:{},ovl:1,act:{},xf:{},hall:{},leak:{},cwA:{cap:1,sup:14,tes:100,mode:'NORMAL',share:.83,chillers:true,pumps:true},oat:15,tag:{},uTag:{},ed:{},m:{},demand:{},fault:{},events:[],rec:[],recOn:{},brAt:{},lost:{},since:{}});
  TOPOLOGY.edges.forEach(e=>{if(e.br)S.br[e.id]=e.br});
  TOPOLOGY.nodes.forEach(n=>{S.walk[n.id]=0;
   if(n.type==='xfmr')S.xf[n.id]={wt:45,ot:40,tap:0,load:0};
@@ -194,7 +194,7 @@ function simulate(S,dt){
  alarm('tesA',A.mode==='DISCHARGE','TES thermal storage discharging: chillers short','high','TES','tes_discharge');
  alarm('tesX',A.mode==='ISOLATED','TES thermal storage exhausted, tank isolated','crit','TES','tes_empty');
  alarm('flow',!flow,'SECP secondary pumps stopped: no water to the data hall','crit','SECP','no_flow');
- const hs=S.hall.A,qit=S.demand.HALL||0,qc=NODE.HALL.load*1.4*A.cap,tgt=Math.min(60,21+Math.max(0,qit/Math.max(qc,1)-.72)*45);
+ const hs=S.hall.A,qit=S.demand.HALL||0,qc=NODE.HALL.load*1.4*A.cap*S.valve,tgt=Math.min(60,21+Math.max(0,qit/Math.max(qc,1)-.72)*45);
  hs.t+=(tgt-hs.t)*(1-Math.exp(-dt/90));hs.rh+=(45-hs.rh)*(1-Math.exp(-dt/120));
  alarm('hth',hs.t>27,`HALL high temperature ${hs.t.toFixed(1)}°C`,'high','HALL','hall_hot');alarm('htc',hs.t>32,'HALL critical temperature','crit','HALL','hall_critical');
  alarm('leak',!!S.leak.A,'LDS leak detected in the data hall','crit','LDS','leak');
@@ -346,7 +346,7 @@ function bmsTiles(n){const on=!!S.tag[n.id]&&!S.fault[n.id],A=S.cwA,H=S.hall.A,r
   case'chm':return[tile('ru','Chillers',A.chillers?'RUNNING':'OFF'),avail('cp')];
   case'cdu':case'cahu':case'fwu':return[tile('fw','Water supply',d(A.sup),'°C'),avail('fc')];
   case'lds':return[tile('ls','Status',S.leak.A?'LEAK':'NORMAL')];
-  case'env':case'hall':return[tile('ht','Hall temp',d(H.t),'°C',upTo(H.t,32,27,'warns above 27 °C, critical at 32 °C')),tile('hr','Hall humidity',H.rh.toFixed(0),'%RH')];
+  case'env':case'hall':return[tile('ht','Hall temp',d(H.t),'°C',upTo(H.t,32,27,'warns above 27 °C, critical at 32 °C')),tile('hr','Hall humidity',H.rh.toFixed(0),'%RH'),tile('cv','Coil valve',(S.valve*100).toFixed(0),'%')];
   case'wss':return[tile('ot','Outside temp',d(S.oat),'°C')];
   case'chwp':case'chiller':case'doas':case'rtu':case'vav':case'fcu':case'dss':case'wshp':case'ef':case'htrace':case'fire':case'aux':case'ctrl':case'pumphouse':return[st]}
  return[]}

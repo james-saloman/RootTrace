@@ -41,6 +41,7 @@ tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{app:'var(-
  <div role="group" aria-labelledby="gC"><div class="label" id="gC">What if: cooling</div>
  <button class="scen" id="bMech" aria-pressed="false"><span>Cooling switchboard outage<small></small></span></button>
  <button class="scen" id="bCH" aria-pressed="false"><span>Chillers lose power<small></small></span></button>
+ <label class="scen" for="rValve"><span>Coil valve <b id="vValve">100%</b><input id="rValve" type="range" min="0" max="100" step="5" value="100" style="width:100%"></span></label>
  <button class="scen" id="bLeak" aria-pressed="false"><span>Leak in data hall<small></small></span></button>
  </div>
  <div role="group" aria-labelledby="gF"><div class="label" id="gF">What if: faults</div>
@@ -667,6 +668,8 @@ for(const[b,id]of Object.entries(FBTN))$(b).onclick=()=>{scenFault(id);refresh()
 for(const[id,k]of Object.entries({bUA:'util',bUB:'util',bBoth:'util',bBess:'ups',bOvl:'xfmr',bMech:'sw',bCH:'mech',bLeak:'bmsonly',bGen:'gen',bStuck:'sw',bPump:'mech',bSensor:'xfmr',bComm:'tap'}))
  $(id).insertAdjacentHTML('afterbegin',`<svg class="ico" viewBox="-1 -1 12 12" aria-hidden="true"><path d="${ICO[k]}"/></svg>`);
 $('bTourP').onclick=()=>startTour('power');$('bTourW').onclick=()=>startTour('water');
+$('rValve').oninput=e=>{S.valve=e.target.value/100;$('vValve').textContent=e.target.value+'%';refresh()};
+$('bReset').addEventListener('click',()=>{$('rValve').value=100;$('vValve').textContent='100%'});
 $('bReport').onclick=openReport;
 $('bReset').onclick=()=>{setPreview(null);resetState();refresh()};
 [0,1,5,20].forEach(v=>{const b=document.createElement('button');b.textContent=v?v+'x':'❚❚';b.dataset.s=v;b.setAttribute('aria-label',v?v+'x speed':'Pause');b.onclick=()=>{S.speed=v;refresh()};$('speeds').append(b)});
