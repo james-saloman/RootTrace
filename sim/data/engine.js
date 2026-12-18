@@ -425,7 +425,7 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_estop','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost']);
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_estop','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost','air_filter','air_valve','fan_speed','freeze_trip','damper_fail']);
 // one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
 const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
@@ -472,7 +472,7 @@ function explain(r,on,causes,why){
    return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
   case'stopped':{const needs=['CH','CHWP'].includes(r.id)?['CH','CHWP']:[r.id];// very low loop pressure stops the pumps, and the chillers with them
    const dry=['CH','CHWP','SECP'].includes(r.id)&&on.has('ET|pressure_low')?['ET|pressure_low']:[];
-   return roots([...needs.flatMap(cut),...broke(needs),...dry])}   // chillers and primary pumps stop together
+   return roots([...needs.flatMap(cut),...broke(needs),...dry,...[r.id+'|freeze_trip'].filter(k=>on.has(k))])}   // chillers and primary pumps stop together
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail','HALL|valve_fail','HALL|filters_dirty'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units, a stuck drive or valve, or clogged filters
    // stored cold water in use still cools the hall: it is to blame only when nothing in the hall is failing

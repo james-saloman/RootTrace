@@ -26,7 +26,8 @@ const RULES=[
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
  [/^GEN._EStop$/,'gen_estop'],[/^GEN._Inhibit$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
- [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],[/^HALL_ValveFail$/,'valve_fail'],
+ [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|RTU|MUW)_(Fault|FailStart|FailRun)$|^RTU_CompFail$/,'machine_fail'],
+ [/^AHU_FiltersDirty$/,'air_filter'],[/^AHU_ValveFail$/,'air_valve'],[/^AHU_SpeedFail$/,'fan_speed'],[/^AHU_Freeze$/,'freeze_trip'],[/_DamperFail$/,'damper_fail'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],[/^HALL_ValveFail$/,'valve_fail'],
  [/^CHW_PressLow$/,'pressure_low'],[/^MUW_LongRun$/,'makeup_long'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
  [/_Stopped$/,'stopped'],[/^TES_Discharging$/,'tes_discharge'],[/^TES_Empty$/,'tes_empty'],[/^HALL_TempHigh$/,'hall_hot'],[/^HALL_TempCrit$/,'hall_critical']];
