@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_RTU_Sat_Sensor.Active",
+  "documentation": "Rooftop unit supply air temperature, degrees C: sensor failed: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
+  "alarms": [
+   {
+    "name": "RTU_Sat_Sensor",
+    "label": "Rooftop unit supply air temperature, degrees C: sensor failed",
+    "displayPath": "Rooftop unit supply air temperature, degrees C: sensor failed",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Medium"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_RTU_Sat_Sensor.Unacked",
+  "documentation": "Rooftop unit supply air temperature, degrees C: sensor failed: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_RTU_Sat_Sensor.NewAlm",
+  "documentation": "Rooftop unit supply air temperature, degrees C: sensor failed: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

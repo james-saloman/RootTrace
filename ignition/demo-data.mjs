@@ -8,6 +8,7 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DEMO} from '../plc/src/demo.mjs';
 import {load as interp} from '../plc/src/interp.mjs';
+import {LOOPS as AIR_LOOPS} from '../plc/src/air.mjs';
 
 const [container,url='http://localhost:8081']=process.argv.slice(2);
 if(!container)throw new Error('usage: node ignition/demo-data.mjs <container> [gateway-url]');
@@ -21,14 +22,16 @@ const H='{[default]PLC/HALL/';
 const VALVE=`if(${H}Op_HALL_ValveManual}, ${H}Op_HALL_ValveSet}, 55 + 20 * sin(toMillis(now(0)) / 12000))`;
 const sw=(t,k)=>`sin(toMillis(now(0)) / ${t})`;
 const pick=(c,man,set,auto)=>`if({[default]PLC/${c}/${man}}, {[default]PLC/${c}/${set}}, ${auto})`;
-const AV=pick('AHU','Op_AHU_ValveManual','Op_AHU_ValveSet',`50 + 12 * ${sw(9000)}`),AF=pick('AHU','Op_AHU_FanManual','Op_AHU_FanSet',`60 + 4 * ${sw(7000)}`),
- VD=pick('VAV','Op_VAV_DamperManual','Op_VAV_DamperSet',`83 + 8 * ${sw(11000)}`),RD=pick('RTU','Op_RTU_DamperManual','Op_RTU_DamperSet',`67 + 8 * ${sw(13000)}`);
+// building air side: the loops' outputs swing about their settled value, and what they control follows
+const AIR={};
+for(const l of AIR_LOOPS.filter(l=>l.fb)){const mid=s[l.name+'Pct'],e=pick(l.comp,`Op_${l.name}Manual`,`Op_${l.name}Set`,`${mid.toFixed(1)} + 5 * ${sw(7000+600*l.name.length)}`);
+ AIR[l.name]={e,mid};AIR[l.name+'Pct']=AIR[`LOOP_${l.name}.OutPct`]=e}
+const follow=(value,loop,gain)=>`${s[value].toFixed(1)} + (${AIR[loop].mid.toFixed(1)} - ${AIR[loop].e}) * ${gain}`;   // opening it lowers the value (gain > 0)
 const LIVE={HALL_ValvePct:VALVE,'LOOP_HALL.OutPct':VALVE,HALL_Temp:`22 + (80 - ${VALVE}) * 0.06`,
  HALL_TempA_C:`22.1 + (80 - ${VALVE}) * 0.06`,HALL_TempB_C:`21.9 + (80 - ${VALVE}) * 0.06`,HALL_TempC_C:`22 + (80 - ${VALVE}) * 0.06`,
- // building air side: the loops' outputs swing, and what they control follows (closing a valve or damper warms what it serves)
- AHU_ValvePct:AV,'LOOP_AHU_VALVE.OutPct':AV,AHU_SatC:`14 + (50 - ${AV}) * 0.24`,AHU_FanPct:AF,'LOOP_AHU_FAN.OutPct':AF,AHU_StaticPct:`100 * (${AF} / 60) * (${AF} / 60)`,
- VAV_DamperPct:VD,'LOOP_VAV.OutPct':VD,VAV_ZoneC:`22 + (83 - ${VD}) * 0.06`,
- RTU_DamperPct:RD,'LOOP_RTU.OutPct':RD,RTU_ZoneC:`24 + 1.2 * ${sw(15000)}`,RTU_MixC:`18 + (67 - ${RD}) * 0.1`,I_RTU_Comp_Running:`{[default]PLC/RTU/RTU_ZoneC} > 24.2`,O_RTU_Comp_Run:`{[default]PLC/RTU/RTU_ZoneC} > 24.2`};
+ ...Object.fromEntries(Object.entries(AIR).filter(([,v])=>typeof v==='string')),
+ ...Object.fromEntries([['AHU_SatC','AHU_Valve',.15],['AHU_RoomC','AHU_Fan',.04],['FCU_SatC','FCU_Valve',.15],['FCU_RoomC','FCU_Fan',.04],['RTU_MatC','RTU_OaDamper',-.08],['RTU_StaticPct','RTU_Fan',-3],
+  ['VAV_FlowPct','VAV_Damper',-1],['VAV_ZoneC','VAV_Damper',.06],['DOAS_RoomDpPct','DOAS_Fan',-3]].map(([v,l,g])=>[v,follow(v,l,g)]))};
 const walk=(dir,rel)=>{
  for(const f of readdirSync(dir)){const p=join(dir,f);
   if(statSync(p).isDirectory()){mkdirSync(join(out,rel,f),{recursive:true});walk(p,join(rel,f))}
@@ -39,7 +42,7 @@ const walk=(dir,rel)=>{
     if(t.dataType==='Boolean')v=!!v;else if(typeof v==='boolean')v=+v;
     if(v===undefined||typeof v==='object')return t;
     n++;const{opcServer,opcItemPath,...rest}=t,e=LIVE[(parts.length>=2&&typeof device==='object'?parts.at(-1)+'.':'')+t.name];
-    return e?{...rest,valueSource:'expr',expression:e}:{...rest,valueSource:'memory',value:t.name==='Op_HALL_ValveSet'?50:v}});
+    return e?{...rest,valueSource:'expr',expression:e}:{...rest,valueSource:'memory',value:/^Op_.*Set$/.test(t.name)?50:v}});
    writeFileSync(join(out,rel,f),JSON.stringify(tags,null,1))}
   else cpSync(p,join(out,rel,f))}};
 mkdirSync(join(out,'PLC'));walk(root,'PLC');

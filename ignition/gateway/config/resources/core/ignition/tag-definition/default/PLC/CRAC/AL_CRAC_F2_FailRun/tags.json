@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Active",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_CRAC_F2_FailRun.Active",
+  "documentation": "Computer room air conditioner fan 2 stopped unexpectedly: Alarm is active",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete",
+  "alarms": [
+   {
+    "name": "CRAC_F2_FailRun",
+    "label": "Computer room air conditioner fan 2 stopped unexpectedly",
+    "displayPath": "Computer room air conditioner fan 2 stopped unexpectedly",
+    "mode": "Equality",
+    "setpointA": 1,
+    "priority": "Critical"
+   }
+  ]
+ },
+ {
+  "name": "Unacked",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_CRAC_F2_FailRun.Unacked",
+  "documentation": "Computer room air conditioner fan 2 stopped unexpectedly: Not yet acknowledged",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "NewAlm",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]AL_CRAC_F2_FailRun.NewAlm",
+  "documentation": "Computer room air conditioner fan 2 stopped unexpectedly: One scan when the alarm appears",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ }
+]

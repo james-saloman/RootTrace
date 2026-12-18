@@ -37,7 +37,7 @@
    {
     "type": "ia.container.coord",
     "meta": {
-     "name": "c1594"
+     "name": "c1706"
     },
     "props": {
      "mode": "percent",
@@ -55,7 +55,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1527"
+       "name": "c1560"
       },
       "props": {
        "text": "",
@@ -64,26 +64,26 @@
        }
       },
       "position": {
-       "x": 0.031512605042016806,
-       "y": 0.10344827586206896,
-       "width": 0.36764705882352944,
-       "height": 0.39655172413793105
+       "x": 0.0063025210084033615,
+       "y": 0.05862068965517241,
+       "width": 0.31512605042016806,
+       "height": 0.4
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1528"
+       "name": "c1561"
       },
       "props": {
-       "text": "Air handler",
+       "text": "Electrical room air handler",
        "style": {
         "classes": "link link-centre"
        }
       },
       "position": {
-       "x": 0.16806722689075632,
-       "y": 0.06551724137931035,
+       "x": 0.11659663865546219,
+       "y": 0.020689655172413793,
        "width": 0.09453781512605042,
        "height": 0.034482758620689655
       },
@@ -97,7 +97,7 @@
           "id": "detail",
           "viewPath": "Detail/AHU",
           "viewParams": {},
-          "title": "Air handler",
+          "title": "Electrical room air handler",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -112,7 +112,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1529"
+       "name": "c1562"
       },
       "props": {
        "text": "",
@@ -121,9 +121,9 @@
        }
       },
       "position": {
-       "x": 0.030987394957983194,
-       "y": 0.3258620689655172,
-       "width": 0.14285714285714285,
+       "x": 0.014180672268907563,
+       "y": 0.2982758620689655,
+       "width": 0.29936974789915966,
        "height": 0.0034482758620689655
       },
       "propConfig": {
@@ -140,35 +140,25 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1530"
+       "name": "c1563"
       },
       "props": {
-       "text": "",
+       "text": "▶",
        "style": {
-        "classes": "wire-gen"
+        "classes": "arrow-supply"
        }
       },
       "position": {
-       "x": 0.22531512605042017,
-       "y": 0.3258620689655172,
-       "width": 0.17436974789915966,
-       "height": 0.0034482758620689655
-      },
-      "propConfig": {
-       "props.style.classes": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Running})), \"wire-comm\", if(!({[default]PLC/AHU/MTR_AHU/Running}), \"wire-dead\", \"wire-gen\"))"
-         }
-        }
-       }
+       "x": 0.3088235294117647,
+       "y": 0.28448275862068967,
+       "width": 0.008403361344537815,
+       "height": 0.03103448275862069
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1531"
+       "name": "c1564"
       },
       "props": {
        "text": "",
@@ -177,8 +167,8 @@
        }
       },
       "position": {
-       "x": 0.05042016806722689,
-       "y": 0.28620689655172415,
+       "x": 0.025210084033613446,
+       "y": 0.25862068965517243,
        "width": 0.025210084033613446,
        "height": 0.08275862068965517
       },
@@ -187,7 +177,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/AHU_ValvePct}) && isGood({[default]PLC/AHU/LOOP_AHU_VALVE/OutPct}) && isGood({[default]PLC/AHU/Op_AHU_ValveManual}) && isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"ring-comm\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"ring-bad\", \"ring\"))"
+          "expression": "if(!(isGood({[default]PLC/AHU/AHU_ValvePct}) && isGood({[default]PLC/AHU/LOOP_AHU_Valve/OutPct}) && isGood({[default]PLC/AHU/Op_AHU_ValveManual}) && isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"ring-comm\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"ring-bad\", \"ring\"))"
          }
         }
        }
@@ -196,7 +186,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1532"
+       "name": "c1565"
       },
       "props": {
        "text": "",
@@ -205,8 +195,8 @@
        }
       },
       "position": {
-       "x": 0.05304621848739496,
-       "y": 0.32241379310344825,
+       "x": 0.027836134453781514,
+       "y": 0.29482758620689653,
        "width": 0.01995798319327731,
        "height": 0.010344827586206896
       },
@@ -215,7 +205,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/AHU_ValvePct}) && isGood({[default]PLC/AHU/LOOP_AHU_VALVE/OutPct}) && isGood({[default]PLC/AHU/Op_AHU_ValveManual}) && isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"valve-disc-comm\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"valve-disc-bad\", if({[default]PLC/AHU/Op_AHU_ValveManual}, \"valve-disc-manual\", \"valve-disc\")))"
+          "expression": "if(!(isGood({[default]PLC/AHU/AHU_ValvePct}) && isGood({[default]PLC/AHU/LOOP_AHU_Valve/OutPct}) && isGood({[default]PLC/AHU/Op_AHU_ValveManual}) && isGood({[default]PLC/AHU/AL_AHU_ValveFail/Active})), \"valve-disc-comm\", if({[default]PLC/AHU/AL_AHU_ValveFail/Active}, \"valve-disc-bad\", if({[default]PLC/AHU/Op_AHU_ValveManual}, \"valve-disc-manual\", \"valve-disc\")))"
          }
         }
        },
@@ -232,17 +222,17 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1533"
+       "name": "c1566"
       },
       "props": {
-       "text": "Water valve",
+       "text": "Chilled water valve",
        "style": {
         "classes": "link link-centre"
        }
       },
       "position": {
-       "x": 0.0819327731092437,
-       "y": 0.2413793103448276,
+       "x": 0.05672268907563025,
+       "y": 0.21379310344827587,
        "width": 0.06302521008403361,
        "height": 0.034482758620689655
       },
@@ -256,7 +246,7 @@
           "id": "detail",
           "viewPath": "Detail/AHU",
           "viewParams": {},
-          "title": "Air handler",
+          "title": "Electrical room air handler",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -271,7 +261,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1534"
+       "name": "c1567"
       },
       "props": {
        "text": "",
@@ -280,8 +270,8 @@
        }
       },
       "position": {
-       "x": 0.0819327731092437,
-       "y": 0.2827586206896552,
+       "x": 0.05672268907563025,
+       "y": 0.25517241379310346,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -299,7 +289,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1535"
+       "name": "c1568"
       },
       "props": {
        "text": "command",
@@ -308,8 +298,8 @@
        }
       },
       "position": {
-       "x": 0.0819327731092437,
-       "y": 0.33448275862068966,
+       "x": 0.05672268907563025,
+       "y": 0.30689655172413793,
        "width": 0.03361344537815126,
        "height": 0.034482758620689655
       }
@@ -317,7 +307,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1536"
+       "name": "c1569"
       },
       "props": {
        "text": "",
@@ -326,8 +316,8 @@
        }
       },
       "position": {
-       "x": 0.1134453781512605,
-       "y": 0.32413793103448274,
+       "x": 0.08823529411764706,
+       "y": 0.296551724137931,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -336,7 +326,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/AHU/LOOP_AHU_VALVE/OutPct}), numberFormat({[default]PLC/AHU/LOOP_AHU_VALVE/OutPct}, \"0\") + \" %\", \"---\")"
+          "expression": "if(isGood({[default]PLC/AHU/LOOP_AHU_Valve/OutPct}), numberFormat({[default]PLC/AHU/LOOP_AHU_Valve/OutPct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -345,7 +335,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1537"
+       "name": "c1570"
       },
       "props": {
        "text": "",
@@ -354,8 +344,8 @@
        }
       },
       "position": {
-       "x": 0.0819327731092437,
-       "y": 0.3758620689655172,
+       "x": 0.05672268907563025,
+       "y": 0.3482758620689655,
        "width": 0.052521008403361345,
        "height": 0.03103448275862069
       },
@@ -381,25 +371,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1538"
-      },
-      "props": {
-       "text": "coil",
-       "style": {
-        "classes": "text-centre"
-       }
-      },
-      "position": {
-       "x": 0.13130252100840337,
-       "y": 0.29310344827586204,
-       "width": 0.031512605042016806,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1539"
+       "name": "c1571"
       },
       "props": {
        "text": "",
@@ -408,8 +380,8 @@
        }
       },
       "position": {
-       "x": 0.1880252100840336,
-       "y": 0.2896551724137931,
+       "x": 0.16806722689075632,
+       "y": 0.2620689655172414,
        "width": 0.023109243697478993,
        "height": 0.07586206896551724
       },
@@ -427,7 +399,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1540"
+       "name": "c1572"
       },
       "props": {
        "path": "material/toys",
@@ -435,8 +407,8 @@
        "style": {}
       },
       "position": {
-       "x": 0.19170168067226892,
-       "y": 0.3017241379310345,
+       "x": 0.1717436974789916,
+       "y": 0.27413793103448275,
        "width": 0.015756302521008403,
        "height": 0.05172413793103448
       },
@@ -454,7 +426,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1541"
+       "name": "c1573"
       },
       "props": {
        "text": "",
@@ -463,8 +435,8 @@
        }
       },
       "position": {
-       "x": 0.17752100840336135,
-       "y": 0.3793103448275862,
+       "x": 0.15756302521008403,
+       "y": 0.3482758620689655,
        "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
@@ -490,25 +462,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1542"
-      },
-      "props": {
-       "text": "Supply air",
-       "style": {
-        "classes": "text-centre"
-       }
-      },
-      "position": {
-       "x": 0.23109243697478993,
-       "y": 0.15517241379310345,
-       "width": 0.06302521008403361,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1543"
+       "name": "c1574"
       },
       "props": {
        "text": "",
@@ -517,100 +471,8 @@
        }
       },
       "position": {
-       "x": 0.2415966386554622,
-       "y": 0.1896551724137931,
-       "width": 0.04201680672268908,
-       "height": 0.04827586206896552
-      },
-      "propConfig": {
-       "props.text": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(isGood({[default]PLC/AHU/AHU_SatC}), numberFormat({[default]PLC/AHU/AHU_SatC}, \"0.0\") + \" °C\", \"---\")"
-         }
-        }
-       }
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1544"
-      },
-      "props": {
-       "text": "Duct static",
-       "style": {
-        "classes": "text-centre"
-       }
-      },
-      "position": {
-       "x": 0.28361344537815125,
-       "y": 0.15517241379310345,
-       "width": 0.06302521008403361,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1545"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "vbox"
-       }
-      },
-      "position": {
-       "x": 0.29411764705882354,
-       "y": 0.1896551724137931,
-       "width": 0.04201680672268908,
-       "height": 0.04827586206896552
-      },
-      "propConfig": {
-       "props.text": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(isGood({[default]PLC/AHU/AHU_StaticPct}), numberFormat({[default]PLC/AHU/AHU_StaticPct}, \"0\") + \" %\", \"---\")"
-         }
-        }
-       }
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1546"
-      },
-      "props": {
-       "text": "Fan speed",
-       "style": {
-        "classes": "text-centre"
-       }
-      },
-      "position": {
-       "x": 0.33613445378151263,
-       "y": 0.15517241379310345,
-       "width": 0.06302521008403361,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1547"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "vbox"
-       }
-      },
-      "position": {
-       "x": 0.34663865546218486,
-       "y": 0.1896551724137931,
+       "x": 0.2111344537815126,
+       "y": 0.24482758620689654,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -628,17 +490,35 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1548"
+       "name": "c1575"
       },
       "props": {
-       "text": "Filter",
+       "text": "fan speed",
        "style": {
         "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.23109243697478993,
-       "y": 0.3620689655172414,
+       "x": 0.20588235294117646,
+       "y": 0.3103448275862069,
+       "width": 0.052521008403361345,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1576"
+      },
+      "props": {
+       "text": "Room",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.01680672268907563,
+       "y": 0.07586206896551724,
        "width": 0.06302521008403361,
        "height": 0.034482758620689655
       }
@@ -646,7 +526,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1549"
+       "name": "c1577"
       },
       "props": {
        "text": "",
@@ -655,8 +535,100 @@
        }
       },
       "position": {
-       "x": 0.2415966386554622,
-       "y": 0.39655172413793105,
+       "x": 0.0273109243697479,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/AHU/AHU_RoomC}), numberFormat({[default]PLC/AHU/AHU_RoomC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1578"
+      },
+      "props": {
+       "text": "Supply air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.07457983193277311,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1579"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.08508403361344538,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/AHU/AHU_SatC}), numberFormat({[default]PLC/AHU/AHU_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1580"
+      },
+      "props": {
+       "text": "Filter",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.19012605042016806,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1581"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.20063025210084034,
+       "y": 0.1103448275862069,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -674,7 +646,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1550"
+       "name": "c1582"
       },
       "props": {
        "text": "",
@@ -683,9 +655,9 @@
        }
       },
       "position": {
-       "x": 0.29411764705882354,
-       "y": 0.4068965517241379,
-       "width": 0.052521008403361345,
+       "x": 0.25315126050420167,
+       "y": 0.39655172413793105,
+       "width": 0.0546218487394958,
        "height": 0.03103448275862069
       },
       "propConfig": {
@@ -693,7 +665,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_Freeze}, \"FREEZE\", \"Freeze OK\"))"
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_FanFail})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_FanFail}, \"Fan failed\", \"All fans OK\"))"
          }
         }
        },
@@ -701,7 +673,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"pill pill-comm\", if({[default]PLC/AHU/I_AHU_Freeze}, \"pill pill-fault\", \"pill pill-normal\"))"
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_FanFail})), \"pill pill-comm\", if({[default]PLC/AHU/I_AHU_FanFail}, \"pill pill-fault\", \"pill pill-normal\"))"
          }
         }
        }
@@ -710,7 +682,79 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1551"
+       "name": "c1583"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.25315126050420167,
+       "y": 0.1103448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Pan})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_Pan}, \"Pan full\", \"Pan dry\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Pan})), \"pill pill-comm\", if({[default]PLC/AHU/I_AHU_Pan}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1584"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.25315126050420167,
+       "y": 0.15517241379310345,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Leak})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_Leak}, \"Leak\", \"No leak\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Leak})), \"pill pill-comm\", if({[default]PLC/AHU/I_AHU_Leak}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1585"
       },
       "props": {
        "text": "",
@@ -719,26 +763,26 @@
        }
       },
       "position": {
-       "x": 0.45168067226890757,
-       "y": 0.10344827586206896,
-       "width": 0.14705882352941177,
-       "height": 0.39655172413793105
+       "x": 0.34243697478991597,
+       "y": 0.05862068965517241,
+       "width": 0.31512605042016806,
+       "height": 0.4
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1552"
+       "name": "c1586"
       },
       "props": {
-       "text": "VAV box",
+       "text": "Fan coil unit",
        "style": {
         "classes": "link link-centre"
        }
       },
       "position": {
-       "x": 0.47794117647058826,
-       "y": 0.06551724137931035,
+       "x": 0.4527310924369748,
+       "y": 0.020689655172413793,
        "width": 0.09453781512605042,
        "height": 0.034482758620689655
       },
@@ -750,9 +794,9 @@
          "config": {
           "type": "open",
           "id": "detail",
-          "viewPath": "Detail/VAV",
+          "viewPath": "Detail/FCU",
           "viewParams": {},
-          "title": "VAV box",
+          "title": "Fan coil unit",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -767,7 +811,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1553"
+       "name": "c1587"
       },
       "props": {
        "text": "",
@@ -776,9 +820,9 @@
        }
       },
       "position": {
-       "x": 0.39863445378151263,
-       "y": 0.3258620689655172,
-       "width": 0.08508403361344538,
+       "x": 0.35031512605042014,
+       "y": 0.2982758620689655,
+       "width": 0.29936974789915966,
        "height": 0.0034482758620689655
       },
       "propConfig": {
@@ -786,7 +830,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Running})), \"wire-comm\", if(!({[default]PLC/AHU/MTR_AHU/Running}), \"wire-dead\", \"wire-gen\"))"
+          "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Running})), \"wire-comm\", if(!({[default]PLC/FCU/MTR_FCU/Running}), \"wire-dead\", \"wire-gen\"))"
          }
         }
        }
@@ -795,35 +839,25 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1554"
+       "name": "c1588"
       },
       "props": {
-       "text": "",
+       "text": "▶",
        "style": {
-        "classes": "wire-gen"
+        "classes": "arrow-supply"
        }
       },
       "position": {
-       "x": 0.5667016806722689,
-       "y": 0.3258620689655172,
-       "width": 0.032563025210084036,
-       "height": 0.0034482758620689655
-      },
-      "propConfig": {
-       "props.style.classes": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(!(isGood({[default]PLC/AHU/MTR_AHU/Running})), \"wire-comm\", if(!({[default]PLC/AHU/MTR_AHU/Running}), \"wire-dead\", \"wire-gen\"))"
-         }
-        }
-       }
+       "x": 0.6449579831932774,
+       "y": 0.28448275862068967,
+       "width": 0.008403361344537815,
+       "height": 0.03103448275862069
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1555"
+       "name": "c1589"
       },
       "props": {
        "text": "",
@@ -832,8 +866,8 @@
        }
       },
       "position": {
-       "x": 0.49159663865546216,
-       "y": 0.28620689655172415,
+       "x": 0.36134453781512604,
+       "y": 0.25862068965517243,
        "width": 0.025210084033613446,
        "height": 0.08275862068965517
       },
@@ -842,7 +876,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/VAV/VAV_DamperPct}) && isGood({[default]PLC/VAV/LOOP_VAV/OutPct}) && isGood({[default]PLC/VAV/Op_VAV_DamperManual}) && isGood({[default]PLC/VAV/AL_VAV_DamperFail/Active})), \"ring-comm\", if({[default]PLC/VAV/AL_VAV_DamperFail/Active}, \"ring-bad\", \"ring\"))"
+          "expression": "if(!(isGood({[default]PLC/FCU/FCU_ValvePct}) && isGood({[default]PLC/FCU/LOOP_FCU_Valve/OutPct}) && isGood({[default]PLC/FCU/Op_FCU_ValveManual}) && isGood({[default]PLC/FCU/AL_FCU_ValveFail/Active})), \"ring-comm\", if({[default]PLC/FCU/AL_FCU_ValveFail/Active}, \"ring-bad\", \"ring\"))"
          }
         }
        }
@@ -851,7 +885,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1556"
+       "name": "c1590"
       },
       "props": {
        "text": "",
@@ -860,17 +894,17 @@
        }
       },
       "position": {
-       "x": 0.5026260504201681,
+       "x": 0.3639705882352941,
        "y": 0.29482758620689653,
-       "width": 0.0031512605042016808,
-       "height": 0.06551724137931035
+       "width": 0.01995798319327731,
+       "height": 0.010344827586206896
       },
       "propConfig": {
        "props.style.classes": {
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/VAV/VAV_DamperPct}) && isGood({[default]PLC/VAV/LOOP_VAV/OutPct}) && isGood({[default]PLC/VAV/Op_VAV_DamperManual}) && isGood({[default]PLC/VAV/AL_VAV_DamperFail/Active})), \"valve-disc-comm\", if({[default]PLC/VAV/AL_VAV_DamperFail/Active}, \"valve-disc-bad\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"valve-disc-manual\", \"valve-disc\")))"
+          "expression": "if(!(isGood({[default]PLC/FCU/FCU_ValvePct}) && isGood({[default]PLC/FCU/LOOP_FCU_Valve/OutPct}) && isGood({[default]PLC/FCU/Op_FCU_ValveManual}) && isGood({[default]PLC/FCU/AL_FCU_ValveFail/Active})), \"valve-disc-comm\", if({[default]PLC/FCU/AL_FCU_ValveFail/Active}, \"valve-disc-bad\", if({[default]PLC/FCU/Op_FCU_ValveManual}, \"valve-disc-manual\", \"valve-disc\")))"
          }
         }
        },
@@ -878,7 +912,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "\"rotate(\" + toStr(if(isGood({[default]PLC/VAV/VAV_DamperPct}), {[default]PLC/VAV/VAV_DamperPct} * 0.9, 0)) + \"deg)\""
+          "expression": "\"rotate(\" + toStr(if(isGood({[default]PLC/FCU/FCU_ValvePct}), {[default]PLC/FCU/FCU_ValvePct} * 0.9, 0)) + \"deg)\""
          }
         }
        }
@@ -887,17 +921,17 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1557"
+       "name": "c1591"
       },
       "props": {
-       "text": "Damper",
+       "text": "Chilled water valve",
        "style": {
         "classes": "link link-centre"
        }
       },
       "position": {
-       "x": 0.523109243697479,
-       "y": 0.2413793103448276,
+       "x": 0.39285714285714285,
+       "y": 0.21379310344827587,
        "width": 0.06302521008403361,
        "height": 0.034482758620689655
       },
@@ -909,9 +943,9 @@
          "config": {
           "type": "open",
           "id": "detail",
-          "viewPath": "Detail/VAV",
+          "viewPath": "Detail/FCU",
           "viewParams": {},
-          "title": "VAV box",
+          "title": "Fan coil unit",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -926,7 +960,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1558"
+       "name": "c1592"
       },
       "props": {
        "text": "",
@@ -935,8 +969,8 @@
        }
       },
       "position": {
-       "x": 0.523109243697479,
-       "y": 0.2827586206896552,
+       "x": 0.39285714285714285,
+       "y": 0.25517241379310346,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -945,7 +979,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/VAV/VAV_DamperPct}), numberFormat({[default]PLC/VAV/VAV_DamperPct}, \"0\") + \" %\", \"---\")"
+          "expression": "if(isGood({[default]PLC/FCU/FCU_ValvePct}), numberFormat({[default]PLC/FCU/FCU_ValvePct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -954,7 +988,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1559"
+       "name": "c1593"
       },
       "props": {
        "text": "command",
@@ -963,8 +997,8 @@
        }
       },
       "position": {
-       "x": 0.523109243697479,
-       "y": 0.33448275862068966,
+       "x": 0.39285714285714285,
+       "y": 0.30689655172413793,
        "width": 0.03361344537815126,
        "height": 0.034482758620689655
       }
@@ -972,7 +1006,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1560"
+       "name": "c1594"
       },
       "props": {
        "text": "",
@@ -981,8 +1015,8 @@
        }
       },
       "position": {
-       "x": 0.5546218487394958,
-       "y": 0.32413793103448274,
+       "x": 0.42436974789915966,
+       "y": 0.296551724137931,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -991,7 +1025,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/VAV/LOOP_VAV/OutPct}), numberFormat({[default]PLC/VAV/LOOP_VAV/OutPct}, \"0\") + \" %\", \"---\")"
+          "expression": "if(isGood({[default]PLC/FCU/LOOP_FCU_Valve/OutPct}), numberFormat({[default]PLC/FCU/LOOP_FCU_Valve/OutPct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -1000,7 +1034,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1561"
+       "name": "c1595"
       },
       "props": {
        "text": "",
@@ -1009,8 +1043,8 @@
        }
       },
       "position": {
-       "x": 0.523109243697479,
-       "y": 0.3758620689655172,
+       "x": 0.39285714285714285,
+       "y": 0.3482758620689655,
        "width": 0.052521008403361345,
        "height": 0.03103448275862069
       },
@@ -1019,7 +1053,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_DamperManual})), \"NO DATA\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"Manual\", \"Automatic\"))"
+          "expression": "if(!(isGood({[default]PLC/FCU/Op_FCU_ValveManual})), \"NO DATA\", if({[default]PLC/FCU/Op_FCU_ValveManual}, \"Manual\", \"Automatic\"))"
          }
         }
        },
@@ -1027,7 +1061,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_DamperManual})), \"pill pill-start pill-comm\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+          "expression": "if(!(isGood({[default]PLC/FCU/Op_FCU_ValveManual})), \"pill pill-start pill-comm\", if({[default]PLC/FCU/Op_FCU_ValveManual}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
          }
         }
        }
@@ -1036,25 +1070,98 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1562"
+       "name": "c1596"
       },
       "props": {
-       "text": "Zone temperature",
+       "text": "",
        "style": {
-        "classes": "text-centre"
+        "classes": "ring"
        }
       },
       "position": {
-       "x": 0.5304621848739496,
-       "y": 0.15517241379310345,
-       "width": 0.06302521008403361,
-       "height": 0.034482758620689655
+       "x": 0.5042016806722689,
+       "y": 0.2620689655172414,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running})), \"ring-comm\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"ring-bad\", if({[default]PLC/FCU/MTR_FCU/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1597"
+      },
+      "props": {
+       "path": "material/toys",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.5078781512605042,
+       "y": 0.27413793103448275,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running})), \"var(--state-comm)\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"var(--sev-critical)\", if({[default]PLC/FCU/MTR_FCU/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1563"
+       "name": "c1598"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.49369747899159666,
+       "y": 0.3482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running}) && isGood({[default]PLC/FCU/MTR_FCU/Waiting}) && isGood({[default]PLC/FCU/MTR_FCU/RunOut})), \"NO DATA\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"Fault\", if({[default]PLC/FCU/MTR_FCU/Running}, \"Running\", if({[default]PLC/FCU/MTR_FCU/RunOut}, \"Starting\", if({[default]PLC/FCU/MTR_FCU/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running}) && isGood({[default]PLC/FCU/MTR_FCU/Waiting}) && isGood({[default]PLC/FCU/MTR_FCU/RunOut})), \"pill pill-comm\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"pill pill-fault\", if({[default]PLC/FCU/MTR_FCU/Running}, \"pill pill-normal\", if({[default]PLC/FCU/MTR_FCU/RunOut}, \"pill pill-warn\", if({[default]PLC/FCU/MTR_FCU/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1599"
       },
       "props": {
        "text": "",
@@ -1063,8 +1170,8 @@
        }
       },
       "position": {
-       "x": 0.5409663865546218,
-       "y": 0.1896551724137931,
+       "x": 0.5472689075630253,
+       "y": 0.24482758620689654,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -1073,7 +1180,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/VAV/VAV_ZoneC}), numberFormat({[default]PLC/VAV/VAV_ZoneC}, \"0.0\") + \" °C\", \"---\")"
+          "expression": "if(isGood({[default]PLC/FCU/FCU_FanPct}), numberFormat({[default]PLC/FCU/FCU_FanPct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -1082,7 +1189,189 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1564"
+       "name": "c1600"
+      },
+      "props": {
+       "text": "fan speed",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.542016806722689,
+       "y": 0.3103448275862069,
+       "width": 0.052521008403361345,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1601"
+      },
+      "props": {
+       "text": "Room",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.35294117647058826,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1602"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.3634453781512605,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/FCU/FCU_RoomC}), numberFormat({[default]PLC/FCU/FCU_RoomC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1603"
+      },
+      "props": {
+       "text": "Supply air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.4107142857142857,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1604"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.421218487394958,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/FCU/FCU_SatC}), numberFormat({[default]PLC/FCU/FCU_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1605"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.5892857142857143,
+       "y": 0.1103448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/I_FCU_Pan})), \"NO DATA\", if({[default]PLC/FCU/I_FCU_Pan}, \"Pan full\", \"Pan dry\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/I_FCU_Pan})), \"pill pill-comm\", if({[default]PLC/FCU/I_FCU_Pan}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1606"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.5892857142857143,
+       "y": 0.15517241379310345,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/I_FCU_Leak})), \"NO DATA\", if({[default]PLC/FCU/I_FCU_Leak}, \"Leak\", \"No leak\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/FCU/I_FCU_Leak})), \"pill pill-comm\", if({[default]PLC/FCU/I_FCU_Leak}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1607"
       },
       "props": {
        "text": "",
@@ -1091,16 +1380,646 @@
        }
       },
       "position": {
-       "x": 0.031512605042016806,
-       "y": 0.5862068965517241,
-       "width": 0.36764705882352944,
-       "height": 0.39655172413793105
+       "x": 0.6785714285714286,
+       "y": 0.05862068965517241,
+       "width": 0.31512605042016806,
+       "height": 0.4
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1565"
+       "name": "c1608"
+      },
+      "props": {
+       "text": "Computer room air conditioner",
+       "style": {
+        "classes": "link link-centre"
+       }
+      },
+      "position": {
+       "x": 0.7888655462184874,
+       "y": 0.020689655172413793,
+       "width": 0.09453781512605042,
+       "height": 0.034482758620689655
+      },
+      "events": {
+       "dom": {
+        "onClick": {
+         "type": "popup",
+         "scope": "C",
+         "config": {
+          "type": "open",
+          "id": "detail",
+          "viewPath": "Detail/CRAC",
+          "viewParams": {},
+          "title": "Computer room air conditioner",
+          "modal": true,
+          "overlayDismiss": true,
+          "showCloseIcon": true,
+          "draggable": true,
+          "resizable": true,
+          "viewportBound": true
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1609"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "wire-gen"
+       }
+      },
+      "position": {
+       "x": 0.6864495798319328,
+       "y": 0.2982758620689655,
+       "width": 0.29936974789915966,
+       "height": 0.0034482758620689655
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/CRAC_FanOn})), \"wire-comm\", if(!({[default]PLC/CRAC/CRAC_FanOn}), \"wire-dead\", \"wire-gen\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1610"
+      },
+      "props": {
+       "text": "▶",
+       "style": {
+        "classes": "arrow-supply"
+       }
+      },
+      "position": {
+       "x": 0.9810924369747899,
+       "y": 0.28448275862068967,
+       "width": 0.008403361344537815,
+       "height": 0.03103448275862069
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1611"
+      },
+      "props": {
+       "text": "Compressor",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.694327731092437,
+       "y": 0.22413793103448276,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1612"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.7142857142857143,
+       "y": 0.2620689655172414,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Running})), \"ring-comm\", if({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}, \"ring-bad\", if({[default]PLC/CRAC/MTR_CRAC_C1/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1613"
+      },
+      "props": {
+       "path": "material/ac_unit",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.7179621848739496,
+       "y": 0.27413793103448275,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Running})), \"var(--state-comm)\", if({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}, \"var(--sev-critical)\", if({[default]PLC/CRAC/MTR_CRAC_C1/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1614"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.7037815126050421,
+       "y": 0.3482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/RunOut})), \"NO DATA\", if({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}, \"Fault\", if({[default]PLC/CRAC/MTR_CRAC_C1/Running}, \"Running\", if({[default]PLC/CRAC/MTR_CRAC_C1/RunOut}, \"Starting\", if({[default]PLC/CRAC/MTR_CRAC_C1/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_C1/RunOut})), \"pill pill-comm\", if({[default]PLC/CRAC/MTR_CRAC_C1/Faulted}, \"pill pill-fault\", if({[default]PLC/CRAC/MTR_CRAC_C1/Running}, \"pill pill-normal\", if({[default]PLC/CRAC/MTR_CRAC_C1/RunOut}, \"pill pill-warn\", if({[default]PLC/CRAC/MTR_CRAC_C1/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1615"
+      },
+      "props": {
+       "text": "Fan 1",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.7783613445378151,
+       "y": 0.22413793103448276,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1616"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.7983193277310925,
+       "y": 0.2620689655172414,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Running})), \"ring-comm\", if({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}, \"ring-bad\", if({[default]PLC/CRAC/MTR_CRAC_F1/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1617"
+      },
+      "props": {
+       "path": "material/toys",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.8019957983193278,
+       "y": 0.27413793103448275,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Running})), \"var(--state-comm)\", if({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}, \"var(--sev-critical)\", if({[default]PLC/CRAC/MTR_CRAC_F1/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1618"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.7878151260504201,
+       "y": 0.3482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/RunOut})), \"NO DATA\", if({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}, \"Fault\", if({[default]PLC/CRAC/MTR_CRAC_F1/Running}, \"Running\", if({[default]PLC/CRAC/MTR_CRAC_F1/RunOut}, \"Starting\", if({[default]PLC/CRAC/MTR_CRAC_F1/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_F1/RunOut})), \"pill pill-comm\", if({[default]PLC/CRAC/MTR_CRAC_F1/Faulted}, \"pill pill-fault\", if({[default]PLC/CRAC/MTR_CRAC_F1/Running}, \"pill pill-normal\", if({[default]PLC/CRAC/MTR_CRAC_F1/RunOut}, \"pill pill-warn\", if({[default]PLC/CRAC/MTR_CRAC_F1/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1619"
+      },
+      "props": {
+       "text": "Fan 2 (standby)",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.8466386554621849,
+       "y": 0.22413793103448276,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1620"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.8665966386554622,
+       "y": 0.2620689655172414,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Running})), \"ring-comm\", if({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}, \"ring-bad\", if({[default]PLC/CRAC/MTR_CRAC_F2/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1621"
+      },
+      "props": {
+       "path": "material/toys",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.8702731092436975,
+       "y": 0.27413793103448275,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Running})), \"var(--state-comm)\", if({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}, \"var(--sev-critical)\", if({[default]PLC/CRAC/MTR_CRAC_F2/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1622"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.8560924369747899,
+       "y": 0.3482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/RunOut})), \"NO DATA\", if({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}, \"Fault\", if({[default]PLC/CRAC/MTR_CRAC_F2/Running}, \"Running\", if({[default]PLC/CRAC/MTR_CRAC_F2/RunOut}, \"Starting\", if({[default]PLC/CRAC/MTR_CRAC_F2/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Running}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/Waiting}) && isGood({[default]PLC/CRAC/MTR_CRAC_F2/RunOut})), \"pill pill-comm\", if({[default]PLC/CRAC/MTR_CRAC_F2/Faulted}, \"pill pill-fault\", if({[default]PLC/CRAC/MTR_CRAC_F2/Running}, \"pill pill-normal\", if({[default]PLC/CRAC/MTR_CRAC_F2/RunOut}, \"pill pill-warn\", if({[default]PLC/CRAC/MTR_CRAC_F2/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1623"
+      },
+      "props": {
+       "text": "Return air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.6890756302521008,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1624"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.6995798319327731,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/CRAC/CRAC_RetC}), numberFormat({[default]PLC/CRAC/CRAC_RetC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1625"
+      },
+      "props": {
+       "text": "Supply air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.7468487394957983,
+       "y": 0.07586206896551724,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1626"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.7573529411764706,
+       "y": 0.1103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/CRAC/CRAC_SatC}), numberFormat({[default]PLC/CRAC/CRAC_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1627"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.9254201680672269,
+       "y": 0.1103448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_WaterFlow})), \"NO DATA\", if({[default]PLC/CRAC/I_CRAC_WaterFlow}, \"Water flow\", \"No water\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_WaterFlow})), \"pill pill-comm\", if({[default]PLC/CRAC/I_CRAC_WaterFlow}, \"pill pill-normal\", \"pill pill-fault\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1628"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.9254201680672269,
+       "y": 0.15517241379310345,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Smoke})), \"NO DATA\", if({[default]PLC/CRAC/I_CRAC_Smoke}, \"Smoke\", \"No smoke\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Smoke})), \"pill pill-comm\", if({[default]PLC/CRAC/I_CRAC_Smoke}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1629"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.9254201680672269,
+       "y": 0.2,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Gas})), \"NO DATA\", if({[default]PLC/CRAC/I_CRAC_Gas}, \"Gas leak\", \"No gas\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Gas})), \"pill pill-comm\", if({[default]PLC/CRAC/I_CRAC_Gas}, \"pill pill-fault\", \"pill pill-normal\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1630"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "eq"
+       }
+      },
+      "position": {
+       "x": 0.0063025210084033615,
+       "y": 0.5586206896551724,
+       "width": 0.31512605042016806,
+       "height": 0.4
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1631"
       },
       "props": {
        "text": "Rooftop unit",
@@ -1109,8 +2028,8 @@
        }
       },
       "position": {
-       "x": 0.16806722689075632,
-       "y": 0.5482758620689655,
+       "x": 0.11659663865546219,
+       "y": 0.5206896551724138,
        "width": 0.09453781512605042,
        "height": 0.034482758620689655
       },
@@ -1124,7 +2043,7 @@
           "id": "detail",
           "viewPath": "Detail/RTU",
           "viewParams": {},
-          "title": "Rooftop unit fan",
+          "title": "Rooftop unit",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -1139,7 +2058,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1566"
+       "name": "c1632"
       },
       "props": {
        "text": "",
@@ -1148,9 +2067,9 @@
        }
       },
       "position": {
-       "x": 0.030987394957983194,
-       "y": 0.8086206896551724,
-       "width": 0.16911764705882354,
+       "x": 0.014180672268907563,
+       "y": 0.7982758620689655,
+       "width": 0.3077731092436975,
        "height": 0.0034482758620689655
       },
       "propConfig": {
@@ -1167,53 +2086,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1567"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "wire-gen"
-       }
-      },
-      "position": {
-       "x": 0.22531512605042017,
-       "y": 0.8086206896551724,
-       "width": 0.17436974789915966,
-       "height": 0.0034482758620689655
-      },
-      "propConfig": {
-       "props.style.classes": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU/Running})), \"wire-comm\", if(!({[default]PLC/RTU/MTR_RTU/Running}), \"wire-dead\", \"wire-gen\"))"
-         }
-        }
-       }
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1568"
-      },
-      "props": {
-       "text": "outside air",
-       "style": {
-        "classes": "text-supply"
-       }
-      },
-      "position": {
-       "x": 0.031512605042016806,
-       "y": 0.7586206896551724,
-       "width": 0.052521008403361345,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1569"
+       "name": "c1633"
       },
       "props": {
        "text": "",
@@ -1222,8 +2095,8 @@
        }
       },
       "position": {
-       "x": 0.08718487394957983,
-       "y": 0.7689655172413793,
+       "x": 0.025210084033613446,
+       "y": 0.7586206896551724,
        "width": 0.025210084033613446,
        "height": 0.08275862068965517
       },
@@ -1232,7 +2105,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/RTU_DamperPct}) && isGood({[default]PLC/RTU/LOOP_RTU/OutPct}) && isGood({[default]PLC/RTU/Op_RTU_DamperManual}) && isGood({[default]PLC/RTU/AL_RTU_DamperFail/Active})), \"ring-comm\", if({[default]PLC/RTU/AL_RTU_DamperFail/Active}, \"ring-bad\", \"ring\"))"
+          "expression": "if(!(isGood({[default]PLC/RTU/RTU_OaDamperPct}) && isGood({[default]PLC/RTU/LOOP_RTU_OaDamper/OutPct}) && isGood({[default]PLC/RTU/Op_RTU_OaDamperManual}) && isGood({[default]PLC/RTU/AL_RTU_DamperFail/Active})), \"ring-comm\", if({[default]PLC/RTU/AL_RTU_DamperFail/Active}, \"ring-bad\", \"ring\"))"
          }
         }
        }
@@ -1241,7 +2114,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1570"
+       "name": "c1634"
       },
       "props": {
        "text": "",
@@ -1250,8 +2123,8 @@
        }
       },
       "position": {
-       "x": 0.09821428571428571,
-       "y": 0.7775862068965518,
+       "x": 0.03623949579831933,
+       "y": 0.7672413793103449,
        "width": 0.0031512605042016808,
        "height": 0.06551724137931035
       },
@@ -1260,7 +2133,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/RTU_DamperPct}) && isGood({[default]PLC/RTU/LOOP_RTU/OutPct}) && isGood({[default]PLC/RTU/Op_RTU_DamperManual}) && isGood({[default]PLC/RTU/AL_RTU_DamperFail/Active})), \"valve-disc-comm\", if({[default]PLC/RTU/AL_RTU_DamperFail/Active}, \"valve-disc-bad\", if({[default]PLC/RTU/Op_RTU_DamperManual}, \"valve-disc-manual\", \"valve-disc\")))"
+          "expression": "if(!(isGood({[default]PLC/RTU/RTU_OaDamperPct}) && isGood({[default]PLC/RTU/LOOP_RTU_OaDamper/OutPct}) && isGood({[default]PLC/RTU/Op_RTU_OaDamperManual}) && isGood({[default]PLC/RTU/AL_RTU_DamperFail/Active})), \"valve-disc-comm\", if({[default]PLC/RTU/AL_RTU_DamperFail/Active}, \"valve-disc-bad\", if({[default]PLC/RTU/Op_RTU_OaDamperManual}, \"valve-disc-manual\", \"valve-disc\")))"
          }
         }
        },
@@ -1268,7 +2141,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "\"rotate(\" + toStr(if(isGood({[default]PLC/RTU/RTU_DamperPct}), {[default]PLC/RTU/RTU_DamperPct} * 0.9, 0)) + \"deg)\""
+          "expression": "\"rotate(\" + toStr(if(isGood({[default]PLC/RTU/RTU_OaDamperPct}), {[default]PLC/RTU/RTU_OaDamperPct} * 0.9, 0)) + \"deg)\""
          }
         }
        }
@@ -1277,7 +2150,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1571"
+       "name": "c1635"
       },
       "props": {
        "text": "Outside air damper",
@@ -1286,8 +2159,8 @@
        }
       },
       "position": {
-       "x": 0.11869747899159663,
-       "y": 0.7241379310344828,
+       "x": 0.05672268907563025,
+       "y": 0.7137931034482758,
        "width": 0.06302521008403361,
        "height": 0.034482758620689655
       },
@@ -1301,7 +2174,7 @@
           "id": "detail",
           "viewPath": "Detail/RTU",
           "viewParams": {},
-          "title": "Rooftop unit fan",
+          "title": "Rooftop unit",
           "modal": true,
           "overlayDismiss": true,
           "showCloseIcon": true,
@@ -1316,7 +2189,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1572"
+       "name": "c1636"
       },
       "props": {
        "text": "",
@@ -1325,8 +2198,8 @@
        }
       },
       "position": {
-       "x": 0.11869747899159663,
-       "y": 0.7655172413793103,
+       "x": 0.05672268907563025,
+       "y": 0.7551724137931034,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -1335,7 +2208,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/RTU/RTU_DamperPct}), numberFormat({[default]PLC/RTU/RTU_DamperPct}, \"0\") + \" %\", \"---\")"
+          "expression": "if(isGood({[default]PLC/RTU/RTU_OaDamperPct}), numberFormat({[default]PLC/RTU/RTU_OaDamperPct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -1344,7 +2217,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1573"
+       "name": "c1637"
       },
       "props": {
        "text": "command",
@@ -1353,8 +2226,8 @@
        }
       },
       "position": {
-       "x": 0.11869747899159663,
-       "y": 0.8172413793103448,
+       "x": 0.05672268907563025,
+       "y": 0.8068965517241379,
        "width": 0.03361344537815126,
        "height": 0.034482758620689655
       }
@@ -1362,7 +2235,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1574"
+       "name": "c1638"
       },
       "props": {
        "text": "",
@@ -1371,8 +2244,8 @@
        }
       },
       "position": {
-       "x": 0.15021008403361344,
-       "y": 0.8068965517241379,
+       "x": 0.08823529411764706,
+       "y": 0.7965517241379311,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -1381,7 +2254,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/RTU/LOOP_RTU/OutPct}), numberFormat({[default]PLC/RTU/LOOP_RTU/OutPct}, \"0\") + \" %\", \"---\")"
+          "expression": "if(isGood({[default]PLC/RTU/LOOP_RTU_OaDamper/OutPct}), numberFormat({[default]PLC/RTU/LOOP_RTU_OaDamper/OutPct}, \"0\") + \" %\", \"---\")"
          }
         }
        }
@@ -1390,7 +2263,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1575"
+       "name": "c1639"
       },
       "props": {
        "text": "",
@@ -1399,8 +2272,8 @@
        }
       },
       "position": {
-       "x": 0.11869747899159663,
-       "y": 0.8586206896551725,
+       "x": 0.05672268907563025,
+       "y": 0.8482758620689655,
        "width": 0.052521008403361345,
        "height": 0.03103448275862069
       },
@@ -1409,7 +2282,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/Op_RTU_DamperManual})), \"NO DATA\", if({[default]PLC/RTU/Op_RTU_DamperManual}, \"Manual\", \"Automatic\"))"
+          "expression": "if(!(isGood({[default]PLC/RTU/Op_RTU_OaDamperManual})), \"NO DATA\", if({[default]PLC/RTU/Op_RTU_OaDamperManual}, \"Manual\", \"Automatic\"))"
          }
         }
        },
@@ -1417,7 +2290,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/Op_RTU_DamperManual})), \"pill pill-start pill-comm\", if({[default]PLC/RTU/Op_RTU_DamperManual}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
+          "expression": "if(!(isGood({[default]PLC/RTU/Op_RTU_OaDamperManual})), \"pill pill-start pill-comm\", if({[default]PLC/RTU/Op_RTU_OaDamperManual}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
          }
         }
        }
@@ -1426,7 +2299,25 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1576"
+       "name": "c1640"
+      },
+      "props": {
+       "text": "Circuit 1",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.12710084033613445,
+       "y": 0.7241379310344828,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1641"
       },
       "props": {
        "text": "",
@@ -1435,8 +2326,226 @@
        }
       },
       "position": {
-       "x": 0.1880252100840336,
-       "y": 0.7724137931034483,
+       "x": 0.14705882352941177,
+       "y": 0.7620689655172413,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C1/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Running})), \"ring-comm\", if({[default]PLC/RTU/MTR_RTU_C1/Faulted}, \"ring-bad\", if({[default]PLC/RTU/MTR_RTU_C1/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1642"
+      },
+      "props": {
+       "path": "material/ac_unit",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.15073529411764705,
+       "y": 0.7741379310344828,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C1/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Running})), \"var(--state-comm)\", if({[default]PLC/RTU/MTR_RTU_C1/Faulted}, \"var(--sev-critical)\", if({[default]PLC/RTU/MTR_RTU_C1/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1643"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.13655462184873948,
+       "y": 0.8482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C1/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Running}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Waiting}) && isGood({[default]PLC/RTU/MTR_RTU_C1/RunOut})), \"NO DATA\", if({[default]PLC/RTU/MTR_RTU_C1/Faulted}, \"Fault\", if({[default]PLC/RTU/MTR_RTU_C1/Running}, \"Running\", if({[default]PLC/RTU/MTR_RTU_C1/RunOut}, \"Starting\", if({[default]PLC/RTU/MTR_RTU_C1/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C1/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Running}) && isGood({[default]PLC/RTU/MTR_RTU_C1/Waiting}) && isGood({[default]PLC/RTU/MTR_RTU_C1/RunOut})), \"pill pill-comm\", if({[default]PLC/RTU/MTR_RTU_C1/Faulted}, \"pill pill-fault\", if({[default]PLC/RTU/MTR_RTU_C1/Running}, \"pill pill-normal\", if({[default]PLC/RTU/MTR_RTU_C1/RunOut}, \"pill pill-warn\", if({[default]PLC/RTU/MTR_RTU_C1/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1644"
+      },
+      "props": {
+       "text": "Circuit 2",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.18487394957983194,
+       "y": 0.7241379310344828,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1645"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.20483193277310924,
+       "y": 0.7620689655172413,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C2/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Running})), \"ring-comm\", if({[default]PLC/RTU/MTR_RTU_C2/Faulted}, \"ring-bad\", if({[default]PLC/RTU/MTR_RTU_C2/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1646"
+      },
+      "props": {
+       "path": "material/ac_unit",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.20850840336134455,
+       "y": 0.7741379310344828,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C2/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Running})), \"var(--state-comm)\", if({[default]PLC/RTU/MTR_RTU_C2/Faulted}, \"var(--sev-critical)\", if({[default]PLC/RTU/MTR_RTU_C2/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1647"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.19432773109243698,
+       "y": 0.8482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C2/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Running}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Waiting}) && isGood({[default]PLC/RTU/MTR_RTU_C2/RunOut})), \"NO DATA\", if({[default]PLC/RTU/MTR_RTU_C2/Faulted}, \"Fault\", if({[default]PLC/RTU/MTR_RTU_C2/Running}, \"Running\", if({[default]PLC/RTU/MTR_RTU_C2/RunOut}, \"Starting\", if({[default]PLC/RTU/MTR_RTU_C2/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU_C2/Faulted}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Running}) && isGood({[default]PLC/RTU/MTR_RTU_C2/Waiting}) && isGood({[default]PLC/RTU/MTR_RTU_C2/RunOut})), \"pill pill-comm\", if({[default]PLC/RTU/MTR_RTU_C2/Faulted}, \"pill pill-fault\", if({[default]PLC/RTU/MTR_RTU_C2/Running}, \"pill pill-normal\", if({[default]PLC/RTU/MTR_RTU_C2/RunOut}, \"pill pill-warn\", if({[default]PLC/RTU/MTR_RTU_C2/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1648"
+      },
+      "props": {
+       "text": "Fan",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.24789915966386555,
+       "y": 0.7241379310344828,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1649"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.26785714285714285,
+       "y": 0.7620689655172413,
        "width": 0.023109243697478993,
        "height": 0.07586206896551724
       },
@@ -1454,7 +2563,7 @@
      {
       "type": "ia.display.icon",
       "meta": {
-       "name": "c1577"
+       "name": "c1650"
       },
       "props": {
        "path": "material/toys",
@@ -1462,8 +2571,8 @@
        "style": {}
       },
       "position": {
-       "x": 0.19170168067226892,
-       "y": 0.7844827586206896,
+       "x": 0.27153361344537813,
+       "y": 0.7741379310344828,
        "width": 0.015756302521008403,
        "height": 0.05172413793103448
       },
@@ -1481,7 +2590,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1578"
+       "name": "c1651"
       },
       "props": {
        "text": "",
@@ -1490,8 +2599,8 @@
        }
       },
       "position": {
-       "x": 0.17752100840336135,
-       "y": 0.8620689655172413,
+       "x": 0.25735294117647056,
+       "y": 0.8482758620689655,
        "width": 0.04411764705882353,
        "height": 0.03103448275862069
       },
@@ -1517,53 +2626,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1579"
-      },
-      "props": {
-       "text": "Zone temperature",
-       "style": {
-        "classes": "text-centre"
-       }
-      },
-      "position": {
-       "x": 0.23109243697478993,
-       "y": 0.6379310344827587,
-       "width": 0.06302521008403361,
-       "height": 0.034482758620689655
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1580"
-      },
-      "props": {
-       "text": "",
-       "style": {
-        "classes": "vbox"
-       }
-      },
-      "position": {
-       "x": 0.2415966386554622,
-       "y": 0.6724137931034483,
-       "width": 0.04201680672268908,
-       "height": 0.04827586206896552
-      },
-      "propConfig": {
-       "props.text": {
-        "binding": {
-         "type": "expr",
-         "config": {
-          "expression": "if(isGood({[default]PLC/RTU/RTU_ZoneC}), numberFormat({[default]PLC/RTU/RTU_ZoneC}, \"0.0\") + \" °C\", \"---\")"
-         }
-        }
-       }
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1581"
+       "name": "c1652"
       },
       "props": {
        "text": "Mixed air",
@@ -1572,8 +2635,8 @@
        }
       },
       "position": {
-       "x": 0.28361344537815125,
-       "y": 0.6379310344827587,
+       "x": 0.01680672268907563,
+       "y": 0.5758620689655173,
        "width": 0.06302521008403361,
        "height": 0.034482758620689655
       }
@@ -1581,7 +2644,7 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1582"
+       "name": "c1653"
       },
       "props": {
        "text": "",
@@ -1590,8 +2653,8 @@
        }
       },
       "position": {
-       "x": 0.29411764705882354,
-       "y": 0.6724137931034483,
+       "x": 0.0273109243697479,
+       "y": 0.6103448275862069,
        "width": 0.04201680672268908,
        "height": 0.04827586206896552
       },
@@ -1600,7 +2663,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(isGood({[default]PLC/RTU/RTU_MixC}), numberFormat({[default]PLC/RTU/RTU_MixC}, \"0.0\") + \" °C\", \"---\")"
+          "expression": "if(isGood({[default]PLC/RTU/RTU_MatC}), numberFormat({[default]PLC/RTU/RTU_MatC}, \"0.0\") + \" °C\", \"---\")"
          }
         }
        }
@@ -1609,25 +2672,191 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1583"
+       "name": "c1654"
       },
       "props": {
-       "text": "compressor",
+       "text": "Return air",
        "style": {
-        "classes": "text-body"
+        "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.24684873949579833,
-       "y": 0.8827586206896552,
-       "width": 0.04201680672268908,
+       "x": 0.07457983193277311,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
        "height": 0.034482758620689655
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1584"
+       "name": "c1655"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.08508403361344538,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/RTU/RTU_RatC}), numberFormat({[default]PLC/RTU/RTU_RatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1656"
+      },
+      "props": {
+       "text": "Supply air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.1323529411764706,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1657"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.14285714285714285,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/RTU/RTU_SatC}), numberFormat({[default]PLC/RTU/RTU_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1658"
+      },
+      "props": {
+       "text": "Duct pressure",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.19012605042016806,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1659"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.20063025210084034,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/RTU/RTU_StaticPct}), numberFormat({[default]PLC/RTU/RTU_StaticPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1660"
+      },
+      "props": {
+       "text": "Fan speed",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.24789915966386555,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1661"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.25840336134453784,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/RTU/RTU_FanPct}), numberFormat({[default]PLC/RTU/RTU_FanPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1662"
       },
       "props": {
        "text": "",
@@ -1636,8 +2865,388 @@
        }
       },
       "position": {
-       "x": 0.29411764705882354,
-       "y": 0.8827586206896552,
+       "x": 0.13130252100840337,
+       "y": 0.903448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/RTU_Econ})), \"NO DATA\", if({[default]PLC/RTU/RTU_Econ}, \"Free cooling\", \"Fresh air min\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/RTU_Econ})), \"pill pill-comm\", if({[default]PLC/RTU/RTU_Econ}, \"pill pill-normal\", \"pill pill-off\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1663"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.18907563025210083,
+       "y": 0.903448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/O_RTU_Heat_Run})), \"NO DATA\", if({[default]PLC/RTU/O_RTU_Heat_Run}, \"Heating\", \"Heat off\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/O_RTU_Heat_Run})), \"pill pill-comm\", if({[default]PLC/RTU/O_RTU_Heat_Run}, \"pill pill-warn\", \"pill pill-off\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1664"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "wire-gen"
+       }
+      },
+      "position": {
+       "x": 0.32090336134453784,
+       "y": 0.7982758620689655,
+       "width": 0.022058823529411766,
+       "height": 0.0034482758620689655
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU/Running})), \"wire-comm\", if(!({[default]PLC/RTU/MTR_RTU/Running}), \"wire-dead\", \"wire-gen\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1665"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "eq"
+       }
+      },
+      "position": {
+       "x": 0.34243697478991597,
+       "y": 0.5586206896551724,
+       "width": 0.31512605042016806,
+       "height": 0.4
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1666"
+      },
+      "props": {
+       "text": "VAV box",
+       "style": {
+        "classes": "link link-centre"
+       }
+      },
+      "position": {
+       "x": 0.4527310924369748,
+       "y": 0.5206896551724138,
+       "width": 0.09453781512605042,
+       "height": 0.034482758620689655
+      },
+      "events": {
+       "dom": {
+        "onClick": {
+         "type": "popup",
+         "scope": "C",
+         "config": {
+          "type": "open",
+          "id": "detail",
+          "viewPath": "Detail/VAV",
+          "viewParams": {},
+          "title": "VAV box",
+          "modal": true,
+          "overlayDismiss": true,
+          "showCloseIcon": true,
+          "draggable": true,
+          "resizable": true,
+          "viewportBound": true
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1667"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "wire-gen"
+       }
+      },
+      "position": {
+       "x": 0.34191176470588236,
+       "y": 0.7982758620689655,
+       "width": 0.3077731092436975,
+       "height": 0.0034482758620689655
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/RTU/MTR_RTU/Running})), \"wire-comm\", if(!({[default]PLC/RTU/MTR_RTU/Running}), \"wire-dead\", \"wire-gen\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1668"
+      },
+      "props": {
+       "text": "▶",
+       "style": {
+        "classes": "arrow-supply"
+       }
+      },
+      "position": {
+       "x": 0.6449579831932774,
+       "y": 0.7844827586206896,
+       "width": 0.008403361344537815,
+       "height": 0.03103448275862069
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1669"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.36134453781512604,
+       "y": 0.7586206896551724,
+       "width": 0.025210084033613446,
+       "height": 0.08275862068965517
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/VAV/VAV_DamperPct}) && isGood({[default]PLC/VAV/LOOP_VAV_Damper/OutPct}) && isGood({[default]PLC/VAV/Op_VAV_DamperManual}) && isGood({[default]PLC/VAV/AL_VAV_DamperFail/Active})), \"ring-comm\", if({[default]PLC/VAV/AL_VAV_DamperFail/Active}, \"ring-bad\", \"ring\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1670"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "valve-disc"
+       }
+      },
+      "position": {
+       "x": 0.37237394957983194,
+       "y": 0.7672413793103449,
+       "width": 0.0031512605042016808,
+       "height": 0.06551724137931035
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/VAV/VAV_DamperPct}) && isGood({[default]PLC/VAV/LOOP_VAV_Damper/OutPct}) && isGood({[default]PLC/VAV/Op_VAV_DamperManual}) && isGood({[default]PLC/VAV/AL_VAV_DamperFail/Active})), \"valve-disc-comm\", if({[default]PLC/VAV/AL_VAV_DamperFail/Active}, \"valve-disc-bad\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"valve-disc-manual\", \"valve-disc\")))"
+         }
+        }
+       },
+       "props.style.transform": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "\"rotate(\" + toStr(if(isGood({[default]PLC/VAV/VAV_DamperPct}), {[default]PLC/VAV/VAV_DamperPct} * 0.9, 0)) + \"deg)\""
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1671"
+      },
+      "props": {
+       "text": "Damper",
+       "style": {
+        "classes": "link link-centre"
+       }
+      },
+      "position": {
+       "x": 0.39285714285714285,
+       "y": 0.7137931034482758,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      },
+      "events": {
+       "dom": {
+        "onClick": {
+         "type": "popup",
+         "scope": "C",
+         "config": {
+          "type": "open",
+          "id": "detail",
+          "viewPath": "Detail/VAV",
+          "viewParams": {},
+          "title": "VAV box",
+          "modal": true,
+          "overlayDismiss": true,
+          "showCloseIcon": true,
+          "draggable": true,
+          "resizable": true,
+          "viewportBound": true
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1672"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.39285714285714285,
+       "y": 0.7551724137931034,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/VAV/VAV_DamperPct}), numberFormat({[default]PLC/VAV/VAV_DamperPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1673"
+      },
+      "props": {
+       "text": "command",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.39285714285714285,
+       "y": 0.8068965517241379,
+       "width": 0.03361344537815126,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1674"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.42436974789915966,
+       "y": 0.7965517241379311,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/VAV/LOOP_VAV_Damper/OutPct}), numberFormat({[default]PLC/VAV/LOOP_VAV_Damper/OutPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1675"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.39285714285714285,
+       "y": 0.8482758620689655,
        "width": 0.052521008403361345,
        "height": 0.03103448275862069
       },
@@ -1646,7 +3255,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"NO DATA\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"Running\", \"Off\"))"
+          "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_DamperManual})), \"NO DATA\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"Manual\", \"Automatic\"))"
          }
         }
        },
@@ -1654,7 +3263,7 @@
         "binding": {
          "type": "expr",
          "config": {
-          "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"pill pill-comm\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"pill pill-normal\", \"pill pill-off\"))"
+          "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_DamperManual})), \"pill pill-start pill-comm\", if({[default]PLC/VAV/Op_VAV_DamperManual}, \"pill pill-start pill-warn\", \"pill pill-start pill-normal\"))"
          }
         }
        }
@@ -1663,163 +3272,752 @@
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1585"
+       "name": "c1676"
       },
       "props": {
-       "text": "Air handler",
+       "text": "Zone",
        "style": {
-        "classes": "text-title"
+        "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.1206896551724138,
-       "width": 0.33613445378151263,
+       "x": 0.35294117647058826,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
        "height": 0.034482758620689655
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1586"
+       "name": "c1677"
       },
       "props": {
-       "text": "Reads: supply air temperature, duct static pressure, fan speed, valve position, filter pressure drop, freeze stat, fan running and fault.",
+       "text": "",
        "style": {
-        "classes": "text-body"
+        "classes": "vbox"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.15862068965517243,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
+       "x": 0.3634453781512605,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/VAV/VAV_ZoneC}), numberFormat({[default]PLC/VAV/VAV_ZoneC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1587"
+       "name": "c1678"
       },
       "props": {
-       "text": "Writes: chilled water valve and fan speed (4-20 mA), fan run.",
+       "text": "Supply air",
        "style": {
-        "classes": "text-body"
+        "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.19655172413793104,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
-      }
-     },
-     {
-      "type": "ia.display.label",
-      "meta": {
-       "name": "c1588"
-      },
-      "props": {
-       "text": "VAV box",
-       "style": {
-        "classes": "text-title"
-       }
-      },
-      "position": {
-       "x": 0.6302521008403361,
-       "y": 0.3448275862068966,
-       "width": 0.33613445378151263,
+       "x": 0.4107142857142857,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
        "height": 0.034482758620689655
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1589"
+       "name": "c1679"
       },
       "props": {
-       "text": "Reads: zone temperature, damper position.",
+       "text": "",
        "style": {
-        "classes": "text-body"
+        "classes": "vbox"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.38275862068965516,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
+       "x": 0.421218487394958,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/VAV/VAV_SatC}), numberFormat({[default]PLC/VAV/VAV_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1590"
+       "name": "c1680"
       },
       "props": {
-       "text": "Writes: damper (4-20 mA). It keeps a minimum airflow.",
+       "text": "",
        "style": {
-        "classes": "text-body"
+        "classes": "vbox"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.4206896551724138,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
+       "x": 0.5,
+       "y": 0.7448275862068966,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/VAV/VAV_FlowPct}), numberFormat({[default]PLC/VAV/VAV_FlowPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1591"
+       "name": "c1681"
       },
       "props": {
-       "text": "Rooftop unit",
+       "text": "airflow",
        "style": {
-        "classes": "text-title"
+        "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.5862068965517241,
-       "width": 0.33613445378151263,
+       "x": 0.4947478991596639,
+       "y": 0.8103448275862069,
+       "width": 0.052521008403361345,
        "height": 0.034482758620689655
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1592"
+       "name": "c1682"
       },
       "props": {
-       "text": "Reads: zone temperature, mixed air temperature, damper position, compressor running, fan running and fault.",
+       "text": "heating coil",
        "style": {
-        "classes": "text-body"
+        "classes": "text-centre"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.6241379310344828,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
+       "x": 0.5577731092436975,
+       "y": 0.7482758620689656,
+       "width": 0.0546218487394958,
+       "height": 0.034482758620689655
       }
      },
      {
       "type": "ia.display.label",
       "meta": {
-       "name": "c1593"
+       "name": "c1683"
       },
       "props": {
-       "text": "Writes: outside air damper (4-20 mA), compressor run, fan run. The compressor rests one minute between runs.",
+       "text": "",
        "style": {
         "classes": "text-body"
        }
       },
       "position": {
-       "x": 0.6302521008403361,
-       "y": 0.6620689655172414,
-       "width": 0.33613445378151263,
-       "height": 0.08275862068965517
+       "x": 0.5577731092436975,
+       "y": 0.8103448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/VAV/O_VAV_Heat_Run})), \"NO DATA\", if({[default]PLC/VAV/O_VAV_Heat_Run}, \"Heating\", \"Off\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/VAV/O_VAV_Heat_Run})), \"pill pill-comm\", if({[default]PLC/VAV/O_VAV_Heat_Run}, \"pill pill-warn\", \"pill pill-off\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1684"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "eq"
+       }
+      },
+      "position": {
+       "x": 0.6785714285714286,
+       "y": 0.5586206896551724,
+       "width": 0.31512605042016806,
+       "height": 0.4
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1685"
+      },
+      "props": {
+       "text": "Outdoor air unit",
+       "style": {
+        "classes": "link link-centre"
+       }
+      },
+      "position": {
+       "x": 0.7888655462184874,
+       "y": 0.5206896551724138,
+       "width": 0.09453781512605042,
+       "height": 0.034482758620689655
+      },
+      "events": {
+       "dom": {
+        "onClick": {
+         "type": "popup",
+         "scope": "C",
+         "config": {
+          "type": "open",
+          "id": "detail",
+          "viewPath": "Detail/DOAS",
+          "viewParams": {},
+          "title": "Outdoor air unit",
+          "modal": true,
+          "overlayDismiss": true,
+          "showCloseIcon": true,
+          "draggable": true,
+          "resizable": true,
+          "viewportBound": true
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1686"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "wire-gen"
+       }
+      },
+      "position": {
+       "x": 0.6864495798319328,
+       "y": 0.7982758620689655,
+       "width": 0.29936974789915966,
+       "height": 0.0034482758620689655
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Running})), \"wire-comm\", if(!({[default]PLC/DOAS/MTR_DOAS/Running}), \"wire-dead\", \"wire-gen\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1687"
+      },
+      "props": {
+       "text": "▶",
+       "style": {
+        "classes": "arrow-supply"
+       }
+      },
+      "position": {
+       "x": 0.9810924369747899,
+       "y": 0.7844827586206896,
+       "width": 0.008403361344537815,
+       "height": 0.03103448275862069
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1688"
+      },
+      "props": {
+       "text": "isolation damper",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.694327731092437,
+       "y": 0.7482758620689656,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1689"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.6985294117647058,
+       "y": 0.8103448275862069,
+       "width": 0.0546218487394958,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/I_DOAS_Iso_Open})), \"NO DATA\", if({[default]PLC/DOAS/I_DOAS_Iso_Open}, \"Open\", \"Closed\"))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/I_DOAS_Iso_Open})), \"pill pill-comm\", if({[default]PLC/DOAS/I_DOAS_Iso_Open}, \"pill pill-normal\", \"pill pill-fault\"))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1690"
+      },
+      "props": {
+       "text": "Compressor",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.7783613445378151,
+       "y": 0.7241379310344828,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1691"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.7983193277310925,
+       "y": 0.7620689655172413,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Running})), \"ring-comm\", if({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}, \"ring-bad\", if({[default]PLC/DOAS/MTR_DOAS_C1/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1692"
+      },
+      "props": {
+       "path": "material/ac_unit",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.8019957983193278,
+       "y": 0.7741379310344828,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Running})), \"var(--state-comm)\", if({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}, \"var(--sev-critical)\", if({[default]PLC/DOAS/MTR_DOAS_C1/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1693"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.7878151260504201,
+       "y": 0.8482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/RunOut})), \"NO DATA\", if({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}, \"Fault\", if({[default]PLC/DOAS/MTR_DOAS_C1/Running}, \"Running\", if({[default]PLC/DOAS/MTR_DOAS_C1/RunOut}, \"Starting\", if({[default]PLC/DOAS/MTR_DOAS_C1/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS_C1/RunOut})), \"pill pill-comm\", if({[default]PLC/DOAS/MTR_DOAS_C1/Faulted}, \"pill pill-fault\", if({[default]PLC/DOAS/MTR_DOAS_C1/Running}, \"pill pill-normal\", if({[default]PLC/DOAS/MTR_DOAS_C1/RunOut}, \"pill pill-warn\", if({[default]PLC/DOAS/MTR_DOAS_C1/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1694"
+      },
+      "props": {
+       "text": "Fan",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.8571428571428571,
+       "y": 0.7241379310344828,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1695"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "ring"
+       }
+      },
+      "position": {
+       "x": 0.8771008403361344,
+       "y": 0.7620689655172413,
+       "width": 0.023109243697478993,
+       "height": 0.07586206896551724
+      },
+      "propConfig": {
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running})), \"ring-comm\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"ring-bad\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"ring-run\", \"ring\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.icon",
+      "meta": {
+       "name": "c1696"
+      },
+      "props": {
+       "path": "material/toys",
+       "color": "var(--live)",
+       "style": {}
+      },
+      "position": {
+       "x": 0.8807773109243697,
+       "y": 0.7741379310344828,
+       "width": 0.015756302521008403,
+       "height": 0.05172413793103448
+      },
+      "propConfig": {
+       "props.color": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running})), \"var(--state-comm)\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"var(--sev-critical)\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"var(--ok)\", \"var(--live)\")))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1697"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "text-body"
+       }
+      },
+      "position": {
+       "x": 0.8665966386554622,
+       "y": 0.8482758620689655,
+       "width": 0.04411764705882353,
+       "height": 0.03103448275862069
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS/RunOut})), \"NO DATA\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"Fault\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"Running\", if({[default]PLC/DOAS/MTR_DOAS/RunOut}, \"Starting\", if({[default]PLC/DOAS/MTR_DOAS/Waiting}, \"Waiting\", \"Stopped\")))))"
+         }
+        }
+       },
+       "props.style.classes": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS/RunOut})), \"pill pill-comm\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"pill pill-fault\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"pill pill-normal\", if({[default]PLC/DOAS/MTR_DOAS/RunOut}, \"pill pill-warn\", if({[default]PLC/DOAS/MTR_DOAS/Waiting}, \"pill pill-warn\", \"pill pill-off\")))))"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1698"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.9254201680672269,
+       "y": 0.7448275862068966,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/DOAS/DOAS_FanPct}), numberFormat({[default]PLC/DOAS/DOAS_FanPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1699"
+      },
+      "props": {
+       "text": "fan speed",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.9201680672268907,
+       "y": 0.8103448275862069,
+       "width": 0.052521008403361345,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1700"
+      },
+      "props": {
+       "text": "After coil",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.6890756302521008,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1701"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.6995798319327731,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/DOAS/DOAS_CoilC}), numberFormat({[default]PLC/DOAS/DOAS_CoilC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1702"
+      },
+      "props": {
+       "text": "Supply air",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.7468487394957983,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1703"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.7573529411764706,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/DOAS/DOAS_SatC}), numberFormat({[default]PLC/DOAS/DOAS_SatC}, \"0.0\") + \" °C\", \"---\")"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1704"
+      },
+      "props": {
+       "text": "Room pressure",
+       "style": {
+        "classes": "text-centre"
+       }
+      },
+      "position": {
+       "x": 0.8046218487394958,
+       "y": 0.5758620689655173,
+       "width": 0.06302521008403361,
+       "height": 0.034482758620689655
+      }
+     },
+     {
+      "type": "ia.display.label",
+      "meta": {
+       "name": "c1705"
+      },
+      "props": {
+       "text": "",
+       "style": {
+        "classes": "vbox"
+       }
+      },
+      "position": {
+       "x": 0.8151260504201681,
+       "y": 0.6103448275862069,
+       "width": 0.04201680672268908,
+       "height": 0.04827586206896552
+      },
+      "propConfig": {
+       "props.text": {
+        "binding": {
+         "type": "expr",
+         "config": {
+          "expression": "if(isGood({[default]PLC/DOAS/DOAS_RoomDpPct}), numberFormat({[default]PLC/DOAS/DOAS_RoomDpPct}, \"0\") + \" %\", \"---\")"
+         }
+        }
+       }
       }
      }
     ]
@@ -1827,7 +4025,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c1604"
+     "name": "c1719"
     },
     "props": {
      "direction": "row",
@@ -1845,7 +4043,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1599"
+       "name": "c1708"
       },
       "props": {
        "direction": "column",
@@ -1862,10 +4060,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1598"
+         "name": "c1707"
         },
         "props": {
-         "text": "Air handler",
+         "text": "Electrical room air handler",
          "style": {
           "classes": "card-title"
          }
@@ -1877,7 +4075,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1597"
+         "name": "c1490"
         },
         "props": {
          "direction": "row",
@@ -1893,10 +4091,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1596"
+           "name": "c1489"
           },
           "props": {
-           "text": "Air handler fan",
+           "text": "Electrical room air handler",
            "style": {
             "classes": "link"
            }
@@ -1916,7 +4114,7 @@
               "id": "detail",
               "viewPath": "Detail/AHU",
               "viewParams": {},
-              "title": "Air handler",
+              "title": "Electrical room air handler",
               "modal": true,
               "overlayDismiss": true,
               "showCloseIcon": true,
@@ -1931,7 +4129,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1595"
+           "name": "c1488"
           },
           "props": {
            "text": "",
@@ -1967,67 +4165,6 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1490"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1489"
-          },
-          "props": {
-           "text": "Supply air",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1488"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/AHU/AHU_SatC}), numberFormat({[default]PLC/AHU/AHU_SatC}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
          "name": "c1493"
         },
         "props": {
@@ -2047,7 +4184,7 @@
            "name": "c1492"
           },
           "props": {
-           "text": "Duct static",
+           "text": "Return air",
            "style": {
             "classes": "text-body"
            }
@@ -2078,7 +4215,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/AHU/AHU_StaticPct}), numberFormat({[default]PLC/AHU/AHU_StaticPct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(isGood({[default]PLC/AHU/AHU_RetC}), numberFormat({[default]PLC/AHU/AHU_RetC}, \"0.0\") + \" °C\", \"-\")"
              }
             }
            }
@@ -2108,7 +4245,7 @@
            "name": "c1495"
           },
           "props": {
-           "text": "Fan speed",
+           "text": "Water supply",
            "style": {
             "classes": "text-body"
            }
@@ -2139,7 +4276,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/AHU/AHU_FanPct}), numberFormat({[default]PLC/AHU/AHU_FanPct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(isGood({[default]PLC/AHU/AHU_CwsC}), numberFormat({[default]PLC/AHU/AHU_CwsC}, \"0.0\") + \" °C\", \"-\")"
              }
             }
            }
@@ -2169,7 +4306,7 @@
            "name": "c1498"
           },
           "props": {
-           "text": "Water valve",
+           "text": "Water return",
            "style": {
             "classes": "text-body"
            }
@@ -2200,7 +4337,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/AHU/AHU_ValvePct}), numberFormat({[default]PLC/AHU/AHU_ValvePct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(isGood({[default]PLC/AHU/AHU_CwrC}), numberFormat({[default]PLC/AHU/AHU_CwrC}, \"0.0\") + \" °C\", \"-\")"
              }
             }
            }
@@ -2230,7 +4367,7 @@
            "name": "c1501"
           },
           "props": {
-           "text": "Filter pressure drop",
+           "text": "Water flow",
            "style": {
             "classes": "text-body"
            }
@@ -2261,7 +4398,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/AHU/AHU_FilterDpPct}), numberFormat({[default]PLC/AHU/AHU_FilterDpPct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(isGood({[default]PLC/AHU/AHU_FlowPct}), numberFormat({[default]PLC/AHU/AHU_FlowPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
@@ -2291,7 +4428,7 @@
            "name": "c1504"
           },
           "props": {
-           "text": "Freeze stat",
+           "text": "Supply pressure",
            "style": {
             "classes": "text-body"
            }
@@ -2310,27 +4447,19 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"NO DATA\", if({[default]PLC/AHU/I_AHU_Freeze}, \"Tripped\", \"Normal\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/AHU/I_AHU_Freeze})), \"pill pill-end pill-comm\", if({[default]PLC/AHU/I_AHU_Freeze}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+              "expression": "if(isGood({[default]PLC/AHU/AHU_DpPct}), numberFormat({[default]PLC/AHU/AHU_DpPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
@@ -2343,7 +4472,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c1601"
+       "name": "c1710"
       },
       "props": {
        "direction": "column",
@@ -2360,10 +4489,10 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c1600"
+         "name": "c1709"
         },
         "props": {
-         "text": "VAV box",
+         "text": "Fan coil unit",
          "style": {
           "classes": "card-title"
          }
@@ -2394,7 +4523,7 @@
            "name": "c1507"
           },
           "props": {
-           "text": "VAV zone",
+           "text": "Fan coil unit",
            "style": {
             "classes": "link"
            }
@@ -2412,9 +4541,9 @@
              "config": {
               "type": "open",
               "id": "detail",
-              "viewPath": "Detail/VAV",
+              "viewPath": "Detail/FCU",
               "viewParams": {},
-              "title": "VAV box",
+              "title": "Fan coil unit",
               "modal": true,
               "overlayDismiss": true,
               "showCloseIcon": true,
@@ -2434,25 +4563,67 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "text-body"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/VAV/VAV_ZoneC}), numberFormat({[default]PLC/VAV/VAV_ZoneC}, \"0.0\") + \" °C\", \"-\")"
+              "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running}) && isGood({[default]PLC/FCU/MTR_FCU/Waiting}) && isGood({[default]PLC/FCU/MTR_FCU/RunOut})), \"NO DATA\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"Fault\", if({[default]PLC/FCU/MTR_FCU/Running}, \"Running\", if({[default]PLC/FCU/MTR_FCU/RunOut}, \"Starting\", if({[default]PLC/FCU/MTR_FCU/Waiting}, \"Waiting\", \"Stopped\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/FCU/MTR_FCU/Faulted}) && isGood({[default]PLC/FCU/MTR_FCU/Running}) && isGood({[default]PLC/FCU/MTR_FCU/Waiting}) && isGood({[default]PLC/FCU/MTR_FCU/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/FCU/MTR_FCU/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/FCU/MTR_FCU/Running}, \"pill pill-end pill-normal\", if({[default]PLC/FCU/MTR_FCU/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/FCU/MTR_FCU/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
              }
             }
            }
           }
          }
         ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1712"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card card-dense"
+       }
+      },
+      "position": {
+       "basis": "0px",
+       "grow": 1,
+       "shrink": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1711"
+        },
+        "props": {
+         "text": "Computer room air conditioner",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
        },
        {
         "type": "ia.container.flex",
@@ -2476,15 +4647,36 @@
            "name": "c1510"
           },
           "props": {
-           "text": "VAV damper",
+           "text": "Computer room air conditioner",
            "style": {
-            "classes": "text-body"
+            "classes": "link"
            }
           },
           "position": {
            "grow": 1,
            "shrink": 1,
            "basis": "100px"
+          },
+          "events": {
+           "dom": {
+            "onClick": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/CRAC",
+              "viewParams": {},
+              "title": "Computer room air conditioner",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
           }
          },
          {
@@ -2495,59 +4687,33 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "value"
+            "classes": "text-body"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "64px"
+           "basis": "110px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/VAV/VAV_DamperPct}), numberFormat({[default]PLC/VAV/VAV_DamperPct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(!(isGood({[default]PLC/CRAC/CRAC_FanOn})), \"NO DATA\", if({[default]PLC/CRAC/CRAC_FanOn}, \"Running\", \"Stopped\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CRAC/CRAC_FanOn})), \"pill pill-end pill-comm\", if({[default]PLC/CRAC/CRAC_FanOn}, \"pill pill-end pill-normal\", \"pill pill-end pill-fault\"))"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c1603"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card card-dense"
-       }
-      },
-      "position": {
-       "basis": "0px",
-       "grow": 1,
-       "shrink": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c1602"
-        },
-        "props": {
-         "text": "Rooftop unit",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
@@ -2571,7 +4737,240 @@
            "name": "c1513"
           },
           "props": {
-           "text": "Rooftop unit fan",
+           "text": "Suction pressure",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1512"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/CRAC/CRAC_C1_SuctPct}), numberFormat({[default]PLC/CRAC/CRAC_C1_SuctPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1517"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1516"
+          },
+          "props": {
+           "text": "Filter",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1515"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Filter})), \"NO DATA\", if({[default]PLC/CRAC/I_CRAC_Filter}, \"Change\", \"Clean\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Filter})), \"pill pill-end pill-comm\", if({[default]PLC/CRAC/I_CRAC_Filter}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1520"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1519"
+          },
+          "props": {
+           "text": "Flood detector",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1518"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Flood})), \"NO DATA\", if({[default]PLC/CRAC/I_CRAC_Flood}, \"Flood\", \"Dry\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/CRAC/I_CRAC_Flood})), \"pill pill-end pill-comm\", if({[default]PLC/CRAC/I_CRAC_Flood}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1714"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card card-dense"
+       }
+      },
+      "position": {
+       "basis": "0px",
+       "grow": 1,
+       "shrink": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1713"
+        },
+        "props": {
+         "text": "Rooftop unit",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1523"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1522"
+          },
+          "props": {
+           "text": "Rooftop unit",
            "style": {
             "classes": "link"
            }
@@ -2591,7 +4990,7 @@
               "id": "detail",
               "viewPath": "Detail/RTU",
               "viewParams": {},
-              "title": "Rooftop unit fan",
+              "title": "Rooftop unit",
               "modal": true,
               "overlayDismiss": true,
               "showCloseIcon": true,
@@ -2606,7 +5005,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1512"
+           "name": "c1521"
           },
           "props": {
            "text": "",
@@ -2642,189 +5041,6 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c1517"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1516"
-          },
-          "props": {
-           "text": "Rooftop zone",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1515"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_ZoneC}), numberFormat({[default]PLC/RTU/RTU_ZoneC}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1520"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1519"
-          },
-          "props": {
-           "text": "Mixed air",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1518"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_MixC}), numberFormat({[default]PLC/RTU/RTU_MixC}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c1523"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1522"
-          },
-          "props": {
-           "text": "Outside air damper",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1521"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_DamperPct}), numberFormat({[default]PLC/RTU/RTU_DamperPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
          "name": "c1526"
         },
         "props": {
@@ -2844,7 +5060,7 @@
            "name": "c1525"
           },
           "props": {
-           "text": "Compressor",
+           "text": "Return air damper",
            "style": {
             "classes": "text-body"
            }
@@ -2863,6 +5079,250 @@
           "props": {
            "text": "",
            "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_RaDamperPct}), numberFormat({[default]PLC/RTU/RTU_RaDamperPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1529"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1528"
+          },
+          "props": {
+           "text": "Exhaust air damper",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1527"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_EaDamperPct}), numberFormat({[default]PLC/RTU/RTU_EaDamperPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1532"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1531"
+          },
+          "props": {
+           "text": "Suction, circuit 1",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1530"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C1_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C1_SuctPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1535"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1534"
+          },
+          "props": {
+           "text": "Suction, circuit 2",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1533"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C2_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C2_SuctPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1538"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1537"
+          },
+          "props": {
+           "text": "Filter",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1536"
+          },
+          "props": {
+           "text": "",
+           "style": {
             "classes": "text-body"
            }
           },
@@ -2875,7 +5335,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"NO DATA\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"Running\", \"Off\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Filter})), \"NO DATA\", if({[default]PLC/RTU/I_RTU_Filter}, \"Change\", \"Clean\"))"
              }
             }
            },
@@ -2883,7 +5343,560 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Filter})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/I_RTU_Filter}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1716"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card card-dense"
+       }
+      },
+      "position": {
+       "basis": "0px",
+       "grow": 1,
+       "shrink": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1715"
+        },
+        "props": {
+         "text": "VAV box",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1541"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1540"
+          },
+          "props": {
+           "text": "VAV box",
+           "style": {
+            "classes": "link"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          },
+          "events": {
+           "dom": {
+            "onClick": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/VAV",
+              "viewParams": {},
+              "title": "VAV box",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1539"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/VAV_ZoneC}), numberFormat({[default]PLC/VAV/VAV_ZoneC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1544"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1543"
+          },
+          "props": {
+           "text": "Airflow setpoint",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1542"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/LOOP_VAV_Flow/OutPct}), numberFormat({[default]PLC/VAV/LOOP_VAV_Flow/OutPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1547"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1546"
+          },
+          "props": {
+           "text": "Zone",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1545"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_Occupied})), \"NO DATA\", if({[default]PLC/VAV/Op_VAV_Occupied}, \"Occupied\", \"Empty\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_Occupied})), \"pill pill-end pill-comm\", if({[default]PLC/VAV/Op_VAV_Occupied}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c1718"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card card-dense"
+       }
+      },
+      "position": {
+       "basis": "0px",
+       "grow": 1,
+       "shrink": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c1717"
+        },
+        "props": {
+         "text": "Outdoor air unit",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1550"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1549"
+          },
+          "props": {
+           "text": "Outdoor air unit",
+           "style": {
+            "classes": "link"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          },
+          "events": {
+           "dom": {
+            "onClick": {
+             "type": "popup",
+             "scope": "C",
+             "config": {
+              "type": "open",
+              "id": "detail",
+              "viewPath": "Detail/DOAS",
+              "viewParams": {},
+              "title": "Outdoor air unit",
+              "modal": true,
+              "overlayDismiss": true,
+              "showCloseIcon": true,
+              "draggable": true,
+              "resizable": true,
+              "viewportBound": true
+             }
+            }
+           }
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1548"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS/RunOut})), \"NO DATA\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"Fault\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"Running\", if({[default]PLC/DOAS/MTR_DOAS/RunOut}, \"Starting\", if({[default]PLC/DOAS/MTR_DOAS/Waiting}, \"Waiting\", \"Stopped\")))))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/DOAS/MTR_DOAS/Faulted}) && isGood({[default]PLC/DOAS/MTR_DOAS/Running}) && isGood({[default]PLC/DOAS/MTR_DOAS/Waiting}) && isGood({[default]PLC/DOAS/MTR_DOAS/RunOut})), \"pill pill-end pill-comm\", if({[default]PLC/DOAS/MTR_DOAS/Faulted}, \"pill pill-end pill-fault\", if({[default]PLC/DOAS/MTR_DOAS/Running}, \"pill pill-end pill-normal\", if({[default]PLC/DOAS/MTR_DOAS/RunOut}, \"pill pill-end pill-warn\", if({[default]PLC/DOAS/MTR_DOAS/Waiting}, \"pill pill-end pill-warn\", \"pill pill-end pill-off\")))))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1553"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1552"
+          },
+          "props": {
+           "text": "Outside air",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1551"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/WSS/OA_TempC}), numberFormat({[default]PLC/WSS/OA_TempC}, \"0.0\") + \" °C\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1556"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1555"
+          },
+          "props": {
+           "text": "Outside humidity",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1554"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/WSS/OA_RhPct}), numberFormat({[default]PLC/WSS/OA_RhPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c1559"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1558"
+          },
+          "props": {
+           "text": "Filter",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1557"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/DOAS/DOAS_FilterDpPct}), numberFormat({[default]PLC/DOAS/DOAS_FilterDpPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }

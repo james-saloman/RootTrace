@@ -7,15 +7,15 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_ValveFail.Active",
-  "documentation": "Air handler chilled water valve does not follow its command: Alarm is active",
+  "documentation": "Electrical room air handler chilled water valve does not follow its command: Alarm is active",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete",
   "alarms": [
    {
     "name": "AHU_ValveFail",
-    "label": "Air handler chilled water valve does not follow its command",
-    "displayPath": "Air handler chilled water valve does not follow its command",
+    "label": "Electrical room air handler chilled water valve does not follow its command",
+    "displayPath": "Electrical room air handler chilled water valve does not follow its command",
     "mode": "Equality",
     "setpointA": 1,
     "priority": "High"
@@ -30,7 +30,7 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_ValveFail.Unacked",
-  "documentation": "Air handler chilled water valve does not follow its command: Not yet acknowledged",
+  "documentation": "Electrical room air handler chilled water valve does not follow its command: Not yet acknowledged",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"
@@ -43,7 +43,7 @@
   "tagGroup": "plc",
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]AL_AHU_ValveFail.NewAlm",
-  "documentation": "Air handler chilled water valve does not follow its command: One scan when the alarm appears",
+  "documentation": "Electrical room air handler chilled water valve does not follow its command: One scan when the alarm appears",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"

@@ -67,8 +67,10 @@ const breaker=(name,comp)=>{const t=`PLC/${comp}/BKR_${comp}`,p=m=>`${t}/${m}`,h
  return of(comp,title,'Position',[badge(['Tripped','FailClose','FailOpen','Discrepancy','IsClosed','IsOpen'].map(p),[
   [has('Tripped'),'Tripped','bad'],[`${has('FailClose')} || ${has('FailOpen')} || ${has('Discrepancy')}`,'Failed','bad'],
   [has('IsClosed'),'Closed','ok'],[has('IsOpen'),'Open','off']],['MOVING','warn'])],name)};
-const motor=(name,id)=>{const p=m=>`PLC/${id}/MTR_${id}/${m}`;
- return of(id,name,'State',[badge(['Faulted','Running','Waiting','RunOut'].map(p),[[ref(p('Faulted')),'Fault','bad'],[ref(p('Running')),'Running','ok'],[ref(p('RunOut')),'Starting','warn'],[ref(p('Waiting')),'Waiting','warn']],['Stopped','off'])],name)};
+// comp: the unit a motor is one part of (a compressor, one of two fans); the unit's own row comes first and names the popup
+const mtr=(id,m,comp=id)=>`PLC/${comp}/MTR_${id}/${m}`;
+const motorCases=(id,comp=id)=>[['Faulted','Running','Waiting','RunOut'].map(m=>mtr(id,m,comp)),[[ref(mtr(id,'Faulted',comp)),'Fault','bad'],[ref(mtr(id,'Running',comp)),'Running','ok'],[ref(mtr(id,'RunOut',comp)),'Starting','warn'],[ref(mtr(id,'Waiting',comp)),'Waiting','warn']],['Stopped','off']];
+const motor=(name,id,comp)=>of(comp??id,name,comp?name:'State',[badge(...motorCases(id,comp))],name,!comp);
 const utility=u=>{const ok=`PLC/${u}/${u}_Ok`,v=`PLC/${u}/${u}_VoltPct`;
  return of(u,`Utility ${u[1]}`,'Supply',[number(v,'0','%'),badge([ok],[[ref(ok),'Healthy','ok']],['Lost','bad'])],`Utility ${u[1]}`)};
 const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']];
@@ -102,7 +104,7 @@ const pressure=()=>of('ET','Expansion tank','Loop pressure',[number('PLC/ET/CHW_
 const quality=()=>of('CHEM','Water treatment','Conductivity',[number('PLC/CHEM/CHW_CondPct','0','%')],'Conductivity');
 const waterCircuit=()=>[pressure(),motor('Make-up water pump','MUW'),quality()];
 const hall=(name,as,tag,format,unit)=>of('HALL','Data hall',as,[number(`PLC/HALL/${tag}`,format,unit)],name);
-const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Air handler','AHU']];
+const ROOM=[['Coolant distribution unit','CDU'],['Room air handler','CAHU'],['Fan wall','FWU'],['Electrical room air handler','AHU']];
 const roomUnits=()=>ROOM.map(([name,id])=>motor(name,id));
 
 /* ---------- pages ---------- */
@@ -257,7 +259,7 @@ const water=()=>{
   live(560,382,220,20,`if(isGood(${ref('PLC/SECP/SECP_DpPct')}), "loop pressure " + numberFormat(${ref('PLC/SECP/SECP_DpPct')}, "0") + " %", "---")`,'text-centre'),
   ...eq(880,220,110,86,'TES','Thermal storage'),...vbox(840,236,'','PLC/TES/TES_LevelPct','0','%'),text(830,272,'charge','text-centre',100),
   ...wire([[1080,70],[1080,430]],flow('SECP'),'wire-gen'),dot(1080,260,'dot')];
- [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Air handler',430]].forEach(([id,title,y])=>{
+ [['CDU','Coolant distribution',70],['CAHU','Room air handler',190],['FWU','Fan wall',310],['AHU','Electrical room AHU',430]].forEach(([id,title,y])=>{
   parts.push(...wire([[1080,y],[1190,y]],flow('SECP'),'wire-gen'),arrow(1174,y,'▶'),dot(1080,y,'dot'),
    ...machine(1250,y,120,id,title,'material/toys'),...(id==='AHU'?[]:[...wire([[1310,y],[1560,y]],flow(id),'wire-gen'),arrow(1544,y,'▶')]))});
  // water circuit equipment, connected to the return pipe
@@ -339,58 +341,60 @@ const trends=()=>{
    c('Storage and loop pressure, %',[['Storage','PLC/TES/TES_LevelPct'],['Pressure','PLC/ET/CHW_PressPct']],'%'),
    c('Generator fuel, %',BLOCKS.map(([k,what])=>[what,`PLC/GEN${k}/GEN${k}_FuelPct`]),'%')])],'Trends')};
 
-/* ---------- building air side: air handler, VAV box and rooftop unit (one of each) ---------- */
-const airRows=()=>[
- of('AHU','Air handler','Supply air',[number('PLC/AHU/AHU_SatC','0.0','°C')],'Supply air',false),
- of('AHU','Air handler','Duct static pressure',[number('PLC/AHU/AHU_StaticPct','0','%')],'Duct static',false),
- of('AHU','Air handler','Supply fan speed',[number('PLC/AHU/AHU_FanPct','0','%')],'Fan speed',false),
- of('AHU','Air handler','Chilled water valve',[number('PLC/AHU/AHU_ValvePct','0','%')],'Water valve',false),
- of('AHU','Air handler','Filter',[number('PLC/AHU/AHU_FilterDpPct','0','%')],'Filter pressure drop',false),
- (()=>{const f='PLC/AHU/I_AHU_Freeze';return of('AHU','Air handler','Freeze stat',[badge([f],[[ref(f),'Tripped','bad']],['Normal','ok'])],'Freeze stat',false)})(),
- of('VAV','VAV box','Zone temperature',[number('PLC/VAV/VAV_ZoneC','0.0','°C')],'VAV zone',true),
- of('VAV','VAV box','Damper',[number('PLC/VAV/VAV_DamperPct','0','%')],'VAV damper',false),
- motor('Rooftop unit fan','RTU'),
- of('RTU','Rooftop unit','Zone temperature',[number('PLC/RTU/RTU_ZoneC','0.0','°C')],'Rooftop zone',false),
- of('RTU','Rooftop unit','Mixed air',[number('PLC/RTU/RTU_MixC','0.0','°C')],'Mixed air',false),
- of('RTU','Rooftop unit','Outside air damper',[number('PLC/RTU/RTU_DamperPct','0','%')],'Outside air damper',false),
- (()=>{const c='PLC/RTU/I_RTU_Comp_Running';return of('RTU','Rooftop unit','Compressor',[badge([c],[[ref(c),'Running','ok']],['Off','off'])],'Compressor',false)})()];
+/* ---------- building air side (plc/src/air.mjs), one of each unit ---------- */
+const UNIT={AHU:'Electrical room air handler',FCU:'Fan coil unit',CRAC:'Computer room air conditioner',RTU:'Rooftop unit',VAV:'VAV box',DOAS:'Outdoor air unit'};
+const reading=(u,name,tag,unit)=>of(u,UNIT[u]??'Weather station',name,[number(`PLC/${u}/${tag}`,unit==='%'?'0':'0.0',unit)],name,false);
+const contact=(u,name,tag,yes,no)=>of(u,UNIT[u],name,[badge([`PLC/${u}/${tag}`],[[ref(`PLC/${u}/${tag}`),...yes]],no)],name,false);
+// what the drawing has no room for; also fills each unit's popup
+const airRows=()=>({
+ AHU:[motor(UNIT.AHU,'AHU'),reading('AHU','Return air','AHU_RetC','°C'),reading('AHU','Water supply','AHU_CwsC','°C'),reading('AHU','Water return','AHU_CwrC','°C'),reading('AHU','Water flow','AHU_FlowPct','%'),reading('AHU','Supply pressure','AHU_DpPct','%')],
+ FCU:[motor(UNIT.FCU,'FCU')],
+ CRAC:[of('CRAC',UNIT.CRAC,'Fans',[badge(['PLC/CRAC/CRAC_FanOn'],[[ref('PLC/CRAC/CRAC_FanOn'),'Running','ok']],['Stopped','bad'])],UNIT.CRAC),reading('CRAC','Suction pressure','CRAC_C1_SuctPct','%'),contact('CRAC','Filter','I_CRAC_Filter',['Change','warn'],['Clean','ok']),contact('CRAC','Flood detector','I_CRAC_Flood',['Flood','bad'],['Dry','ok'])],
+ RTU:[motor(UNIT.RTU,'RTU'),reading('RTU','Return air damper','RTU_RaDamperPct','%'),reading('RTU','Exhaust air damper','RTU_EaDamperPct','%'),reading('RTU','Suction, circuit 1','RTU_C1_SuctPct','%'),reading('RTU','Suction, circuit 2','RTU_C2_SuctPct','%'),contact('RTU','Filter','I_RTU_Filter',['Change','warn'],['Clean','ok'])],
+ VAV:[of('VAV',UNIT.VAV,'Zone temperature',[number('PLC/VAV/VAV_ZoneC','0.0','°C')],UNIT.VAV),reading('VAV','Airflow setpoint','LOOP_VAV_Flow/OutPct','%'),contact('VAV','Zone','Op_VAV_Occupied',['Occupied','ok'],['Empty','off'])],
+ DOAS:[motor(UNIT.DOAS,'DOAS'),reading('WSS','Outside air','OA_TempC','°C'),reading('WSS','Outside humidity','OA_RhPct','%'),reading('DOAS','Filter','DOAS_FilterDpPct','%')]});
 const airPage=()=>{
  equipment();const rows=airRows();
- const mtr=(id,m)=>`PLC/${id}/MTR_${id}/${m}`;
- const state=(cx,y,id)=>tag(cx-40,y,80,['Faulted','Running','Waiting','RunOut'].map(m=>mtr(id,m)),[[ref(mtr(id,'Faulted')),'Fault','bad'],[ref(mtr(id,'Running')),'Running','ok'],[ref(mtr(id,'RunOut')),'Starting','warn'],[ref(mtr(id,'Waiting')),'Waiting','warn']],['Stopped','off']);
- const fan=(cx,cy,id)=>[...ring(cx,cy,[mtr(id,'Faulted'),mtr(id,'Running')],ref(mtr(id,'Faulted')),ref(mtr(id,'Running')),'material/toys'),state(cx,cy+30,id)];
- const duct=(pts,id)=>wire(pts,when([mtr(id,'Running')],ref(mtr(id,'Running'))),'wire-gen');
- const frz='PLC/AHU/I_AHU_Freeze',comp='PLC/RTU/I_RTU_Comp_Running';
- const note=(x,y,w,lines)=>lines.map((l,i)=>text(x,y+i*22,l,i?'text-body':'text-title',w));
+ const state=(cx,y,id,u)=>tag(cx-42,y,84,...motorCases(id,u));
+ // a running part: its ring, name above and state below
+ const machine=(cx,cy,id,u,title,icon)=>[...(title?[text(cx-60,cy-44,title,'text-centre',120)]:[]),...ring(cx,cy,[mtr(id,'Faulted',u),mtr(id,'Running',u)],ref(mtr(id,'Faulted',u)),ref(mtr(id,'Running',u)),icon),state(cx,cy+28,id,u)];
+ const FAN='material/toys',COMP='material/ac_unit';
+ const duct=(pts,paths,on=ref(paths[0]))=>wire(pts,when(paths,on),'wire-gen');
+ const val=(u,x,y,title,tag,unit)=>vbox(x,y,title,`PLC/${u}/${tag}`,unit==='%'?'0':'0.0',unit);
+ const pos=(u,x,y,name,title,bad,dir)=>valveSymbol(x,y,{comp:u,title,pos:`PLC/${u}/${u}_${name}Pct`,cmd:`PLC/${u}/LOOP_${u}_${name}/OutPct`,man:`PLC/${u}/Op_${u}_${name}Manual`,bad:`PLC/${u}/AL_${u}_${bad}Fail/Active`,dir});
+ const flag=(u,x,y,tagName,yes,no)=>tag(x,y,104,[`PLC/${u}/${tagName}`],[[ref(`PLC/${u}/${tagName}`),...yes]],no);
+ const W=600,H=232,L=[12,652,1292],T=[34,324],run=(id,u)=>mtr(id,'Running',u);
+ const box=(u,c,r,draw)=>[...eq(L[c]+W/2,T[r],W,H,u,UNIT[u]),...draw(L[c],T[r],T[r]+140)];   // x, y of the box and the height of its duct
+ // units on chilled water: the coil valve, then the fan that blows over the coil
+ const onWater=(u,extra)=>(x,y,d)=>[...duct([[x+16,d],[x+584,d]],[run(u)]),arrow(x+584,d,'▶','arrow-supply'),
+  ...pos(u,x+60,d,'Valve','Chilled water valve','Valve'),...machine(x+330,d,u,u,'',FAN),...val(u,x+390,d-32,'',u+'_FanPct','%'),text(x+380,d+6,'fan speed','text-centre',100),
+  ...val(u,x+40,y+30,'Room',u+'_RoomC','°C'),...val(u,x+150,y+30,'Supply air',u+'_SatC','°C'),...extra(x,y),
+  flag(u,x+470,y+30,`I_${u}_Pan`,['Pan full','bad'],['Pan dry','ok']),flag(u,x+470,y+56,`I_${u}_Leak`,['Leak','bad'],['No leak','ok'])];
  const parts=[
-  // air handler: chilled water valve -> coil -> supply fan -> supply duct to the VAV box
-  ...eq(410,60,700,230,'AHU','Air handler'),
-  ...duct([[60,190],[330,190]],'AHU'),...duct([[430,190],[760,190]],'AHU'),
-  ...valveSymbol(120,190,{comp:'AHU',title:'Water valve',pos:'PLC/AHU/AHU_ValvePct',cmd:'PLC/AHU/LOOP_AHU_VALVE/OutPct',man:'PLC/AHU/Op_AHU_ValveManual',bad:'PLC/AHU/AL_AHU_ValveFail/Active'}),
-  text(250,170,'coil','text-centre',60),
-  ...fan(380,190,'AHU'),
-  ...vbox(460,110,'Supply air','PLC/AHU/AHU_SatC','0.0','°C'),...vbox(560,110,'Duct static','PLC/AHU/AHU_StaticPct','0','%'),...vbox(660,110,'Fan speed','PLC/AHU/AHU_FanPct','0','%'),
-  ...vbox(460,230,'Filter','PLC/AHU/AHU_FilterDpPct','0','%'),tag(560,236,100,[frz],[[ref(frz),'FREEZE','bad']],['Freeze OK','ok']),
-  // VAV box: its damper lets the supply air into the zone
-  ...eq(1000,60,280,230,'VAV','VAV box'),...duct([[760,190],[920,190]],'AHU'),...duct([[1080,190],[1140,190]],'AHU'),
-  ...valveSymbol(960,190,{comp:'VAV',title:'Damper',pos:'PLC/VAV/VAV_DamperPct',cmd:'PLC/VAV/LOOP_VAV/OutPct',man:'PLC/VAV/Op_VAV_DamperManual',bad:'PLC/VAV/AL_VAV_DamperFail/Active',dir:'h'}),
-  ...vbox(1030,110,'Zone temperature','PLC/VAV/VAV_ZoneC','0.0','°C'),
-  // rooftop unit: outside air damper (free cooling) and a compressor, both behind the same fan
-  ...eq(410,340,700,230,'RTU','Rooftop unit'),
-  ...duct([[60,470],[380,470]],'RTU'),...duct([[430,470],[760,470]],'RTU'),
-  text(60,440,'outside air','text-supply',100),
-  ...valveSymbol(190,470,{comp:'RTU',title:'Outside air damper',pos:'PLC/RTU/RTU_DamperPct',cmd:'PLC/RTU/LOOP_RTU/OutPct',man:'PLC/RTU/Op_RTU_DamperManual',bad:'PLC/RTU/AL_RTU_DamperFail/Active',dir:'h'}),
-  ...fan(380,470,'RTU'),
-  ...vbox(460,390,'Zone temperature','PLC/RTU/RTU_ZoneC','0.0','°C'),...vbox(560,390,'Mixed air','PLC/RTU/RTU_MixC','0.0','°C'),
-  text(470,512,'compressor','text-body',80),tag(560,512,100,[comp],[[ref(comp),'Running','ok']],['Off','off']),
-  // what each one reads and writes: the program's inputs and outputs
-  ...note(1200,70,640,['Air handler','Reads: supply air temperature, duct static pressure, fan speed, valve position, filter pressure drop, freeze stat, fan running and fault.','Writes: chilled water valve and fan speed (4-20 mA), fan run.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n),
-  ...note(1200,200,640,['VAV box','Reads: zone temperature, damper position.','Writes: damper (4-20 mA). It keeps a minimum airflow.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n),
-  ...note(1200,340,640,['Rooftop unit','Reads: zone temperature, mixed air temperature, damper position, compressor running, fan running and fault.','Writes: outside air damper (4-20 mA), compressor run, fan run. The compressor rests one minute between runs.']).map((n,i)=>i?{...n,position:{...n.position,height:48}}:n)];
- return page([diagram(1904,580,parts),panel([
-  ['Air handler',[motor('Air handler fan','AHU'),...rows.slice(0,6)]],
-  ['VAV box',rows.slice(6,8)],
-  ['Rooftop unit',[rows[8],...rows.slice(9,13)]]])],'Air handling')};
+  ...box('AHU',0,0,onWater('AHU',(x,y)=>[...val('AHU',x+370,y+30,'Filter','AHU_FilterDpPct','%'),flag('AHU',x+470,y+196,'I_AHU_FanFail',['Fan failed','bad'],['All fans OK','ok'])])),
+  ...box('FCU',1,0,onWater('FCU',()=>[])),
+  // computer room air conditioner: two fans, its own compressor, condenser water
+  ...box('CRAC',2,0,(x,y,d)=>[...duct([[x+16,d],[x+584,d]],['PLC/CRAC/CRAC_FanOn']),arrow(x+584,d,'▶','arrow-supply'),
+   ...machine(x+90,d,'CRAC_C1','CRAC','Compressor',COMP),...machine(x+250,d,'CRAC_F1','CRAC','Fan 1',FAN),...machine(x+380,d,'CRAC_F2','CRAC','Fan 2 (standby)',FAN),
+   ...val('CRAC',x+40,y+30,'Return air','CRAC_RetC','°C'),...val('CRAC',x+150,y+30,'Supply air','CRAC_SatC','°C'),
+   flag('CRAC',x+470,y+30,'I_CRAC_WaterFlow',['Water flow','ok'],['No water','bad']),flag('CRAC',x+470,y+56,'I_CRAC_Smoke',['Smoke','bad'],['No smoke','ok']),flag('CRAC',x+470,y+82,'I_CRAC_Gas',['Gas leak','bad'],['No gas','ok'])]),
+  // rooftop unit: outside air mixes with return air, two refrigerant circuits cool it, the fan holds the duct pressure
+  ...box('RTU',0,1,(x,y,d)=>[...duct([[x+16,d],[x+W,d]],[run('RTU')]),
+   ...pos('RTU',x+60,d,'OaDamper','Outside air damper','Damper','h'),...machine(x+290,d,'RTU_C1','RTU','Circuit 1',COMP),...machine(x+400,d,'RTU_C2','RTU','Circuit 2',COMP),...machine(x+520,d,'RTU','RTU','Fan',FAN),
+   ...val('RTU',x+40,y+30,'Mixed air','RTU_MatC','°C'),...val('RTU',x+150,y+30,'Return air','RTU_RatC','°C'),...val('RTU',x+260,y+30,'Supply air','RTU_SatC','°C'),...val('RTU',x+370,y+30,'Duct pressure','RTU_StaticPct','%'),...val('RTU',x+480,y+30,'Fan speed','RTU_FanPct','%'),
+   flag('RTU',x+238,y+200,'RTU_Econ',['Free cooling','ok'],['Fresh air min','off']),flag('RTU',x+348,y+200,'O_RTU_Heat_Run',['Heating','warn'],['Heat off','off'])]),
+  // the box on the rooftop unit's duct: zone temperature -> airflow setpoint -> damper
+  ...duct([[L[0]+W,T[1]+140],[L[1],T[1]+140]],[run('RTU')]),
+  ...box('VAV',1,1,(x,y,d)=>[...duct([[x,d],[x+584,d]],[run('RTU')]),arrow(x+584,d,'▶','arrow-supply'),
+   ...pos('VAV',x+60,d,'Damper','Damper','Damper','h'),...val('VAV',x+40,y+30,'Zone','VAV_ZoneC','°C'),...val('VAV',x+150,y+30,'Supply air','VAV_SatC','°C'),
+   ...val('VAV',x+300,d-32,'','VAV_FlowPct','%'),text(x+290,d+6,'airflow','text-centre',100),
+   text(x+410,d-30,'heating coil','text-centre',104),flag('VAV',x+410,d+6,'O_VAV_Heat_Run',['Heating','warn'],['Off','off'])]),
+  // outdoor air unit: isolation damper, drying coil, fan
+  ...box('DOAS',2,1,(x,y,d)=>[...duct([[x+16,d],[x+584,d]],[run('DOAS')]),arrow(x+584,d,'▶','arrow-supply'),
+   text(x+30,d-30,'isolation damper','text-centre',120),flag('DOAS',x+38,d+6,'I_DOAS_Iso_Open',['Open','ok'],['Closed','bad']),
+   ...machine(x+250,d,'DOAS_C1','DOAS','Compressor',COMP),...machine(x+400,d,'DOAS','DOAS','Fan',FAN),...val('DOAS',x+470,d-32,'','DOAS_FanPct','%'),text(x+460,d+6,'fan speed','text-centre',100),
+   ...val('DOAS',x+40,y+30,'After coil','DOAS_CoilC','°C'),...val('DOAS',x+150,y+30,'Supply air','DOAS_SatC','°C'),...val('DOAS',x+260,y+30,'Room pressure','DOAS_RoomDpPct','%')])];
+ return page([diagram(1904,580,parts),panel(Object.entries(rows).map(([u,r])=>[UNIT[u],r]))],'Air handling')};
 
 /* ---------- equipment popup (read only) ---------- */
 const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
@@ -398,24 +402,27 @@ const signal=(comp,t)=>{const path=`PLC/${comp}/${t.name}`;
  return row(t.documentation,label('',{classes:'value'},{shrink:0,basis:'80px'},{'props.text':expr(`if(isGood(${ref(path)}), ${text}, "-")`)}))};
 const alarmRow=a=>{const p=`PLC/${a.comp}/${a.tag}/Active`;return row(a.desc,badge([p],[[ref(p),'ACTIVE','bad']],['Normal','ok']))};
 // popup sizes in px, measured in a browser: a card is its title plus a row each; cards and page edges are 8 apart
-const POP={card:32,row:28,gap:8,pad:8};
+const POP={card:32,row:28,gap:8,pad:8},MAX_POP=1010;
 // returns [view, height]: the popup is as tall as its content, so it leaves no empty space at the bottom
 const detail=(comp,{status})=>{
  const tags=(TREE.PLC[comp]._tags??[]).filter(t=>!t.name.endsWith('_Raw'));
  // trend the analog values; equipment without any trends its on/off signals
- const analog=tags.filter(t=>t.dataType==='Float4'),pens=(analog.length?analog:tags.filter(t=>t.historyEnabled)).slice(0,PENS.length);
+ const analog=tags.filter(t=>t.dataType==='Float4'&&!t.name.startsWith('Op_')),pens=(analog.length?analog:tags.filter(t=>t.historyEnabled)).slice(0,PENS.length);
  const alarms=ALARMS.filter(a=>a.comp===comp);
  // two columns, so the popup fits a 1920x1080 browser window without scrolling
  const column=(children,basis,grow)=>flex('column',children,{},{position:{basis,grow,shrink:0}});
  const stack=(title,rows,grow=0)=>flex('column',[label(title,{classes:'card-title'}),...rows],{classes:'card'},{position:{shrink:0,grow}});
  const cards=[[...status].map(([as,items])=>row(as,...items)),tags.map(t=>signal(comp,t)),alarms.length?alarms.map(alarmRow):[label('No alarms for this equipment')]];
- const left=cards.reduce((h,rows)=>h+POP.card+POP.row*rows.length,0)+POP.gap*(cards.length-1),chartH=280+26*pens.length;
+ const tall=some=>some.reduce((h,rows)=>h+POP.card+POP.row*rows.length,0)+POP.gap*(some.length-1),chartH=280+26*pens.length;
+ // equipment with many signals: the alarms go to a third column, so the popup still fits the height of the window
+ const wide=tall(cards)>MAX_POP,left=wide?Math.max(tall(cards.slice(0,2)),tall(cards.slice(2))):tall(cards),width=wide?1760:1100;
+ const top=[stack('Status',cards[0]),stack('Signals',cards[1],wide?1:0)],alarmCard=stack('Alarms',cards[2],1);
  // the chart and the last card fill their columns, so both end at the bottom of the popup
  const view=flex('row',[
-  column([stack('Status',cards[0]),stack('Signals',cards[1]),stack('Alarms',cards[2],1)],'600px',0),
+  ...(wide?[column(top,'640px',0),column([alarmCard],'600px',0)]:[column([...top,alarmCard],'600px',0)]),
   column([chart('Last 30 minutes',pens.map(t=>[t.documentation.replace(/[^\w ]+/g,' '),`PLC/${comp}/${t.name}`]),{basis:`${chartH}px`,grow:1,shrink:0})],'440px',1)],
   {classes:'page'});
- return[view,Math.max(left,chartH)+2*POP.pad]};
+ return[view,[width,Math.max(left,chartH)+2*POP.pad]]};
 
 /* ---------- incident report (docs/DESIGN.md 8): stored advice, not live data. It writes the engineer's verdict to the database,
    and to the controller only a fix the agent proposed, when a person approves it (fixes.mjs) ---------- */
@@ -648,7 +655,7 @@ const confirmView=()=>{
   {classes:'page'})};
 
 export const VIEWS=()=>{const pages=PAGES.map(([,title,build])=>[title,build(),[1200,800]]);
- return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,['FixConfirm',confirmView(),[560,340]],...[...DETAILS].map(([comp,d])=>{const [view,height]=detail(comp,d);return[`Detail/${comp}`,view,[1100,height]]})]};
+ return[['Nav',nav(),[1200,56]],['Status',banner(),[1200,36]],...pages,['FixConfirm',confirmView(),[560,340]],...[...DETAILS].map(([comp,d])=>{const [view,size]=detail(comp,d);return[`Detail/${comp}`,view,size]})]};
 export const PAGE_CONFIG={pages:Object.fromEntries(PAGES.map(([url,title])=>[url,{title,viewPath:title}])),
  sharedDocks:{cornerPriority:'top-bottom',top:[{anchor:'fixed',content:'push',handle:'hide',id:'nav',modal:false,resizable:false,show:'visible',size:56,viewPath:'Nav',viewParams:{}}],
   bottom:[{anchor:'fixed',content:'push',handle:'hide',id:'status',modal:false,resizable:false,show:'visible',size:36,viewPath:'Status',viewParams:{}}]}};

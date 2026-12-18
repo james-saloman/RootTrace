@@ -3,8 +3,8 @@
  "params": {},
  "props": {
   "defaultSize": {
-   "width": 1100,
-   "height": 800
+   "width": 1760,
+   "height": 984
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c3454"
+     "name": "c3908"
     },
     "props": {
      "direction": "column",
@@ -31,7 +31,7 @@
      }
     },
     "position": {
-     "basis": "600px",
+     "basis": "640px",
      "grow": 0,
      "shrink": 0
     },
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c3449"
+       "name": "c3903"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c3448"
+         "name": "c3902"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3382"
+         "name": "c3738"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3381"
+           "name": "c3737"
           },
           "props": {
            "text": "State",
@@ -103,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1512"
+           "name": "c1521"
           },
           "props": {
            "text": "",
@@ -139,7 +139,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3384"
+         "name": "c3740"
         },
         "props": {
          "direction": "row",
@@ -155,193 +155,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3383"
+           "name": "c3739"
           },
           "props": {
-           "text": "Zone temperature",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1515"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_ZoneC}), numberFormat({[default]PLC/RTU/RTU_ZoneC}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c3386"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c3385"
-          },
-          "props": {
-           "text": "Mixed air",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1518"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_MixC}), numberFormat({[default]PLC/RTU/RTU_MixC}, \"0.0\") + \" °C\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c3388"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c3387"
-          },
-          "props": {
-           "text": "Outside air damper",
-           "style": {
-            "classes": "text-body"
-           }
-          },
-          "position": {
-           "grow": 1,
-           "shrink": 1,
-           "basis": "100px"
-          }
-         },
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c1521"
-          },
-          "props": {
-           "text": "",
-           "style": {
-            "classes": "value"
-           }
-          },
-          "position": {
-           "shrink": 0,
-           "basis": "64px"
-          },
-          "propConfig": {
-           "props.text": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_DamperPct}), numberFormat({[default]PLC/RTU/RTU_DamperPct}, \"0\") + \" %\", \"-\")"
-             }
-            }
-           }
-          }
-         }
-        ]
-       },
-       {
-        "type": "ia.container.flex",
-        "meta": {
-         "name": "c3390"
-        },
-        "props": {
-         "direction": "row",
-         "alignItems": "center",
-         "style": {
-          "classes": "stack"
-         }
-        },
-        "position": {
-         "shrink": 0
-        },
-        "children": [
-         {
-          "type": "ia.display.label",
-          "meta": {
-           "name": "c3389"
-          },
-          "props": {
-           "text": "Compressor",
+           "text": "Return air damper",
            "style": {
             "classes": "text-body"
            }
@@ -360,71 +177,30 @@
           "props": {
            "text": "",
            "style": {
-            "classes": "text-body"
+            "classes": "value"
            }
           },
           "position": {
            "shrink": 0,
-           "basis": "110px"
+           "basis": "64px"
           },
           "propConfig": {
            "props.text": {
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"NO DATA\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"Running\", \"Off\"))"
-             }
-            }
-           },
-           "props.style.classes": {
-            "binding": {
-             "type": "expr",
-             "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Comp_Running})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/I_RTU_Comp_Running}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))"
+              "expression": "if(isGood({[default]PLC/RTU/RTU_RaDamperPct}), numberFormat({[default]PLC/RTU/RTU_RaDamperPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c3451"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c3450"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3393"
+         "name": "c3742"
         },
         "props": {
          "direction": "row",
@@ -440,7 +216,414 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3392"
+           "name": "c3741"
+          },
+          "props": {
+           "text": "Exhaust air damper",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1527"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_EaDamperPct}), numberFormat({[default]PLC/RTU/RTU_EaDamperPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3744"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3743"
+          },
+          "props": {
+           "text": "Suction, circuit 1",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1530"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C1_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C1_SuctPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3746"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3745"
+          },
+          "props": {
+           "text": "Suction, circuit 2",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1533"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "64px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C2_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C2_SuctPct}, \"0\") + \" %\", \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3748"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3747"
+          },
+          "props": {
+           "text": "Filter",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1536"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Filter})), \"NO DATA\", if({[default]PLC/RTU/I_RTU_Filter}, \"Change\", \"Clean\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/I_RTU_Filter})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/I_RTU_Filter}, \"pill pill-end pill-warn\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c3905"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c3904"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3751"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3750"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed in manual mode",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3749"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_FanManual}), if({[default]PLC/RTU/Op_RTU_FanManual}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3754"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3753"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed manual output, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3752"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_FanSet}), numberFormat({[default]PLC/RTU/Op_RTU_FanSet}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3757"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3756"
           },
           "props": {
            "text": "Rooftop unit outside air damper in manual mode",
@@ -457,7 +640,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3391"
+           "name": "c3755"
           },
           "props": {
            "text": "",
@@ -474,7 +657,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_DamperManual}), if({[default]PLC/RTU/Op_RTU_DamperManual}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_OaDamperManual}), if({[default]PLC/RTU/Op_RTU_OaDamperManual}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -485,7 +668,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3396"
+         "name": "c3760"
         },
         "props": {
          "direction": "row",
@@ -501,7 +684,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3395"
+           "name": "c3759"
           },
           "props": {
            "text": "Rooftop unit outside air damper manual output, percent",
@@ -518,7 +701,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3394"
+           "name": "c3758"
           },
           "props": {
            "text": "",
@@ -535,7 +718,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_DamperSet}), numberFormat({[default]PLC/RTU/Op_RTU_DamperSet}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/Op_RTU_OaDamperSet}), numberFormat({[default]PLC/RTU/Op_RTU_OaDamperSet}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -546,7 +729,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3399"
+         "name": "c3763"
         },
         "props": {
          "direction": "row",
@@ -562,10 +745,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3398"
+           "name": "c3762"
           },
           "props": {
-           "text": "Rooftop unit zone temperature, degrees C",
+           "text": "Rooftop unit supply air temperature, degrees C",
            "style": {
             "classes": "text-body"
            }
@@ -579,7 +762,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3397"
+           "name": "c3761"
           },
           "props": {
            "text": "",
@@ -596,7 +779,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_ZoneC}), numberFormat({[default]PLC/RTU/RTU_ZoneC}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/RTU_SatC}), numberFormat({[default]PLC/RTU/RTU_SatC}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -607,7 +790,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3402"
+         "name": "c3766"
         },
         "props": {
          "direction": "row",
@@ -623,7 +806,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3401"
+           "name": "c3765"
           },
           "props": {
            "text": "Rooftop unit mixed air temperature, degrees C",
@@ -640,7 +823,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3400"
+           "name": "c3764"
           },
           "props": {
            "text": "",
@@ -657,7 +840,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_MixC}), numberFormat({[default]PLC/RTU/RTU_MixC}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/RTU_MatC}), numberFormat({[default]PLC/RTU/RTU_MatC}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -668,7 +851,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3405"
+         "name": "c3769"
         },
         "props": {
          "direction": "row",
@@ -684,7 +867,190 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3404"
+           "name": "c3768"
+          },
+          "props": {
+           "text": "Rooftop unit return air temperature, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3767"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_RatC}), numberFormat({[default]PLC/RTU/RTU_RatC}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3772"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3771"
+          },
+          "props": {
+           "text": "Rooftop unit duct static pressure, percent of setpoint",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3770"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_StaticPct}), numberFormat({[default]PLC/RTU/RTU_StaticPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3775"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3774"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3773"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_FanPct}), numberFormat({[default]PLC/RTU/RTU_FanPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3778"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3777"
           },
           "props": {
            "text": "Rooftop unit outside air damper position, percent open",
@@ -701,7 +1067,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3403"
+           "name": "c3776"
           },
           "props": {
            "text": "",
@@ -718,7 +1084,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/RTU_DamperPct}), numberFormat({[default]PLC/RTU/RTU_DamperPct}, \"0.#\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/RTU_OaDamperPct}), numberFormat({[default]PLC/RTU/RTU_OaDamperPct}, \"0.#\"), \"-\")"
              }
             }
            }
@@ -729,7 +1095,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3408"
+         "name": "c3781"
         },
         "props": {
          "direction": "row",
@@ -745,7 +1111,251 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3407"
+           "name": "c3780"
+          },
+          "props": {
+           "text": "Rooftop unit return air damper position, percent open",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3779"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_RaDamperPct}), numberFormat({[default]PLC/RTU/RTU_RaDamperPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3784"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3783"
+          },
+          "props": {
+           "text": "Rooftop unit exhaust air damper position, percent open",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3782"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_EaDamperPct}), numberFormat({[default]PLC/RTU/RTU_EaDamperPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3787"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3786"
+          },
+          "props": {
+           "text": "Rooftop unit circuit 1 suction pressure, percent of normal",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3785"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C1_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C1_SuctPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3790"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3789"
+          },
+          "props": {
+           "text": "Rooftop unit circuit 2 suction pressure, percent of normal",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3788"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_C2_SuctPct}), numberFormat({[default]PLC/RTU/RTU_C2_SuctPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3793"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3792"
           },
           "props": {
            "text": "Rooftop unit supply fan running feedback",
@@ -762,7 +1372,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3406"
+           "name": "c3791"
           },
           "props": {
            "text": "",
@@ -790,7 +1400,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3411"
+         "name": "c3796"
         },
         "props": {
          "direction": "row",
@@ -806,7 +1416,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3410"
+           "name": "c3795"
           },
           "props": {
            "text": "Rooftop unit supply fan fault contact",
@@ -823,7 +1433,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3409"
+           "name": "c3794"
           },
           "props": {
            "text": "",
@@ -851,7 +1461,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3414"
+         "name": "c3799"
         },
         "props": {
          "direction": "row",
@@ -867,7 +1477,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3413"
+           "name": "c3798"
           },
           "props": {
            "text": "Rooftop unit supply fan run output",
@@ -884,7 +1494,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3412"
+           "name": "c3797"
           },
           "props": {
            "text": "",
@@ -912,7 +1522,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3417"
+         "name": "c3802"
         },
         "props": {
          "direction": "row",
@@ -928,10 +1538,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3416"
+           "name": "c3801"
           },
           "props": {
-           "text": "Rooftop unit compressor running feedback",
+           "text": "Rooftop unit compressor 1 running feedback",
            "style": {
             "classes": "text-body"
            }
@@ -945,7 +1555,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3415"
+           "name": "c3800"
           },
           "props": {
            "text": "",
@@ -962,7 +1572,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/I_RTU_Comp_Running}), if({[default]PLC/RTU/I_RTU_Comp_Running}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/I_RTU_C1_Running}), if({[default]PLC/RTU/I_RTU_C1_Running}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -973,7 +1583,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3420"
+         "name": "c3805"
         },
         "props": {
          "direction": "row",
@@ -989,10 +1599,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3419"
+           "name": "c3804"
           },
           "props": {
-           "text": "Rooftop unit compressor run output",
+           "text": "Rooftop unit compressor 1 fault contact",
            "style": {
             "classes": "text-body"
            }
@@ -1006,7 +1616,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3418"
+           "name": "c3803"
           },
           "props": {
            "text": "",
@@ -1023,7 +1633,434 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/RTU/O_RTU_Comp_Run}), if({[default]PLC/RTU/O_RTU_Comp_Run}, \"YES\", \"NO\"), \"-\")"
+              "expression": "if(isGood({[default]PLC/RTU/I_RTU_C1_Fault}), if({[default]PLC/RTU/I_RTU_C1_Fault}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3808"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3807"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 1 run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3806"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/O_RTU_C1_Run}), if({[default]PLC/RTU/O_RTU_C1_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3811"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3810"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 running feedback",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3809"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/I_RTU_C2_Running}), if({[default]PLC/RTU/I_RTU_C2_Running}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3814"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3813"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3812"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/I_RTU_C2_Fault}), if({[default]PLC/RTU/I_RTU_C2_Fault}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3817"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3816"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3815"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/O_RTU_C2_Run}), if({[default]PLC/RTU/O_RTU_C2_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3820"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3819"
+          },
+          "props": {
+           "text": "Rooftop unit dirty filter switch",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3818"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/I_RTU_Filter}), if({[default]PLC/RTU/I_RTU_Filter}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3823"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3822"
+          },
+          "props": {
+           "text": "Rooftop unit electric heater run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3821"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/O_RTU_Heat_Run}), if({[default]PLC/RTU/O_RTU_Heat_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3826"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3825"
+          },
+          "props": {
+           "text": "Rooftop unit free cooling allowed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3824"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/RTU/RTU_Econ}), if({[default]PLC/RTU/RTU_Econ}, \"YES\", \"NO\"), \"-\")"
              }
             }
            }
@@ -1032,11 +2069,30 @@
         ]
        }
       ]
-     },
+     }
+    ]
+   },
+   {
+    "type": "ia.container.flex",
+    "meta": {
+     "name": "c3909"
+    },
+    "props": {
+     "direction": "column",
+     "style": {
+      "classes": "stack"
+     }
+    },
+    "position": {
+     "basis": "600px",
+     "grow": 0,
+     "shrink": 0
+    },
+    "children": [
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c3453"
+       "name": "c3907"
       },
       "props": {
        "direction": "column",
@@ -1052,7 +2108,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c3452"
+         "name": "c3906"
         },
         "props": {
          "text": "Alarms",
@@ -1067,7 +2123,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3423"
+         "name": "c3829"
         },
         "props": {
          "direction": "row",
@@ -1083,7 +2139,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3422"
+           "name": "c3828"
           },
           "props": {
            "text": "Rooftop unit supply fan fault contact",
@@ -1100,7 +2156,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3421"
+           "name": "c3827"
           },
           "props": {
            "text": "",
@@ -1136,7 +2192,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3426"
+         "name": "c3832"
         },
         "props": {
          "direction": "row",
@@ -1152,7 +2208,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3425"
+           "name": "c3831"
           },
           "props": {
            "text": "Rooftop unit supply fan failed to start",
@@ -1169,7 +2225,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3424"
+           "name": "c3830"
           },
           "props": {
            "text": "",
@@ -1205,7 +2261,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3429"
+         "name": "c3835"
         },
         "props": {
          "direction": "row",
@@ -1221,7 +2277,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3428"
+           "name": "c3834"
           },
           "props": {
            "text": "Rooftop unit supply fan stopped unexpectedly",
@@ -1238,7 +2294,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3427"
+           "name": "c3833"
           },
           "props": {
            "text": "",
@@ -1274,7 +2330,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3432"
+         "name": "c3838"
         },
         "props": {
          "direction": "row",
@@ -1290,7 +2346,490 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3431"
+           "name": "c3837"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 1 fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3836"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_Fault/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C1_Fault/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C1_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3841"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3840"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 1 failed to start",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3839"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_FailStart/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C1_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C1_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3844"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3843"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 1 stopped unexpectedly",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3842"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_FailRun/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C1_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C1_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3847"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3846"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 fault contact",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3845"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_Fault/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C2_Fault/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_Fault/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C2_Fault/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3850"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3849"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 failed to start",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3848"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_FailStart/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C2_FailStart/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_FailStart/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C2_FailStart/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3853"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3852"
+          },
+          "props": {
+           "text": "Rooftop unit compressor 2 stopped unexpectedly",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3851"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_FailRun/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C2_FailRun/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_FailRun/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C2_FailRun/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3856"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3855"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed does not follow its command",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3854"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_SpeedFail/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_SpeedFail/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_SpeedFail/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_SpeedFail/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3859"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3858"
           },
           "props": {
            "text": "Rooftop unit outside air damper does not follow its command",
@@ -1307,7 +2846,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3430"
+           "name": "c3857"
           },
           "props": {
            "text": "",
@@ -1343,7 +2882,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3435"
+         "name": "c3862"
         },
         "props": {
          "direction": "row",
@@ -1359,10 +2898,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3434"
+           "name": "c3861"
           },
           "props": {
-           "text": "Rooftop unit compressor did not start",
+           "text": "Rooftop unit filters need changing",
            "style": {
             "classes": "text-body"
            }
@@ -1376,7 +2915,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3433"
+           "name": "c3860"
           },
           "props": {
            "text": "",
@@ -1393,7 +2932,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_CompFail/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_CompFail/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_FiltersDirty/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_FiltersDirty/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1401,7 +2940,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_CompFail/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_CompFail/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_FiltersDirty/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_FiltersDirty/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1412,7 +2951,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3438"
+         "name": "c3865"
         },
         "props": {
          "direction": "row",
@@ -1428,10 +2967,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3437"
+           "name": "c3864"
           },
           "props": {
-           "text": "Rooftop unit zone temperature, degrees C: sensor failed",
+           "text": "Rooftop unit circuit 1 refrigerant charge low",
            "style": {
             "classes": "text-body"
            }
@@ -1445,7 +2984,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3436"
+           "name": "c3863"
           },
           "props": {
            "text": "",
@@ -1462,7 +3001,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Zone_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Zone_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_LowCharge/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C1_LowCharge/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1470,7 +3009,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Zone_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Zone_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_LowCharge/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C1_LowCharge/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1481,7 +3020,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3441"
+         "name": "c3868"
         },
         "props": {
          "direction": "row",
@@ -1497,7 +3036,145 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3440"
+           "name": "c3867"
+          },
+          "props": {
+           "text": "Rooftop unit circuit 2 refrigerant charge low",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3866"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_LowCharge/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C2_LowCharge/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_LowCharge/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C2_LowCharge/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3871"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3870"
+          },
+          "props": {
+           "text": "Rooftop unit supply air temperature, degrees C: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3869"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Sat_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Sat_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Sat_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Sat_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3874"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3873"
           },
           "props": {
            "text": "Rooftop unit mixed air temperature, degrees C: sensor failed",
@@ -1514,7 +3191,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3439"
+           "name": "c3872"
           },
           "props": {
            "text": "",
@@ -1531,7 +3208,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Mix_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Mix_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Mat_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Mat_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1539,7 +3216,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Mix_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Mix_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Mat_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Mat_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1550,7 +3227,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3444"
+         "name": "c3877"
         },
         "props": {
          "direction": "row",
@@ -1566,7 +3243,214 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3443"
+           "name": "c3876"
+          },
+          "props": {
+           "text": "Rooftop unit return air temperature, degrees C: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3875"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Rat_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Rat_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Rat_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Rat_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3880"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3879"
+          },
+          "props": {
+           "text": "Rooftop unit duct static pressure, percent of setpoint: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3878"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Static_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Static_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Static_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Static_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3883"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3882"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed, percent: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3881"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Fan_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Fan_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Fan_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Fan_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3886"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3885"
           },
           "props": {
            "text": "Rooftop unit outside air damper position, percent open: sensor failed",
@@ -1583,7 +3467,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3442"
+           "name": "c3884"
           },
           "props": {
            "text": "",
@@ -1600,7 +3484,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Damper_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_Damper_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_OaDamper_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_OaDamper_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
              }
             }
            },
@@ -1608,7 +3492,7 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_Damper_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_Damper_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_OaDamper_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_OaDamper_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
              }
             }
            }
@@ -1619,7 +3503,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3447"
+         "name": "c3889"
         },
         "props": {
          "direction": "row",
@@ -1635,7 +3519,283 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3446"
+           "name": "c3888"
+          },
+          "props": {
+           "text": "Rooftop unit return air damper position, percent open: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3887"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_RaDamper_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_RaDamper_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_RaDamper_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_RaDamper_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3892"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3891"
+          },
+          "props": {
+           "text": "Rooftop unit exhaust air damper position, percent open: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3890"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_EaDamper_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_EaDamper_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_EaDamper_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_EaDamper_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3895"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3894"
+          },
+          "props": {
+           "text": "Rooftop unit circuit 1 suction pressure, percent of normal: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3893"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_Suct_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C1_Suct_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C1_Suct_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C1_Suct_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3898"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3897"
+          },
+          "props": {
+           "text": "Rooftop unit circuit 2 suction pressure, percent of normal: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3896"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_Suct_Sensor/Active})), \"NO DATA\", if({[default]PLC/RTU/AL_RTU_C2_Suct_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/RTU/AL_RTU_C2_Suct_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/RTU/AL_RTU_C2_Suct_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3901"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3900"
           },
           "props": {
            "text": "Rooftop unit supply fan not running",
@@ -1652,7 +3812,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3445"
+           "name": "c3899"
           },
           "props": {
            "text": "",
@@ -1692,7 +3852,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c3463"
+     "name": "c3919"
     },
     "props": {
      "direction": "column",
@@ -1709,7 +3869,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c3462"
+       "name": "c3918"
       },
       "props": {
        "direction": "column",
@@ -1718,7 +3878,7 @@
        }
       },
       "position": {
-       "basis": "384px",
+       "basis": "410px",
        "grow": 1,
        "shrink": 0
       },
@@ -1726,7 +3886,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c3460"
+         "name": "c3916"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -1741,7 +3901,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3459"
+         "name": "c3915"
         },
         "props": {
          "direction": "row",
@@ -1759,10 +3919,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3455"
+           "name": "c3910"
           },
           "props": {
-           "text": "Rooftop unit outside air damper manual output  percent",
+           "text": "Rooftop unit supply air temperature  degrees C",
            "style": {
             "classes": "key-1"
            }
@@ -1774,10 +3934,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3456"
+           "name": "c3911"
           },
           "props": {
-           "text": "Rooftop unit zone temperature  degrees C",
+           "text": "Rooftop unit mixed air temperature  degrees C",
            "style": {
             "classes": "key-2"
            }
@@ -1789,10 +3949,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3457"
+           "name": "c3912"
           },
           "props": {
-           "text": "Rooftop unit mixed air temperature  degrees C",
+           "text": "Rooftop unit return air temperature  degrees C",
            "style": {
             "classes": "key-3"
            }
@@ -1804,12 +3964,27 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3458"
+           "name": "c3913"
           },
           "props": {
-           "text": "Rooftop unit outside air damper position  percent open",
+           "text": "Rooftop unit duct static pressure  percent of setpoint",
            "style": {
             "classes": "key-4"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3914"
+          },
+          "props": {
+           "text": "Rooftop unit supply fan speed  percent",
+           "style": {
+            "classes": "key-5"
            }
           },
           "position": {
@@ -1821,7 +3996,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c3461"
+         "name": "c3917"
         },
         "props": {
          "series": [
@@ -1842,20 +4017,24 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "Rooftop unit outside air damper manual output  percent",
+               "key": "Rooftop unit supply air temperature  degrees C",
                "color": "#000000"
               },
               {
-               "key": "Rooftop unit zone temperature  degrees C",
+               "key": "Rooftop unit mixed air temperature  degrees C",
                "color": "#B0505A"
               },
               {
-               "key": "Rooftop unit mixed air temperature  degrees C",
+               "key": "Rooftop unit return air temperature  degrees C",
                "color": "#3E8E41"
               },
               {
-               "key": "Rooftop unit outside air damper position  percent open",
+               "key": "Rooftop unit duct static pressure  percent of setpoint",
                "color": "#00796B"
+              },
+              {
+               "key": "Rooftop unit supply fan speed  percent",
+               "color": "#7A4E8C"
               }
              ]
             }
@@ -1889,20 +4068,24 @@
             },
             "tags": [
              {
-              "alias": "Rooftop unit outside air damper manual output  percent",
-              "path": "[default]PLC/RTU/Op_RTU_DamperSet"
-             },
-             {
-              "alias": "Rooftop unit zone temperature  degrees C",
-              "path": "[default]PLC/RTU/RTU_ZoneC"
+              "alias": "Rooftop unit supply air temperature  degrees C",
+              "path": "[default]PLC/RTU/RTU_SatC"
              },
              {
               "alias": "Rooftop unit mixed air temperature  degrees C",
-              "path": "[default]PLC/RTU/RTU_MixC"
+              "path": "[default]PLC/RTU/RTU_MatC"
              },
              {
-              "alias": "Rooftop unit outside air damper position  percent open",
-              "path": "[default]PLC/RTU/RTU_DamperPct"
+              "alias": "Rooftop unit return air temperature  degrees C",
+              "path": "[default]PLC/RTU/RTU_RatC"
+             },
+             {
+              "alias": "Rooftop unit duct static pressure  percent of setpoint",
+              "path": "[default]PLC/RTU/RTU_StaticPct"
+             },
+             {
+              "alias": "Rooftop unit supply fan speed  percent",
+              "path": "[default]PLC/RTU/RTU_FanPct"
              }
             ]
            }

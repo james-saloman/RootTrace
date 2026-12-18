@@ -1,5 +1,44 @@
 [
  {
+  "name": "Op_VAV_Occupied",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_VAV_Occupied",
+  "documentation": "VAV box zone occupied",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "Op_VAV_FlowManual",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_VAV_FlowManual",
+  "documentation": "VAV box airflow setpoint in manual mode",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "Op_VAV_FlowSet",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]Op_VAV_FlowSet",
+  "documentation": "VAV box airflow setpoint manual output, percent",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "Op_VAV_DamperManual",
   "tagType": "AtomicTag",
   "valueSource": "opc",
@@ -52,6 +91,58 @@
   "historicalDeadbandStyle": "Discrete"
  },
  {
+  "name": "I_VAV_Sat_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_VAV_Sat_Raw",
+  "documentation": "VAV box supply air temperature, degrees C, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "VAV_SatC",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]VAV_SatC",
+  "documentation": "VAV box supply air temperature, degrees C",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "I_VAV_Flow_Raw",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]I_VAV_Flow_Raw",
+  "documentation": "VAV box airflow, percent of design, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "VAV_FlowPct",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Float4",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]VAV_FlowPct",
+  "documentation": "VAV box airflow, percent of design",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
   "name": "I_VAV_Damper_Raw",
   "tagType": "AtomicTag",
   "valueSource": "opc",
@@ -86,6 +177,19 @@
   "opcServer": "Ignition OPC UA Server",
   "opcItemPath": "ns=1;s=[plc]O_VAV_Damper_Raw",
   "documentation": "VAV box damper command, 4-20 mA",
+  "historyEnabled": true,
+  "historyProvider": "history",
+  "historicalDeadbandStyle": "Discrete"
+ },
+ {
+  "name": "O_VAV_Heat_Run",
+  "tagType": "AtomicTag",
+  "valueSource": "opc",
+  "dataType": "Boolean",
+  "tagGroup": "plc",
+  "opcServer": "Ignition OPC UA Server",
+  "opcItemPath": "ns=1;s=[plc]O_VAV_Heat_Run",
+  "documentation": "VAV box heating coil run output",
   "historyEnabled": true,
   "historyProvider": "history",
   "historicalDeadbandStyle": "Discrete"

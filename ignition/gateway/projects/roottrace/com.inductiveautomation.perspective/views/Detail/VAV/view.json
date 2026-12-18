@@ -4,7 +4,7 @@
  "props": {
   "defaultSize": {
    "width": 1100,
-   "height": 380
+   "height": 660
   }
  },
  "root": {
@@ -22,7 +22,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c3371"
+     "name": "c3981"
     },
     "props": {
      "direction": "column",
@@ -39,7 +39,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c3366"
+       "name": "c3976"
       },
       "props": {
        "direction": "column",
@@ -55,7 +55,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c3365"
+         "name": "c3975"
         },
         "props": {
          "text": "Status",
@@ -70,7 +70,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3341"
+         "name": "c3922"
         },
         "props": {
          "direction": "row",
@@ -86,7 +86,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3340"
+           "name": "c3921"
           },
           "props": {
            "text": "Zone temperature",
@@ -103,7 +103,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1506"
+           "name": "c1539"
           },
           "props": {
            "text": "",
@@ -131,7 +131,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3343"
+         "name": "c3924"
         },
         "props": {
          "direction": "row",
@@ -147,10 +147,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3342"
+           "name": "c3923"
           },
           "props": {
-           "text": "Damper",
+           "text": "Airflow setpoint",
            "style": {
             "classes": "text-body"
            }
@@ -164,7 +164,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c1509"
+           "name": "c1542"
           },
           "props": {
            "text": "",
@@ -181,51 +181,18 @@
             "binding": {
              "type": "expr",
              "config": {
-              "expression": "if(isGood({[default]PLC/VAV/VAV_DamperPct}), numberFormat({[default]PLC/VAV/VAV_DamperPct}, \"0\") + \" %\", \"-\")"
+              "expression": "if(isGood({[default]PLC/VAV/LOOP_VAV_Flow/OutPct}), numberFormat({[default]PLC/VAV/LOOP_VAV_Flow/OutPct}, \"0\") + \" %\", \"-\")"
              }
             }
            }
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c3368"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 0
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c3367"
-        },
-        "props": {
-         "text": "Signals",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3346"
+         "name": "c3926"
         },
         "props": {
          "direction": "row",
@@ -241,7 +208,292 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3345"
+           "name": "c3925"
+          },
+          "props": {
+           "text": "Zone",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c1545"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_Occupied})), \"NO DATA\", if({[default]PLC/VAV/Op_VAV_Occupied}, \"Occupied\", \"Empty\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/Op_VAV_Occupied})), \"pill pill-end pill-comm\", if({[default]PLC/VAV/Op_VAV_Occupied}, \"pill pill-end pill-normal\", \"pill pill-end pill-off\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c3978"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 0
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c3977"
+        },
+        "props": {
+         "text": "Signals",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3929"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3928"
+          },
+          "props": {
+           "text": "VAV box zone occupied",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3927"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/Op_VAV_Occupied}), if({[default]PLC/VAV/Op_VAV_Occupied}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3932"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3931"
+          },
+          "props": {
+           "text": "VAV box airflow setpoint in manual mode",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3930"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/Op_VAV_FlowManual}), if({[default]PLC/VAV/Op_VAV_FlowManual}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3935"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3934"
+          },
+          "props": {
+           "text": "VAV box airflow setpoint manual output, percent",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3933"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/Op_VAV_FlowSet}), numberFormat({[default]PLC/VAV/Op_VAV_FlowSet}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3938"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3937"
           },
           "props": {
            "text": "VAV box damper in manual mode",
@@ -258,7 +510,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3344"
+           "name": "c3936"
           },
           "props": {
            "text": "",
@@ -286,7 +538,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3349"
+         "name": "c3941"
         },
         "props": {
          "direction": "row",
@@ -302,7 +554,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3348"
+           "name": "c3940"
           },
           "props": {
            "text": "VAV box damper manual output, percent",
@@ -319,7 +571,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3347"
+           "name": "c3939"
           },
           "props": {
            "text": "",
@@ -347,7 +599,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3352"
+         "name": "c3944"
         },
         "props": {
          "direction": "row",
@@ -363,7 +615,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3351"
+           "name": "c3943"
           },
           "props": {
            "text": "VAV box zone temperature, degrees C",
@@ -380,7 +632,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3350"
+           "name": "c3942"
           },
           "props": {
            "text": "",
@@ -408,7 +660,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3355"
+         "name": "c3947"
         },
         "props": {
          "direction": "row",
@@ -424,7 +676,129 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3354"
+           "name": "c3946"
+          },
+          "props": {
+           "text": "VAV box supply air temperature, degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3945"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/VAV_SatC}), numberFormat({[default]PLC/VAV/VAV_SatC}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3950"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3949"
+          },
+          "props": {
+           "text": "VAV box airflow, percent of design",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3948"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/VAV_FlowPct}), numberFormat({[default]PLC/VAV/VAV_FlowPct}, \"0.#\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3953"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3952"
           },
           "props": {
            "text": "VAV box damper position, percent open",
@@ -441,7 +815,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3353"
+           "name": "c3951"
           },
           "props": {
            "text": "",
@@ -465,44 +839,11 @@
           }
          }
         ]
-       }
-      ]
-     },
-     {
-      "type": "ia.container.flex",
-      "meta": {
-       "name": "c3370"
-      },
-      "props": {
-       "direction": "column",
-       "style": {
-        "classes": "stack card"
-       }
-      },
-      "position": {
-       "shrink": 0,
-       "grow": 1
-      },
-      "children": [
-       {
-        "type": "ia.display.label",
-        "meta": {
-         "name": "c3369"
-        },
-        "props": {
-         "text": "Alarms",
-         "style": {
-          "classes": "card-title"
-         }
-        },
-        "position": {
-         "shrink": 0
-        }
        },
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3358"
+         "name": "c3956"
         },
         "props": {
          "direction": "row",
@@ -518,7 +859,101 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3357"
+           "name": "c3955"
+          },
+          "props": {
+           "text": "VAV box heating coil run output",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3954"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "value"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "80px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(isGood({[default]PLC/VAV/O_VAV_Heat_Run}), if({[default]PLC/VAV/O_VAV_Heat_Run}, \"YES\", \"NO\"), \"-\")"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ia.container.flex",
+      "meta": {
+       "name": "c3980"
+      },
+      "props": {
+       "direction": "column",
+       "style": {
+        "classes": "stack card"
+       }
+      },
+      "position": {
+       "shrink": 0,
+       "grow": 1
+      },
+      "children": [
+       {
+        "type": "ia.display.label",
+        "meta": {
+         "name": "c3979"
+        },
+        "props": {
+         "text": "Alarms",
+         "style": {
+          "classes": "card-title"
+         }
+        },
+        "position": {
+         "shrink": 0
+        }
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3959"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3958"
           },
           "props": {
            "text": "VAV box damper does not follow its command",
@@ -535,7 +970,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3356"
+           "name": "c3957"
           },
           "props": {
            "text": "",
@@ -571,7 +1006,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3361"
+         "name": "c3962"
         },
         "props": {
          "direction": "row",
@@ -587,7 +1022,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3360"
+           "name": "c3961"
           },
           "props": {
            "text": "VAV box zone temperature, degrees C: sensor failed",
@@ -604,7 +1039,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3359"
+           "name": "c3960"
           },
           "props": {
            "text": "",
@@ -640,7 +1075,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3364"
+         "name": "c3965"
         },
         "props": {
          "direction": "row",
@@ -656,7 +1091,145 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3363"
+           "name": "c3964"
+          },
+          "props": {
+           "text": "VAV box supply air temperature, degrees C: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3963"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Sat_Sensor/Active})), \"NO DATA\", if({[default]PLC/VAV/AL_VAV_Sat_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Sat_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/VAV/AL_VAV_Sat_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3968"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3967"
+          },
+          "props": {
+           "text": "VAV box airflow, percent of design: sensor failed",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3966"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Flow_Sensor/Active})), \"NO DATA\", if({[default]PLC/VAV/AL_VAV_Flow_Sensor/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Flow_Sensor/Active})), \"pill pill-end pill-comm\", if({[default]PLC/VAV/AL_VAV_Flow_Sensor/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3971"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3970"
           },
           "props": {
            "text": "VAV box damper position, percent open: sensor failed",
@@ -673,7 +1246,7 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3362"
+           "name": "c3969"
           },
           "props": {
            "text": "",
@@ -705,6 +1278,75 @@
           }
          }
         ]
+       },
+       {
+        "type": "ia.container.flex",
+        "meta": {
+         "name": "c3974"
+        },
+        "props": {
+         "direction": "row",
+         "alignItems": "center",
+         "style": {
+          "classes": "stack"
+         }
+        },
+        "position": {
+         "shrink": 0
+        },
+        "children": [
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3973"
+          },
+          "props": {
+           "text": "VAV box zone above 27 degrees C",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "grow": 1,
+           "shrink": 1,
+           "basis": "100px"
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3972"
+          },
+          "props": {
+           "text": "",
+           "style": {
+            "classes": "text-body"
+           }
+          },
+          "position": {
+           "shrink": 0,
+           "basis": "110px"
+          },
+          "propConfig": {
+           "props.text": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Hot/Active})), \"NO DATA\", if({[default]PLC/VAV/AL_VAV_Hot/Active}, \"ACTIVE\", \"Normal\"))"
+             }
+            }
+           },
+           "props.style.classes": {
+            "binding": {
+             "type": "expr",
+             "config": {
+              "expression": "if(!(isGood({[default]PLC/VAV/AL_VAV_Hot/Active})), \"pill pill-end pill-comm\", if({[default]PLC/VAV/AL_VAV_Hot/Active}, \"pill pill-end pill-fault\", \"pill pill-end pill-normal\"))"
+             }
+            }
+           }
+          }
+         }
+        ]
        }
       ]
      }
@@ -713,7 +1355,7 @@
    {
     "type": "ia.container.flex",
     "meta": {
-     "name": "c3379"
+     "name": "c3990"
     },
     "props": {
      "direction": "column",
@@ -730,7 +1372,7 @@
      {
       "type": "ia.container.flex",
       "meta": {
-       "name": "c3378"
+       "name": "c3989"
       },
       "props": {
        "direction": "column",
@@ -739,7 +1381,7 @@
        }
       },
       "position": {
-       "basis": "358px",
+       "basis": "384px",
        "grow": 1,
        "shrink": 0
       },
@@ -747,7 +1389,7 @@
        {
         "type": "ia.display.label",
         "meta": {
-         "name": "c3376"
+         "name": "c3987"
         },
         "props": {
          "text": "Last 30 minutes",
@@ -762,7 +1404,7 @@
        {
         "type": "ia.container.flex",
         "meta": {
-         "name": "c3375"
+         "name": "c3986"
         },
         "props": {
          "direction": "row",
@@ -780,10 +1422,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3372"
+           "name": "c3982"
           },
           "props": {
-           "text": "VAV box damper manual output  percent",
+           "text": "VAV box zone temperature  degrees C",
            "style": {
             "classes": "key-1"
            }
@@ -795,10 +1437,10 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3373"
+           "name": "c3983"
           },
           "props": {
-           "text": "VAV box zone temperature  degrees C",
+           "text": "VAV box supply air temperature  degrees C",
            "style": {
             "classes": "key-2"
            }
@@ -810,12 +1452,27 @@
          {
           "type": "ia.display.label",
           "meta": {
-           "name": "c3374"
+           "name": "c3984"
+          },
+          "props": {
+           "text": "VAV box airflow  percent of design",
+           "style": {
+            "classes": "key-3"
+           }
+          },
+          "position": {
+           "shrink": 0
+          }
+         },
+         {
+          "type": "ia.display.label",
+          "meta": {
+           "name": "c3985"
           },
           "props": {
            "text": "VAV box damper position  percent open",
            "style": {
-            "classes": "key-3"
+            "classes": "key-4"
            }
           },
           "position": {
@@ -827,7 +1484,7 @@
        {
         "type": "ia.chart.timeseries",
         "meta": {
-         "name": "c3377"
+         "name": "c3988"
         },
         "props": {
          "series": [
@@ -848,16 +1505,20 @@
              "breakLine": false,
              "columns": [
               {
-               "key": "VAV box damper manual output  percent",
+               "key": "VAV box zone temperature  degrees C",
                "color": "#000000"
               },
               {
-               "key": "VAV box zone temperature  degrees C",
+               "key": "VAV box supply air temperature  degrees C",
                "color": "#B0505A"
               },
               {
-               "key": "VAV box damper position  percent open",
+               "key": "VAV box airflow  percent of design",
                "color": "#3E8E41"
+              },
+              {
+               "key": "VAV box damper position  percent open",
+               "color": "#00796B"
               }
              ]
             }
@@ -891,12 +1552,16 @@
             },
             "tags": [
              {
-              "alias": "VAV box damper manual output  percent",
-              "path": "[default]PLC/VAV/Op_VAV_DamperSet"
-             },
-             {
               "alias": "VAV box zone temperature  degrees C",
               "path": "[default]PLC/VAV/VAV_ZoneC"
+             },
+             {
+              "alias": "VAV box supply air temperature  degrees C",
+              "path": "[default]PLC/VAV/VAV_SatC"
+             },
+             {
+              "alias": "VAV box airflow  percent of design",
+              "path": "[default]PLC/VAV/VAV_FlowPct"
              },
              {
               "alias": "VAV box damper position  percent open",
