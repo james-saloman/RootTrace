@@ -31,6 +31,7 @@ IT_MW = 1.0                  # data hall load at full design; the injected surge
 SURGE = 2.2
 PF = 0.95                    # load power factor
 PUMP_MW = 0.03               # each pump set
+OUTSIDE_C = 30.0             # outside air: warm enough that the rooftop unit needs its compressors. Below about 20 it cools freely
 FOUL_S = 1200.0              # s: clogging data hall filters cut the air to FOUL_AIR after this
 FOUL_AIR = 0.4
 FILTER_DP_CLEAN, FILTER_DP_RISE = 50.0, 55.0   # filter pressure drop, percent of the change limit: clean, and the rise when clogged
@@ -44,7 +45,8 @@ RECHARGE_PCT_S = 100 / (4 * 3600)   # batteries recharge in about 4 hours
 GEN_READY_S = (2.5, 4.0)     # start command to running signal: within the PLC's 5 s crank limit
 GEN_FUEL_L, GEN_L_PER_KWH = 2000, 0.25
 BREAKER_S = 0.08             # closing or opening time
-MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'RTU': 3, 'MUW': 2}   # within the PLC's 5 s run proof
+MOTOR_START_S = {'CHWP': 2, 'CH': 4, 'SECP': 2, 'CDU': 3, 'CAHU': 3, 'FWU': 3, 'AHU': 3, 'MUW': 2,
+                 'FCU': 2, 'RTU': 3, 'DOAS': 3, 'RTU_C1': 2, 'RTU_C2': 2, 'DOAS_C1': 2, 'CRAC_F1': 2, 'CRAC_F2': 2, 'CRAC_C1': 2}   # within the PLC's 5 s run proof
 AIR_SHARE = {'CDU': 0.4, 'CAHU': 0.3, 'FWU': 0.3}   # share of the data hall air each unit moves
 # IEEE C57.91 clause 7, oil-immersed transformer, natural cooling: typical values
 AMBIENT_C, OIL_RISE, HOT_SPOT_GRADIENT, LOSS_RATIO, N, M = 30.0, 55.0, 25.0, 4.87, 0.8, 0.8
@@ -58,7 +60,12 @@ for k in BLOCKS:
 STUCK = {b for k in BLOCKS for b in (f'TX{k}_SWB{k}', f'GEN{k}_SWB{k}')}
 TRIP_INJECT = {'UPSTXU_UPSOUT', 'TXM_SWBM', 'SWBM_CH'}
 MOTORS = list(MOTOR_START_S)
-SCALE = {'AHU_Sat': 50, 'AHU_Static': 200, 'AHU_Fan': 100, 'AHU_Valve': 100, 'AHU_FilterDp': 200, 'VAV_Zone': 50, 'VAV_Damper': 100, 'RTU_Zone': 50, 'RTU_Mix': 50, 'RTU_Damper': 100,
+AIR_TEMPS = ('OA_Temp', 'AHU_Room', 'AHU_Sat', 'AHU_Ret', 'AHU_Cws', 'AHU_Cwr', 'FCU_Room', 'FCU_Sat', 'RTU_Sat', 'RTU_Mat', 'RTU_Rat',
+             'VAV_Zone', 'VAV_Sat', 'DOAS_Coil', 'DOAS_Sat', 'CRAC_Ret', 'CRAC_Sat')
+AIR_PCT = {'OA_Rh': 100, 'AHU_Fan': 100, 'AHU_Valve': 100, 'AHU_Flow': 100, 'AHU_Dp': 300, 'AHU_FilterDp': 200, 'FCU_Fan': 100, 'FCU_Valve': 100,
+           'RTU_Static': 500, 'RTU_Fan': 100, 'RTU_OaDamper': 100, 'RTU_RaDamper': 100, 'RTU_EaDamper': 100, 'RTU_C1_Suct': 200, 'RTU_C2_Suct': 200,
+           'VAV_Flow': 200, 'VAV_Damper': 100, 'DOAS_RoomDp': 500, 'DOAS_Fan': 100, 'DOAS_FilterDp': 200, 'CRAC_C1_Suct': 200}
+SCALE = {**{n: 60 for n in AIR_TEMPS}, **AIR_PCT,
          'SECP_Speed': 100, 'SECP_Dp': 200, 'HALL_Valve': 100, 'UA_Volt': 120, 'UB_Volt': 120, 'TES_Level': 100, 'CHW_Press': 150, 'CHW_Cond': 200, 'HALL_TempA': 60, 'HALL_TempB': 60, 'HALL_TempC': 60, 'HALL_Load': 300, 'HALL_Rh': 100, 'HALL_FilterDp': 200,
          **{f'{u}_Soc': 100 for u in ('BATT', 'UPSM', 'UPSS')},
          **{n: s for k in BLOCKS for n, s in ((f'TX{k}_Load', 300), (f'TX{k}_Wind', 250), (f'GEN{k}_Fuel', 100))}}
@@ -171,8 +178,10 @@ class Plant:
         self.soc = {u: back(f'{u}_Soc', 100.0) for u in ('BATT', 'UPSM', 'UPSS')}
         self.press = back('CHW_Press', 100.0)
         self.foul = 0.0
-        # building air side: air handler supply air, VAV zone, rooftop zone, and how long the rooftop compressor has run
-        self.air = dict(sat=back('AHU_Sat', 24.0), vz=back('VAV_Zone', 24.0), rz=back('RTU_Zone', 27.0), comp_t=0.0)
+        # building air side: the temperatures that take time to change
+        self.air = {k: back(n, d) for k, n, d in (('cws', 'AHU_Cws', 14.0), ('AHU_sat', 'AHU_Sat', 20.0), ('AHU_room', 'AHU_Room', 24.0), ('FCU_sat', 'FCU_Sat', 20.0), ('FCU_room', 'FCU_Room', 24.0),
+                                                  ('rtu_sat', 'RTU_Sat', 20.0), ('zone', 'VAV_Zone', 23.0), ('damper', 'VAV_Damper', 0.0), ('doas', 'DOAS_Coil', 20.0), ('crac', 'CRAC_Ret', 25.5))}
+        self.iso_t = 1.0 if s.get('I_DOAS_Iso_Open', True) else 0.0
         self.motor_t = {m: MOTOR_START_S[m] if s.get(f'I_{m}_Running', True) else 0.0 for m in MOTORS}
         self.oil = {k: None for k in BLOCKS}
         self.grad = {k: None for k in BLOCKS}
@@ -231,7 +240,8 @@ class Plant:
             self.soc[u] = max(0.0, min(100.0, self.soc[u] + (-mw / mwh / 3600 * 100 if on else RECHARGE_PCT_S) * dt))
         upsm_ok = p['volt']['M'] or on_batt['UPSM']
         # machines: the supply each needs, as in the PLC's own plant model
-        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'RTU': p['volt']['B'], 'MUW': p['volt']['M']}
+        supply = {'CHWP': p['volt']['M'], 'CH': p['ch'], 'SECP': upsm_ok, 'CDU': True, 'CAHU': True, 'FWU': True, 'AHU': p['volt']['M'], 'MUW': p['volt']['M'],
+                  **{m: p['volt']['B'] for m in ('FCU', 'RTU', 'DOAS', 'RTU_C1', 'RTU_C2', 'DOAS_C1', 'CRAC_F1', 'CRAC_F2', 'CRAC_C1')}}
         for m in MOTORS:
             if o[f'O_{m}_Run'] and supply[m] and not sim[f'Sim_{m}_Fail'] and not sim[f'Sim_{m}_Overload']:
                 self.motor_t[m] = min(MOTOR_START_S[m], self.motor_t[m] + dt)
@@ -251,24 +261,7 @@ class Plant:
         q_it = it_mw * 1e6 if p['volt']['I'] else 0.0
         self.c = self.cooling.step(dt, priOn=float(running['CHWP']), chiOn=float(running['CH']), secOn=flow,
                                    airFra=sum(AIR_SHARE[m] for m in AIR_SHARE if running[m]) * (1 - (1 - FOUL_AIR) * self.foul), QIT=q_it)
-        # building air side, as in the PLC's own plant model. A stuck damper or valve stays at STUCK_VALVE
-        a = self.air
-        cmd = lambda name: min(100.0, max(0.0, (o[f'O_{name}_Raw'] - 4) / 16 * 100))
-        fan = 0.0 if not running['AHU'] else STUCK_SPEED if sim['Sim_AHU_FanStuck'] else cmd('AHU_Fan')
-        static = min(190.0, 100 * (fan / 60) ** 2)   # duct static pressure rises with the square of the speed
-        a_valve = STUCK_VALVE if sim['Sim_AHU_ValveStuck'] else cmd('AHU_Valve')
-        chilled = running['SECP'] and (self.c['charge'] > 0 or (running['CH'] and running['CHWP']))
-        coil = min(1.2, a_valve / 50) if chilled and running['AHU'] else 0.0
-        a['sat'] += (26 - 12 * coil - a['sat']) * dt / 30
-        v_damper = STUCK_VALVE if sim['Sim_VAV_DamperStuck'] else cmd('VAV_Damper')
-        v_cool = min(1.0, max(0.0, v_damper / 100 * (26 - a['sat']) / 12)) if running['AHU'] else 0.0
-        a['vz'] += (27 - 6 * v_cool - a['vz']) * dt / 90
-        r_damper = STUCK_VALVE if sim['Sim_RTU_DamperStuck'] else cmd('RTU_Damper')
-        comp_on = o['O_RTU_Comp_Run'] and running['RTU'] and not sim['Sim_RTU_CompFail']
-        a['comp_t'] = min(2.0, a['comp_t'] + dt) if comp_on else 0.0   # 2 s to report running
-        r_cool = (r_damper / 100 * 0.5 if running['RTU'] else 0.0) + (0.5 if a['comp_t'] >= 2.0 else 0.0)
-        a['rz'] += (28 - 8 * r_cool - a['rz']) * dt / 120
-        mix = a['rz'] * (1 - r_damper / 100) + 15 * r_damper / 100   # outside air at 15 C
+        air = self.step_air(dt, o, sim, running)
         # transformer winding hot spot
         wind = {}
         for k in BLOCKS:
@@ -304,19 +297,9 @@ class Plant:
                     'I_HALL_Load_Raw': raw('HALL_Load', q_it / (IT_MW * 1e6) * 100),
                     'I_HALL_FilterDp_Raw': raw('HALL_FilterDp', FILTER_DP_CLEAN + FILTER_DP_RISE * self.foul + noise('volt')),
                     'I_HALL_Rh_Raw': raw('HALL_Rh', (75.0 if sim['Sim_HALL_Humid'] else 45.0) + noise('rh')),
-                    'I_AHU_Sat_Raw': raw('AHU_Sat', a['sat'] + noise('temp')),
-                    'I_AHU_Static_Raw': raw('AHU_Static', static),
-                    'I_AHU_Fan_Raw': raw('AHU_Fan', fan),
-                    'I_AHU_Valve_Raw': raw('AHU_Valve', a_valve),
-                    'I_AHU_FilterDp_Raw': raw('AHU_FilterDp', (130.0 if sim['Sim_AHU_Filters'] else 50.0) + noise('volt')),
-                    'I_AHU_Freeze': sim['Sim_AHU_Freeze'],
-                    'I_VAV_Zone_Raw': raw('VAV_Zone', a['vz'] + noise('temp')),
-                    'I_VAV_Damper_Raw': raw('VAV_Damper', v_damper),
-                    'I_RTU_Zone_Raw': raw('RTU_Zone', a['rz'] + noise('temp')),
-                    'I_RTU_Mix_Raw': raw('RTU_Mix', mix + noise('temp')),
-                    'I_RTU_Damper_Raw': raw('RTU_Damper', r_damper),
-                    'I_RTU_Comp_Running': a['comp_t'] >= 2.0,
                     'I_LDS_Leak': sim['Sim_Leak']}
+        cooling |= {f'I_{n}_Raw': raw(n, v + (noise('temp') if n in AIR_TEMPS else 0.0)) for n, v in air.items() if not isinstance(v, bool)}
+        cooling |= {f'I_{n}': v for n, v in air.items() if isinstance(v, bool)}
         # a lost data link freezes that area's signals and its heartbeat
         write = {f'I_SWB{k}_VoltOk': p['volt'][k] for k in BLOCKS}
         for area, signals in (('Power', power), ('UPS', ups), ('Cooling', cooling)):
@@ -325,6 +308,59 @@ class Plant:
                 write |= signals | {f'I_COMM_{area}_Beat': self.beat[area]}
         return write
 
+
+    def step_air(self, dt, o, sim, running):
+        """Building air side, as `plant` in plc/src/air.mjs: keep the two in step. Returns {signal: value}."""
+        a, r = self.air, {}
+        lag = lambda key, target, tau: a.__setitem__(key, a[key] + (target - a[key]) * min(1.0, dt / tau))
+        cmd = lambda name: min(100.0, max(0.0, (o[f'O_{name}_Raw'] - 4) / 16 * 100))
+        fan = lambda u: 0.0 if not running[u] else 15.0 if sim[f'Sim_{u}_FanStuck'] else cmd(f'{u}_Fan')
+        cold = running['SECP'] and (self.c['charge'] > 0 or (running['CH'] and running['CHWP']))
+        lag('cws', *((14.0, 30) if cold else (24.0, 60)))
+        r |= {'OA_Temp': OUTSIDE_C, 'OA_Rh': 40.0}
+        # units on chilled water: the valve sets how much of the gap between room and water the coil uses
+        for u in ('AHU', 'FCU'):
+            speed = fan(u)
+            flow = speed / 100
+            if u == 'AHU':
+                flow *= (0.75 if sim['Sim_AHU_FanFail'] else 1) * (0.7 if sim['Sim_AHU_Filters'] else 1)
+            valve = 15.0 if sim[f'Sim_{u}_ValveStuck'] else cmd(f'{u}_Valve')
+            coil = min(1.0, valve / 70) if cold and running[u] else 0.0
+            room = a[f'{u}_room']
+            lag(f'{u}_sat', room - (room - a['cws'] - 1) * coil, 20)
+            a[f'{u}_room'] += (0.3 * (36 - room) - flow * (room - a[f'{u}_sat'])) * dt / 60
+            r |= {f'{u}_Room': a[f'{u}_room'], f'{u}_Sat': a[f'{u}_sat'], f'{u}_Fan': speed, f'{u}_Valve': valve,
+                  f'{u}_Pan': bool(sim[f'Sim_{u}_Pan']), f'{u}_Leak': bool(sim[f'Sim_{u}_Leak'])}
+            if u == 'AHU':
+                r |= {'AHU_Ret': a['AHU_room'] + 1, 'AHU_Cws': a['cws'], 'AHU_Cwr': a['cws'] + 8 * coil, 'AHU_Flow': coil * 70, 'AHU_Dp': 100 * (speed / 60) ** 2,
+                      'AHU_FilterDp': 130.0 if sim['Sim_AHU_Filters'] else 50.0, 'AHU_FanFail': bool(sim['Sim_AHU_FanFail'])}
+        # rooftop unit and the VAV box it feeds: an open box damper lowers the duct pressure
+        speed = fan('RTU')
+        static = 100 * (speed / 60) ** 2 * (1.5 - a['damper'] / 100)
+        oa = 60.0 if sim['Sim_RTU_DamperStuck'] else cmd('RTU_OaDamper')
+        zone = a['zone']
+        mixed = zone + (OUTSIDE_C - zone) * oa / 100
+        cooling = (0 if not running['RTU_C1'] else 4 if sim['Sim_RTU_C1_LowCharge'] else 10) + 10 * running['RTU_C2'] - 10 * bool(o['O_RTU_Heat_Run'])
+        lag('rtu_sat', mixed - cooling, 30)
+        a['damper'] = 10.0 if sim['Sim_VAV_DamperStuck'] else cmd('VAV_Damper')
+        flow = min(150.0, a['damper'] * static / 100)
+        box = a['rtu_sat'] + 12 * bool(o['O_VAV_Heat_Run'])
+        a['zone'] += (0.3 * (32 - zone) - flow / 100 * (zone - box)) * dt / 60
+        r |= {'RTU_Sat': a['rtu_sat'], 'RTU_Mat': mixed, 'RTU_Rat': a['zone'], 'RTU_Static': static, 'RTU_Fan': speed, 'RTU_OaDamper': oa, 'RTU_RaDamper': cmd('RTU_RaDamper'),
+              'RTU_EaDamper': cmd('RTU_EaDamper'), 'RTU_C1_Suct': 40.0 if sim['Sim_RTU_C1_LowCharge'] and running['RTU_C1'] else 100.0, 'RTU_C2_Suct': 100.0, 'RTU_Filter': bool(sim['Sim_RTU_Filters']),
+              'VAV_Zone': a['zone'], 'VAV_Sat': box, 'VAV_Flow': flow, 'VAV_Damper': a['damper']}
+        # outdoor air unit: isolation damper (1 s of travel), fan and drying coil
+        self.iso_t = min(1.0, self.iso_t + dt) if o['O_DOAS_Iso_Open'] and not sim['Sim_DOAS_DamperStuck'] else 0.0
+        speed = fan('DOAS')
+        lag('doas', OUTSIDE_C - 18 * running['DOAS_C1'], 30)
+        r |= {'DOAS_Iso_Open': self.iso_t >= 1.0, 'DOAS_Coil': a['doas'], 'DOAS_Sat': a['doas'] + 6, 'DOAS_Fan': speed,
+              'DOAS_RoomDp': 100 * (speed / 60) ** 2 * (0.6 if sim['Sim_DOAS_Filters'] else 1), 'DOAS_FilterDp': 130.0 if sim['Sim_DOAS_Filters'] else 50.0}
+        # computer room air conditioner: either fan moves the full airflow
+        flow, cooling = 0.25 * (running['CRAC_F1'] or running['CRAC_F2']), 12.0 * running['CRAC_C1']
+        a['crac'] += (0.3 * (34 - a['crac']) - flow * cooling) * dt / 120
+        return r | {'CRAC_Ret': a['crac'], 'CRAC_Sat': a['crac'] - cooling * flow * 4, 'CRAC_C1_Suct': 40.0 if sim['Sim_CRAC_Gas'] and running['CRAC_C1'] else 100.0,
+                    'CRAC_WaterFlow': bool(o['O_CRAC_Water_Open'] and not sim['Sim_CRAC_WaterStuck']), 'CRAC_Smoke': bool(sim['Sim_CRAC_Smoke']), 'CRAC_Gas': bool(sim['Sim_CRAC_Gas']),
+                    'CRAC_Flood': bool(sim['Sim_CRAC_Flood']), 'CRAC_Filter': bool(sim['Sim_CRAC_Filters'])}
 
 # ---------- the controller ----------
 def send(plc, write, sent):
@@ -408,7 +444,9 @@ def run():
 # ---------- check: the models on their own, with a stand-in for the PLC's outputs ----------
 def check():
     normal = {f'O_{b}_Close': nc for b, nc in BREAKERS.items()} | {f'O_GEN{k}_Start': False for k in BLOCKS} \
-        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'O_HALL_Valve_Raw': 20.0, 'O_AHU_Fan_Raw': 14.0, 'O_AHU_Valve_Raw': 12.0, 'O_VAV_Damper_Raw': 17.0, 'O_RTU_Damper_Raw': 14.0, 'O_RTU_Comp_Run': False, 'Op_Reset': False}
+        | {f'O_RMU{k}_TX{k}_Trip': False for k in BLOCKS} | {f'O_{m}_Run': True for m in MOTORS} | {'O_SECP_Speed_Raw': 20.0, 'O_HALL_Valve_Raw': 20.0, 'Op_Reset': False,
+           **{f'O_{n}_Raw': 4 + pct * 0.16 for n, pct in {'AHU_Fan': 60, 'AHU_Valve': 47, 'FCU_Fan': 60, 'FCU_Valve': 47, 'RTU_Fan': 56, 'RTU_OaDamper': 20, 'RTU_RaDamper': 80, 'RTU_EaDamper': 20, 'VAV_Damper': 36, 'DOAS_Fan': 60}.items()},
+           'O_RTU_C2_Run': False, 'O_RTU_Heat_Run': False, 'O_VAV_Heat_Run': False, 'O_DOAS_Iso_Open': True, 'O_CRAC_Water_Open': True}
     def scenario(minutes, faults=(), outputs=None, watch=lambda pl, w: None):
         random.seed(1)   # the same sensor noise in every run, so runs can be compared
         pl = Plant()
@@ -506,12 +544,18 @@ def check():
     print(f'filter pressure drop passes its limit after {dp_at} min')
     assert 15 <= dp_at <= 20
 
+    # building air side: with the PLC's normal outputs every room stays near its setpoint
+    pl, w = scenario(30)
+    rooms = {n: val(w, n) for n in ('AHU_Room', 'FCU_Room', 'VAV_Zone', 'CRAC_Ret')}
+    print('rooms after 30 min', {n: round(v, 1) for n, v in rooms.items()})
+    assert all(abs(rooms[n] - want) < 1 for n, want in (('AHU_Room', 24), ('FCU_Room', 24), ('VAV_Zone', 22), ('CRAC_Ret', 24))), rooms
+
     # every fault the PLC can inject changes what the plant reports
     base = scenario(0.5)[1]
     for f in SIMS:
         o = {'O_GENI_Start': True, 'O_GENM_Start': True, 'O_GENB_Start': True} if 'Fail' in f and 'GEN' in f else {}
-        if f == 'Sim_RTU_CompFail':   # shows only when the compressor is told to run
-            o = {'O_RTU_Comp_Run': True}
+        if f.startswith('Sim_RTU_C2_'):   # circuit 2 runs only when circuit 1 is not enough
+            o = {'O_RTU_C2_Run': True}
         if f.endswith('_Stuck') and f[4:-6] in BREAKERS:   # shows only when the breaker is told to move
             bkr = f[4:-6]
             o = {f'O_{bkr}_Close': not BREAKERS[bkr]}

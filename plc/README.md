@@ -18,13 +18,14 @@ A Rockwell Logix project that behaves like a small data-center control system, t
 | `test_results.csv` | Results of the last full fault test on the emulator |
 | `src/blocks.mjs`, `src/demo.mjs` | Source: reusable blocks, and the program |
 | `src/build.mjs`, `src/check.mjs` | Builder and check |
+| `src/air.mjs` | Building air side, one of each: electrical room air handler, fan coil unit, rooftop unit with its VAV box, outdoor air unit, computer room air conditioner |
 | `src/interp.mjs` | Stand-in interpreter used by the check and the walkthrough |
 | `src/walkthrough.mjs`, `src/walkthrough.html` | Records every fault and writes the visual page |
 
 The local SCADA and database test setup is in [`../ignition/`](../ignition/README.md).
 
 - `node plc/src/build.mjs` writes `out/`. Edit the sources, not the output.
-- `node plc/src/check.mjs` (about 40 s) checks names and syntax, then runs every fault in a small stand-in interpreter and rewrites the walkthrough page. **It is not a Logix compiler.** Only Studio 5000 can prove the program.
+- `node plc/src/check.mjs` (about 4 min) checks names and syntax, then runs every fault in a small stand-in interpreter and rewrites the walkthrough page. **It is not a Logix compiler.** Only Studio 5000 can prove the program.
 - Controller type and revision are at the top of `src/build.mjs`. They come from the test emulator, not from any client document.
 
 ## Download it from Studio 5000
@@ -51,7 +52,7 @@ One periodic task, 100 ms.
 | `P_Sim` | Structured Text | Plant simulation. Reads outputs and `Sim_` tags, writes inputs. Replace with real input and output mapping |
 | `P_Control` | Ladder | Control logic. Reads only inputs and operator commands |
 
-`P_Control` routines: `Init`, `Signals`, `Breakers`, `Generators`, `Protection`, `Cooling`, `Alarms`, `Events`, `Housekeeping`.
+`P_Control` routines: `Init`, `Signals`, `Breakers`, `Generators`, `Protection`, `Cooling`, `AirWater`, `AirRooftop`, `AirOutdoor`, `AirComputerRoom`, `Alarms`, `Events`, `Housekeeping`.
 
 | Block (Add-On Instruction) | What it does |
 |---|---|
@@ -59,7 +60,7 @@ One periodic task, 100 ms.
 | `A_Analog` | 4-20 mA scaling, broken sensor detection, limits with deadband |
 | `A_Breaker` | Interlock, closed and open feedback, trip, fail to close or open |
 | `A_Motor` | Run proving, fail to start or run, restart delay |
-| `A_Loop` | PI control with setpoint, direction (`Dir`), output limits and full output when there is no measurement. Used twice: the coil valve holds the hall temperature, the pump speed holds the loop pressure |
+| `A_Loop` | PI control with setpoint, direction (`Dir`), output limits and full output when there is no measurement. The coil valve holds the hall temperature, the pump speed holds the loop pressure, and the air units use it for fans, valves and dampers. Every loop has a manual mode |
 | `A_Generator` | Start delay, three crank attempts, warm-up, cooldown |
 | `A_Transfer` | Open-transition changeover with step time limits and lockout |
 | `A_Watchdog` | Communication loss from a stopped heartbeat |

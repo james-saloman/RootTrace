@@ -137,15 +137,30 @@ reset(m,'Sim_HALL_ValveStuck');sec(1500);reset(m);sec(60);recovered(m,'stuck val
 m=normal();({s,sec}=m);sec(1800);s.Op_HALL_ValveSet=10;s.Op_HALL_ValveManual=1;sec(120);
 assert.ok(Math.abs(s.HALL_ValvePct-10)<2&&!s.AL_HALL_ValveFail.Active,`manual valve: ${s.HALL_ValvePct}%`);sec(900);assert.ok(s.HALL_Temp>26,`closed valve warms the hall: ${s.HALL_Temp} C`);
 s.Op_HALL_ValveManual=0;sec(1800);assert.ok(Math.abs(s.HALL_Temp-24)<0.5&&s.HALL_ValvePct>45,`back in automatic: ${s.HALL_Temp} C, valve ${s.HALL_ValvePct}%`);
-// building air side settles with no alarm: supply air on its setpoint, the fan holding the duct static, the VAV zone and rooftop mixed air on theirs, the compressor cycling
-m=normal();({s,sec}=m);sec(1800);
-assert.ok(Math.abs(s.AHU_SatC-14)<0.5&&s.AHU_ValvePct>30&&s.AHU_ValvePct<70&&Math.abs(s.AHU_StaticPct-100)<3&&Math.abs(s.VAV_ZoneC-22)<0.5&&s.VAV_DamperPct>60&&s.VAV_DamperPct<95&&Math.abs(s.RTU_MixC-18)<1&&s.RTU_ZoneC>22&&s.RTU_ZoneC<26&&!active(s).length,
- `air side: supply ${s.AHU_SatC} C, valve ${s.AHU_ValvePct}%, static ${s.AHU_StaticPct}%, zone ${s.VAV_ZoneC} C, mix ${s.RTU_MixC} C, alarms ${active(s)}`);
-// a stuck air handler valve warms the supply air; the freeze stat stops the fan, and the first cause is the freeze stat
-{const v=s.AHU_ValvePct;s.Sim_AHU_ValveStuck=1;sec(300);assert.ok(s.AHU_SatC>18&&s.AL_AHU_ValveFail.Active,`stuck AHU valve: supply ${s.AHU_SatC} C (valve was ${v}%)`)}
-m=normal();({s,sec}=m);sec(300);s.Sim_AHU_Freeze=1;sec(20);assert.ok(!s.MTR_AHU.Running&&first(s)==='AHU_Freeze'&&s.AHU_ValvePct>95,`freeze stat: fan ${s.MTR_AHU.Running}, valve ${s.AHU_ValvePct}%, first ${first(s)}`);
-// a VAV damper forced shut by hand warms its zone, with no fault named
-m=normal();({s,sec}=m);sec(900);s.Op_VAV_DamperSet=0;s.Op_VAV_DamperManual=1;sec(600);assert.ok(s.VAV_DamperPct<1&&s.VAV_ZoneC>25&&!active(s).length,`VAV hand: damper ${s.VAV_DamperPct}%, zone ${s.VAV_ZoneC} C, alarms ${active(s)}`);
+// building air side: every loop on its setpoint, no alarm
+m=normal();({s,sec}=m);sec(1200);
+const near=(tag,want,by)=>assert.ok(Math.abs(s[tag]-want)<by,`${tag} is ${s[tag]}, expected about ${want}`);
+near('AHU_RoomC',24,.5);near('AHU_SatC',18,.5);near('FCU_RoomC',24,.5);near('FCU_SatC',18,.5);near('RTU_StaticPct',100,3);near('VAV_ZoneC',22,.5);near('DOAS_RoomDpPct',100,3);assert.ok(s.CRAC_RetC<26);
+assert.ok(s.MTR_RTU_C1.Running&&!s.MTR_RTU_C2.Running&&!s.MTR_CRAC_F2.Running,'one circuit and one fan are enough');near('RTU_OaDamperPct',20,1);near('RTU_RaDamperPct',80,1);assert.deepEqual(active(s),[]);
+// one fan of the fan wall fails: the others speed up and hold the room
+{const was=s.AHU_FanPct;s.Sim_AHU_FanFail=1;sec(900);assert.deepEqual(active(s),['AHU_FanFail']);assert.ok(s.AHU_FanPct>was+10);near('AHU_RoomC',24,.6)}
+// a leak stops the unit and shuts its water valve; the room then overheats, and recovers
+m=normal();({s,sec}=m);s.Sim_AHU_Leak=1;sec(300);assert.equal(first(s),'AHU_Leak');assert.ok(!s.MTR_AHU.Running&&s.AHU_ValvePct<1&&s.AL_AHU_Hot.Active,'leak: '+active(s));reset(m,'Sim_AHU_Leak');sec(900);reset(m);sec(60);recovered(m,'leak in the air handler');
+// refrigerant circuits back each other up; with both lost the VAV zone overheats
+m=normal();({s,sec}=m);s.Sim_RTU_C1_Fail=1;sec(900);assert.ok(s.MTR_RTU_C2.Running&&!s.AL_VAV_Hot.Active,'circuit 2 carries the load');near('VAV_ZoneC',22,.6);
+s.Sim_RTU_C2_Fail=1;sec(900);assert.ok(s.AL_VAV_Hot.Active&&s.MTR_RTU.Running,'both circuits lost: zone '+s.VAV_ZoneC);reset(m,'Sim_RTU_C1_Fail','Sim_RTU_C2_Fail');sec(900);reset(m);sec(60);recovered(m,'rooftop circuits');
+// cool weather: free cooling opens the outside air damper, the return damper mirrors it and the compressors rest
+m=normal();({s,sec}=m);s.P_OaTemp=12;sec(1200);assert.ok(s.RTU_Econ&&s.RTU_OaDamperPct>60&&!s.MTR_RTU_C1.Running&&!s.MTR_RTU_C2.Running,`free cooling: damper ${s.RTU_OaDamperPct}%`);near('RTU_MatC',14,.6);near('VAV_ZoneC',22,.6);near('RTU_RaDamperPct',100-s.RTU_OaDamperPct,1);near('RTU_EaDamperPct',s.RTU_OaDamperPct,1);
+// a cold building: electric heat and the box's heating coil, never with a compressor
+m=normal();({s,sec}=m);s.P_VAV_Zone=16;sec(5);assert.ok(s.O_RTU_Heat_Run&&s.O_VAV_Heat_Run&&!s.RTU_C1_Call,'heating');sec(1200);assert.ok(!s.O_RTU_Heat_Run&&!s.O_VAV_Heat_Run);near('VAV_ZoneC',22,.6);
+// an empty zone gets the minimum airflow; a damper shut by hand warms it with no fault named
+s.Op_VAV_Occupied=0;sec(300);near('VAV_FlowPct',20,2);s.Op_VAV_Occupied=1;s.Op_VAV_DamperSet=0;s.Op_VAV_DamperManual=1;sec(600);assert.ok(s.VAV_DamperPct<1);assert.deepEqual(active(s),['VAV_Hot']);
+// the outdoor air unit's fan never runs against a closed damper
+m=normal();({s,sec}=m);s.Sim_DOAS_DamperStuck=1;sec(20);assert.equal(first(s),'DOAS_DamperFail');assert.ok(!s.O_DOAS_Run&&!s.MTR_DOAS.Faulted&&!s.MTR_DOAS_C1.Running);reset(m,'Sim_DOAS_DamperStuck');sec(120);reset(m);sec(60);recovered(m,'isolation damper');
+// computer room air conditioner: fan 2 takes over; no water flow or a gas leak stops the compressor, smoke stops everything
+m=normal();({s,sec}=m);s.Sim_CRAC_F1_Fail=1;sec(600);assert.ok(s.MTR_CRAC_F2.Running&&s.MTR_CRAC_C1.Running&&s.CRAC_RetC<26&&!s.AL_CRAC_Stopped.Active,'fan 2 takes over');
+for(const f of['WaterStuck','Gas']){m=normal();({s,sec}=m);s['Sim_CRAC_'+f]=1;sec(600);assert.ok(!s.MTR_CRAC_C1.Running&&!s.MTR_CRAC_C1.Faulted&&s.CRAC_FanOn&&s.AL_CRAC_Hot.Active,f);reset(m,'Sim_CRAC_'+f);sec(900);reset(m);sec(60);recovered(m,f)}
+m=normal();({s,sec}=m);s.Sim_CRAC_Smoke=1;sec(20);assert.ok(!s.CRAC_FanOn&&!s.MTR_CRAC_C1.Running&&first(s)==='CRAC_Smoke');
 // clogging hall filters: first only the coil valve opens, no alarm; later the hall overheats with every unit running
 m=normal();({s,sec}=m);sec(1800);{const valve=s.HALL_ValvePct;s.Sim_HALL_Filters=1;sec(300);
  assert.ok(s.HALL_ValvePct>valve+5&&!active(s).length,`filters, 5 min: valve ${s.HALL_ValvePct}% (was ${valve}), alarms ${active(s)}`);sec(1200);

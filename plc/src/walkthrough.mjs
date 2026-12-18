@@ -5,13 +5,13 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {DEMO,ALARMS,SIMS,AOIS} from './demo.mjs';
 import {load,parse} from './interp.mjs';
 
-const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps'],['CDU','Coolant distribution unit'],['CAHU','Room air handler'],['FWU','Fan wall'],['AHU','Air handler'],['MUW','Make-up water pump']];
+const BLOCKS=[['I','Data hall'],['M','Cooling plant'],['B','Building services']],MOTORS=[['CHWP','Primary pumps'],['CH','Chillers'],['SECP','Secondary pumps'],['CDU','Coolant distribution unit'],['CAHU','Room air handler'],['FWU','Fan wall'],['AHU','Electrical room air handler'],['MUW','Make-up water pump']];
 const STEPS={0:'on utility',10:'waiting for the generator',20:'opening the incomer',30:'closing the generator breaker',40:'on generator',45:'dropping the generator',50:'opening the generator breaker',60:'closing the incomer',90:'locked out'};
 const STATES={0:'stopped',1:'start delay',2:'cranking',3:'resting between cranks',4:'warming up',5:'ready',6:'cooling down'};
 // the routines in the order the controller runs them, with the question each one answers
 const ROUTINES=[['Equipment','What does the simulated plant report? (P_Sim, stands in for the wiring)'],['Init','Has the controller just started?'],['Signals','What do the sensors say, and are they believable?'],
  ['Breakers','May each breaker close, and did it move?'],['Generators','Is utility power gone? Start engines and change over'],['Protection','Is a transformer too hot?'],
- ['Cooling','Run pumps and chillers in a safe order'],['Alarms','What is wrong?'],['Events','What went wrong first?'],['Housekeeping','Clear the operator buttons']];
+ ['Cooling','Run pumps and chillers in a safe order'],['AirWater','Cool the electrical room and the small rooms with chilled water'],['AirRooftop','Run the rooftop unit and the VAV box it feeds'],['AirOutdoor','Bring in dried outside air'],['AirComputerRoom','Run the computer room air conditioner'],['Alarms','What is wrong?'],['Events','What went wrong first?'],['Housekeeping','Clear the operator buttons']];
 const HOME={A_Breaker:'Breakers',A_Transfer:'Generators',A_Generator:'Generators',A_Motor:'Cooling',A_Loop:'Cooling',A_Alarm:'Alarms'};
 
 /* ---------- a rung in words ---------- */
@@ -43,7 +43,8 @@ const breakers=DEMO.tags.filter(t=>t.type==='A_Breaker').map(t=>[t.name,t.desc.r
 for(const[tag,what]of breakers){watch(`${tag}.CloseOut`,onOff(`${what}: close command on`,`${what}: close command off`));
  watch(`${tag}.IsClosed`,when(`${what}: proven closed`));watch(`${tag}.IsOpen`,when(`${what}: proven open`));
  watch(`${tag}.Tripped`,when(`${what}: breaker tripped`));watch(`${tag}.FailClose`,when(`${what}: did not close in time`));watch(`${tag}.FailOpen`,when(`${what}: did not open in time`))}
-for(const[m,what]of MOTORS){watch(`MTR_${m}.RunOut`,onOff(`${what}: run command on`,`${what}: run command off`));watch(`MTR_${m}.Running`,onOff(`${what}: proven running`,`${what}: stopped`));
+// the page draws the MOTORS above; the air units' motors appear only in the steps
+for(const[m,what]of [...MOTORS,...DEMO.tags.filter(t=>t.type==='A_Motor'&&!MOTORS.some(([m])=>'MTR_'+m===t.name)).map(t=>[t.name.slice(4),t.desc])]){watch(`MTR_${m}.RunOut`,onOff(`${what}: run command on`,`${what}: run command off`));watch(`MTR_${m}.Running`,onOff(`${what}: proven running`,`${what}: stopped`));
  watch(`MTR_${m}.Faulted`,when(`${what}: locked out by a fault`))}
 watch('CHW_Short',onOff('Cooling capacity is short','Cooling capacity is enough again'));
 for(const a of ALARMS)watch(`${a.tag}.Active`,onOff(`Alarm: ${a.desc} (${a.cls})`,`Alarm cleared: ${a.desc}`));
@@ -91,7 +92,7 @@ const LOSS={Sim_UA_Loss:1,Sim_UB_Loss:1},BACK={Sim_UA_Loss:0,Sim_UB_Loss:0};
 const scenarios=[record('story','Both utilities fail, then return',130,{0:[LOSS,'both utility supplies fail'],45:[BACK,'both utility supplies return']})];
 for(const f of SIMS){
  const slow=f.slow?1800:/CHWP|CH_|SECP|CDU|CAHU|FWU|MUW|SWBM_CH|TXM_SWBM/.test(f.name)?600:f.name==='Sim_Overload'?300:90,text=f.desc[0].toUpperCase()+f.desc.slice(1);
- const plan=f.after?{0:[{[f.after]:1},'a leak starts'],60:[{[f.name]:1},text]}:f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
+ const plan=f.after?{0:[{[f.after]:1},SIMS.find(x=>x.name===f.after).desc],60:[{[f.name]:1},text]}:f.late?{0:[LOSS,'both utility supplies fail'],30:[{[f.name]:1},text]}:f.outage?{0:[{...LOSS,[f.name]:1},`${f.desc}, and both utility supplies fail`]}:{0:[{[f.name]:1},f.desc]};
  scenarios.push(record(f.name,text+(f.outage||f.late?' (during a utility failure)':''),slow,plan))}
 
 /* ---------- checks ---------- */

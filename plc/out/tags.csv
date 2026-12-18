@@ -1,18 +1,29 @@
 tag,type,kind,component,meaning
 Op_Ack,BOOL,command,,Acknowledge all alarms. Clears itself
 Op_Reset,BOOL,command,,"Reset faults, trips and first-out. Clears itself"
+Op_VAV_Occupied,BOOL,command,VAV,VAV box zone occupied
 Op_HALL_ValveManual,BOOL,command,HALL,Data hall coil valve in manual mode
 Op_HALL_ValveSet,REAL,command,HALL,"Data hall coil valve manual output, percent"
 Op_SECP_SpeedManual,BOOL,command,SECP,Secondary pump speed in manual mode
 Op_SECP_SpeedSet,REAL,command,SECP,"Secondary pump speed manual output, percent"
-Op_AHU_ValveManual,BOOL,command,AHU,Air handler chilled water valve in manual mode
-Op_AHU_ValveSet,REAL,command,AHU,"Air handler chilled water valve manual output, percent"
-Op_AHU_FanManual,BOOL,command,AHU,Air handler supply fan speed in manual mode
-Op_AHU_FanSet,REAL,command,AHU,"Air handler supply fan speed manual output, percent"
+Op_AHU_FanManual,BOOL,command,AHU,Electrical room air handler fan speed in manual mode
+Op_AHU_FanSet,REAL,command,AHU,"Electrical room air handler fan speed manual output, percent"
+Op_AHU_ValveManual,BOOL,command,AHU,Electrical room air handler chilled water valve in manual mode
+Op_AHU_ValveSet,REAL,command,AHU,"Electrical room air handler chilled water valve manual output, percent"
+Op_FCU_FanManual,BOOL,command,FCU,Fan coil unit fan speed in manual mode
+Op_FCU_FanSet,REAL,command,FCU,"Fan coil unit fan speed manual output, percent"
+Op_FCU_ValveManual,BOOL,command,FCU,Fan coil unit chilled water valve in manual mode
+Op_FCU_ValveSet,REAL,command,FCU,"Fan coil unit chilled water valve manual output, percent"
+Op_RTU_FanManual,BOOL,command,RTU,Rooftop unit supply fan speed in manual mode
+Op_RTU_FanSet,REAL,command,RTU,"Rooftop unit supply fan speed manual output, percent"
+Op_RTU_OaDamperManual,BOOL,command,RTU,Rooftop unit outside air damper in manual mode
+Op_RTU_OaDamperSet,REAL,command,RTU,"Rooftop unit outside air damper manual output, percent"
+Op_VAV_FlowManual,BOOL,command,VAV,VAV box airflow setpoint in manual mode
+Op_VAV_FlowSet,REAL,command,VAV,"VAV box airflow setpoint manual output, percent"
 Op_VAV_DamperManual,BOOL,command,VAV,VAV box damper in manual mode
 Op_VAV_DamperSet,REAL,command,VAV,"VAV box damper manual output, percent"
-Op_RTU_DamperManual,BOOL,command,RTU,Rooftop unit outside air damper in manual mode
-Op_RTU_DamperSet,REAL,command,RTU,"Rooftop unit outside air damper manual output, percent"
+Op_DOAS_FanManual,BOOL,command,DOAS,Outdoor air unit supply fan speed in manual mode
+Op_DOAS_FanSet,REAL,command,DOAS,"Outdoor air unit supply fan speed manual output, percent"
 Op_Gen_Auto,BOOL,command,,Automatic transfer to generators
 Op_Bypass_Close,BOOL,command,UPSIN-UPSOUT,Close the battery UPS bypass
 SYS_Starting,BOOL,value,,Start-up: alarms are suppressed
@@ -154,36 +165,120 @@ HALL_RhPct,REAL,value,HALL,"Data hall relative humidity, percent"
 I_HALL_FilterDp_Raw,REAL,input,HALL,"Data hall air filter pressure drop, percent of change limit, 4-20 mA"
 AI_HALL_FilterDp,A_Analog,device,HALL,"Data hall air filter pressure drop, percent of change limit"
 HALL_FilterDpPct,REAL,value,HALL,"Data hall air filter pressure drop, percent of change limit"
-I_AHU_Sat_Raw,REAL,input,AHU,"Air handler supply air temperature, degrees C, 4-20 mA"
-AI_AHU_Sat,A_Analog,device,AHU,"Air handler supply air temperature, degrees C"
-AHU_SatC,REAL,value,AHU,"Air handler supply air temperature, degrees C"
-I_AHU_Static_Raw,REAL,input,AHU,"Air handler duct static pressure, percent of setpoint, 4-20 mA"
-AI_AHU_Static,A_Analog,device,AHU,"Air handler duct static pressure, percent of setpoint"
-AHU_StaticPct,REAL,value,AHU,"Air handler duct static pressure, percent of setpoint"
-I_AHU_Fan_Raw,REAL,input,AHU,"Air handler supply fan speed, percent, 4-20 mA"
-AI_AHU_Fan,A_Analog,device,AHU,"Air handler supply fan speed, percent"
-AHU_FanPct,REAL,value,AHU,"Air handler supply fan speed, percent"
-I_AHU_Valve_Raw,REAL,input,AHU,"Air handler chilled water valve position, percent open, 4-20 mA"
-AI_AHU_Valve,A_Analog,device,AHU,"Air handler chilled water valve position, percent open"
-AHU_ValvePct,REAL,value,AHU,"Air handler chilled water valve position, percent open"
-I_AHU_FilterDp_Raw,REAL,input,AHU,"Air handler filter pressure drop, percent of change limit, 4-20 mA"
-AI_AHU_FilterDp,A_Analog,device,AHU,"Air handler filter pressure drop, percent of change limit"
-AHU_FilterDpPct,REAL,value,AHU,"Air handler filter pressure drop, percent of change limit"
+I_OA_Temp_Raw,REAL,input,WSS,"Outside air temperature, degrees C, 4-20 mA"
+AI_OA_Temp,A_Analog,device,WSS,"Outside air temperature, degrees C"
+OA_TempC,REAL,value,WSS,"Outside air temperature, degrees C"
+I_OA_Rh_Raw,REAL,input,WSS,"Outside air relative humidity, percent, 4-20 mA"
+AI_OA_Rh,A_Analog,device,WSS,"Outside air relative humidity, percent"
+OA_RhPct,REAL,value,WSS,"Outside air relative humidity, percent"
+I_AHU_Room_Raw,REAL,input,AHU,"Electrical room air handler room temperature, degrees C, 4-20 mA"
+AI_AHU_Room,A_Analog,device,AHU,"Electrical room air handler room temperature, degrees C"
+AHU_RoomC,REAL,value,AHU,"Electrical room air handler room temperature, degrees C"
+I_AHU_Sat_Raw,REAL,input,AHU,"Electrical room air handler supply air temperature, degrees C, 4-20 mA"
+AI_AHU_Sat,A_Analog,device,AHU,"Electrical room air handler supply air temperature, degrees C"
+AHU_SatC,REAL,value,AHU,"Electrical room air handler supply air temperature, degrees C"
+I_AHU_Fan_Raw,REAL,input,AHU,"Electrical room air handler fan speed, percent, 4-20 mA"
+AI_AHU_Fan,A_Analog,device,AHU,"Electrical room air handler fan speed, percent"
+AHU_FanPct,REAL,value,AHU,"Electrical room air handler fan speed, percent"
+I_AHU_Valve_Raw,REAL,input,AHU,"Electrical room air handler chilled water valve position, percent open, 4-20 mA"
+AI_AHU_Valve,A_Analog,device,AHU,"Electrical room air handler chilled water valve position, percent open"
+AHU_ValvePct,REAL,value,AHU,"Electrical room air handler chilled water valve position, percent open"
+I_AHU_Ret_Raw,REAL,input,AHU,"Electrical room air handler return air temperature, degrees C, 4-20 mA"
+AI_AHU_Ret,A_Analog,device,AHU,"Electrical room air handler return air temperature, degrees C"
+AHU_RetC,REAL,value,AHU,"Electrical room air handler return air temperature, degrees C"
+I_AHU_Cws_Raw,REAL,input,AHU,"Electrical room air handler water supply temperature, degrees C, 4-20 mA"
+AI_AHU_Cws,A_Analog,device,AHU,"Electrical room air handler water supply temperature, degrees C"
+AHU_CwsC,REAL,value,AHU,"Electrical room air handler water supply temperature, degrees C"
+I_AHU_Cwr_Raw,REAL,input,AHU,"Electrical room air handler water return temperature, degrees C, 4-20 mA"
+AI_AHU_Cwr,A_Analog,device,AHU,"Electrical room air handler water return temperature, degrees C"
+AHU_CwrC,REAL,value,AHU,"Electrical room air handler water return temperature, degrees C"
+I_AHU_Flow_Raw,REAL,input,AHU,"Electrical room air handler water flow, percent of design, 4-20 mA"
+AI_AHU_Flow,A_Analog,device,AHU,"Electrical room air handler water flow, percent of design"
+AHU_FlowPct,REAL,value,AHU,"Electrical room air handler water flow, percent of design"
+I_AHU_Dp_Raw,REAL,input,AHU,"Electrical room air handler supply differential pressure, percent of design, 4-20 mA"
+AI_AHU_Dp,A_Analog,device,AHU,"Electrical room air handler supply differential pressure, percent of design"
+AHU_DpPct,REAL,value,AHU,"Electrical room air handler supply differential pressure, percent of design"
+I_AHU_FilterDp_Raw,REAL,input,AHU,"Electrical room air handler filter pressure drop, percent of change limit, 4-20 mA"
+AI_AHU_FilterDp,A_Analog,device,AHU,"Electrical room air handler filter pressure drop, percent of change limit"
+AHU_FilterDpPct,REAL,value,AHU,"Electrical room air handler filter pressure drop, percent of change limit"
+I_FCU_Room_Raw,REAL,input,FCU,"Fan coil unit room temperature, degrees C, 4-20 mA"
+AI_FCU_Room,A_Analog,device,FCU,"Fan coil unit room temperature, degrees C"
+FCU_RoomC,REAL,value,FCU,"Fan coil unit room temperature, degrees C"
+I_FCU_Sat_Raw,REAL,input,FCU,"Fan coil unit supply air temperature, degrees C, 4-20 mA"
+AI_FCU_Sat,A_Analog,device,FCU,"Fan coil unit supply air temperature, degrees C"
+FCU_SatC,REAL,value,FCU,"Fan coil unit supply air temperature, degrees C"
+I_FCU_Fan_Raw,REAL,input,FCU,"Fan coil unit fan speed, percent, 4-20 mA"
+AI_FCU_Fan,A_Analog,device,FCU,"Fan coil unit fan speed, percent"
+FCU_FanPct,REAL,value,FCU,"Fan coil unit fan speed, percent"
+I_FCU_Valve_Raw,REAL,input,FCU,"Fan coil unit chilled water valve position, percent open, 4-20 mA"
+AI_FCU_Valve,A_Analog,device,FCU,"Fan coil unit chilled water valve position, percent open"
+FCU_ValvePct,REAL,value,FCU,"Fan coil unit chilled water valve position, percent open"
+I_RTU_Sat_Raw,REAL,input,RTU,"Rooftop unit supply air temperature, degrees C, 4-20 mA"
+AI_RTU_Sat,A_Analog,device,RTU,"Rooftop unit supply air temperature, degrees C"
+RTU_SatC,REAL,value,RTU,"Rooftop unit supply air temperature, degrees C"
+I_RTU_Mat_Raw,REAL,input,RTU,"Rooftop unit mixed air temperature, degrees C, 4-20 mA"
+AI_RTU_Mat,A_Analog,device,RTU,"Rooftop unit mixed air temperature, degrees C"
+RTU_MatC,REAL,value,RTU,"Rooftop unit mixed air temperature, degrees C"
+I_RTU_Rat_Raw,REAL,input,RTU,"Rooftop unit return air temperature, degrees C, 4-20 mA"
+AI_RTU_Rat,A_Analog,device,RTU,"Rooftop unit return air temperature, degrees C"
+RTU_RatC,REAL,value,RTU,"Rooftop unit return air temperature, degrees C"
+I_RTU_Static_Raw,REAL,input,RTU,"Rooftop unit duct static pressure, percent of setpoint, 4-20 mA"
+AI_RTU_Static,A_Analog,device,RTU,"Rooftop unit duct static pressure, percent of setpoint"
+RTU_StaticPct,REAL,value,RTU,"Rooftop unit duct static pressure, percent of setpoint"
+I_RTU_Fan_Raw,REAL,input,RTU,"Rooftop unit supply fan speed, percent, 4-20 mA"
+AI_RTU_Fan,A_Analog,device,RTU,"Rooftop unit supply fan speed, percent"
+RTU_FanPct,REAL,value,RTU,"Rooftop unit supply fan speed, percent"
+I_RTU_OaDamper_Raw,REAL,input,RTU,"Rooftop unit outside air damper position, percent open, 4-20 mA"
+AI_RTU_OaDamper,A_Analog,device,RTU,"Rooftop unit outside air damper position, percent open"
+RTU_OaDamperPct,REAL,value,RTU,"Rooftop unit outside air damper position, percent open"
+I_RTU_RaDamper_Raw,REAL,input,RTU,"Rooftop unit return air damper position, percent open, 4-20 mA"
+AI_RTU_RaDamper,A_Analog,device,RTU,"Rooftop unit return air damper position, percent open"
+RTU_RaDamperPct,REAL,value,RTU,"Rooftop unit return air damper position, percent open"
+I_RTU_EaDamper_Raw,REAL,input,RTU,"Rooftop unit exhaust air damper position, percent open, 4-20 mA"
+AI_RTU_EaDamper,A_Analog,device,RTU,"Rooftop unit exhaust air damper position, percent open"
+RTU_EaDamperPct,REAL,value,RTU,"Rooftop unit exhaust air damper position, percent open"
+I_RTU_C1_Suct_Raw,REAL,input,RTU,"Rooftop unit circuit 1 suction pressure, percent of normal, 4-20 mA"
+AI_RTU_C1_Suct,A_Analog,device,RTU,"Rooftop unit circuit 1 suction pressure, percent of normal"
+RTU_C1_SuctPct,REAL,value,RTU,"Rooftop unit circuit 1 suction pressure, percent of normal"
+I_RTU_C2_Suct_Raw,REAL,input,RTU,"Rooftop unit circuit 2 suction pressure, percent of normal, 4-20 mA"
+AI_RTU_C2_Suct,A_Analog,device,RTU,"Rooftop unit circuit 2 suction pressure, percent of normal"
+RTU_C2_SuctPct,REAL,value,RTU,"Rooftop unit circuit 2 suction pressure, percent of normal"
 I_VAV_Zone_Raw,REAL,input,VAV,"VAV box zone temperature, degrees C, 4-20 mA"
 AI_VAV_Zone,A_Analog,device,VAV,"VAV box zone temperature, degrees C"
 VAV_ZoneC,REAL,value,VAV,"VAV box zone temperature, degrees C"
+I_VAV_Sat_Raw,REAL,input,VAV,"VAV box supply air temperature, degrees C, 4-20 mA"
+AI_VAV_Sat,A_Analog,device,VAV,"VAV box supply air temperature, degrees C"
+VAV_SatC,REAL,value,VAV,"VAV box supply air temperature, degrees C"
+I_VAV_Flow_Raw,REAL,input,VAV,"VAV box airflow, percent of design, 4-20 mA"
+AI_VAV_Flow,A_Analog,device,VAV,"VAV box airflow, percent of design"
+VAV_FlowPct,REAL,value,VAV,"VAV box airflow, percent of design"
 I_VAV_Damper_Raw,REAL,input,VAV,"VAV box damper position, percent open, 4-20 mA"
 AI_VAV_Damper,A_Analog,device,VAV,"VAV box damper position, percent open"
 VAV_DamperPct,REAL,value,VAV,"VAV box damper position, percent open"
-I_RTU_Zone_Raw,REAL,input,RTU,"Rooftop unit zone temperature, degrees C, 4-20 mA"
-AI_RTU_Zone,A_Analog,device,RTU,"Rooftop unit zone temperature, degrees C"
-RTU_ZoneC,REAL,value,RTU,"Rooftop unit zone temperature, degrees C"
-I_RTU_Mix_Raw,REAL,input,RTU,"Rooftop unit mixed air temperature, degrees C, 4-20 mA"
-AI_RTU_Mix,A_Analog,device,RTU,"Rooftop unit mixed air temperature, degrees C"
-RTU_MixC,REAL,value,RTU,"Rooftop unit mixed air temperature, degrees C"
-I_RTU_Damper_Raw,REAL,input,RTU,"Rooftop unit outside air damper position, percent open, 4-20 mA"
-AI_RTU_Damper,A_Analog,device,RTU,"Rooftop unit outside air damper position, percent open"
-RTU_DamperPct,REAL,value,RTU,"Rooftop unit outside air damper position, percent open"
+I_DOAS_Coil_Raw,REAL,input,DOAS,"Outdoor air unit cooling coil leaving air temperature, degrees C, 4-20 mA"
+AI_DOAS_Coil,A_Analog,device,DOAS,"Outdoor air unit cooling coil leaving air temperature, degrees C"
+DOAS_CoilC,REAL,value,DOAS,"Outdoor air unit cooling coil leaving air temperature, degrees C"
+I_DOAS_Sat_Raw,REAL,input,DOAS,"Outdoor air unit supply air temperature, degrees C, 4-20 mA"
+AI_DOAS_Sat,A_Analog,device,DOAS,"Outdoor air unit supply air temperature, degrees C"
+DOAS_SatC,REAL,value,DOAS,"Outdoor air unit supply air temperature, degrees C"
+I_DOAS_RoomDp_Raw,REAL,input,DOAS,"Outdoor air unit room pressure, percent of setpoint, 4-20 mA"
+AI_DOAS_RoomDp,A_Analog,device,DOAS,"Outdoor air unit room pressure, percent of setpoint"
+DOAS_RoomDpPct,REAL,value,DOAS,"Outdoor air unit room pressure, percent of setpoint"
+I_DOAS_Fan_Raw,REAL,input,DOAS,"Outdoor air unit supply fan speed, percent, 4-20 mA"
+AI_DOAS_Fan,A_Analog,device,DOAS,"Outdoor air unit supply fan speed, percent"
+DOAS_FanPct,REAL,value,DOAS,"Outdoor air unit supply fan speed, percent"
+I_DOAS_FilterDp_Raw,REAL,input,DOAS,"Outdoor air unit filter pressure drop, percent of change limit, 4-20 mA"
+AI_DOAS_FilterDp,A_Analog,device,DOAS,"Outdoor air unit filter pressure drop, percent of change limit"
+DOAS_FilterDpPct,REAL,value,DOAS,"Outdoor air unit filter pressure drop, percent of change limit"
+I_CRAC_Ret_Raw,REAL,input,CRAC,"Computer room air conditioner return air temperature, degrees C, 4-20 mA"
+AI_CRAC_Ret,A_Analog,device,CRAC,"Computer room air conditioner return air temperature, degrees C"
+CRAC_RetC,REAL,value,CRAC,"Computer room air conditioner return air temperature, degrees C"
+I_CRAC_Sat_Raw,REAL,input,CRAC,"Computer room air conditioner supply air temperature, degrees C, 4-20 mA"
+AI_CRAC_Sat,A_Analog,device,CRAC,"Computer room air conditioner supply air temperature, degrees C"
+CRAC_SatC,REAL,value,CRAC,"Computer room air conditioner supply air temperature, degrees C"
+I_CRAC_C1_Suct_Raw,REAL,input,CRAC,"Computer room air conditioner suction pressure, percent of normal, 4-20 mA"
+AI_CRAC_C1_Suct,A_Analog,device,CRAC,"Computer room air conditioner suction pressure, percent of normal"
+CRAC_C1_SuctPct,REAL,value,CRAC,"Computer room air conditioner suction pressure, percent of normal"
 UPSIN_Ok,BOOL,value,UPSIN,At least one utility is healthy
 UA_Ok,BOOL,value,UA,Utility voltage healthy
 UB_Ok,BOOL,value,UB,Utility voltage healthy
@@ -241,33 +336,91 @@ I_FWU_Running,BOOL,input,FWU,Fan wall running feedback
 I_FWU_Fault,BOOL,input,FWU,Fan wall fault contact
 O_FWU_Run,BOOL,output,FWU,Fan wall run output
 MTR_FWU,A_Motor,device,FWU,Fan wall
-I_AHU_Running,BOOL,input,AHU,Air handler running feedback
-I_AHU_Fault,BOOL,input,AHU,Air handler fault contact
-O_AHU_Run,BOOL,output,AHU,Air handler run output
-MTR_AHU,A_Motor,device,AHU,Air handler
-I_RTU_Running,BOOL,input,RTU,Rooftop unit supply fan running feedback
-I_RTU_Fault,BOOL,input,RTU,Rooftop unit supply fan fault contact
-O_RTU_Run,BOOL,output,RTU,Rooftop unit supply fan run output
-MTR_RTU,A_Motor,device,RTU,Rooftop unit supply fan
 I_MUW_Running,BOOL,input,MUW,Make-up water pump running feedback
 I_MUW_Fault,BOOL,input,MUW,Make-up water pump fault contact
 O_MUW_Run,BOOL,output,MUW,Make-up water pump run output
 MTR_MUW,A_Motor,device,MUW,Make-up water pump
+I_AHU_Running,BOOL,input,AHU,Electrical room air handler fan wall running feedback
+I_AHU_Fault,BOOL,input,AHU,Electrical room air handler fan wall fault contact
+O_AHU_Run,BOOL,output,AHU,Electrical room air handler fan wall run output
+MTR_AHU,A_Motor,device,AHU,Electrical room air handler fan wall
+I_FCU_Running,BOOL,input,FCU,Fan coil unit fan running feedback
+I_FCU_Fault,BOOL,input,FCU,Fan coil unit fan fault contact
+O_FCU_Run,BOOL,output,FCU,Fan coil unit fan run output
+MTR_FCU,A_Motor,device,FCU,Fan coil unit fan
+I_RTU_Running,BOOL,input,RTU,Rooftop unit supply fan running feedback
+I_RTU_Fault,BOOL,input,RTU,Rooftop unit supply fan fault contact
+O_RTU_Run,BOOL,output,RTU,Rooftop unit supply fan run output
+MTR_RTU,A_Motor,device,RTU,Rooftop unit supply fan
+I_DOAS_Running,BOOL,input,DOAS,Outdoor air unit supply fan running feedback
+I_DOAS_Fault,BOOL,input,DOAS,Outdoor air unit supply fan fault contact
+O_DOAS_Run,BOOL,output,DOAS,Outdoor air unit supply fan run output
+MTR_DOAS,A_Motor,device,DOAS,Outdoor air unit supply fan
+I_RTU_C1_Running,BOOL,input,RTU,Rooftop unit compressor 1 running feedback
+I_RTU_C1_Fault,BOOL,input,RTU,Rooftop unit compressor 1 fault contact
+O_RTU_C1_Run,BOOL,output,RTU,Rooftop unit compressor 1 run output
+MTR_RTU_C1,A_Motor,device,RTU,Rooftop unit compressor 1
+I_RTU_C2_Running,BOOL,input,RTU,Rooftop unit compressor 2 running feedback
+I_RTU_C2_Fault,BOOL,input,RTU,Rooftop unit compressor 2 fault contact
+O_RTU_C2_Run,BOOL,output,RTU,Rooftop unit compressor 2 run output
+MTR_RTU_C2,A_Motor,device,RTU,Rooftop unit compressor 2
+I_DOAS_C1_Running,BOOL,input,DOAS,Outdoor air unit compressor running feedback
+I_DOAS_C1_Fault,BOOL,input,DOAS,Outdoor air unit compressor fault contact
+O_DOAS_C1_Run,BOOL,output,DOAS,Outdoor air unit compressor run output
+MTR_DOAS_C1,A_Motor,device,DOAS,Outdoor air unit compressor
+I_CRAC_F1_Running,BOOL,input,CRAC,Computer room air conditioner fan 1 running feedback
+I_CRAC_F1_Fault,BOOL,input,CRAC,Computer room air conditioner fan 1 fault contact
+O_CRAC_F1_Run,BOOL,output,CRAC,Computer room air conditioner fan 1 run output
+MTR_CRAC_F1,A_Motor,device,CRAC,Computer room air conditioner fan 1
+I_CRAC_F2_Running,BOOL,input,CRAC,Computer room air conditioner fan 2 running feedback
+I_CRAC_F2_Fault,BOOL,input,CRAC,Computer room air conditioner fan 2 fault contact
+O_CRAC_F2_Run,BOOL,output,CRAC,Computer room air conditioner fan 2 run output
+MTR_CRAC_F2,A_Motor,device,CRAC,Computer room air conditioner fan 2
+I_CRAC_C1_Running,BOOL,input,CRAC,Computer room air conditioner compressor running feedback
+I_CRAC_C1_Fault,BOOL,input,CRAC,Computer room air conditioner compressor fault contact
+O_CRAC_C1_Run,BOOL,output,CRAC,Computer room air conditioner compressor run output
+MTR_CRAC_C1,A_Motor,device,CRAC,Computer room air conditioner compressor
 O_SECP_Speed_Raw,REAL,output,SECP,"Secondary pump speed command, 4-20 mA"
 LOOP_SECP,A_Loop,device,SECP,Secondary pump speed control
 O_HALL_Valve_Raw,REAL,output,HALL,"Data hall cooling coil valve command, 4-20 mA"
 LOOP_HALL,A_Loop,device,HALL,Data hall cooling coil valve control
-O_AHU_Valve_Raw,REAL,output,AHU,"Air handler chilled water valve command, 4-20 mA"
-LOOP_AHU_VALVE,A_Loop,device,AHU,Air handler chilled water valve control
-O_AHU_Fan_Raw,REAL,output,AHU,"Air handler supply fan speed command, 4-20 mA"
-LOOP_AHU_FAN,A_Loop,device,AHU,Air handler supply fan speed control
+O_AHU_Fan_Raw,REAL,output,AHU,"Electrical room air handler fan speed command, 4-20 mA"
+LOOP_AHU_Fan,A_Loop,device,AHU,Electrical room air handler fan speed control
+O_AHU_Valve_Raw,REAL,output,AHU,"Electrical room air handler chilled water valve command, 4-20 mA"
+LOOP_AHU_Valve,A_Loop,device,AHU,Electrical room air handler chilled water valve control
+O_FCU_Fan_Raw,REAL,output,FCU,"Fan coil unit fan speed command, 4-20 mA"
+LOOP_FCU_Fan,A_Loop,device,FCU,Fan coil unit fan speed control
+O_FCU_Valve_Raw,REAL,output,FCU,"Fan coil unit chilled water valve command, 4-20 mA"
+LOOP_FCU_Valve,A_Loop,device,FCU,Fan coil unit chilled water valve control
+O_RTU_Fan_Raw,REAL,output,RTU,"Rooftop unit supply fan speed command, 4-20 mA"
+LOOP_RTU_Fan,A_Loop,device,RTU,Rooftop unit supply fan speed control
+O_RTU_OaDamper_Raw,REAL,output,RTU,"Rooftop unit outside air damper command, 4-20 mA"
+LOOP_RTU_OaDamper,A_Loop,device,RTU,Rooftop unit outside air damper control
+LOOP_VAV_Flow,A_Loop,device,VAV,VAV box airflow setpoint control
 O_VAV_Damper_Raw,REAL,output,VAV,"VAV box damper command, 4-20 mA"
-LOOP_VAV,A_Loop,device,VAV,VAV box damper control
-O_RTU_Damper_Raw,REAL,output,RTU,"Rooftop unit outside air damper command, 4-20 mA"
-LOOP_RTU,A_Loop,device,RTU,Rooftop unit outside air damper control
-I_AHU_Freeze,BOOL,input,AHU,Air handler freeze stat: coil air too cold
-I_RTU_Comp_Running,BOOL,input,RTU,Rooftop unit compressor running feedback
-O_RTU_Comp_Run,BOOL,output,RTU,Rooftop unit compressor run output
+LOOP_VAV_Damper,A_Loop,device,VAV,VAV box damper control
+O_DOAS_Fan_Raw,REAL,output,DOAS,"Outdoor air unit supply fan speed command, 4-20 mA"
+LOOP_DOAS_Fan,A_Loop,device,DOAS,Outdoor air unit supply fan speed control
+O_RTU_RaDamper_Raw,REAL,output,RTU,"Rooftop unit return air damper command, 4-20 mA"
+O_RTU_EaDamper_Raw,REAL,output,RTU,"Rooftop unit exhaust air damper command, 4-20 mA"
+I_AHU_FanFail,BOOL,input,AHU,Electrical room air handler: one fan of the fan wall failed
+I_AHU_Pan,BOOL,input,AHU,Electrical room air handler condensate pan overflow
+I_AHU_Leak,BOOL,input,AHU,Electrical room air handler leak sensor
+I_FCU_Pan,BOOL,input,FCU,Fan coil unit condensate pan overflow
+I_FCU_Leak,BOOL,input,FCU,Fan coil unit leak sensor
+I_RTU_Filter,BOOL,input,RTU,Rooftop unit dirty filter switch
+I_DOAS_Iso_Open,BOOL,input,DOAS,Outdoor air unit isolation damper open contact
+I_CRAC_WaterFlow,BOOL,input,CRAC,Computer room air conditioner water flow switch
+I_CRAC_Smoke,BOOL,input,CRAC,Computer room air conditioner return air smoke detector
+I_CRAC_Gas,BOOL,input,CRAC,Computer room air conditioner refrigerant gas detector
+I_CRAC_Flood,BOOL,input,CRAC,Computer room air conditioner flood detector
+I_CRAC_Filter,BOOL,input,CRAC,Computer room air conditioner dirty filter switch
+O_RTU_Heat_Run,BOOL,output,RTU,Rooftop unit electric heater run output
+O_VAV_Heat_Run,BOOL,output,VAV,VAV box heating coil run output
+O_DOAS_Iso_Open,BOOL,output,DOAS,Outdoor air unit isolation damper open output
+O_CRAC_Water_Open,BOOL,output,CRAC,Computer room air conditioner condenser water valve open output
+RTU_Econ,BOOL,value,RTU,Rooftop unit free cooling allowed
+CRAC_FanOn,BOOL,value,CRAC,Computer room air conditioner: a fan is running
 I_BATT_OnBattery,BOOL,input,BATT,Main battery discharging
 I_UPSM_OnBattery,BOOL,input,UPSM,Cooling UPS discharging
 I_UPSS_OnBattery,BOOL,input,UPSS,Services UPS discharging
@@ -347,23 +500,66 @@ AL_CAHU_FailRun,A_Alarm,device,CAHU,Room air handler stopped unexpectedly
 AL_FWU_Fault,A_Alarm,device,FWU,Fan wall fault contact
 AL_FWU_FailStart,A_Alarm,device,FWU,Fan wall failed to start
 AL_FWU_FailRun,A_Alarm,device,FWU,Fan wall stopped unexpectedly
-AL_AHU_Fault,A_Alarm,device,AHU,Air handler fault contact
-AL_AHU_FailStart,A_Alarm,device,AHU,Air handler failed to start
-AL_AHU_FailRun,A_Alarm,device,AHU,Air handler stopped unexpectedly
-AL_RTU_Fault,A_Alarm,device,RTU,Rooftop unit supply fan fault contact
-AL_RTU_FailStart,A_Alarm,device,RTU,Rooftop unit supply fan failed to start
-AL_RTU_FailRun,A_Alarm,device,RTU,Rooftop unit supply fan stopped unexpectedly
 AL_MUW_Fault,A_Alarm,device,MUW,Make-up water pump fault contact
 AL_MUW_FailStart,A_Alarm,device,MUW,Make-up water pump failed to start
 AL_MUW_FailRun,A_Alarm,device,MUW,Make-up water pump stopped unexpectedly
+AL_AHU_Fault,A_Alarm,device,AHU,Electrical room air handler fan wall fault contact
+AL_AHU_FailStart,A_Alarm,device,AHU,Electrical room air handler fan wall failed to start
+AL_AHU_FailRun,A_Alarm,device,AHU,Electrical room air handler fan wall stopped unexpectedly
+AL_FCU_Fault,A_Alarm,device,FCU,Fan coil unit fan fault contact
+AL_FCU_FailStart,A_Alarm,device,FCU,Fan coil unit fan failed to start
+AL_FCU_FailRun,A_Alarm,device,FCU,Fan coil unit fan stopped unexpectedly
+AL_RTU_Fault,A_Alarm,device,RTU,Rooftop unit supply fan fault contact
+AL_RTU_FailStart,A_Alarm,device,RTU,Rooftop unit supply fan failed to start
+AL_RTU_FailRun,A_Alarm,device,RTU,Rooftop unit supply fan stopped unexpectedly
+AL_DOAS_Fault,A_Alarm,device,DOAS,Outdoor air unit supply fan fault contact
+AL_DOAS_FailStart,A_Alarm,device,DOAS,Outdoor air unit supply fan failed to start
+AL_DOAS_FailRun,A_Alarm,device,DOAS,Outdoor air unit supply fan stopped unexpectedly
+AL_RTU_C1_Fault,A_Alarm,device,RTU,Rooftop unit compressor 1 fault contact
+AL_RTU_C1_FailStart,A_Alarm,device,RTU,Rooftop unit compressor 1 failed to start
+AL_RTU_C1_FailRun,A_Alarm,device,RTU,Rooftop unit compressor 1 stopped unexpectedly
+AL_RTU_C2_Fault,A_Alarm,device,RTU,Rooftop unit compressor 2 fault contact
+AL_RTU_C2_FailStart,A_Alarm,device,RTU,Rooftop unit compressor 2 failed to start
+AL_RTU_C2_FailRun,A_Alarm,device,RTU,Rooftop unit compressor 2 stopped unexpectedly
+AL_DOAS_C1_Fault,A_Alarm,device,DOAS,Outdoor air unit compressor fault contact
+AL_DOAS_C1_FailStart,A_Alarm,device,DOAS,Outdoor air unit compressor failed to start
+AL_DOAS_C1_FailRun,A_Alarm,device,DOAS,Outdoor air unit compressor stopped unexpectedly
+AL_CRAC_F1_Fault,A_Alarm,device,CRAC,Computer room air conditioner fan 1 fault contact
+AL_CRAC_F1_FailStart,A_Alarm,device,CRAC,Computer room air conditioner fan 1 failed to start
+AL_CRAC_F1_FailRun,A_Alarm,device,CRAC,Computer room air conditioner fan 1 stopped unexpectedly
+AL_CRAC_F2_Fault,A_Alarm,device,CRAC,Computer room air conditioner fan 2 fault contact
+AL_CRAC_F2_FailStart,A_Alarm,device,CRAC,Computer room air conditioner fan 2 failed to start
+AL_CRAC_F2_FailRun,A_Alarm,device,CRAC,Computer room air conditioner fan 2 stopped unexpectedly
+AL_CRAC_C1_Fault,A_Alarm,device,CRAC,Computer room air conditioner compressor fault contact
+AL_CRAC_C1_FailStart,A_Alarm,device,CRAC,Computer room air conditioner compressor failed to start
+AL_CRAC_C1_FailRun,A_Alarm,device,CRAC,Computer room air conditioner compressor stopped unexpectedly
 AL_HALL_ValveFail,A_Alarm,device,HALL,Data hall cooling coil valve does not follow its command
 AL_SECP_SpeedFail,A_Alarm,device,SECP,Secondary pump speed does not follow its command
-AL_AHU_ValveFail,A_Alarm,device,AHU,Air handler chilled water valve does not follow its command
-AL_AHU_SpeedFail,A_Alarm,device,AHU,Air handler supply fan speed does not follow its command
-AL_AHU_Freeze,A_Alarm,device,AHU,Air handler freeze stat tripped
-AL_VAV_DamperFail,A_Alarm,device,VAV,VAV box damper does not follow its command
+AL_AHU_SpeedFail,A_Alarm,device,AHU,Electrical room air handler fan speed does not follow its command
+AL_AHU_ValveFail,A_Alarm,device,AHU,Electrical room air handler chilled water valve does not follow its command
+AL_FCU_SpeedFail,A_Alarm,device,FCU,Fan coil unit fan speed does not follow its command
+AL_FCU_ValveFail,A_Alarm,device,FCU,Fan coil unit chilled water valve does not follow its command
+AL_RTU_SpeedFail,A_Alarm,device,RTU,Rooftop unit supply fan speed does not follow its command
 AL_RTU_DamperFail,A_Alarm,device,RTU,Rooftop unit outside air damper does not follow its command
-AL_RTU_CompFail,A_Alarm,device,RTU,Rooftop unit compressor did not start
+AL_VAV_DamperFail,A_Alarm,device,VAV,VAV box damper does not follow its command
+AL_DOAS_SpeedFail,A_Alarm,device,DOAS,Outdoor air unit supply fan speed does not follow its command
+AL_AHU_FanFail,A_Alarm,device,AHU,"Electrical room air handler: one fan failed, the others speed up"
+AL_AHU_Pan,A_Alarm,device,AHU,"Electrical room air handler condensate pan overflow, unit stopped"
+AL_AHU_Leak,A_Alarm,device,AHU,"Electrical room air handler water leak, unit stopped"
+AL_FCU_Pan,A_Alarm,device,FCU,"Fan coil unit condensate pan overflow, unit stopped"
+AL_FCU_Leak,A_Alarm,device,FCU,"Fan coil unit water leak, unit stopped"
+AL_AHU_FiltersDirty,A_Alarm,device,AHU,Electrical room air handler filters need changing
+AL_RTU_FiltersDirty,A_Alarm,device,RTU,Rooftop unit filters need changing
+AL_DOAS_FiltersDirty,A_Alarm,device,DOAS,Outdoor air unit filters need changing
+AL_CRAC_FiltersDirty,A_Alarm,device,CRAC,Computer room air conditioner filters need changing
+AL_RTU_C1_LowCharge,A_Alarm,device,RTU,Rooftop unit circuit 1 refrigerant charge low
+AL_RTU_C2_LowCharge,A_Alarm,device,RTU,Rooftop unit circuit 2 refrigerant charge low
+AL_CRAC_C1_LowCharge,A_Alarm,device,CRAC,Computer room air conditioner refrigerant charge low
+AL_DOAS_DamperFail,A_Alarm,device,DOAS,Outdoor air unit isolation damper did not open
+AL_CRAC_WaterFail,A_Alarm,device,CRAC,Computer room air conditioner has no condenser water flow
+AL_CRAC_Smoke,A_Alarm,device,CRAC,"Computer room air conditioner smoke detected, unit stopped"
+AL_CRAC_GasLeak,A_Alarm,device,CRAC,"Computer room air conditioner refrigerant leak, compressor stopped"
+AL_CRAC_Flood,A_Alarm,device,CRAC,"Computer room air conditioner flood detected, water valve closed"
 AL_UA_Volt_Sensor,A_Alarm,device,UA,"Utility voltage, percent: sensor failed"
 AL_UB_Volt_Sensor,A_Alarm,device,UB,"Utility voltage, percent: sensor failed"
 AL_TXI_Load_Sensor,A_Alarm,device,TXI,"Data hall transformer load, percent: sensor failed"
@@ -390,21 +586,48 @@ AL_HALL_TempC_Sensor,A_Alarm,device,HALL,"Data hall temperature sensor C, degree
 AL_HALL_Load_Sensor,A_Alarm,device,HALL,"Data hall cooling demand, percent of design: sensor failed"
 AL_HALL_Rh_Sensor,A_Alarm,device,HALL,"Data hall relative humidity, percent: sensor failed"
 AL_HALL_FilterDp_Sensor,A_Alarm,device,HALL,"Data hall air filter pressure drop, percent of change limit: sensor failed"
-AL_AHU_Sat_Sensor,A_Alarm,device,AHU,"Air handler supply air temperature, degrees C: sensor failed"
-AL_AHU_Static_Sensor,A_Alarm,device,AHU,"Air handler duct static pressure, percent of setpoint: sensor failed"
-AL_AHU_Fan_Sensor,A_Alarm,device,AHU,"Air handler supply fan speed, percent: sensor failed"
-AL_AHU_Valve_Sensor,A_Alarm,device,AHU,"Air handler chilled water valve position, percent open: sensor failed"
-AL_AHU_FilterDp_Sensor,A_Alarm,device,AHU,"Air handler filter pressure drop, percent of change limit: sensor failed"
+AL_OA_Temp_Sensor,A_Alarm,device,WSS,"Outside air temperature, degrees C: sensor failed"
+AL_OA_Rh_Sensor,A_Alarm,device,WSS,"Outside air relative humidity, percent: sensor failed"
+AL_AHU_Room_Sensor,A_Alarm,device,AHU,"Electrical room air handler room temperature, degrees C: sensor failed"
+AL_AHU_Sat_Sensor,A_Alarm,device,AHU,"Electrical room air handler supply air temperature, degrees C: sensor failed"
+AL_AHU_Fan_Sensor,A_Alarm,device,AHU,"Electrical room air handler fan speed, percent: sensor failed"
+AL_AHU_Valve_Sensor,A_Alarm,device,AHU,"Electrical room air handler chilled water valve position, percent open: sensor failed"
+AL_AHU_Ret_Sensor,A_Alarm,device,AHU,"Electrical room air handler return air temperature, degrees C: sensor failed"
+AL_AHU_Cws_Sensor,A_Alarm,device,AHU,"Electrical room air handler water supply temperature, degrees C: sensor failed"
+AL_AHU_Cwr_Sensor,A_Alarm,device,AHU,"Electrical room air handler water return temperature, degrees C: sensor failed"
+AL_AHU_Flow_Sensor,A_Alarm,device,AHU,"Electrical room air handler water flow, percent of design: sensor failed"
+AL_AHU_Dp_Sensor,A_Alarm,device,AHU,"Electrical room air handler supply differential pressure, percent of design: sensor failed"
+AL_AHU_FilterDp_Sensor,A_Alarm,device,AHU,"Electrical room air handler filter pressure drop, percent of change limit: sensor failed"
+AL_FCU_Room_Sensor,A_Alarm,device,FCU,"Fan coil unit room temperature, degrees C: sensor failed"
+AL_FCU_Sat_Sensor,A_Alarm,device,FCU,"Fan coil unit supply air temperature, degrees C: sensor failed"
+AL_FCU_Fan_Sensor,A_Alarm,device,FCU,"Fan coil unit fan speed, percent: sensor failed"
+AL_FCU_Valve_Sensor,A_Alarm,device,FCU,"Fan coil unit chilled water valve position, percent open: sensor failed"
+AL_RTU_Sat_Sensor,A_Alarm,device,RTU,"Rooftop unit supply air temperature, degrees C: sensor failed"
+AL_RTU_Mat_Sensor,A_Alarm,device,RTU,"Rooftop unit mixed air temperature, degrees C: sensor failed"
+AL_RTU_Rat_Sensor,A_Alarm,device,RTU,"Rooftop unit return air temperature, degrees C: sensor failed"
+AL_RTU_Static_Sensor,A_Alarm,device,RTU,"Rooftop unit duct static pressure, percent of setpoint: sensor failed"
+AL_RTU_Fan_Sensor,A_Alarm,device,RTU,"Rooftop unit supply fan speed, percent: sensor failed"
+AL_RTU_OaDamper_Sensor,A_Alarm,device,RTU,"Rooftop unit outside air damper position, percent open: sensor failed"
+AL_RTU_RaDamper_Sensor,A_Alarm,device,RTU,"Rooftop unit return air damper position, percent open: sensor failed"
+AL_RTU_EaDamper_Sensor,A_Alarm,device,RTU,"Rooftop unit exhaust air damper position, percent open: sensor failed"
+AL_RTU_C1_Suct_Sensor,A_Alarm,device,RTU,"Rooftop unit circuit 1 suction pressure, percent of normal: sensor failed"
+AL_RTU_C2_Suct_Sensor,A_Alarm,device,RTU,"Rooftop unit circuit 2 suction pressure, percent of normal: sensor failed"
 AL_VAV_Zone_Sensor,A_Alarm,device,VAV,"VAV box zone temperature, degrees C: sensor failed"
+AL_VAV_Sat_Sensor,A_Alarm,device,VAV,"VAV box supply air temperature, degrees C: sensor failed"
+AL_VAV_Flow_Sensor,A_Alarm,device,VAV,"VAV box airflow, percent of design: sensor failed"
 AL_VAV_Damper_Sensor,A_Alarm,device,VAV,"VAV box damper position, percent open: sensor failed"
-AL_RTU_Zone_Sensor,A_Alarm,device,RTU,"Rooftop unit zone temperature, degrees C: sensor failed"
-AL_RTU_Mix_Sensor,A_Alarm,device,RTU,"Rooftop unit mixed air temperature, degrees C: sensor failed"
-AL_RTU_Damper_Sensor,A_Alarm,device,RTU,"Rooftop unit outside air damper position, percent open: sensor failed"
+AL_DOAS_Coil_Sensor,A_Alarm,device,DOAS,"Outdoor air unit cooling coil leaving air temperature, degrees C: sensor failed"
+AL_DOAS_Sat_Sensor,A_Alarm,device,DOAS,"Outdoor air unit supply air temperature, degrees C: sensor failed"
+AL_DOAS_RoomDp_Sensor,A_Alarm,device,DOAS,"Outdoor air unit room pressure, percent of setpoint: sensor failed"
+AL_DOAS_Fan_Sensor,A_Alarm,device,DOAS,"Outdoor air unit supply fan speed, percent: sensor failed"
+AL_DOAS_FilterDp_Sensor,A_Alarm,device,DOAS,"Outdoor air unit filter pressure drop, percent of change limit: sensor failed"
+AL_CRAC_Ret_Sensor,A_Alarm,device,CRAC,"Computer room air conditioner return air temperature, degrees C: sensor failed"
+AL_CRAC_Sat_Sensor,A_Alarm,device,CRAC,"Computer room air conditioner supply air temperature, degrees C: sensor failed"
+AL_CRAC_C1_Suct_Sensor,A_Alarm,device,CRAC,"Computer room air conditioner suction pressure, percent of normal: sensor failed"
 AL_HALL_TempDiff,A_Alarm,device,HALL,Data hall sensors disagree
 AL_HALL_RhHigh,A_Alarm,device,HALL,Data hall humidity above 60 percent
 AL_CHEM_Quality,A_Alarm,device,CHEM,Chilled water quality outside limits
 AL_HALL_FiltersDirty,A_Alarm,device,HALL,Data hall air filters need changing
-AL_AHU_FiltersDirty,A_Alarm,device,AHU,Air handler filters need changing
 AL_TXI_WindingHigh,A_Alarm,device,TXI,Data hall transformer winding hot
 AL_SWBI_Dead,A_Alarm,device,SWBI,Data hall switchboard has no voltage
 AL_SWBI_Transfer,A_Alarm,device,SWBI,Data hall changeover failed
@@ -429,14 +652,21 @@ AL_SECP_Stopped,A_Alarm,device,SECP,Secondary pumps not running
 AL_CDU_Stopped,A_Alarm,device,CDU,Coolant distribution unit not running
 AL_CAHU_Stopped,A_Alarm,device,CAHU,Room air handler not running
 AL_FWU_Stopped,A_Alarm,device,FWU,Fan wall not running
-AL_AHU_Stopped,A_Alarm,device,AHU,Air handler not running
+AL_AHU_Stopped,A_Alarm,device,AHU,Electrical room air handler fan wall not running
+AL_FCU_Stopped,A_Alarm,device,FCU,Fan coil unit fan not running
 AL_RTU_Stopped,A_Alarm,device,RTU,Rooftop unit supply fan not running
+AL_DOAS_Stopped,A_Alarm,device,DOAS,Outdoor air unit supply fan not running
 AL_CHW_PressLow,A_Alarm,device,ET,Chilled water loop pressure low
 AL_MUW_LongRun,A_Alarm,device,MUW,Make-up water pump running for a long time
 AL_TES_Discharging,A_Alarm,device,TES,Thermal storage discharging
 AL_TES_Empty,A_Alarm,device,TES,Thermal storage used up
 AL_HALL_TempHigh,A_Alarm,device,HALL,Data hall above 27 degrees C
 AL_HALL_TempCrit,A_Alarm,device,HALL,Data hall above 32 degrees C
+AL_CRAC_Stopped,A_Alarm,device,CRAC,Computer room air conditioner fans not running
+AL_AHU_Hot,A_Alarm,device,AHU,Electrical room above 27 degrees C
+AL_FCU_Hot,A_Alarm,device,FCU,Fan coil unit room above 27 degrees C
+AL_VAV_Hot,A_Alarm,device,VAV,VAV box zone above 27 degrees C
+AL_CRAC_Hot,A_Alarm,device,CRAC,Computer room above 27 degrees C
 SOE,U_Event,value,,"Sequence of events, a ring of 100 entries"
 SOE_Next,DINT,value,,Next entry to be written
 SOE_Total,DINT,value,,Events since reset

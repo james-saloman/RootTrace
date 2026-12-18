@@ -242,7 +242,7 @@ Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Repor
 - The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). Two control loops: the data hall coil valve holds the hall temperature, and secondary pump speed holds the loop pressure. The valve's opening is the cooling margin, so a fully open valve shows the cooling at its limit.
 - Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
 - Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. It uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
-- Room cooling units only run, stop and fail. The browser simulator cannot fail them yet, and a failed electrical room air handler heats no room.
+- The data hall's own cooling units only run, stop and fail. The building air units (`plc/src/air.mjs`) are modelled in the PLC and `plant/`, not in the browser simulator.
 
 ## Open questions
 1. Who receives reports: control room screen, email or phone?
