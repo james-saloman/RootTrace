@@ -69,9 +69,14 @@ services:
       PGDATABASE: ignition
       PGPASSWORD: ${DB_PASSWORD}
       TZ: UTC
+      # optional: open a GitHub issue for each critical incident (github.mjs). Off unless GITHUB_ISSUES=on
+      GITHUB_ISSUES: ${GITHUB_ISSUES:-off}
+      GITHUB_REPO: ${GITHUB_REPO:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     # only what the rules need, read only
     volumes:
       - ./report.mjs:/app/ignition/report.mjs:ro
+      - ./github.mjs:/app/ignition/github.mjs:ro
       - ../sim:/app/sim:ro
       - ../plc/out:/app/plc/out:ro
     depends_on:

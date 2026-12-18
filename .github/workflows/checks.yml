@@ -17,6 +17,7 @@ jobs:
       - run: node ignition/build.mjs
       - run: python3 ignition/approve_test.py   # runs the script in the screens just built
       - run: node ignition/report.mjs --check
+      - run: node ignition/github.mjs --check
       - run: node ignition/mcp.mjs --check
       - run: node ignition/analyse-watch.mjs --check
       - name: Generated files match their sources
