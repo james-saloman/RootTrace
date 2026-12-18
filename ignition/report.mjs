@@ -15,7 +15,7 @@ import {execFileSync} from 'node:child_process';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 new Function(read('../sim/data/componentKnowledge.js'))();
 const sim=new Function('toast','refresh',read('../sim/data/engine.js')+
- ';return{NODE,EDGE,CAUSES,recKey,incidents,diagnose,report}')(()=>{},()=>{});
+ ';return{NODE,EDGE,CAUSES,BY_NOTE,recKey,incidents,diagnose,report}')(()=>{},()=>{});
 const K=globalThis.KNOWLEDGE;
 
 /* ---------- PLC alarm -> {id, kind} in the simulator's terms ---------- */
@@ -26,8 +26,10 @@ const RULES=[
  [/^U[AB]_Lost$/,'supply_lost'],[/^RMU._TX._Trip$/,'overtemp_trip'],[/_Trip$/,'breaker_trip'],[/_SWB._Fail$|^RMU._TX._Fail$|^UPS\w+_Fail$|^SWBM_CH_Fail$/,'breaker_fail'],
  [/_Overload$/,'overload',a=>a.component.startsWith('TX')?a.component:null],[/^LDS_Leak$/,'leak'],
  [/^GEN._EStop$/,'gen_estop'],[/^GEN._Inhibit$/,'gen_inhibit'],[/^GEN._FailStart$/,'gen_fail_start'],[/^GEN._FailRun$/,'gen_fail_run'],[/^GEN._LowFuel$/,'low_fuel'],
- [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|RTU|MUW)_(Fault|FailStart|FailRun)$|^RTU_CompFail$/,'machine_fail'],
- [/^AHU_FiltersDirty$/,'air_filter'],[/^AHU_ValveFail$/,'air_valve'],[/^AHU_SpeedFail$/,'fan_speed'],[/^AHU_Freeze$/,'freeze_trip'],[/_DamperFail$/,'damper_fail'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],[/^HALL_ValveFail$/,'valve_fail'],
+ [/^(CHWP|CH|SECP|CDU|CAHU|FWU|AHU|FCU|RTU|DOAS|MUW)_(Fault|FailStart|FailRun)$/,'machine_fail'],
+ [/_C\d_(Fault|FailStart|FailRun)$/,'compressor_fail'],[/^CRAC_F\d_(Fault|FailStart|FailRun)$|^AHU_FanFail$/,'fan_fail'],[/_LowCharge$|^CRAC_GasLeak$/,'refrigerant_leak'],
+ [/^(AHU|RTU|DOAS|CRAC)_FiltersDirty$/,'air_filter'],[/^(AHU|FCU)_ValveFail$|^CRAC_WaterFail$/,'air_valve'],[/^(AHU|FCU|RTU|DOAS)_SpeedFail$/,'fan_speed'],[/_DamperFail$/,'damper_fail'],
+ [/^(AHU|FCU)_(Pan|Leak)$|^CRAC_Flood$/,'unit_water'],[/^CRAC_Smoke$/,'smoke_trip'],[/^(AHU|FCU|VAV|CRAC)_Hot$/,'zone_hot'],[/^CHEM_Quality$/,'water_quality'],[/^HALL_FiltersDirty$/,'filters_dirty'],[/^SECP_SpeedFail$/,'speed_fail'],[/^HALL_ValveFail$/,'valve_fail'],
  [/^CHW_PressLow$/,'pressure_low'],[/^MUW_LongRun$/,'makeup_long'],[/^HALL_RhHigh$/,'humidity_high'],[/_Sensor$|^HALL_TempDiff$/,'sensor_bad'],
  [/_WindingHigh$/,'winding_high'],[/^SWB._Dead$/,'no_voltage'],[/_OnBattery$/,'on_battery'],[/^(BATT|UPSM|UPSS)_Low$/,'battery_low'],
  [/_Stopped$/,'stopped'],[/^TES_Discharging$/,'tes_discharge'],[/^TES_Empty$/,'tes_empty'],[/^HALL_TempHigh$/,'hall_hot'],[/^HALL_TempCrit$/,'hall_critical']];
@@ -50,7 +52,7 @@ for(const[name,m]of Object.entries(MAP)){assert.ok(sim.NODE[m.id]||sim.EDGE[m.id
 // alarms -> records. Times: t is seconds since the simulator's clock origin, so its clock shows the real UTC time of day.
 // ponytail: incidents spanning midnight UTC show wrapped times; give report() a real clock when that matters
 // kinds whose label is too general on its own, so the PLC's own wording is added
-const VAGUE=new Set(['comm_lost','sensor_bad','machine_fail','breaker_fail']);
+const VAGUE=new Set(['comm_lost','machine_fail','breaker_fail',...sim.BY_NOTE]);
 const ORIGIN=Date.UTC(2026,0,1,8),EARLY=.75;  // s: more than the PLC's 0.5 s alarm on-delay ("changeover failed" has none), plus storage jitter
 function records(events){   // events: [{ms, name, on}] in stored order
  const out=[],add=(e,name,on)=>{const m=MAP[name];out.push({t:(e.ms-ORIGIN)/1000,id:m.id,kind:m.kind,on,note:VAGUE.has(m.kind)?ALARMS.find(a=>a.id===name).desc:undefined,cause:sim.CAUSES.has(m.kind)})};
@@ -112,6 +114,10 @@ if(process.argv.includes('--check')){
  // a failed data hall unit is named as the reason the hall overheats
  for(const id of['CDU','CAHU','FWU']){const d=run(s=>{s['Sim_'+id+'_Fail']=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id===id));
   assert.ok(g?.effects.some(r=>r.kind==='hall_critical'),id+': hall temperature not traced to it');assert.deepEqual(d.unknown,[],id)}
+ // an overheated room is traced to its own unit, to the rooftop unit that feeds its VAV box, or to the lost chilled water
+ for(const[faults,room,want]of[[['AHU_Fail'],'AHU','AHU|machine_fail'],[['FCU_Leak'],'FCU','FCU|unit_water'],[['RTU_C1_Fail','RTU_C2_Fail'],'VAV','RTU|compressor_fail'],[['CRAC_WaterStuck'],'CRAC','CRAC|air_valve'],[['TXM_SWBM_Trip'],'AHU','TXM-SWBM|breaker_trip'],[['CHWP_Fail'],'FCU','CHWP|machine_fail']]){
+  const d=run(s=>{for(const f of faults)s['Sim_'+f]=1},900),g=d.groups.find(g=>g.effects.some(r=>r.id===room&&r.kind==='zone_hot'));
+  assert.ok(g?.causes.some(r=>r.id+'|'+r.kind===want),`${faults}: ${room} hot follows ${g?.causes.map(r=>r.id+'|'+r.kind)}`);assert.deepEqual(d.unknown.map(r=>r.id+' '+r.kind),[],faults+'')}
  // a leak with a failed make-up pump: both are named, and the stopped pumps and hot hall follow from them
  {const d=run((s,sec)=>{s.Sim_Leak=1;sec(60);s.Sim_MUW_Fail=1},600),g=d.groups.find(g=>g.causes.some(r=>r.id==='MUW'));
   assert.ok(g?.causes.some(r=>r.kind==='leak')&&['pressure_low','stopped','hall_hot'].every(k=>g.effects.some(r=>r.kind===k)),'water loop chain not traced');assert.deepEqual(d.unknown,[],'water loop')}

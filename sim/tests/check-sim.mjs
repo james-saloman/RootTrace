@@ -64,7 +64,7 @@ for(const n of T.nodes){const h=sim.hood(n.id),ids=new Set(h.nodes.map(x=>x.id))
  for(const x of h.nodes)assert.ok(Math.abs(x.col)<=2&&x.i<x.k&&x.k<=5,n.id);for(const l of h.links)assert.ok(ids.has(l.a)&&ids.has(l.b),n.id+' '+l.id)}
 const column=(id,c)=>sim.hood(id).nodes.filter(x=>x.col===c).map(x=>x.more?'+'+x.more:x.id).sort().join(' ');
 assert.equal(column('SWBI',-1),'GENI TXI');assert.equal(column('SWBI',-2),'RMUI');assert.equal(column('SWBI',1),'BUSW');assert.equal(column('SWBI',2),'HALL');
-assert.equal(column('DP',1),'+2 DSS FCU RP VAV');assert.equal(column('SWBB',2).split(' ')[0],'+5');assert.equal(column('MVSA',-1),'MVSB SUBA');
+assert.equal(column('DP',1),'+2 DSS FCU RP VAV');assert.equal(column('SWBB',2).split(' ')[0],'+6');assert.equal(column('MVSA',-1),'MVSB SUBA');
 assert.equal(sim.hood('SWBI'),sim.hood('SWBI'),'layout memoized');
 
 // "If it is lost": a dry run that matches a hand trace and leaves the live state alone

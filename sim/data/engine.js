@@ -52,7 +52,7 @@ const TOPOLOGY=(()=>{
  block('B',-60,'Services','swbsvc',17);
  m('CHS','mech','chiller','Services chiller',10,-44,'SWBB',{load:120},{mx:0});m('CPS','cab','cpsvc','Services cooling panel',10,-58,'SWBB',{},{mx:0});
  m('UPSS','ups','upssvc','Services UPS',10,-74,'SWBB',{batt:{kw:1000,min:8}},{mx:0});m('DP','cab','dp','Distribution panel',10,-92,'SWBB',{},{mx:0});
- m('DOAS','mech','doas','Outdoor air unit',26,-50,'CPS',{load:60},{mx:18});m('RTU','mech','rtu','Rooftop unit',26,-64,'CPS',{load:25},{mx:18});
+ m('DOAS','mech','doas','Outdoor air unit',26,-50,'CPS',{load:60},{mx:18});m('RTU','mech','rtu','Rooftop unit',26,-64,'CPS',{load:25},{mx:18});m('CRAC','mech','crac','Computer room air conditioner',26,-57,'CPS',{load:20},{mx:18});
  m('UPSBDS','cab','upsbds','Services UPS board',24,-74,'UPSS');m('AUX','mech','aux','Battery UPS auxiliaries',40,-66,'UPSBDS',{load:80},{mx:32});
  m('CTRL','mech','ctrl','BMS and EPMS controls',40,-78,'UPSBDS',{load:30},{mx:32});m('WSS','mech','wss','Weather station',56,-78,'CTRL',{load:.2},{tap:true});
  m('RP','cab','rp','Receptacle panel',26,-92,'DP');m('HTRACE','mech','htrace','Heat trace',40,-92,'RP',{load:20});
@@ -74,7 +74,7 @@ const WATER=[['CHWP','CH'],['CH','SECP'],['SECP','TES'],['TES','CDU'],['TES','CA
 const TOUR={power:['UA','SUBA','MVSA','UPSIN','UPSTXD','CONVIN','BATT','CONVOUT','UPSTXU','UPSOUT',
   'RMUI','TXI','SWBI','GENI','BUSW','HALL',
   'RMUM','TXM','SWBM','GENM','SPD','AHF','CH','CP','CHWP','AHU','PH','UPSM','UPSBD','SECP','EF',
-  'RMUB','TXB','SWBB','GENB','CHS','CPS','DOAS','RTU','UPSS','UPSBDS','AUX','CTRL','WSS','DP','RP','HTRACE','VAV','FCU','DSS','WSHP','FIRE','PQM','UB','SUBB','MVSB'],
+  'RMUB','TXB','SWBB','GENB','CHS','CPS','DOAS','CRAC','RTU','UPSS','UPSBDS','AUX','CTRL','WSS','DP','RP','HTRACE','VAV','FCU','DSS','WSHP','FIRE','PQM','UB','SUBB','MVSB'],
  water:['CH','SECP','TES','CDU','CAHU','FWU','HALL','AHU','BT','AS','ET','MUW','CHEM','CHWP','CHM','LDS','ENV']};
 
 /* =====================================================================
@@ -348,7 +348,7 @@ function bmsTiles(n){const on=!!S.tag[n.id]&&!S.fault[n.id],A=S.cwA,H=S.hall.A,r
   case'lds':return[tile('ls','Status',S.leak.A?'LEAK':'NORMAL')];
   case'env':case'hall':return[tile('ht','Hall temp',d(H.t),'°C',upTo(H.t,32,27,'warns above 27 °C, critical at 32 °C')),tile('hr','Hall humidity',H.rh.toFixed(0),'%RH'),tile('cv','Coil valve',(S.valve*100).toFixed(0),'%')];
   case'wss':return[tile('ot','Outside temp',d(S.oat),'°C')];
-  case'chwp':case'chiller':case'doas':case'rtu':case'vav':case'fcu':case'dss':case'wshp':case'ef':case'htrace':case'fire':case'aux':case'ctrl':case'pumphouse':return[st]}
+  case'chwp':case'chiller':case'doas':case'rtu':case'crac':case'vav':case'fcu':case'dss':case'wshp':case'ef':case'htrace':case'fire':case'aux':case'ctrl':case'pumphouse':return[st]}
  return[]}
 // -> [[group name, tiles]]
 function readings(id){const e=EDGE[id],groups=a=>a.filter(g=>g[1].length);
@@ -425,9 +425,13 @@ function impact(id){const key=`${id} ${S.t} ${evId}`;if(lastImpact.key===key)ret
  lastImpact={key,v};return v}
 /* Incident report: fixed rules over the event records (S.rec) and the wiring. They never read the simulator's
    own state or what a scenario injected, only what a monitoring system would have seen. */
-const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_estop','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost','air_filter','air_valve','fan_speed','freeze_trip','damper_fail']);
-// one record's identity. A component has several sensors, so a sensor fault is also told apart by its alarm text
-const recKey=r=>r.id+'|'+r.kind+(r.kind==='sensor_bad'&&r.note?'|'+r.note:'');
+const CAUSES=new Set(['supply_lost','breaker_trip','breaker_open','breaker_fail','overload','leak','low_fuel','gen_estop','gen_inhibit','gen_manual','gen_fail_start','gen_fail_run','machine_fail','humidity_high','water_quality','speed_fail','valve_fail','cooling_maxed','filters_dirty','sensor_bad','comm_lost','air_filter','air_valve','fan_speed','damper_fail','fan_fail','compressor_fail','refrigerant_leak','unit_water','smoke_trip']);
+// kinds one component can have several of at once (sensors, fans, circuits), so its alarm text tells them apart
+const BY_NOTE=new Set(['sensor_bad','fan_fail','compressor_fail','refrigerant_leak','unit_water']);
+// air units: what cools each room, itself first; the last two also need the chilled water
+const AIR={VAV:['VAV','RTU'],CRAC:['CRAC'],RTU:['RTU'],DOAS:['DOAS'],AHU:['AHU'],FCU:['FCU']},ON_WATER=['AHU','FCU'];
+// one record's identity
+const recKey=r=>r.id+'|'+r.kind+(BY_NOTE.has(r.kind)&&r.note?'|'+r.note:'');
 // what stops a generator from restoring its switchboard: part of the cause whenever that block is then short of power
 const blockFaults=g=>[g+'|gen_estop',g+'|gen_inhibit',g+'|gen_fail_start',g+'|gen_fail_run',BLOCK[g].own+'|breaker_fail'];
 const QUIET=60;   // s: an event this long after everything has ended starts a new incident
@@ -448,7 +452,8 @@ function via(e,from,on,seen=new Set()){const cut=CUTS.map(k=>e.id+'|'+k).find(k=
 function explain(r,on,causes,why){
  const roots=keys=>new Set((keys||[]).flatMap(k=>causes.has(k)?[k]:[...why.get(k)||[]]));
  const cut=id=>{const lost=blocked(id,on),g=blockOf(id)?.[0];return lost&&g?[...lost,...blockFaults(g).filter(k=>on.has(k))]:lost||[]},
-  broke=ids=>ids.map(i=>i+'|machine_fail').filter(k=>on.has(k));
+  broke=ids=>ids.map(i=>i+'|machine_fail').filter(k=>on.has(k)),
+  faults=(ids,from=on)=>[...from].filter(([k,x])=>ids.includes(x.id)&&x.kind!=='sensor_bad'&&CAUSES.has(x.kind)).map(([k])=>k);
  switch(r.kind){
   case'overtemp_trip':return roots([EDGE[r.id].to+'|overload']);
   case'winding_high':return roots([r.id+'|overload']);
@@ -472,7 +477,10 @@ function explain(r,on,causes,why){
    return roots((r.kind==='interlock'?stuck:[...stuck,...blockFaults(gen),...CUTS.flatMap(k=>[b.main+'|'+k,b.own+'|'+k])]).filter(k=>on.has(k)))}
   case'stopped':{const needs=['CH','CHWP'].includes(r.id)?['CH','CHWP']:[r.id];// very low loop pressure stops the pumps, and the chillers with them
    const dry=['CH','CHWP','SECP'].includes(r.id)&&on.has('ET|pressure_low')?['ET|pressure_low']:[];
-   return roots([...needs.flatMap(cut),...broke(needs),...dry,...[r.id+'|freeze_trip'].filter(k=>on.has(k))])}   // chillers and primary pumps stop together
+   return roots([...needs.flatMap(cut),...broke(needs),...dry,...(AIR[r.id]?faults([r.id]):[])])}   // chillers and primary pumps stop together
+  // a room on its own air unit: a fault there now, its power, or the chilled water; else what stopped it or failed earlier in this incident
+  case'zone_hot':{const ids=AIR[r.id],water=ON_WATER.includes(r.id)?['TES|tes_empty','SECP|no_flow','SECP|stopped','ET|pressure_low'].filter(k=>why.has(k)):[],found=[...faults(ids),...ids.flatMap(cut),...water];
+   return roots(found.length?found:[...ids.map(i=>i+'|stopped').filter(k=>why.has(k)),...faults(ids,causes)])}
   case'hall_hot':case'hall_critical':{const water=['TES|tes_discharge','TES|tes_empty','SECP|no_flow','SECP|stopped'].filter(k=>why.has(k)),now=water.filter(k=>on.has(k));
    const direct=[...broke(['SECP','CDU','CAHU','FWU']),...['SECP|speed_fail','HALL|valve_fail','HALL|filters_dirty'].filter(k=>on.has(k))];   // failed secondary pumps or data hall units, a stuck drive or valve, or clogged filters
    // stored cold water in use still cools the hall: it is to blame only when nothing in the hall is failing
