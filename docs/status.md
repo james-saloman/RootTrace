@@ -26,7 +26,7 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
   - Skill: keep apart places the data cannot separate (air and water side), date a hidden fault from the trend, and treat an idle machine as unproven.
   - Rules: name the time the pumps reached full speed, also when that is before the report's window.
   - Rules: "at full speed, yet the hall cooling still falls short" replaces the label that read as blaming the pumps. Retest of both filter incidents: 2/2 pass.
-- **Filter pressure drop reading `HALL_FilterDp`** and cause alarm `HALL_FiltersDirty` ("filters need changing", priority 4). Clean filters read 50% of the change limit, fully clogged 105%; the alarm is at 100%. The rules trace a later hot hall to it, at high confidence. All checks pass. Not yet on the emulator or gateway.
+- **Filter pressure drop reading `HALL_FilterDp`** and cause alarm `HALL_FiltersDirty` ("filters need changing", priority 4). Clean filters read 50% of the change limit, fully clogged 105%; the alarm is at 100%. The rules trace a later hot hall to it, at high confidence. All checks pass. Deployed and tested live 2026-12-11 (see Next, item 2).
   - In the PLC's own simpler model the hall overheats about 7 min into the clog, before the filter alarm; the realistic plant model overheats at about 19.5 min, after it (see the model mismatch finding).
   - The Report service was restarted to load them. It had run rules from before 12:02 UTC, so set 3's rules answers predate the full-speed rule.
   - `filters_slow`: the filters clog. The first alarm comes about 19 minutes after the fault, so the trend before it is the evidence.
@@ -37,9 +37,14 @@ Where the work stands, to pick up in a new session. The roadmap and the scoring 
     - It reconnects and repeats a call after a dropped connection.
   - A gateway restart does not give a fresh trial: it keeps the time left. The trial expired mid-case once, so that case was rerun. Reset the trial on the gateway web page before every long run.
 
+- **Building air side (2026-12-18), offline checks pass:** six units in the PLC, `plant/` and the rules, with an Air screen. The fault list is now 93. No emulator run is recorded yet.
+- **Critical incidents to GitHub (2026-12-18):** one issue per critical incident, with the agent's analysis and proposed fix. Off by default.
+
 ## Next
 
-Approving a fix asks for a password. Tested live on the preview (2026-12-14): a wrong password, an inactive alarm refused, and one approved write marked cleared after 2 minutes. Tag writes now need the `Administrator` role: from a signed-out session the write was refused (`Bad_AccessDenied`), and after signing in it passed. The main stack needs `docker compose restart report` once, to create the agent's database login. The engine now lives in `sim/data/engine.js`.
+**First: a full fault run on the emulator.** `plc/test_results.csv` (2026-12-07) covers 46 of the 93 faults. The other 47 are the building air units and the later water, valve and filter faults. Download the current program, work through `plc/out/test_sheet.csv`, and save the results there.
+
+Approving a fix asks for a password. Tested live on the preview (2026-12-14): a wrong password, an inactive alarm refused, and one approved write marked cleared after 2 minutes. Since 2026-12-16 no session can write a tag at all (see Open findings). The main stack needs `docker compose restart report` once, to create the agent's database login. The engine now lives in `sim/data/engine.js`.
 
 1. **Retest of the set 3 fixes (2026-12-11), passed with a late date:** both filter incidents (07:48:06, 08:45:25) named the air side as well as the water side. The fault was dated 1 to 3 min late (07:30 to 07:33 for 07:29, 08:29 for 08:26): the rise was dated where it became clear. The skill now dates from the turning point. The 08:45 run followed the 07:48 run in the same session, so it is not a clean score.
 2. **Filter pressure drop reading deployed (2026-12-11), passed** on the main stack (8080). Live `filters_slow` run at 05:18:39: `HALL_FiltersDirty` at 05:36:48 (18.1 min), then `HALL_TempHigh` at 05:37:43. The Report screen names "air filters need changing" at high confidence, with the hot hall following from it. The preview stack (8081) was started before the tags existed and does not have them yet.

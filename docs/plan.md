@@ -25,10 +25,10 @@ It also explains the event in simple words for non-technical people.
 |---|---|
 | Simulator (power and cooling) | Working, self-check passes |
 | Small PLC test program | Verified in the engineering tool with 0 errors |
-| Full PLC program | Running on the emulator: 52 faults, all passing offline. The last full live run covered 46 (`plc/test_results.csv`) |
+| Full PLC program | 93 faults, all passing offline. The last full emulator run (2026-12-07) covered 46 (`plc/test_results.csv`). No emulator run of the building air units (2026-12-18) is recorded yet |
 | Emulator connection | Working: program downloaded and running |
 | Incident report | Works for the simulator, and on the SCADA Report screen from the emulator's stored alarms. Cause text awaits engineer review |
-| SCADA connection | Connected to the emulator: tags, history and screens work. 46 faults tested one at a time: each alarm stored and each report naming its cause |
+| SCADA connection | Connected to the emulator: tags, history and screens work. 46 of the 93 faults tested one at a time: each alarm stored and each report naming its cause |
 | Plant models | Realistic cooling, power and transformer models replace the PLC's simple one: tested on the emulator |
 | Site data | Simulated only: real site data will not be available (2026-12-11). The emulator with the plant models is the site |
 | AI agent | A skill (`/analyse-incident`) investigates a stored incident read-only. On the scoring set it found every cause, with no wrong ones (see below). Personal subscription, which is enough for simulated data |
@@ -42,7 +42,7 @@ Real site data will not be available, so the simulation is made as close to a re
 | Realistic plant models | Done |
 | Room cooling and humidity | Done |
 | Water circuit: loop pressure, make-up water, water treatment | Done, tested on the emulator |
-| Speed control loop: secondary pump speed holds the data hall temperature | Done, tested on the emulator |
+| Speed control loop: secondary pump speed holds the data hall temperature | Done, tested on the emulator. Replaced by the valve and pressure control below |
 | Scoring set: 6 hard incidents, rules and skill scored | Done (see below) |
 | AI experiment: a skill that investigates a stored incident | Done |
 | Fixes found by the scoring set: 4 rule gaps, a third data hall sensor | Done, tested on the emulator |
@@ -54,6 +54,8 @@ Real site data will not be available, so the simulation is made as close to a re
 | Scoring set 3: slow fault, silent pump, uneven timings, each run twice | Done (see below) |
 | Filter pressure drop reading and alarm | Done, tested on the emulator |
 | Valve and pressure control: the coil valve holds the hall temperature, pump speed holds the loop pressure | Done, tested on the emulator with clogging filters |
+| Building air side: six units with their own sensors, loops and faults, and an Air screen | Built, offline checks pass. Not yet recorded on the emulator |
+| GitHub issue for each critical incident, with the agent's analysis | Built, off by default |
 
 In this order:
 1. Fixes from set 3:
@@ -239,10 +241,10 @@ Built on 2026-12-10 (`ignition/fixes.mjs`, `propose_fix` in `mcp.mjs`, the Repor
 - Alarms stored less than about 0.25 s apart can arrive in any order. The report puts causes first within 0.75 s.
 - Report times are UTC. An incident that spans midnight shows wrapped times.
 - With the plant models, the emulator takes about 1 ms for each tag read or written, so the plant writes only the inputs that changed. An exchange takes about 0.1 s of its 0.2 s; adding many tags would use up the rest.
-- The PLC models 28 of the simulator's 68 components: mostly power, with the cooling plant, the room cooling units, humidity and the water circuit (loop pressure, make-up water, water treatment). Two control loops: the data hall coil valve holds the hall temperature, and secondary pump speed holds the loop pressure. The valve's opening is the cooling margin, so a fully open valve shows the cooling at its limit.
-- Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of 49) were stored and each report named the cause. The other 42 have not been rerun on this program.
-- Speed control tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. It uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
-- The data hall's own cooling units only run, stop and fail. The building air units (`plc/src/air.mjs`) are modelled in the PLC and `plant/`, not in the browser simulator.
+- The PLC models 34 of the simulator's 69 components: mostly power, with the cooling plant, the room cooling units, the building air units, humidity and the water circuit (loop pressure, make-up water, water treatment). Two control loops serve the data hall: the data hall coil valve holds the hall temperature, and secondary pump speed holds the loop pressure. The valve's opening is the cooling margin, so a fully open valve shows the cooling at its limit.
+- Water circuit tested on the emulator with the plant models: its faults, the leak and the data link faults (7 of the 49 faults at that time) were stored and each report named the cause. The full fault list has not been rerun on the emulator since.
+- The earlier speed control was tested on the emulator: it held the hall at 24 degrees C, and 5 related faults were stored with each report naming the cause. Control uses the middle of three hall sensors; with only two working it takes the higher, so a sensor reading high would then overcool.
+- The data hall's own cooling units only run, stop and fail. The building air units (`plc/src/air.mjs`) have sensors, loops and faults in the PLC and `plant/`. The browser simulator shows them only as simple loads.
 
 ## Open questions
 1. Who receives reports: control room screen, email or phone?

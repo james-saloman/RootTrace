@@ -7,7 +7,7 @@ Order is by risk first, then by how cheap the fix is. Each item ends with its ch
 **1.1 A logged-in session can write any tag.**
 - Why: the approver role is held for the whole session, so any script on that screen can write a tag.
 - Fix: write tags only from the gateway fix runner (`ignition/fixes.mjs`), after the password check. Give screens and scripts no tag-write path. Remove the approver role from the browser session, and let the popup sign each fix on its own.
-- Done in code 2026-12-16: tag provider write role is one nobody has; the approval runs in the gateway message handler `approveFix`. Check still open: on the preview, a direct tag write from a session is refused and an approved fix still writes and clears.
+- Done in code 2026-12-16: tag provider write role is one nobody has; the approval runs in the gateway message handler `approveFix`. Check passed live on the preview (2026-12-16, by the user).
 
 **1.2 The popup sometimes loses the typed user name.**
 - Cause (read in the Perspective client code): the user text field sends its text only on blur or Enter; the password field sends every key. Fix: `deferUpdates:false` on the user field, with a `build.mjs` check. Done in code 2026-12-16.
